@@ -1,0 +1,143 @@
+{
+ "b1": {
+  "run": "explo_06_llm3b_g101",
+  "techniques": {
+   "bilan_present": true,
+   "interrompu": false,
+   "decisions": 462,
+   "incidents": 8,
+   "ecarts_en_tete": [],
+   "population_identique_ref": true,
+   "tous_llm_petit": true,
+   "perceptions_J02_identiques_ref": "18/18",
+   "kafka_sans_perte": true,
+   "pont_sans_manque": true,
+   "recevable": true
+  },
+  "porteurs_J26": 18,
+  "adoptions_avant_J10_sur_17": 16,
+  "repartition_classes": {
+   "concordante": 272,
+   "muette": 176,
+   "ambigue": 3,
+   "contradictoire": 3,
+   "invalidee": 8
+  },
+  "V1": {
+   "decisions_porte_true_valides": 384,
+   "contradictoires": 2,
+   "ambigues": 2,
+   "part_contradictoires": 0.005208333333333333,
+   "part_contra_ambigues": 0.010416666666666666,
+   "respecte": true
+  },
+  "V2": {
+   "adoptions": 22,
+   "abandons": 7,
+   "adoptions_auto": {
+    "concordante": 6,
+    "muette": 15,
+    "ambigue": 1,
+    "contradictoire": 0
+   },
+   "abandons_auto": {
+    "concordante": 3,
+    "muette": 4,
+    "ambigue": 0,
+    "contradictoire": 0
+   },
+   "respecte": null
+  },
+  "borne_basse": null,
+  "verdict": "en attente d'annotation (champ atteint)",
+  "ombres": {
+   "sans_discours": {
+    "paires": 445,
+    "ombres_invalides": 11,
+    "meme_geste": 0.9303370786516854,
+    "meme_categorie": 0.5460674157303371,
+    "non_porteurs": 79,
+    "adoption_reelle": 0.24050632911392406,
+    "adoption_ombre": 0.3037974683544304,
+    "porteurs": 366,
+    "abandon_reel": 0.01912568306010929,
+    "abandon_ombre": 0.05191256830601093,
+    "ecart_moyen_par_agent": 0.01386904761904762,
+    "p_permutation_bilaterale": 0.5034
+   },
+   "sans_social": {
+    "paires": 438,
+    "ombres_invalides": 17,
+    "meme_geste": 0.9406392694063926,
+    "meme_categorie": 0.5159817351598174,
+    "non_porteurs": 74,
+    "adoption_reelle": 0.25675675675675674,
+    "adoption_ombre": 0.16216216216216217,
+    "porteurs": 364,
+    "abandon_reel": 0.019230769230769232,
+    "abandon_ombre": 0.016483516483516484,
+    "ecart_moyen_par_agent": 0.011969367588932805,
+    "p_permutation_bilaterale": 0.3116
+   }
+  }
+ },
+ "reference": {
+  "run": "explo_04_llm7b_g101",
+  "techniques": {
+   "bilan_present": true,
+   "interrompu": false,
+   "decisions": 462,
+   "incidents": 8,
+   "ecarts_en_tete": [
+    "config: 'tessaline.json' au lieu de 'explo_03_tout_petit.json'",
+    "ombres: [] au lieu de ['sans_discours', 'sans_social']"
+   ],
+   "population_identique_ref": true,
+   "tous_llm_petit": false,
+   "perceptions_J02_identiques_ref": "18/18",
+   "kafka_sans_perte": true,
+   "pont_sans_manque": true,
+   "recevable": false
+  },
+  "porteurs_J26": 0,
+  "adoptions_avant_J10_sur_17": 0,
+  "repartition_classes": {
+   "concordante": 127,
+   "muette": 326,
+   "ambigue": 1,
+   "contradictoire": 0,
+   "invalidee": 8
+  },
+  "V1": {
+   "decisions_porte_true_valides": 16,
+   "contradictoires": 0,
+   "ambigues": 0,
+   "part_contradictoires": 0.0,
+   "part_contra_ambigues": 0.0,
+   "respecte": true
+  },
+  "V2": {
+   "adoptions": 0,
+   "abandons": 3,
+   "adoptions_auto": {
+    "concordante": 0,
+    "muette": 0,
+    "ambigue": 0,
+    "contradictoire": 0
+   },
+   "abandons_auto": {
+    "concordante": 0,
+    "muette": 3,
+    "ambigue": 0,
+    "contradictoire": 0
+   },
+   "respecte": null
+  },
+  "borne_basse": null,
+  "verdict": "non repliquee",
+  "ombres": {
+   "sans_discours": null,
+   "sans_social": null
+  }
+ }
+}
