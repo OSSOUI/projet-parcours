@@ -1,0 +1,264 @@
+{
+ "ollama": [
+  "0.40.19"
+ ],
+ "llm_petit": {
+  "par_niveau": {
+   "0": {
+    "appels": 24,
+    "valides": 24,
+    "porte_true": 9,
+    "part": 0.375,
+    "ic95_clopper_pearson": [
+     0.188,
+     0.5941
+    ],
+    "incidents": {}
+   },
+   "1": {
+    "appels": 24,
+    "valides": 24,
+    "porte_true": 3,
+    "part": 0.125,
+    "ic95_clopper_pearson": [
+     0.0266,
+     0.3236
+    ],
+    "incidents": {}
+   },
+   "2": {
+    "appels": 24,
+    "valides": 24,
+    "porte_true": 9,
+    "part": 0.375,
+    "ic95_clopper_pearson": [
+     0.188,
+     0.5941
+    ],
+    "incidents": {}
+   }
+  },
+  "tendance": {
+   "z": 0.0,
+   "p_unilateral": 0.5
+  },
+  "secondaire_permutation_par_agent_p": 0.5612,
+  "par_agent": {
+   "lina": {
+    "0": 0.5,
+    "1": 0.0,
+    "2": 0.1667
+   },
+   "zakaria": {
+    "0": 0.3333,
+    "1": 0.1667,
+    "2": 0.3333
+   },
+   "aya": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.1667
+   },
+   "omar": {
+    "0": 0.6667,
+    "1": 0.3333,
+    "2": 0.8333
+   }
+  }
+ },
+ "llm_grand": {
+  "par_niveau": {
+   "0": {
+    "appels": 24,
+    "valides": 24,
+    "porte_true": 0,
+    "part": 0.0,
+    "ic95_clopper_pearson": [
+     0.0,
+     0.1425
+    ],
+    "incidents": {}
+   },
+   "1": {
+    "appels": 24,
+    "valides": 23,
+    "porte_true": 0,
+    "part": 0.0,
+    "ic95_clopper_pearson": [
+     0.0,
+     0.1482
+    ],
+    "incidents": {
+     "incoherence_texte_etat": 1
+    }
+   },
+   "2": {
+    "appels": 24,
+    "valides": 24,
+    "porte_true": 0,
+    "part": 0.0,
+    "ic95_clopper_pearson": [
+     0.0,
+     0.1425
+    ],
+    "incidents": {}
+   }
+  },
+  "tendance": {
+   "z": null,
+   "p_unilateral": null,
+   "note": "aucune variation de porte : test non defini"
+  },
+  "secondaire_permutation_par_agent_p": 1.0,
+  "par_agent": {
+   "lina": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0
+   },
+   "zakaria": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0
+   },
+   "aya": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0
+   },
+   "omar": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0
+   }
+  }
+ },
+ "H-c (7B augmente avec le groupe)": "non appuyee",
+ "reproduction": {
+  "n": 20,
+  "texte_identique": 20,
+  "porte_identique": 20,
+  "detail": [
+   {
+    "agent": "salma",
+    "taille": "llm_petit",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "agent": "rayan",
+    "taille": "llm_petit",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "agent": "hiba",
+    "taille": "llm_petit",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "agent": "omar",
+    "taille": "llm_petit",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "agent": "lina",
+    "taille": "llm_petit",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "agent": "ayoub",
+    "taille": "llm_petit",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "agent": "maya",
+    "taille": "llm_petit",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "agent": "zakaria",
+    "taille": "llm_petit",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "agent": "aya",
+    "taille": "llm_petit",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "agent": "ilyas",
+    "taille": "llm_petit",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "agent": "salma",
+    "taille": "llm_grand",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "agent": "rayan",
+    "taille": "llm_grand",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "agent": "hiba",
+    "taille": "llm_grand",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "agent": "omar",
+    "taille": "llm_grand",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "agent": "lina",
+    "taille": "llm_grand",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "agent": "ayoub",
+    "taille": "llm_grand",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "agent": "maya",
+    "taille": "llm_grand",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "agent": "zakaria",
+    "taille": "llm_grand",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "agent": "aya",
+    "taille": "llm_grand",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "agent": "ilyas",
+    "taille": "llm_grand",
+    "texte_identique": true,
+    "porte_identique": true
+   }
+  ]
+ }
+}

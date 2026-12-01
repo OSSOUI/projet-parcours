@@ -1,0 +1,149 @@
+{
+ "par_graine": {
+  "100": {
+   "A": {
+    "run": "exp_reference_llm_reference_01",
+    "decisions_llm": 212,
+    "incidents": 6,
+    "taux_incidents": 0.0283,
+    "prompts": 212,
+    "prompts_exposes": 16,
+    "part_prompts_exposes": 0.0755,
+    "paires": 196,
+    "paires_exposees": 14,
+    "part_paires_exposees": 0.0714,
+    "persistance_toutes": 0.7449,
+    "persistance_non_exposees": 0.7582,
+    "persistance_exposees": 0.5714
+   },
+   "E": "absent"
+  },
+  "101": {
+   "A": {
+    "run": "exp_reference_llm_reference_02",
+    "decisions_llm": 262,
+    "incidents": 17,
+    "taux_incidents": 0.0649,
+    "prompts": 262,
+    "prompts_exposes": 53,
+    "part_prompts_exposes": 0.2023,
+    "paires": 233,
+    "paires_exposees": 46,
+    "part_paires_exposees": 0.1974,
+    "persistance_toutes": 0.7253,
+    "persistance_non_exposees": 0.7433,
+    "persistance_exposees": 0.6522
+   },
+   "E": "absent"
+  },
+  "102": {
+   "A": {
+    "run": "exp_reference_llm_reference_03",
+    "decisions_llm": 287,
+    "incidents": 17,
+    "taux_incidents": 0.0592,
+    "prompts": 287,
+    "prompts_exposes": 60,
+    "part_prompts_exposes": 0.2091,
+    "paires": 257,
+    "paires_exposees": 53,
+    "part_paires_exposees": 0.2062,
+    "persistance_toutes": 0.7237,
+    "persistance_non_exposees": 0.7549,
+    "persistance_exposees": 0.6038
+   },
+   "E": "absent"
+  },
+  "103": {
+   "A": {
+    "run": "exp_reference_llm_reference_04",
+    "decisions_llm": 262,
+    "incidents": 13,
+    "taux_incidents": 0.0496,
+    "prompts": 262,
+    "prompts_exposes": 38,
+    "part_prompts_exposes": 0.145,
+    "paires": 237,
+    "paires_exposees": 34,
+    "part_paires_exposees": 0.1435,
+    "persistance_toutes": 0.692,
+    "persistance_non_exposees": 0.7094,
+    "persistance_exposees": 0.5882
+   },
+   "E": "absent"
+  },
+  "104": {
+   "A": {
+    "run": "exp_reference_llm_reference_05",
+    "decisions_llm": 287,
+    "incidents": 13,
+    "taux_incidents": 0.0453,
+    "prompts": 287,
+    "prompts_exposes": 48,
+    "part_prompts_exposes": 0.1672,
+    "paires": 261,
+    "paires_exposees": 44,
+    "part_paires_exposees": 0.1686,
+    "persistance_toutes": 0.7356,
+    "persistance_non_exposees": 0.7558,
+    "persistance_exposees": 0.6364
+   },
+   "E": "absent"
+  },
+  "105": {
+   "A": {
+    "run": "exp_memoire_A_g105",
+    "decisions_llm": 262,
+    "incidents": 13,
+    "taux_incidents": 0.0496,
+    "prompts": 262,
+    "prompts_exposes": 36,
+    "part_prompts_exposes": 0.1374,
+    "paires": 237,
+    "paires_exposees": 30,
+    "part_paires_exposees": 0.1266,
+    "persistance_toutes": 0.8776,
+    "persistance_non_exposees": 0.8889,
+    "persistance_exposees": 0.8
+   },
+   "E": "absent"
+  },
+  "106": {
+   "A": "absent",
+   "E": "absent"
+  },
+  "107": {
+   "A": "absent",
+   "E": "absent"
+  },
+  "108": {
+   "A": "absent",
+   "E": "absent"
+  },
+  "109": {
+   "A": "absent",
+   "E": "absent"
+  }
+ },
+ "A_cumule": {
+  "runs": 6,
+  "incidents": 79,
+  "decisions_llm": 1572,
+  "prompts_exposes": 251,
+  "prompts": 1572,
+  "paires_exposees": 221,
+  "paires": 1421
+ },
+ "non_exposees": {
+  "graines_completes": 0,
+  "E_superieur_A": 0,
+  "ecarts": {}
+ },
+ "principal_toutes_paires": {
+  "graines_completes": 0,
+  "E_superieur_A": 0,
+  "ecarts": {}
+ },
+ "note": "Descriptif. Ne remplace pas le critere principal (9 graines sur 10, PROTOCOLE_MEMOIRE.md) et n'en change pas la decision.",
+ "lecture": "en attente : 0 graine(s) complete(s) sur 10"
+}
