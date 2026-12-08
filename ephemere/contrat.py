@@ -6,12 +6,27 @@ simulation continue : c'est precisement ce que F4 demande.
 
 Pour faire evoluer un schema on AJOUTE une version (decision.v2) au lieu de
 modifier decision.v1, sinon les runs deja enregistres deviennent illisibles
-et le rejeu (E3) casse.
+et le rejeu (E3) casse. Un champ FACULTATIF s'ajoute sous le meme nom de
+schema (table FACULTATIFS) : il est verifie s'il est la, jamais exige en 1.x.
+
+Regimes (regime(entete), contrat 1.11.0). La severite depend de l'en-tete du
+run, jamais du fait que le run soit neuf : le rejeu d'un ancien run reecrit
+son en-tete d'origine et doit rester lu comme avant.
+  1.x            champs connus verifies, champs inconnus toleres, rien d'exige ;
+  2.x, v1/v1.1   champs inconnus refuses, champs EXIGES_2 obligatoires,
+                 invariants qui dependent du mode (synchrone, asynchrone) ;
+  2.x, v2        comme 1.x : le moteur v2 ne recoit aucune exigence nouvelle.
+La version courante reste 1.x : le passage a 2.0.0 attend que les producteurs
+ecrivent les champs exiges (archive, temps, injections, reponses brutes).
 """
 
 import difflib
+import math
+import re
+from collections import namedtuple
+from datetime import datetime
 
-VERSION_CONTRAT = "1.10.0"   # 1.1 : perception, coherence, energie ; 1.2 : run.v2 ; 1.3 : population.v2 ; 1.4 : reseau.v1 ; 1.5 : perception.v2 ; 1.6 : decision.v2, publication.v2 ; 1.7 : replique.v1 ; 1.8 : ombre.v1 ; 1.9 : seq dans l'enveloppe ; 1.10 : narratrice.v1, narration.v1 (ajouts seuls)
+VERSION_CONTRAT = "1.11.0"   # 1.1 : perception, coherence, energie ; 1.2 : run.v2 ; 1.3 : population.v2 ; 1.4 : reseau.v1 ; 1.5 : perception.v2 ; 1.6 : decision.v2, publication.v2 ; 1.7 : replique.v1 ; 1.8 : ombre.v1 ; 1.9 : seq dans l'enveloppe ; 1.10 : narratrice.v1, narration.v1 ; 1.11 : champs facultatifs types, regimes, parametres et archive (ajouts seuls, rien d'exige)
 
 # En-tetes de run. run.v1 ne dit pas quel modele social a tourne : il se lit
 # toujours comme "v1". run.v2 le rend obligatoire.
@@ -152,6 +167,127 @@ CORPS = {
                  "incidents": int, "par_taille": dict},
 }
 
+# Champs facultatifs par schema (1.11.0). Verifies s'ils sont presents, dans tous
+# les regimes ; exiges seulement par EXIGES_2. Les premiers sont ecrits depuis
+# longtemps sans etre declares (types releves sur les 182 journaux de runs/) ;
+# les autres sont les ajouts du contrat 2.0, que les producteurs ecriront.
+#   t_decision     minute ou l'agent a percu et decide (etat du monde qu'il a vu)
+#   t_effet        minute ou la decision change l'etat ; vaut t_sim
+#   latence_s      duree mesuree de l'appel au modele, echec compris ; null = aucun appel
+#   reflexion_min  minutes simulees de reflexion : t_effet - t_decision
+#   reponse_brute  texte recu du modele, mot pour mot ; null = rien recu
+FACULTATIFS = {
+    "run.v2": {
+        # moteur v1 (simuler.main), ecrits depuis 1.6 a 1.10
+        "corpus": str, "graine_llm": bool, "sortie_structuree": bool, "definitions": (str, NUL),
+        "conversation": dict, "ombres": list, "memoire_sens": bool, "temperature": (float, NUL),
+        "empreinte_prompt": str, "modeles": (dict, NUL),
+        # moteur v2 (simuler.executer_v2)
+        "cloisonne": bool, "canal_public": bool, "reglages": dict, "decision": dict,
+        # 1.11 : ce que le rejeu ne peut pas deduire, et le lien vers les contenus figes
+        "parametres": dict, "archive": dict,
+    },
+    "decision.v1": {"t_decision": int, "t_effet": int, "latence_s": (float, NUL),
+                    "reflexion_min": int, "reponse_brute": (str, NUL)},
+    "perception.v1": {"categorie_corrigee": dict, "t_decision": int},
+    "recuperation.v1": {"t_decision": int},
+    "publication.v1": {"t_decision": int},
+    # Seulement pour l'incident d'une decision, pas pour celui d'une conversation.
+    "incident.v1": {"t_decision": int},
+    "ombre.v1": {"latence_s": (float, NUL), "reponse_brute": (str, NUL)},
+    "replique.v1": {"latence_s": (float, NUL), "reponse_brute": (str, NUL)},
+    # commande_id : attribue par le pont ; t_reception_reel : lecture par le simulateur ;
+    # t_demande_reel, t_sim_scene : heure reelle et heure simulee affichees par la scene.
+    "injection.v1": {"commande_id": str, "t_reception_reel": str, "statut": str,
+                     "t_demande_reel": (str, NUL), "t_sim_scene": (int, NUL)},
+    "decision.v2": {"termes": (dict, NUL)},
+    "bilan.v1": {"appels_ombres": int},
+}
+
+# Exigences du regime 2.x pour le moteur v1 (v1, v1.1), en plus de seq.
+EXIGES_2 = {
+    "run.v2": ("parametres", "archive"),
+    "decision.v1": ("t_decision", "t_effet", "latence_s", "reflexion_min", "reponse_brute"),
+    "perception.v1": ("t_decision",),
+    "recuperation.v1": ("t_decision",),
+    "publication.v1": ("t_decision",),
+    "ombre.v1": ("latence_s", "reponse_brute"),
+    "replique.v1": ("latence_s", "reponse_brute"),
+    "injection.v1": ("commande_id", "t_reception_reel", "statut"),
+}
+
+MODELES_V1 = ("v1", "v1.1")
+MAJEURES = (1, 2)
+MODES = ("synchrone", "asynchrone")
+STATUTS_INJECTION = ("appliquee", "ignoree")
+
+# run.v2.parametres : dictionnaire ferme, toutes les cles exigees des qu'il est la.
+# minutes_par_seconde est fige meme en synchrone (D3). La lassitude n'y est pas :
+# modele_social la porte deja.
+PARAMETRES = {"pas_min": int, "releve_min": int, "minutes_par_seconde": float,
+              "pionnieres_simultanees": bool, "passages": int}
+# run.v2.archive : dictionnaire ferme. git_commit peut etre null si git_propre est faux.
+ARCHIVE = {"fichier": str, "config": str, "corpus": str, "prompts": str,
+           "git_commit": (str, NUL), "git_propre": bool}
+EMPREINTE = re.compile(r"^sha256:[0-9a-f]{64}$")
+COMMIT = re.compile(r"^[0-9a-f]{7,40}$")
+
+# Evenements rattaches a une decision d'agent : ceux dont t_decision a un sens.
+SCHEMAS_DECISION = ("decision.v1", "decision.v2", "perception.v1", "perception.v2",
+                    "recuperation.v1", "publication.v1", "publication.v2", "ombre.v1",
+                    "incident.v1")
+
+
+class Regime(namedtuple("Regime", "majeure modele_social mode parametres")):
+    """Regle de lecture d'un run, tiree de son en-tete (voir regime())."""
+
+    @property
+    def strict(self):
+        """Champs inconnus refuses, EXIGES_2 obligatoires : 2.x et moteur v1 seulement."""
+        return self.majeure >= 2 and self.modele_social in MODELES_V1
+
+
+def _regime(entete):
+    if not isinstance(entete, dict) or entete.get("schema") not in SCHEMAS_RUN:
+        raise ValueError("pas d'en-tete de run : regime inconnu")
+    version = entete.get("version_contrat")
+    m = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)", version) if isinstance(version, str) else None
+    if not m:
+        raise ValueError(f"version_contrat illisible : {version!r}")
+    majeure = int(m.group(1))
+    if majeure not in MAJEURES:
+        raise ValueError(f"version majeure inconnue : {version}")
+    return Regime(majeure, modele_social(entete), entete.get("mode"), entete.get("parametres"))
+
+
+def regime(entete):
+    """Regime d'un run d'apres son en-tete run.v1 ou run.v2. ValueError si illisible."""
+    return _regime(entete)
+
+
+def t_decision(evt, entete):
+    """Minute de la decision a laquelle se rattache evt, anciens runs compris.
+
+    Le champ s'il est la. Sinon, en synchrone seulement, t_sim : c'est la
+    semantique reelle de tous les runs anterieurs (verifie sur les 182 journaux :
+    chaque trace suit sa decision au meme t_sim). En asynchrone, l'effet arrive
+    apres la decision et rien ne permet de la dater : ValueError.
+    """
+    if "t_decision" in evt:
+        return evt["t_decision"]
+    nom = evt.get("schema")
+    if nom not in SCHEMAS_DECISION:
+        raise ValueError(f"{nom} : evenement sans decision, pas de t_decision")
+    if nom == "incident.v1" and (evt.get("agent") is None
+                                 or "conversation" in (evt.get("details") or {})):
+        raise ValueError("incident.v1 sans decision (conversation ou monde) : pas de t_decision")
+    r = _regime(entete)
+    if r.strict and "t_decision" in EXIGES_2.get(nom, ()):
+        raise ValueError(f"{nom} sans t_decision en {entete.get('version_contrat')} : non conforme")
+    if entete.get("mode") != "synchrone":
+        raise ValueError(f"{nom} sans t_decision en mode {entete.get('mode')!r} : non deductible")
+    return evt["t_sim"]
+
 
 def normaliser_categorie(brut):
     """Ramene une categorie a la liste fermee malgre les variantes de forme.
@@ -174,8 +310,148 @@ def normaliser_categorie(brut):
     return proches[0] if proches else brut
 
 
-def verifier(evt):
-    """Renvoie (True, None) si l'evenement respecte son schema, sinon (False, raison)."""
+def _type(champ, valeur, attendu):
+    """(raison, valeur) : raison None si valeur a le type attendu.
+
+    bool est une sous-classe de int en Python : on ne les confond pas. Un entier
+    vaut un float quand float est attendu seul (valeur convertie, renvoyee).
+    """
+    types = attendu if isinstance(attendu, tuple) else (attendu,)
+    if isinstance(valeur, bool) and int in types and bool not in types:
+        return f"{champ} : booleen la ou un entier est attendu", valeur
+    if attendu is float and isinstance(valeur, int) and not isinstance(valeur, bool):
+        valeur = float(valeur)
+    if not isinstance(valeur, attendu):
+        return f"{champ} : {type(valeur).__name__} au lieu de {attendu}", valeur
+    return None, valeur
+
+
+def _dictionnaire_ferme(nom, valeur, table):
+    """Raison du refus d'un dictionnaire a cles fixes (parametres, archive), ou None."""
+    manquants = sorted(set(table) - set(valeur))
+    if manquants:
+        return f"{nom} : cles absentes {manquants}"
+    inconnues = sorted(set(valeur) - set(table))
+    if inconnues:
+        return f"{nom} : cles inconnues {inconnues}"
+    for cle, attendu in table.items():
+        raison, _ = _type(f"{nom}.{cle}", valeur[cle], attendu)
+        if raison:
+            return raison
+    return None
+
+
+def _parametres(p):
+    raison = _dictionnaire_ferme("parametres", p, PARAMETRES)
+    if raison:
+        return raison
+    for cle in ("pas_min", "releve_min"):
+        if p[cle] <= 0:
+            return f"parametres.{cle} doit etre positif : {p[cle]}"
+    if not math.isfinite(p["minutes_par_seconde"]) or p["minutes_par_seconde"] <= 0:
+        return f"parametres.minutes_par_seconde doit etre positif : {p['minutes_par_seconde']}"
+    if p["passages"] < 0:
+        return f"parametres.passages negatif : {p['passages']}"
+    return None
+
+
+def _archive(a):
+    raison = _dictionnaire_ferme("archive", a, ARCHIVE)
+    if raison:
+        return raison
+    if not a["fichier"].strip() or "/" in a["fichier"] or "\\" in a["fichier"]:
+        return f"archive.fichier doit etre un nom de fichier : {a['fichier']!r}"
+    for cle in ("config", "corpus", "prompts"):
+        if not EMPREINTE.match(a[cle]):
+            return f"archive.{cle} n'est pas une empreinte sha256:<64 hex> : {a[cle]!r}"[:200]
+    if a["git_commit"] is not None and not COMMIT.match(a["git_commit"]):
+        return f"archive.git_commit illisible : {a['git_commit']!r}"[:200]
+    if a["git_propre"] and a["git_commit"] is None:
+        return "archive : git_commit null alors que git_propre est vrai"
+    return None
+
+
+def _heure_reelle(champ, valeur):
+    try:
+        datetime.fromisoformat(valeur)
+    except ValueError:
+        return f"{champ} n'est pas une heure ISO 8601 : {valeur!r}"[:200]
+    return None
+
+
+def _temps(evt, nom, reg):
+    """Invariants temporels d'un evenement, ou None.
+
+    Par evenement, dans tous les regimes, sur les champs presents :
+      I1  0 <= t_decision <= t_sim
+      I2  decision.v1 : t_effet = t_sim ; reflexion_min = t_effet - t_decision >= 0
+      I3  latence_s null ou >= 0 ; latence_s null => reflexion_min = 0 ;
+          agent a regles => latence_s, reponse_brute null et reflexion_min = 0
+    Regime strict seulement (2.x, moteur v1), avec le mode et les parametres de l'en-tete :
+      I4  synchrone : t_decision = t_sim ; decisions et injections sur la grille pas_min
+      I5  asynchrone : reflexion_min = int(latence_s x minutes_par_seconde)
+      I6  releves (indicateurs.v1) sur la grille releve_min
+    L'ordre entre evenements (t_sim monotone, seq) n'est pas du ressort d'un
+    evenement isole : journal.lire le controle, et le Journal le fera a l'ecriture.
+    """
+    t = evt["t_sim"]
+    td = evt.get("t_decision")
+    if td is not None:
+        if td < 0:
+            return f"t_decision negatif : {td}"
+        if td > t:
+            return f"t_decision {td} posterieur a t_sim {t}"
+    if "latence_s" in evt and evt["latence_s"] is not None:
+        if not math.isfinite(evt["latence_s"]) or evt["latence_s"] < 0:
+            return f"latence_s invalide : {evt['latence_s']}"
+    if nom == "decision.v1":
+        if "t_effet" in evt and evt["t_effet"] != t:
+            return f"t_effet {evt['t_effet']} different de t_sim {t}"
+        r = evt.get("reflexion_min")
+        if r is not None:
+            if r < 0:
+                return f"reflexion_min negatif : {r}"
+            if td is not None and r != t - td:
+                return f"reflexion_min {r} different de t_effet - t_decision ({t - td})"
+            if "latence_s" in evt and evt["latence_s"] is None and r != 0:
+                return f"reflexion_min {r} sans latence mesuree"
+    if nom in ("decision.v1", "replique.v1") and evt["moteur"] == "regles":
+        for champ in ("latence_s", "reponse_brute"):
+            if evt.get(champ) is not None:
+                return f"agent a regles : {champ} doit etre null"
+        if evt.get("reflexion_min", 0) != 0:
+            return "agent a regles : reflexion_min doit valoir 0"
+    if reg is None or not reg.strict:
+        return None
+    # Un appel au modele a eu lieu (decision LLM, ombre, replique) : sa duree est
+    # mesuree, meme en cas d'echec. Un echec n'est pas une absence d'appel.
+    if nom in ("ombre.v1", "replique.v1") or (nom == "decision.v1" and evt["moteur"] != "regles"):
+        if evt.get("latence_s") is None:
+            return f"{nom} : appel au modele sans latence mesuree (un echec reste un appel)"
+    p = reg.parametres
+    if not isinstance(p, dict) or _parametres(p):
+        return "regime strict sans parametres valides dans l'en-tete"
+    if reg.mode == "synchrone":
+        if td is not None and td != t:
+            return f"synchrone : t_decision {td} different de t_sim {t}"
+        if nom in ("decision.v1", "injection.v1") and t % p["pas_min"]:
+            return f"synchrone : {nom} a t_sim {t}, hors de la grille de {p['pas_min']} min"
+    elif reg.mode == "asynchrone" and nom == "decision.v1":
+        attendu = int((evt.get("latence_s") or 0) * p["minutes_par_seconde"])
+        if evt.get("reflexion_min") != attendu:
+            return (f"asynchrone : reflexion_min {evt.get('reflexion_min')} au lieu de "
+                    f"int(latence_s x minutes_par_seconde) = {attendu}")
+    if nom == "indicateurs.v1" and t % p["releve_min"]:
+        return f"releve a t_sim {t}, hors de la grille de {p['releve_min']} min"
+    return None
+
+
+def verifier(evt, regime=None):
+    """Renvoie (True, None) si l'evenement respecte son schema, sinon (False, raison).
+
+    regime : celui du run (contrat.regime(entete)). None = regles 1.x, comme
+    avant 1.11.0. Un en-tete de run se verifie toujours avec son propre regime.
+    """
     if not isinstance(evt, dict):
         return False, "l'evenement n'est pas un objet"
     nom = evt.get("schema")
@@ -184,20 +460,64 @@ def verifier(evt):
     for champ, attendu in {**ENVELOPPE, **CORPS[nom]}.items():
         if champ not in evt:
             return False, f"champ absent : {champ}"
-        valeur = evt[champ]
-        # bool est une sous-classe de int en Python : on ne les confond pas.
-        if attendu is int and isinstance(valeur, bool):
-            return False, f"{champ} : booleen la ou un entier est attendu"
-        if attendu is float and isinstance(valeur, int) and not isinstance(valeur, bool):
-            valeur = float(valeur)
+        raison, valeur = _type(champ, evt[champ], attendu)
+        if raison:
+            return False, raison
+        evt[champ] = valeur
+    if nom in SCHEMAS_RUN:
+        try:
+            regime = _regime(evt)
+        except ValueError as e:
+            return False, str(e)
+        if nom == "run.v1" and regime.majeure >= 2:
+            return False, "run.v1 est reserve aux contrats 1.x"
+    for champ, attendu in FACULTATIFS.get(nom, {}).items():
+        if champ in evt:
+            raison, valeur = _type(champ, evt[champ], attendu)
+            if raison:
+                return False, raison
             evt[champ] = valeur
-        if not isinstance(valeur, attendu):
-            return False, f"{champ} : {type(valeur).__name__} au lieu de {attendu}"
     for champ, attendu in OPTIONNELS.items():
         if champ in evt and (isinstance(evt[champ], bool) or not isinstance(evt[champ], attendu)):
             return False, f"{champ} : {type(evt[champ]).__name__} au lieu de {attendu}"
+    if regime is not None and regime.strict:
+        connus = set(ENVELOPPE) | set(OPTIONNELS) | set(CORPS[nom]) | set(FACULTATIFS.get(nom, ()))
+        inconnus = sorted(set(evt) - connus)
+        if inconnus:
+            return False, f"champs inconnus en contrat {regime.majeure}.x : {inconnus}"[:200]
+        for champ in ("seq",) + EXIGES_2.get(nom, ()):
+            if champ not in evt:
+                return False, f"champ exige en contrat {regime.majeure}.x absent : {champ}"
+        if nom in SCHEMAS_RUN and evt["mode"] not in MODES:
+            return False, f"mode inconnu : {evt['mode']!r}"
     if "seq" in evt and evt["seq"] < 0:
         return False, "seq negatif"
+    if "parametres" in evt:
+        raison = _parametres(evt["parametres"])
+        if raison:
+            return False, raison
+    if "archive" in evt:
+        raison = _archive(evt["archive"])
+        if raison:
+            return False, raison
+    if nom == "injection.v1":
+        if "statut" in evt and evt["statut"] not in STATUTS_INJECTION:
+            return False, f"statut d'injection inconnu : {evt['statut']!r}"
+        if evt.get("statut") == "appliquee" and evt["details"].get("ignoree"):
+            return False, "injection appliquee alors que ses details la disent ignoree"
+        if "commande_id" in evt and not evt["commande_id"].strip():
+            return False, "commande_id vide"
+        for champ in ("t_reception_reel", "t_demande_reel"):
+            if evt.get(champ) is not None:
+                raison = _heure_reelle(champ, evt[champ])
+                if raison:
+                    return False, raison
+        ts = evt.get("t_sim_scene")
+        if ts is not None and not 0 <= ts <= evt["t_sim"]:
+            return False, f"t_sim_scene {ts} hors de [0, t_sim = {evt['t_sim']}]"
+    raison = _temps(evt, nom, regime)
+    if raison:
+        return False, raison
     if nom == "run.v2" and evt["modele_social"] not in MODELES_SOCIAUX:
         return False, f"modele_social inconnu : {evt['modele_social']!r}"
     if nom == "decision.v2" and evt["sens_percu"] not in SENS:
