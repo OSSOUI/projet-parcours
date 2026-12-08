@@ -24,7 +24,7 @@ from ephemere import commandes as cmd
 from ephemere.rag import Base
 from ephemere.contrat import VERSION_CONTRAT
 from ephemere.horloge import MINUTES_PAR_JOUR, Echeancier, Horloge
-from ephemere.journal import Journal
+from ephemere.journal import Journal, JournalExistant, nom_libre
 from ephemere.monde import Monde, memoriser
 from ephemere.regles_v1 import Regles
 
@@ -33,6 +33,18 @@ RACINE = os.path.dirname(os.path.abspath(__file__))
 # Empreinte du prompt de decision : deux runs qui la partagent ont pose la meme
 # question au modele. Une consigne retouchee change l'empreinte (reproductibilite).
 EMPREINTE_PROMPT = hashlib.sha256((SYSTEME + CONSIGNE).encode("utf-8")).hexdigest()[:12]
+
+
+def reserver_nom(nom):
+    """Refuse un nom de run deja utilise (P2), avant tout fichier, bus, energie ou client.
+
+    Le Journal refuse deja d'ecraser un journal, mais la telemetrie
+    (<run>.direct.jsonl) est ouverte avant lui : le controle doit venir ici.
+    """
+    try:
+        nom_libre(os.path.join(RACINE, "runs"), nom, autres=(".direct.jsonl",))
+    except JournalExistant as e:
+        raise SystemExit(str(e))
 
 
 def fabriquer_decideurs(agents, args, config, base=None):
@@ -418,6 +430,8 @@ def main():
     args = p.parse_args()
     if args.modele_social == "v2":
         return executer_v2(args)
+    nom = args.nom or f"{args.mode}_{datetime.now():%Y%m%d_%H%M%S}"
+    reserver_nom(nom)
 
     rng = random.Random(args.graine)
     agents, config = population.construire(args.config, args.agents, args.graine)
@@ -439,7 +453,6 @@ def main():
     print()
     monde = Monde(agents, config.get("perception"))
     horloge = Horloge(0)
-    nom = args.nom or f"{args.mode}_{datetime.now():%Y%m%d_%H%M%S}"
 
     bus, ecoute = None, None
     if args.kafka:
@@ -564,6 +577,8 @@ def executer_v2(args):
                          "Les agents LLM v2 arrivent a l'etape 8.")
     if args.mode != "synchrone":
         raise SystemExit("v2 : seul le mode synchrone existe pour l'instant.")
+    nom = args.nom or f"v2_{datetime.now():%Y%m%d_%H%M%S}"
+    reserver_nom(nom)
     if args.config == os.path.join(RACINE, "config", "tessaline.json"):
         args.config = os.path.join(RACINE, "config", "tessaline_v2.json")
     reglages = {}
@@ -587,7 +602,6 @@ def executer_v2(args):
     print()
 
     horloge = Horloge(0)
-    nom = args.nom or f"v2_{datetime.now():%Y%m%d_%H%M%S}"
     mesureur = Energie(args.energie == "auto", nom)
     t0 = time.perf_counter()
     interrompu = False

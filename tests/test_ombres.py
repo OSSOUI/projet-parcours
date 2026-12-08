@@ -92,6 +92,10 @@ verifier("pas d'ombre pour un agent a regles",
          "ombres" not in simuler._decider(decideurs, regle, monde, h, 1440, args))
 verifier("appels d'ombres comptes", args.appels_ombres == 2)
 with tempfile.TemporaryDirectory() as dossier, Journal(dossier, "t", h) as journal:
+    # Depuis P2, l'en-tete de run est la premiere ligne de tout journal.
+    journal.ecrire("run.v2", mode="synchrone", nb_agents=len(agents), graine=1, jours=1,
+                   config="tessaline.json", version_contrat=contrat.VERSION_CONTRAT,
+                   modele_social="v1")
     simuler.enregistrer(journal, monde, agent, dec, h)
     rejets = journal.nb_rejets
     lignes = open(journal.chemin, encoding="utf-8").read()
