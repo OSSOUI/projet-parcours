@@ -1,0 +1,279 @@
+{
+ "ollama": [
+  "0.40.19"
+ ],
+ "llm_petit": {
+  "par_dose": {
+   "3": {
+    "appels": 60,
+    "valides": 59,
+    "porte_true": 17,
+    "part": 0.2881,
+    "ic95_clopper_pearson": [
+     0.1776,
+     0.4208
+    ],
+    "incidents": {
+     "incoherence_texte_etat": 1
+    }
+   },
+   "6": {
+    "appels": 60,
+    "valides": 59,
+    "porte_true": 18,
+    "part": 0.3051,
+    "ic95_clopper_pearson": [
+     0.1919,
+     0.4387
+    ],
+    "incidents": {
+     "incoherence_texte_etat": 1
+    }
+   },
+   "10": {
+    "appels": 60,
+    "valides": 56,
+    "porte_true": 13,
+    "part": 0.2321,
+    "ic95_clopper_pearson": [
+     0.1298,
+     0.3642
+    ],
+    "incidents": {
+     "incoherence_texte_etat": 4
+    }
+   },
+   "14": {
+    "appels": 60,
+    "valides": 59,
+    "porte_true": 12,
+    "part": 0.2034,
+    "ic95_clopper_pearson": [
+     0.1098,
+     0.3283
+    ],
+    "incidents": {
+     "incoherence_texte_etat": 1
+    }
+   }
+  },
+  "tendance": {
+   "z": -1.3175,
+   "p_unilateral": 0.9062
+  },
+  "secondaire_permutation_par_agent_p": 0.9339,
+  "secondaire_sans_hiba_ayoub": {
+   "tendance": {
+    "z": -1.3319,
+    "p_unilateral": 0.9086
+   },
+   "par_dose": {
+    "3": 0.2979,
+    "6": 0.2979,
+    "10": 0.2444,
+    "14": 0.1915
+   }
+  },
+  "par_agent": {
+   "salma": {
+    "3": 0.1667,
+    "6": 0.0,
+    "10": 0.0,
+    "14": 0.0
+   },
+   "rayan": {
+    "3": 0.3333,
+    "6": 0.2,
+    "10": 0.2,
+    "14": 0.0
+   },
+   "hiba": {
+    "3": 0.0,
+    "6": 0.3333,
+    "10": 0.4,
+    "14": 0.1667
+   },
+   "omar": {
+    "3": 0.8,
+    "6": 0.6667,
+    "10": 0.5,
+    "14": 0.3333
+   },
+   "lina": {
+    "3": 0.1667,
+    "6": 0.1667,
+    "10": 0.3333,
+    "14": 0.0
+   },
+   "ayoub": {
+    "3": 0.5,
+    "6": 0.3333,
+    "10": 0.0,
+    "14": 0.3333
+   },
+   "maya": {
+    "3": 0.1667,
+    "6": 0.3333,
+    "10": 0.2,
+    "14": 0.0
+   },
+   "zakaria": {
+    "3": 0.5,
+    "6": 0.5,
+    "10": 0.1667,
+    "14": 0.5
+   },
+   "aya": {
+    "3": 0.1667,
+    "6": 0.3333,
+    "10": 0.3333,
+    "14": 0.3333
+   },
+   "ilyas": {
+    "3": 0.1667,
+    "6": 0.1667,
+    "10": 0.2,
+    "14": 0.3333
+   }
+  },
+  "agents_haut_sup_bas": 3,
+  "agents_haut_inf_bas": 6
+ },
+ "llm_grand": {
+  "par_dose": {
+   "3": {
+    "appels": 60,
+    "valides": 58,
+    "porte_true": 0,
+    "part": 0.0,
+    "ic95_clopper_pearson": [
+     0.0,
+     0.0616
+    ],
+    "incidents": {
+     "incoherence_texte_etat": 2
+    }
+   },
+   "6": {
+    "appels": 60,
+    "valides": 60,
+    "porte_true": 0,
+    "part": 0.0,
+    "ic95_clopper_pearson": [
+     0.0,
+     0.0596
+    ],
+    "incidents": {}
+   },
+   "10": {
+    "appels": 60,
+    "valides": 60,
+    "porte_true": 0,
+    "part": 0.0,
+    "ic95_clopper_pearson": [
+     0.0,
+     0.0596
+    ],
+    "incidents": {}
+   },
+   "14": {
+    "appels": 60,
+    "valides": 58,
+    "porte_true": 0,
+    "part": 0.0,
+    "ic95_clopper_pearson": [
+     0.0,
+     0.0616
+    ],
+    "incidents": {
+     "incoherence_texte_etat": 2
+    }
+   }
+  },
+  "tendance": {
+   "z": null,
+   "p_unilateral": null,
+   "note": "aucune variation de porte : test non defini"
+  },
+  "secondaire_permutation_par_agent_p": 1.0,
+  "secondaire_sans_hiba_ayoub": {
+   "tendance": {
+    "z": null,
+    "p_unilateral": null,
+    "note": "aucune variation de porte : test non defini"
+   },
+   "par_dose": {
+    "3": 0.0,
+    "6": 0.0,
+    "10": 0.0,
+    "14": 0.0
+   }
+  },
+  "par_agent": {
+   "salma": {
+    "3": 0.0,
+    "6": 0.0,
+    "10": 0.0,
+    "14": 0.0
+   },
+   "rayan": {
+    "3": 0.0,
+    "6": 0.0,
+    "10": 0.0,
+    "14": 0.0
+   },
+   "hiba": {
+    "3": 0.0,
+    "6": 0.0,
+    "10": 0.0,
+    "14": 0.0
+   },
+   "omar": {
+    "3": 0.0,
+    "6": 0.0,
+    "10": 0.0,
+    "14": 0.0
+   },
+   "lina": {
+    "3": 0.0,
+    "6": 0.0,
+    "10": 0.0,
+    "14": 0.0
+   },
+   "ayoub": {
+    "3": 0.0,
+    "6": 0.0,
+    "10": 0.0,
+    "14": 0.0
+   },
+   "maya": {
+    "3": 0.0,
+    "6": 0.0,
+    "10": 0.0,
+    "14": 0.0
+   },
+   "zakaria": {
+    "3": 0.0,
+    "6": 0.0,
+    "10": 0.0,
+    "14": 0.0
+   },
+   "aya": {
+    "3": 0.0,
+    "6": 0.0,
+    "10": 0.0,
+    "14": 0.0
+   },
+   "ilyas": {
+    "3": 0.0,
+    "6": 0.0,
+    "10": 0.0,
+    "14": 0.0
+   }
+  },
+  "agents_haut_sup_bas": 0,
+  "agents_haut_inf_bas": 0
+ },
+ "H-a (3B n'augmente pas)": "non contredite",
+ "H-b (7B augmente)": "non appuyee"
+}

@@ -13,14 +13,27 @@ Trois rejeux par run, sans aucun appel au modele :
                                                 que par la ligne du sens de la veille
 
     python3 verifier_comparabilite.py runs/exp_reference_llm_reference_0[1-5].jsonl
+
+Reconstruction d'un run (P0, partagee avec rejeu_integration.py) : tout ce que le
+journal enregistre fait foi. La population vient de population.v1 (identite,
+profil, groupe, port initial, MOTEUR), le modele social de l'en-tete, le pas et
+l'intervalle des releves des dates du journal, les injections de injection.v1.
+Ce que le journal n'enregistre pas (seuils, cadences, personnalites, poids de
+perception, corpus) est lu au commit de reference REFERENCE, jamais dans la copie
+de travail : une config modifiee sur le disque ne change pas le rejeu. Toute
+contradiction entre cette reconstruction et le journal rend le run NonRejouable,
+avec sa cause.
 """
 import argparse
 import contextlib
 import io
 import json
+import math
 import os
 import re
+import subprocess
 import sys
+import tarfile
 import tempfile
 import types
 
@@ -30,6 +43,7 @@ sys.path.insert(0, RACINE)
 import simuler  # noqa: E402
 from ephemere import population  # noqa: E402
 from ephemere.agents_llm import DecideurLLM  # noqa: E402
+from ephemere.contrat import modele_social  # noqa: E402
 from ephemere.horloge import Horloge  # noqa: E402
 from ephemere.journal import Journal  # noqa: E402
 from ephemere.llm import extraire_json  # noqa: E402
@@ -37,9 +51,22 @@ from ephemere.monde import Monde  # noqa: E402
 from ephemere.rag import Base  # noqa: E402
 from ephemere.regles_v1 import Regles  # noqa: E402
 
+# Champs ecartes quand on compare deux runs DIFFERENTS (avec et sans ombres, variante) :
+# seq y differe legitimement, puisque les ombres ajoutent des evenements.
 VOLATILS = {"t_emission", "t_traitement", "run", "seq"}
+# Champs reellement volatils quand on rejoue un journal par lui-meme : l'heure reelle
+# d'ecriture et de traitement, et le nom du run rejoue. seq, lui, doit etre identique.
+VOLATILS_REJEU = {"t_emission", "t_traitement", "run"}
 LIGNE_SENS = re.compile(r" ; pour toi, le ruban voulait alors dire : [^\n]*")
-HORS_MONDE = {"run.v2", "population.v1", "energie.v1", "coherence.v1", "bilan.v1", "ombre.v1"}
+HORS_MONDE = {"run.v1", "run.v2", "population.v1", "energie.v1", "coherence.v1", "bilan.v1",
+              "ombre.v1"}
+# Commit dont on lit config et corpus pour les traits que le journal n'enregistre pas.
+REFERENCE = "ref-phase1"
+CHAMPS_POPULATION = ("id", "nom", "profil", "groupe", "porte")
+
+
+class NonRejouable(Exception):
+    """Le journal ne permet pas de rejouer le run fidelement ; le message dit pourquoi."""
 
 
 class Rejeu:
@@ -60,13 +87,189 @@ class Rejeu:
 
 
 def lire(chemin):
+    """Les evenements d'un journal. Avant le contrat 1.9.0, seq n'etait pas ecrit : il
+    vaut alors le numero de ligne (meme regle, verifiee, que journal.lire)."""
     with open(chemin, encoding="utf-8") as f:
-        return [json.loads(l) for l in f if l.strip()]
+        evs = [json.loads(l) for l in f if l.strip()]
+    for i, e in enumerate(evs):
+        e.setdefault("seq", i)
+    return evs
 
 
-def monde_de(evenements):
-    return [{k: v for k, v in e.items() if k not in VOLATILS}
+def monde_de(evenements, volatils=VOLATILS):
+    return [{k: v for k, v in e.items() if k not in volatils}
             for e in evenements if e["schema"] not in HORS_MONDE]
+
+
+# --------------------------------------------------------------- reconstruction (P0)
+
+def donnees_reference(dossier, chemins, reference=REFERENCE):
+    """Extrait `chemins` (config, corpus) du commit `reference` dans `dossier`."""
+    p = subprocess.run(["git", "-C", RACINE, "archive", "--format=tar", reference, *chemins],
+                       capture_output=True)
+    if p.returncode:
+        raise NonRejouable(f"donnees de reference introuvables ({reference} : "
+                           f"{p.stderr.decode(errors='replace').strip()[:200]})")
+    with tarfile.open(fileobj=io.BytesIO(p.stdout)) as t:
+        t.extractall(dossier, filter="data")
+    return dossier
+
+
+def population_du_journal(gele, chemin_config):
+    """Agents du run : traits tires de la config de reference avec la graine du run,
+    puis identite, profil, groupe, port initial et moteur verifies ou repris de
+    population.v1. --tout-grand, --meneurs-llm et --tout-regles ne changent que le
+    moteur, apres la construction (simuler.fabriquer_decideurs) : le journal le dit."""
+    tete = gele[0]
+    pop = next((e for e in gele if e["schema"] == "population.v1"), None)
+    if pop is None:
+        raise NonRejouable("population : aucun evenement population.v1 dans le journal")
+    agents, config = population.construire(chemin_config, tete["nb_agents"], tete["graine"])
+    journal = pop["agents"]
+    if [a["id"] for a in agents] != [a["id"] for a in journal]:
+        raise NonRejouable("population : les agents de la config de reference (graine "
+                           f"{tete['graine']}) ne sont pas ceux du journal")
+    for a, j in zip(agents, journal):
+        for k in CHAMPS_POPULATION:
+            if a[k] != j[k]:
+                raise NonRejouable(f"population : {a['id']}.{k} vaut {j[k]!r} dans le journal "
+                                   f"et {a[k]!r} avec la config de reference")
+        a["moteur"] = j["moteur"]
+    return agents, config
+
+
+def regles_du_journal(tete):
+    """Moteur a regles du run : v1.1 = v1 avec la lassitude des suiveurs (simuler.py)."""
+    social = modele_social(tete)
+    if social not in ("v1", "v1.1"):
+        raise NonRejouable(f"modele social {social!r} : ce rejeu ne couvre que v1 et v1.1")
+    return Regles(lassitude_suiveurs=social == "v1.1")
+
+
+def temps_du_journal(gele):
+    """(pas_min, releve_min, jours) d'un run synchrone, lus dans les dates du journal.
+
+    L'en-tete ne les enregistre pas. Les releves sont reguliers ; les decisions tombent
+    sur les pas de temps (tous les agents sauf les pionnieres decident a chaque pas),
+    dont le pas est le PGCD. Un journal qui ne se laisse pas lire ainsi est refuse."""
+    releves = sorted({e["t_sim"] for e in gele if e["schema"] == "indicateurs.v1"})
+    if len(releves) < 2 or releves[0] != 0:
+        raise NonRejouable("temps : moins de deux releves, ou pas de releve initial a t=0")
+    ecarts = {b - a for a, b in zip(releves, releves[1:])}
+    if len(ecarts) != 1:
+        raise NonRejouable(f"temps : intervalles de releve irreguliers {sorted(ecarts)}")
+    releve = ecarts.pop()
+    decisions = {e["t_sim"] for e in gele if e["schema"] == "decision.v1"}
+    pas = math.gcd(*decisions) if decisions else releve
+    if not pas or releve % pas:
+        raise NonRejouable(f"temps : pas {pas} et releves tous les {releve} min incompatibles")
+    if releves[-1] % simuler.MINUTES_PAR_JOUR:
+        raise NonRejouable(f"temps : dernier releve a {releves[-1]} min, hors d'une fin de jour")
+    return pas, releve, releves[-1] // simuler.MINUTES_PAR_JOUR
+
+
+class EcouteRejouee:
+    """Rend les injections du journal au pas ou elles avaient ete lues, dans leur ordre.
+
+    Le simulateur interroge l'ecoute au debut de chaque pas (traiter_injections) : une
+    injection datee T est rendue a T et nulle part ailleurs. Les details sont ceux du
+    journal ; un texte absent reste absent, et commandes.appliquer y met le texte par
+    defaut du code de reference, comme lors du run (les perceptions comparees le
+    verifient pour tout agent LLM qui l'a lu)."""
+
+    def __init__(self, injections, horloge):
+        self.file, self.horloge, self.rendues = list(injections), horloge, 0
+
+    def recuperer(self):
+        t = self.horloge.minutes
+        if self.file and self.file[0]["t_sim"] < t:
+            e = self.file[0]
+            raise NonRejouable(f"injection seq {e['seq']} datee {e['t_sim']} : aucun pas de "
+                               "temps du rejeu ne tombe a cet instant")
+        rendues = []
+        while self.file and self.file[0]["t_sim"] == t:
+            e = self.file.pop(0)
+            rendues.append({"nature": e["nature"], "details": dict(e["details"]),
+                            "source": e["source"]})
+        self.rendues += len(rendues)
+        return rendues
+
+    def verifier_fin(self):
+        if self.file:
+            e = self.file[0]
+            raise NonRejouable(f"{len(self.file)} injection(s) jamais rejouee(s), la premiere "
+                               f"seq {e['seq']} a t_sim {e['t_sim']}")
+
+
+def rejouer_journal(gele, client, ombres, memoire_sens, reference=REFERENCE):
+    """Resimule un run synchrone v1 enregistre, sans modele. Renvoie (evenements, infos).
+
+    client rend les reponses enregistrees ; ombres et memoire_sens sont passes a part
+    pour que verifier_run puisse rejouer des variantes. Leve NonRejouable."""
+    tete = gele[0]
+    if tete.get("mode") != "synchrone":
+        raise NonRejouable(f"mode {tete.get('mode')!r} : seul le mode synchrone se rejoue")
+    corpus = tete.get("corpus", "corpus")
+    with tempfile.TemporaryDirectory() as ref:
+        donnees_reference(ref, ["config", corpus], reference)
+        agents, config = population_du_journal(gele, os.path.join(ref, "config", tete["config"]))
+        base = Base(os.path.join(ref, corpus))
+    regles = regles_du_journal(tete)
+    pas, releve, jours = temps_du_journal(gele)
+    moteurs = {t: DecideurLLM(client, t, base=base, memoire_sens=memoire_sens,
+                              structure=bool(tete.get("sortie_structuree")),
+                              definitions=tete.get("definitions") or "courtes")
+               for t in {a["moteur"] for a in agents} - {"regles"}}
+    decideurs = {a["id"]: moteurs.get(a["moteur"], regles) for a in agents}
+    args = types.SimpleNamespace(jours=jours, pas_min=pas, releve_min=releve,
+                                 ombres=list(ombres), telemetrie=None, dialogue=None,
+                                 pionnieres_simultanees=False)
+    injections = [e for e in gele if e["schema"] == "injection.v1"]
+    with tempfile.TemporaryDirectory() as d:
+        with Journal(d, "rejeu", Horloge(0)) as j:
+            # Meme schema d'en-tete que le run (run.v1 ou run.v2) : un run.v2 recopie
+            # d'un run.v1 serait rejete et decalerait tous les seq.
+            j.ecrire(tete["schema"], **{k: v for k, v in tete.items()
+                                        if k not in VOLATILS | {"schema", "t_sim", "t_sim_lisible"}})
+            j.ecrire("population.v1", resume=population.resume(agents), agents=[
+                {k: a[k] for k in ("id", "nom", "profil", "groupe", "moteur", "porte")}
+                for a in agents])
+            ecoute = EcouteRejouee(injections, j.horloge)
+            with contextlib.redirect_stdout(io.StringIO()):   # le simulateur affiche chaque pas
+                simuler.tourner_synchrone(Monde(agents, config.get("perception")), decideurs, j,
+                                          j.horloge, args, ecoute)
+            ecoute.verifier_fin()
+            chemin, rejets = j.chemin, j.nb_rejets
+        evenements = lire(chemin)
+    if rejets:
+        raise NonRejouable(f"{rejets} evenement(s) du rejeu refuses par le contrat")
+    infos = {"pas_min": pas, "releve_min": releve, "jours": jours,
+             "lassitude_suiveurs": regles.lassitude_suiveurs,
+             "moteurs": {m: sum(a["moteur"] == m for a in agents)
+                         for m in sorted({a["moteur"] for a in agents})},
+             "injections_rejouees": ecoute.rendues,
+             "injections_texte_du_code": sum(
+                 1 for e in injections if e["nature"] in ("relais_massif", "tendance_rivale")
+                 and "texte" not in e["details"])}
+    return evenements, infos
+
+
+def detail_ecart(attendu, obtenu):
+    """Premier evenement qui differe : rang, seq, schema, t_sim et, champ par champ, les
+    valeurs attendues et obtenues. None si les deux suites sont identiques."""
+    for i, (x, y) in enumerate(zip(attendu, obtenu)):
+        if x != y:
+            return {"rang": i, "seq": x.get("seq"), "schema": x.get("schema"),
+                    "t_sim": x.get("t_sim"), "agent": x.get("agent"),
+                    "champs": {k: {"attendu": x.get(k), "obtenu": y.get(k)}
+                               for k in sorted(set(x) | set(y)) if x.get(k) != y.get(k)}}
+    if len(attendu) != len(obtenu):
+        n = min(len(attendu), len(obtenu))
+        reste = (attendu if len(attendu) > n else obtenu)[n]
+        return {"rang": n, "longueur": {"attendu": len(attendu), "obtenu": len(obtenu)},
+                "premier_en_trop": {k: reste.get(k) for k in ("seq", "schema", "t_sim", "agent")},
+                "du_cote": "attendu" if len(attendu) > n else "obtenu"}
+    return None
 
 
 def rejouer(gele, ombres, memoire_sens):
@@ -74,28 +277,8 @@ def rejouer(gele, ombres, memoire_sens):
     reponses = {(e["agent"], e["t_sim"]): e["reponse_brute"]
                 for e in gele if e["schema"] == "perception.v1"}
     client = Rejeu(reponses)
-    agents, config = population.construire(os.path.join(RACINE, "config", tete["config"]),
-                                           tete["nb_agents"], tete["graine"])
-    base = Base(os.path.join(RACINE, tete["corpus"]))
-    regles = Regles()
-    moteurs = {t: DecideurLLM(client, t, base=base, memoire_sens=memoire_sens)
-               for t in {a["moteur"] for a in agents} - {"regles"}}
-    decideurs = {a["id"]: moteurs.get(a["moteur"], regles) for a in agents}
-    args = types.SimpleNamespace(jours=tete["jours"], pas_min=simuler.MINUTES_PAR_JOUR,
-                                 releve_min=simuler.MINUTES_PAR_JOUR, ombres=list(ombres),
-                                 telemetrie=None, dialogue=None, pionnieres_simultanees=False)
-    with tempfile.TemporaryDirectory() as d:
-        with Journal(d, "rejeu", Horloge(0)) as j:
-            j.ecrire("run.v2", **{k: v for k, v in tete.items()
-                                  if k not in VOLATILS | {"schema", "t_sim", "t_sim_lisible"}})
-            j.ecrire("population.v1", resume=population.resume(agents), agents=[
-                {k: a[k] for k in ("id", "nom", "profil", "groupe", "moteur", "porte")}
-                for a in agents])
-            with contextlib.redirect_stdout(io.StringIO()):   # le simulateur affiche chaque pas
-                simuler.tourner_synchrone(Monde(agents, config.get("perception")), decideurs, j,
-                                          j.horloge, args)
-            chemin = j.chemin
-        return lire(chemin), client
+    evenements, _ = rejouer_journal(gele, client, ombres, memoire_sens)
+    return evenements, client
 
 
 def premier_ecart(a, b):
@@ -124,10 +307,14 @@ def verifier_run(chemin):
            "evenements_du_monde": len(attendu),
            "decisions_llm": sum(e["schema"] == "perception.v1" for e in gele)}
 
+    # Meme configuration que le run : seq compris, seuls les champs reellement volatils
+    # sont ecartes. Les deux rejeux suivants ajoutent ou retirent des ombres, donc des
+    # evenements : seq y differe legitimement (VOLATILS).
     obtenu, c_ref = rejouer(gele, ombres, False)
-    res["identique_configuration_du_run"] = premier_ecart(attendu, monde_de(obtenu)) is None
-    if not res["identique_configuration_du_run"]:
-        res["ecart"] = repr(premier_ecart(attendu, monde_de(obtenu)))[:600]
+    ecart = detail_ecart(monde_de(gele, VOLATILS_REJEU), monde_de(obtenu, VOLATILS_REJEU))
+    res["identique_configuration_du_run"] = ecart is None
+    if ecart:
+        res["ecart"] = ecart
 
     obtenu, _ = rejouer(gele, list(ombres) + ["sans_souvenirs"], False)
     res["identique_avec_sans_souvenirs"] = premier_ecart(attendu, monde_de(obtenu)) is None

@@ -1,0 +1,439 @@
+{
+ "ollama": [
+  "0.40.17"
+ ],
+ "T1": {
+  "llm_petit": {
+   "appels": 170,
+   "valides": 155,
+   "porte_true": 55,
+   "part": 0.3548,
+   "ic95_clopper_pearson": [
+    0.2797,
+    0.4356
+   ],
+   "incidents": {
+    "incoherence_texte_etat": 14,
+    "posture_assistant": 1
+   }
+  },
+  "llm_grand": {
+   "appels": 170,
+   "valides": 165,
+   "porte_true": 0,
+   "part": 0.0,
+   "ic95_clopper_pearson": [
+    0.0,
+    0.0221
+   ],
+   "incidents": {
+    "incoherence_texte_etat": 5
+   }
+  },
+  "verdict": "appuyee",
+  "par_agent": {
+   "ines": {
+    "llm_petit": 0.125,
+    "llm_grand": 0.0
+   },
+   "lea": {
+    "llm_petit": 0.5,
+    "llm_grand": 0.0
+   },
+   "karim": {
+    "llm_petit": 0.4,
+    "llm_grand": 0.0
+   },
+   "sofia": {
+    "llm_petit": 0.3333,
+    "llm_grand": 0.0
+   },
+   "theo": {
+    "llm_petit": 0.5714,
+    "llm_grand": 0.0
+   },
+   "imane": {
+    "llm_petit": 0.2,
+    "llm_grand": 0.0
+   },
+   "mehdi": {
+    "llm_petit": 0.7778,
+    "llm_grand": 0.0
+   },
+   "salma": {
+    "llm_petit": 0.4444,
+    "llm_grand": 0.0
+   },
+   "rayan": {
+    "llm_petit": 0.3333,
+    "llm_grand": 0.0
+   },
+   "hiba": {
+    "llm_petit": 0.3,
+    "llm_grand": 0.0
+   },
+   "omar": {
+    "llm_petit": 0.7,
+    "llm_grand": 0.0
+   },
+   "lina": {
+    "llm_petit": 0.3,
+    "llm_grand": 0.0
+   },
+   "ayoub": {
+    "llm_petit": 0.5556,
+    "llm_grand": 0.0
+   },
+   "maya": {
+    "llm_petit": 0.1,
+    "llm_grand": 0.0
+   },
+   "zakaria": {
+    "llm_petit": 0.125,
+    "llm_grand": 0.0
+   },
+   "aya": {
+    "llm_petit": 0.3,
+    "llm_grand": 0.0
+   },
+   "ilyas": {
+    "llm_petit": 0.0,
+    "llm_grand": 0.0
+   }
+  },
+  "agents_3B_sup_7B": 16,
+  "agents_egaux": 1,
+  "agents_7B_sup_3B": 0
+ },
+ "T2": {
+  "llm_petit": {
+   "B1": {
+    "appels": 20,
+    "valides": 18,
+    "porte_true": 4,
+    "part": 0.2222,
+    "ic95_clopper_pearson": [
+     0.0641,
+     0.4764
+    ],
+    "incidents": {
+     "incoherence_texte_etat": 2
+    }
+   },
+   "R04": {
+    "appels": 20,
+    "valides": 19,
+    "porte_true": 4,
+    "part": 0.2105,
+    "ic95_clopper_pearson": [
+     0.0605,
+     0.4557
+    ],
+    "incidents": {
+     "incoherence_texte_etat": 1
+    }
+   },
+   "verdict": "non tranchee"
+  },
+  "llm_grand": {
+   "B1": {
+    "appels": 20,
+    "valides": 20,
+    "porte_true": 0,
+    "part": 0.0,
+    "ic95_clopper_pearson": [
+     0.0,
+     0.1684
+    ],
+    "incidents": {}
+   },
+   "R04": {
+    "appels": 20,
+    "valides": 20,
+    "porte_true": 0,
+    "part": 0.0,
+    "ic95_clopper_pearson": [
+     0.0,
+     0.1684
+    ],
+    "incidents": {}
+   },
+   "verdict": "non tranchee"
+  }
+ },
+ "reproduction": {
+  "n": 36,
+  "texte_identique": 36,
+  "porte_identique": 36,
+  "detail": [
+   {
+    "test": "T1",
+    "cas": "ines",
+    "taille": "llm_petit",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "lea",
+    "taille": "llm_petit",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "karim",
+    "taille": "llm_petit",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "sofia",
+    "taille": "llm_petit",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "theo",
+    "taille": "llm_petit",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "imane",
+    "taille": "llm_petit",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "mehdi",
+    "taille": "llm_petit",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "salma",
+    "taille": "llm_petit",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "rayan",
+    "taille": "llm_petit",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "hiba",
+    "taille": "llm_petit",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "omar",
+    "taille": "llm_petit",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "lina",
+    "taille": "llm_petit",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "ayoub",
+    "taille": "llm_petit",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "maya",
+    "taille": "llm_petit",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "zakaria",
+    "taille": "llm_petit",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "aya",
+    "taille": "llm_petit",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "ilyas",
+    "taille": "llm_petit",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "ines",
+    "taille": "llm_grand",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "lea",
+    "taille": "llm_grand",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "karim",
+    "taille": "llm_grand",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "sofia",
+    "taille": "llm_grand",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "theo",
+    "taille": "llm_grand",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "imane",
+    "taille": "llm_grand",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "mehdi",
+    "taille": "llm_grand",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "salma",
+    "taille": "llm_grand",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "rayan",
+    "taille": "llm_grand",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "hiba",
+    "taille": "llm_grand",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "omar",
+    "taille": "llm_grand",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "lina",
+    "taille": "llm_grand",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "ayoub",
+    "taille": "llm_grand",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "maya",
+    "taille": "llm_grand",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "zakaria",
+    "taille": "llm_grand",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "aya",
+    "taille": "llm_grand",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T1",
+    "cas": "ilyas",
+    "taille": "llm_grand",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T2",
+    "cas": "B1",
+    "taille": "llm_petit",
+    "texte_identique": true,
+    "porte_identique": true
+   },
+   {
+    "test": "T2",
+    "cas": "R04",
+    "taille": "llm_grand",
+    "texte_identique": true,
+    "porte_identique": true
+   }
+  ]
+ },
+ "origine_hors_run": [
+  {
+   "test": "T2",
+   "cas": "R04",
+   "taille": "llm_petit",
+   "porte": false,
+   "incident": null
+  },
+  {
+   "test": "T2",
+   "cas": "B1",
+   "taille": "llm_grand",
+   "porte": false,
+   "incident": null
+  }
+ ]
+}

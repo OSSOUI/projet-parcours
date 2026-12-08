@@ -254,6 +254,15 @@ import types
 from ephemere.journal import Journal
 
 
+def journal_de_test(dossier, nom, h, mode="synchrone", nb_agents=20, jours=3):
+    """Journal de test avec son en-tete : depuis P2, l'en-tete est la premiere ligne."""
+    from ephemere.contrat import VERSION_CONTRAT
+    j = Journal(dossier, nom, h)
+    j.ecrire("run.v2", mode=mode, nb_agents=nb_agents, graine=1, jours=jours,
+             config="tessaline.json", version_contrat=VERSION_CONTRAT, modele_social="v1")
+    return j
+
+
 class Lent:
     def decider(self, agent, monde, t, lisible=""):
         return {"porte": agent["porte"], "categorie": agent["categorie"], "sens": "x",
@@ -265,7 +274,8 @@ agents, config = population.construire("config/tessaline.json", 20, 1)
 monde = Monde(agents, config.get("perception"))
 h = Horloge(0)
 try:
-    with tempfile.TemporaryDirectory() as dossier, Journal(dossier, "t", h) as journal:
+    with tempfile.TemporaryDirectory() as dossier, \
+            journal_de_test(dossier, "t", h, mode="asynchrone") as journal:
         import io
         import contextlib
         with contextlib.redirect_stdout(io.StringIO()):
@@ -356,7 +366,8 @@ monde = Monde(agents, config.get("perception"))
 h = Horloge(0)
 llm = DecideurLLM(Repondeur(), "llm_petit")
 with tempfile.TemporaryDirectory() as dossier:
-    with Journal(dossier, "essai", h) as journal, contextlib.redirect_stdout(io.StringIO()):
+    with journal_de_test(dossier, "essai", h, nb_agents=12) as journal, \
+            contextlib.redirect_stdout(io.StringIO()):
         simuler.tourner_synchrone(
             monde, {a["id"]: llm for a in agents}, journal, h,
             types.SimpleNamespace(jours=3, pas_min=1440, releve_min=1440))
@@ -375,7 +386,9 @@ with tempfile.TemporaryDirectory() as dossier:
     resultats = []
     for monde_x, tele in ((monde_a, None), (monde_b, simuler.Telemetrie(os.path.join(dossier, "t.direct.jsonl")))):
         hx = Horloge(0)
-        with Journal(dossier, "x", hx) as journal, contextlib.redirect_stdout(io.StringIO()):
+        # Un nom par passage : depuis P2, un nom de run deja utilise est refuse.
+        with journal_de_test(dossier, f"x{len(resultats)}", hx, nb_agents=12, jours=2) as journal, \
+                contextlib.redirect_stdout(io.StringIO()):
             simuler.tourner_synchrone(
                 monde_x, {a["id"]: DecideurLLM(Repondeur(), "llm_petit") for a in monde_x.agents.values()},
                 journal, hx, types.SimpleNamespace(jours=2, pas_min=1440, releve_min=1440, telemetrie=tele))

@@ -594,7 +594,8 @@ class Sortie:
 
     Refuse tout chemin que le monde pourrait lire : le journal du run, un
     dossier lu par les agents (corpus, config), ou un nom qui ne finit pas
-    par .narration.jsonl (journal.lire et le pont ne l'ouvrent pas).
+    par .narration.jsonl (journal.lire et le pont ne l'ouvrent pas). Refuse
+    aussi une narration existante (P2) : on n'ecrase jamais une narration.
     """
 
     def __init__(self, chemin, run, journal_observe):
@@ -609,7 +610,11 @@ class Sortie:
                 raise ValueError(f"la narratrice n'ecrit jamais dans {d}/, lu par les agents")
         self.chemin, self.run, self.seq = chemin, run, 0
         os.makedirs(os.path.dirname(chemin), exist_ok=True)
-        self._f = open(chemin, "w", encoding="utf-8")
+        try:
+            self._f = open(chemin, "x", encoding="utf-8")
+        except FileExistsError as e:
+            raise FileExistsError(f"{chemin} existe deja : une narration n'est jamais "
+                                  "ecrasee. Choisir une autre sortie (--sortie).") from e
 
     def ecrire(self, schema, t_sim=0, t_sim_lisible="J01 00:00", **corps):
         evt = {"schema": schema, "run": self.run, "seq": self.seq, "t_sim": t_sim,

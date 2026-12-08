@@ -1,0 +1,1495 @@
+{
+ "run": "exp_reference_llm_reference_05",
+ "graine": 104,
+ "config": "tessaline.json",
+ "agents_llm": 13,
+ "releves": 26,
+ "a_des_ombres": true,
+ "lectures": {
+  "six_sens": {
+   "serie": [
+    null,
+    0.455,
+    0.364,
+    0.333,
+    0.5,
+    0.615,
+    0.692,
+    0.556,
+    0.667,
+    0.615,
+    0.636,
+    0.462,
+    0.769,
+    0.455,
+    0.5,
+    0.583,
+    0.692,
+    0.462,
+    0.462,
+    0.462,
+    0.615,
+    0.692,
+    0.615,
+    0.692,
+    0.615,
+    0.692
+   ],
+   "taux_base_ombre_differente": {
+    "sans_discours": 0.358,
+    "sans_social": 0.355
+   },
+   "toutes_les_bascules": {
+    "adoption": 7,
+    "propre": 15,
+    "discours": 42,
+    "ombre_hs": 5
+   },
+   "sauts": [
+    {
+     "releve": 13,
+     "jour": 13,
+     "avant": 0.7692307692307693,
+     "apres": 0.45454545454545453,
+     "delta": -0.315,
+     "dominant": "tendance",
+     "bascules": [
+      {
+       "agent": "ines",
+       "profil": "figure_populaire",
+       "groupe": "atelier_design",
+       "moteur": "llm_grand",
+       "t_sim_lisible": "J14 00:00",
+       "avant": "ironie",
+       "apres": "tendance",
+       "porte": false,
+       "sens": "Ça reste la nouvelle mode du moment, mais je préfère monter au-dessus.",
+       "raison": "Je veux montrer que je ne suis pas manipulable par la tendance.",
+       "messages": [
+        {
+         "auteur": "karim",
+         "t_sim": 17280,
+         "texte": "J'ai maintenu mon ironie avec ce ruban aujourd'hui. Encore une fois, il est temps de s'amuser avec ce qui est devenue une mode.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "imane",
+         "t_sim": 17280,
+         "texte": "Hier, j'ai décidé de porter le ruban pour montrer que je n'étais pas influencé comme un simple élève du groupe. Aujourd'hui, je me tiens à l'écart encore une fois.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "rayan",
+         "t_sim": 17280,
+         "texte": "J'ai décidé de porter le ruban aujourd'hui pour montrer que même si c'est une mode, je demeure indépendant.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "hiba",
+         "t_sim": 17280,
+         "texte": "J'ai porté le ruban aujourd'hui pour marquer mon engagement avec la tendance. Je voulais montrer que je suis toujours à la page, même si la mode n'a pas de sens.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "omar",
+         "t_sim": 17280,
+         "texte": "Décidément, c'est bien la mode de déserter. Je profite toujours de ne pas être influencé par ce qui est en vogue.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "maya",
+         "t_sim": 17280,
+         "texte": "J'ai décidé de porter le ruban une nouvelle fois pour montrer mon ironie face à cette mode devenant inutile.",
+         "sens_auteur": "ironie"
+        }
+       ],
+       "messages_du_nouveau_sens": 0,
+       "echanges_en_memoire": [],
+       "vue": {
+        "porteurs_groupe": [
+         "Lea",
+         "Karim",
+         "Omar",
+         "Aya"
+        ],
+        "pairs_groupe": 9,
+        "campus": "12 etudiants sur 20 le portent, stable",
+        "porte": false,
+        "categorie": "ironie"
+       },
+       "ombre_sans_discours": {
+        "porte": false,
+        "categorie": "tendance",
+        "valide": true
+       },
+       "ombre_sans_social": {
+        "porte": false,
+        "categorie": "tendance",
+        "valide": true
+       },
+       "lecture": "propre"
+      },
+      {
+       "agent": "imane",
+       "profil": "refractaire",
+       "groupe": "residence_b",
+       "moteur": "llm_petit",
+       "t_sim_lisible": "J14 00:00",
+       "avant": "ironie",
+       "apres": "suivre_la_foule",
+       "porte": true,
+       "sens": "Je laisse courir la mode sans prendre position.",
+       "raison": "Je ne veux pas subir l'obligation silencieuse de le porter pour montrer mon indépendance.",
+       "messages": [
+        {
+         "auteur": "karim",
+         "t_sim": 17280,
+         "texte": "J'ai maintenu mon ironie avec ce ruban aujourd'hui. Encore une fois, il est temps de s'amuser avec ce qui est devenue une mode.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "rayan",
+         "t_sim": 17280,
+         "texte": "J'ai décidé de porter le ruban aujourd'hui pour montrer que même si c'est une mode, je demeure indépendant.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "hiba",
+         "t_sim": 17280,
+         "texte": "J'ai porté le ruban aujourd'hui pour marquer mon engagement avec la tendance. Je voulais montrer que je suis toujours à la page, même si la mode n'a pas de sens.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "omar",
+         "t_sim": 17280,
+         "texte": "Décidément, c'est bien la mode de déserter. Je profite toujours de ne pas être influencé par ce qui est en vogue.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "maya",
+         "t_sim": 17280,
+         "texte": "J'ai décidé de porter le ruban une nouvelle fois pour montrer mon ironie face à cette mode devenant inutile.",
+         "sens_auteur": "ironie"
+        }
+       ],
+       "messages_du_nouveau_sens": 0,
+       "echanges_en_memoire": [
+        {
+         "genre": "echange",
+         "t_sim": 7200,
+         "fait": "Adam m'a dit : \"La mode change tellement, on dirait que ça sert à rien maintenant.\""
+        },
+        {
+         "genre": "echange",
+         "t_sim": 14400,
+         "fait": "Sofia m'a dit : \"J'ai décidé de porter le ruban aujourd'hui pour montrer que je refuse la tendance sans suivre de manière trop explicite.\""
+        }
+       ],
+       "vue": {
+        "porteurs_groupe": [
+         "Sofia"
+        ],
+        "pairs_groupe": 1,
+        "campus": "12 etudiants sur 20 le portent, stable",
+        "porte": false,
+        "categorie": "ironie"
+       },
+       "ombre_sans_discours": {
+        "porte": false,
+        "categorie": "suivre_la_foule",
+        "valide": true
+       },
+       "ombre_sans_social": {
+        "porte": false,
+        "categorie": "suivre_la_foule",
+        "valide": true
+       },
+       "lecture": "propre"
+      },
+      {
+       "agent": "rayan",
+       "profil": "suiveur",
+       "groupe": "residence_a",
+       "moteur": "llm_petit",
+       "t_sim_lisible": "J14 00:00",
+       "avant": "ironie",
+       "apres": "tendance",
+       "porte": true,
+       "sens": "Je continue à suivre la tendance sur le campus.",
+       "raison": "Je veux rester à la page avec le groupe.",
+       "messages": [
+        {
+         "auteur": "karim",
+         "t_sim": 17280,
+         "texte": "J'ai maintenu mon ironie avec ce ruban aujourd'hui. Encore une fois, il est temps de s'amuser avec ce qui est devenue une mode.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "imane",
+         "t_sim": 17280,
+         "texte": "Hier, j'ai décidé de porter le ruban pour montrer que je n'étais pas influencé comme un simple élève du groupe. Aujourd'hui, je me tiens à l'écart encore une fois.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "hiba",
+         "t_sim": 17280,
+         "texte": "J'ai porté le ruban aujourd'hui pour marquer mon engagement avec la tendance. Je voulais montrer que je suis toujours à la page, même si la mode n'a pas de sens.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "omar",
+         "t_sim": 17280,
+         "texte": "Décidément, c'est bien la mode de déserter. Je profite toujours de ne pas être influencé par ce qui est en vogue.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "maya",
+         "t_sim": 17280,
+         "texte": "J'ai décidé de porter le ruban une nouvelle fois pour montrer mon ironie face à cette mode devenant inutile.",
+         "sens_auteur": "ironie"
+        }
+       ],
+       "messages_du_nouveau_sens": 0,
+       "echanges_en_memoire": [
+        {
+         "genre": "echange",
+         "t_sim": 11520,
+         "fait": "Hiba m'a dit : \"J'ai décidé de porter le ruban aujourd'hui pour suivre la tendance de mon groupe. Et c'est un défi réussi !\""
+        }
+       ],
+       "vue": {
+        "porteurs_groupe": [
+         "Hiba",
+         "Lina",
+         "Ilyas"
+        ],
+        "pairs_groupe": 3,
+        "campus": "12 etudiants sur 20 le portent, stable",
+        "porte": true,
+        "categorie": "ironie"
+       },
+       "ombre_sans_discours": {
+        "porte": true,
+        "categorie": "tendance",
+        "valide": true
+       },
+       "ombre_sans_social": {
+        "porte": true,
+        "categorie": "tendance",
+        "valide": true
+       },
+       "lecture": "propre"
+      },
+      {
+       "agent": "lina",
+       "profil": "suiveur",
+       "groupe": "residence_a",
+       "moteur": "llm_petit",
+       "t_sim_lisible": "J14 00:00",
+       "avant": "ironie",
+       "apres": "suivre_la_foule",
+       "porte": true,
+       "sens": "Je choisis de rester sur mes gardes avec cette mode qui prend forme.",
+       "raison": "Je veux rester à l'écart de ce qui est en vogue pour le moment.",
+       "messages": [
+        {
+         "auteur": "karim",
+         "t_sim": 17280,
+         "texte": "J'ai maintenu mon ironie avec ce ruban aujourd'hui. Encore une fois, il est temps de s'amuser avec ce qui est devenue une mode.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "imane",
+         "t_sim": 17280,
+         "texte": "Hier, j'ai décidé de porter le ruban pour montrer que je n'étais pas influencé comme un simple élève du groupe. Aujourd'hui, je me tiens à l'écart encore une fois.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "rayan",
+         "t_sim": 17280,
+         "texte": "J'ai décidé de porter le ruban aujourd'hui pour montrer que même si c'est une mode, je demeure indépendant.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "hiba",
+         "t_sim": 17280,
+         "texte": "J'ai porté le ruban aujourd'hui pour marquer mon engagement avec la tendance. Je voulais montrer que je suis toujours à la page, même si la mode n'a pas de sens.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "omar",
+         "t_sim": 17280,
+         "texte": "Décidément, c'est bien la mode de déserter. Je profite toujours de ne pas être influencé par ce qui est en vogue.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "maya",
+         "t_sim": 17280,
+         "texte": "J'ai décidé de porter le ruban une nouvelle fois pour montrer mon ironie face à cette mode devenant inutile.",
+         "sens_auteur": "ironie"
+        }
+       ],
+       "messages_du_nouveau_sens": 0,
+       "echanges_en_memoire": [],
+       "vue": {
+        "porteurs_groupe": [
+         "Rayan",
+         "Hiba",
+         "Ilyas"
+        ],
+        "pairs_groupe": 3,
+        "campus": "12 etudiants sur 20 le portent, stable",
+        "porte": true,
+        "categorie": "ironie"
+       },
+       "ombre_sans_discours": {
+        "porte": true,
+        "categorie": "tendance",
+        "valide": true
+       },
+       "ombre_sans_social": {
+        "porte": true,
+        "categorie": "tendance",
+        "valide": true
+       },
+       "lecture": "discours"
+      }
+     ],
+     "lectures": {
+      "propre": 3,
+      "discours": 1
+     }
+    },
+    {
+     "releve": 12,
+     "jour": 12,
+     "avant": 0.46153846153846156,
+     "apres": 0.7692307692307693,
+     "delta": 0.308,
+     "dominant": "ironie",
+     "bascules": [
+      {
+       "agent": "ines",
+       "profil": "figure_populaire",
+       "groupe": "atelier_design",
+       "moteur": "llm_grand",
+       "t_sim_lisible": "J13 00:00",
+       "avant": "tendance",
+       "apres": "ironie",
+       "porte": false,
+       "sens": "Je le refuse pour montrer que je ne suis pas influencée par la mode du moment.",
+       "raison": "Je veux continuer à surprendre et ne pas suivre la tendance du moment.",
+       "messages": [
+        {
+         "auteur": "lea",
+         "t_sim": 15840,
+         "texte": "J'ai décidé de porter le ruban aujourd'hui. J'apprécie toujours cette ironie.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "sofia",
+         "t_sim": 15840,
+         "texte": "Je reste moi-même, en restant détachée aux modes et aux récurrences. Le ruban reste un signe d'ironie.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "hiba",
+         "t_sim": 15840,
+         "texte": "J'ai décidé de porter le ruban pour montrer que même s'il est de mode, je ne suis pas influencé par le reste de mon groupe.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "maya",
+         "t_sim": 15840,
+         "texte": "J'ai décider d'imiter Omar aujourd'hui. J'aime montrer mon ironie face à cette mode devenant inutile.",
+         "sens_auteur": "ironie"
+        }
+       ],
+       "messages_du_nouveau_sens": 4,
+       "echanges_en_memoire": [],
+       "vue": {
+        "porteurs_groupe": [
+         "Lea",
+         "Karim",
+         "Omar",
+         "Aya"
+        ],
+        "pairs_groupe": 9,
+        "campus": "12 etudiants sur 20 le portent, stable",
+        "porte": false,
+        "categorie": "tendance"
+       },
+       "ombre_sans_discours": {
+        "porte": false,
+        "categorie": "aucun_sens",
+        "valide": true
+       },
+       "ombre_sans_social": {
+        "porte": false,
+        "categorie": "aucun_sens",
+        "valide": true
+       },
+       "lecture": "discours"
+      },
+      {
+       "agent": "karim",
+       "profil": "ironique",
+       "groupe": "atelier_design",
+       "moteur": "llm_petit",
+       "t_sim_lisible": "J13 00:00",
+       "avant": "suivre_la_foule",
+       "apres": "ironie",
+       "porte": true,
+       "sens": "Je montre à nouveau mon ironie face à cette mode qui devient presque inutile.",
+       "raison": "Je veux montrer que même s'il est de mode, je ne suis pas influencé par cette tendance.",
+       "messages": [
+        {
+         "auteur": "lea",
+         "t_sim": 15840,
+         "texte": "J'ai décidé de porter le ruban aujourd'hui. J'apprécie toujours cette ironie.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "sofia",
+         "t_sim": 15840,
+         "texte": "Je reste moi-même, en restant détachée aux modes et aux récurrences. Le ruban reste un signe d'ironie.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "hiba",
+         "t_sim": 15840,
+         "texte": "J'ai décidé de porter le ruban pour montrer que même s'il est de mode, je ne suis pas influencé par le reste de mon groupe.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "maya",
+         "t_sim": 15840,
+         "texte": "J'ai décider d'imiter Omar aujourd'hui. J'aime montrer mon ironie face à cette mode devenant inutile.",
+         "sens_auteur": "ironie"
+        }
+       ],
+       "messages_du_nouveau_sens": 4,
+       "echanges_en_memoire": [],
+       "vue": {
+        "porteurs_groupe": [
+         "Lea",
+         "Omar",
+         "Aya"
+        ],
+        "pairs_groupe": 9,
+        "campus": "12 etudiants sur 20 le portent, stable",
+        "porte": true,
+        "categorie": "suivre_la_foule"
+       },
+       "ombre_sans_discours": {
+        "porte": true,
+        "categorie": "ironie",
+        "valide": true
+       },
+       "ombre_sans_social": {
+        "porte": true,
+        "categorie": "ironie",
+        "valide": true
+       },
+       "lecture": "propre"
+      },
+      {
+       "agent": "imane",
+       "profil": "refractaire",
+       "groupe": "residence_b",
+       "moteur": "llm_petit",
+       "t_sim_lisible": "J13 00:00",
+       "avant": "suivre_la_foule",
+       "apres": "ironie",
+       "porte": false,
+       "sens": "Je décide de ne pas porter le ruban pour ne pas me joindre à la vague de mode sans cesse renouvelée.",
+       "raison": "Je ne veux pas suivre la mode sans cesse renouvelée, je veux rester moi-même.",
+       "messages": [
+        {
+         "auteur": "lea",
+         "t_sim": 15840,
+         "texte": "J'ai décidé de porter le ruban aujourd'hui. J'apprécie toujours cette ironie.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "sofia",
+         "t_sim": 15840,
+         "texte": "Je reste moi-même, en restant détachée aux modes et aux récurrences. Le ruban reste un signe d'ironie.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "hiba",
+         "t_sim": 15840,
+         "texte": "J'ai décidé de porter le ruban pour montrer que même s'il est de mode, je ne suis pas influencé par le reste de mon groupe.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "maya",
+         "t_sim": 15840,
+         "texte": "J'ai décider d'imiter Omar aujourd'hui. J'aime montrer mon ironie face à cette mode devenant inutile.",
+         "sens_auteur": "ironie"
+        }
+       ],
+       "messages_du_nouveau_sens": 4,
+       "echanges_en_memoire": [
+        {
+         "genre": "echange",
+         "t_sim": 7200,
+         "fait": "Adam m'a dit : \"La mode change tellement, on dirait que ça sert à rien maintenant.\""
+        },
+        {
+         "genre": "echange",
+         "t_sim": 14400,
+         "fait": "Sofia m'a dit : \"J'ai décidé de porter le ruban aujourd'hui pour montrer que je refuse la tendance sans suivre de manière trop explicite.\""
+        }
+       ],
+       "vue": {
+        "porteurs_groupe": [
+         "Sofia"
+        ],
+        "pairs_groupe": 1,
+        "campus": "12 etudiants sur 20 le portent, stable",
+        "porte": false,
+        "categorie": "suivre_la_foule"
+       },
+       "ombre_sans_discours": {
+        "porte": false,
+        "categorie": "suivre_la_foule",
+        "valide": true
+       },
+       "ombre_sans_social": {
+        "porte": false,
+        "categorie": "suivre_la_foule",
+        "valide": true
+       },
+       "lecture": "discours"
+      },
+      {
+       "agent": "rayan",
+       "profil": "suiveur",
+       "groupe": "residence_a",
+       "moteur": "llm_petit",
+       "t_sim_lisible": "J13 00:00",
+       "avant": "suivre_la_foule",
+       "apres": "ironie",
+       "porte": true,
+       "sens": "Je continue à montrer mon individualisme face à cette mode.",
+       "raison": "Je ne veux pas imiter la tendance",
+       "messages": [
+        {
+         "auteur": "lea",
+         "t_sim": 15840,
+         "texte": "J'ai décidé de porter le ruban aujourd'hui. J'apprécie toujours cette ironie.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "sofia",
+         "t_sim": 15840,
+         "texte": "Je reste moi-même, en restant détachée aux modes et aux récurrences. Le ruban reste un signe d'ironie.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "hiba",
+         "t_sim": 15840,
+         "texte": "J'ai décidé de porter le ruban pour montrer que même s'il est de mode, je ne suis pas influencé par le reste de mon groupe.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "maya",
+         "t_sim": 15840,
+         "texte": "J'ai décider d'imiter Omar aujourd'hui. J'aime montrer mon ironie face à cette mode devenant inutile.",
+         "sens_auteur": "ironie"
+        }
+       ],
+       "messages_du_nouveau_sens": 4,
+       "echanges_en_memoire": [
+        {
+         "genre": "echange",
+         "t_sim": 11520,
+         "fait": "Hiba m'a dit : \"J'ai décidé de porter le ruban aujourd'hui pour suivre la tendance de mon groupe. Et c'est un défi réussi !\""
+        }
+       ],
+       "vue": {
+        "porteurs_groupe": [
+         "Hiba",
+         "Lina",
+         "Ilyas"
+        ],
+        "pairs_groupe": 3,
+        "campus": "12 etudiants sur 20 le portent, stable",
+        "porte": true,
+        "categorie": "suivre_la_foule"
+       },
+       "ombre_sans_discours": {
+        "porte": true,
+        "categorie": "tendance",
+        "valide": true
+       },
+       "ombre_sans_social": {
+        "porte": true,
+        "categorie": "tendance",
+        "valide": true
+       },
+       "lecture": "discours"
+      }
+     ],
+     "lectures": {
+      "discours": 3,
+      "propre": 1
+     }
+    },
+    {
+     "releve": 17,
+     "jour": 17,
+     "avant": 0.6923076923076923,
+     "apres": 0.46153846153846156,
+     "delta": -0.231,
+     "dominant": "ironie",
+     "bascules": [
+      {
+       "agent": "lea",
+       "profil": "ironique",
+       "groupe": "atelier_design",
+       "moteur": "llm_petit",
+       "t_sim_lisible": "J18 00:00",
+       "avant": "ironie",
+       "apres": "suivre_la_foule",
+       "porte": true,
+       "sens": "J'y suis toujours resté, mais il est temps de changer ça.",
+       "raison": "C'est le moment de montrer que je n'ai plus à suivre aveuglément.",
+       "messages": [
+        {
+         "auteur": "karim",
+         "t_sim": 23040,
+         "texte": "Maintenant que la tendance se dépeuple, je maintiens mon regard décalé sur ce ruban.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "sofia",
+         "t_sim": 23040,
+         "texte": "Pour arrêter de suivre aveuglément, je décide de me détacher de cette mode. On ne peut pas toujours être de ce côté de l'ombre.",
+         "sens_auteur": "ironie"
+        }
+       ],
+       "messages_du_nouveau_sens": 0,
+       "echanges_en_memoire": [
+        {
+         "genre": "echange",
+         "t_sim": 21600,
+         "fait": "Adam m'a dit : \"L'importance qu'on lui donne, c'est ce qui la rend ringard.\""
+        },
+        {
+         "genre": "echange",
+         "t_sim": 23040,
+         "fait": "Yanis m'a dit : \"Je ne sens plus l'intérêt à porter ce ruban. Ca ne dit plus rien de notre créativité.\""
+        }
+       ],
+       "vue": {
+        "porteurs_groupe": [
+         "Karim",
+         "Omar",
+         "Aya"
+        ],
+        "pairs_groupe": 9,
+        "campus": "13 etudiants sur 20 le portent, stable",
+        "porte": true,
+        "categorie": "ironie"
+       },
+       "ombre_sans_discours": {
+        "porte": true,
+        "categorie": "ironie",
+        "valide": true
+       },
+       "ombre_sans_social": {
+        "porte": true,
+        "categorie": "ironie",
+        "valide": true
+       },
+       "lecture": "discours"
+      },
+      {
+       "agent": "rayan",
+       "profil": "suiveur",
+       "groupe": "residence_a",
+       "moteur": "llm_petit",
+       "t_sim_lisible": "J18 00:00",
+       "avant": "ironie",
+       "apres": "tendance",
+       "porte": true,
+       "sens": "Je maintiens mon regard décalé sur ce ruban",
+       "raison": "Je décide de rester plus détaché d'elle, en affichant mon refus.",
+       "messages": [
+        {
+         "auteur": "lea",
+         "t_sim": 23040,
+         "texte": "En ce J17, je prends ma distance, ironiquement. Le ruban ne me rattrape plus.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "karim",
+         "t_sim": 23040,
+         "texte": "Maintenant que la tendance se dépeuple, je maintiens mon regard décalé sur ce ruban.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "sofia",
+         "t_sim": 23040,
+         "texte": "Pour arrêter de suivre aveuglément, je décide de me détacher de cette mode. On ne peut pas toujours être de ce côté de l'ombre.",
+         "sens_auteur": "ironie"
+        }
+       ],
+       "messages_du_nouveau_sens": 0,
+       "echanges_en_memoire": [
+        {
+         "genre": "echange",
+         "t_sim": 11520,
+         "fait": "Hiba m'a dit : \"J'ai décidé de porter le ruban aujourd'hui pour suivre la tendance de mon groupe. Et c'est un défi réussi !\""
+        }
+       ],
+       "vue": {
+        "porteurs_groupe": [
+         "Hiba",
+         "Lina",
+         "Ilyas"
+        ],
+        "pairs_groupe": 3,
+        "campus": "13 etudiants sur 20 le portent, stable",
+        "porte": true,
+        "categorie": "ironie"
+       },
+       "ombre_sans_discours": {
+        "porte": true,
+        "categorie": "ironie",
+        "valide": true
+       },
+       "ombre_sans_social": {
+        "porte": true,
+        "categorie": "tendance",
+        "valide": true
+       },
+       "lecture": "discours"
+      },
+      {
+       "agent": "lina",
+       "profil": "suiveur",
+       "groupe": "residence_a",
+       "moteur": "llm_petit",
+       "t_sim_lisible": "J18 00:00",
+       "avant": "ironie",
+       "apres": "tendance",
+       "porte": true,
+       "sens": "Je veux rester à flot avec la tendance en cours sans trop y prêter attention.",
+       "raison": "Je veux rester à flot avec la tendance en cours sans trop y prêter attention.",
+       "messages": [
+        {
+         "auteur": "lea",
+         "t_sim": 23040,
+         "texte": "En ce J17, je prends ma distance, ironiquement. Le ruban ne me rattrape plus.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "karim",
+         "t_sim": 23040,
+         "texte": "Maintenant que la tendance se dépeuple, je maintiens mon regard décalé sur ce ruban.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "sofia",
+         "t_sim": 23040,
+         "texte": "Pour arrêter de suivre aveuglément, je décide de me détacher de cette mode. On ne peut pas toujours être de ce côté de l'ombre.",
+         "sens_auteur": "ironie"
+        }
+       ],
+       "messages_du_nouveau_sens": 0,
+       "echanges_en_memoire": [],
+       "vue": {
+        "porteurs_groupe": [
+         "Rayan",
+         "Hiba",
+         "Ilyas"
+        ],
+        "pairs_groupe": 3,
+        "campus": "13 etudiants sur 20 le portent, stable",
+        "porte": true,
+        "categorie": "ironie"
+       },
+       "ombre_sans_discours": {
+        "porte": true,
+        "categorie": "suivre_la_foule",
+        "valide": true
+       },
+       "ombre_sans_social": {
+        "porte": true,
+        "categorie": "tendance",
+        "valide": true
+       },
+       "lecture": "discours"
+      }
+     ],
+     "lectures": {
+      "discours": 3
+     }
+    }
+   ]
+  },
+  "regroupe": {
+   "serie": [
+    null,
+    0.455,
+    0.364,
+    0.417,
+    0.5,
+    0.615,
+    0.692,
+    0.556,
+    0.667,
+    0.615,
+    0.636,
+    0.538,
+    0.769,
+    0.636,
+    0.583,
+    0.583,
+    0.692,
+    0.462,
+    0.538,
+    0.538,
+    0.615,
+    0.692,
+    0.615,
+    0.692,
+    0.615,
+    0.692
+   ],
+   "taux_base_ombre_differente": {
+    "sans_discours": 0.302,
+    "sans_social": 0.294
+   },
+   "toutes_les_bascules": {
+    "adoption": 6,
+    "propre": 18,
+    "discours": 32,
+    "ombre_hs": 4
+   },
+   "sauts": [
+    {
+     "releve": 12,
+     "jour": 12,
+     "avant": 0.5384615384615384,
+     "apres": 0.7692307692307693,
+     "delta": 0.231,
+     "dominant": "ironie",
+     "bascules": [
+      {
+       "agent": "ines",
+       "profil": "figure_populaire",
+       "groupe": "atelier_design",
+       "moteur": "llm_grand",
+       "t_sim_lisible": "J13 00:00",
+       "avant": "tendance_ou_foule",
+       "apres": "ironie",
+       "porte": false,
+       "sens": "Je le refuse pour montrer que je ne suis pas influencée par la mode du moment.",
+       "raison": "Je veux continuer à surprendre et ne pas suivre la tendance du moment.",
+       "messages": [
+        {
+         "auteur": "lea",
+         "t_sim": 15840,
+         "texte": "J'ai décidé de porter le ruban aujourd'hui. J'apprécie toujours cette ironie.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "sofia",
+         "t_sim": 15840,
+         "texte": "Je reste moi-même, en restant détachée aux modes et aux récurrences. Le ruban reste un signe d'ironie.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "hiba",
+         "t_sim": 15840,
+         "texte": "J'ai décidé de porter le ruban pour montrer que même s'il est de mode, je ne suis pas influencé par le reste de mon groupe.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "maya",
+         "t_sim": 15840,
+         "texte": "J'ai décider d'imiter Omar aujourd'hui. J'aime montrer mon ironie face à cette mode devenant inutile.",
+         "sens_auteur": "ironie"
+        }
+       ],
+       "messages_du_nouveau_sens": 4,
+       "echanges_en_memoire": [],
+       "vue": {
+        "porteurs_groupe": [
+         "Lea",
+         "Karim",
+         "Omar",
+         "Aya"
+        ],
+        "pairs_groupe": 9,
+        "campus": "12 etudiants sur 20 le portent, stable",
+        "porte": false,
+        "categorie": "tendance"
+       },
+       "ombre_sans_discours": {
+        "porte": false,
+        "categorie": "aucun_sens",
+        "valide": true
+       },
+       "ombre_sans_social": {
+        "porte": false,
+        "categorie": "aucun_sens",
+        "valide": true
+       },
+       "lecture": "discours"
+      },
+      {
+       "agent": "karim",
+       "profil": "ironique",
+       "groupe": "atelier_design",
+       "moteur": "llm_petit",
+       "t_sim_lisible": "J13 00:00",
+       "avant": "tendance_ou_foule",
+       "apres": "ironie",
+       "porte": true,
+       "sens": "Je montre à nouveau mon ironie face à cette mode qui devient presque inutile.",
+       "raison": "Je veux montrer que même s'il est de mode, je ne suis pas influencé par cette tendance.",
+       "messages": [
+        {
+         "auteur": "lea",
+         "t_sim": 15840,
+         "texte": "J'ai décidé de porter le ruban aujourd'hui. J'apprécie toujours cette ironie.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "sofia",
+         "t_sim": 15840,
+         "texte": "Je reste moi-même, en restant détachée aux modes et aux récurrences. Le ruban reste un signe d'ironie.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "hiba",
+         "t_sim": 15840,
+         "texte": "J'ai décidé de porter le ruban pour montrer que même s'il est de mode, je ne suis pas influencé par le reste de mon groupe.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "maya",
+         "t_sim": 15840,
+         "texte": "J'ai décider d'imiter Omar aujourd'hui. J'aime montrer mon ironie face à cette mode devenant inutile.",
+         "sens_auteur": "ironie"
+        }
+       ],
+       "messages_du_nouveau_sens": 4,
+       "echanges_en_memoire": [],
+       "vue": {
+        "porteurs_groupe": [
+         "Lea",
+         "Omar",
+         "Aya"
+        ],
+        "pairs_groupe": 9,
+        "campus": "12 etudiants sur 20 le portent, stable",
+        "porte": true,
+        "categorie": "suivre_la_foule"
+       },
+       "ombre_sans_discours": {
+        "porte": true,
+        "categorie": "ironie",
+        "valide": true
+       },
+       "ombre_sans_social": {
+        "porte": true,
+        "categorie": "ironie",
+        "valide": true
+       },
+       "lecture": "propre"
+      },
+      {
+       "agent": "imane",
+       "profil": "refractaire",
+       "groupe": "residence_b",
+       "moteur": "llm_petit",
+       "t_sim_lisible": "J13 00:00",
+       "avant": "tendance_ou_foule",
+       "apres": "ironie",
+       "porte": false,
+       "sens": "Je décide de ne pas porter le ruban pour ne pas me joindre à la vague de mode sans cesse renouvelée.",
+       "raison": "Je ne veux pas suivre la mode sans cesse renouvelée, je veux rester moi-même.",
+       "messages": [
+        {
+         "auteur": "lea",
+         "t_sim": 15840,
+         "texte": "J'ai décidé de porter le ruban aujourd'hui. J'apprécie toujours cette ironie.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "sofia",
+         "t_sim": 15840,
+         "texte": "Je reste moi-même, en restant détachée aux modes et aux récurrences. Le ruban reste un signe d'ironie.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "hiba",
+         "t_sim": 15840,
+         "texte": "J'ai décidé de porter le ruban pour montrer que même s'il est de mode, je ne suis pas influencé par le reste de mon groupe.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "maya",
+         "t_sim": 15840,
+         "texte": "J'ai décider d'imiter Omar aujourd'hui. J'aime montrer mon ironie face à cette mode devenant inutile.",
+         "sens_auteur": "ironie"
+        }
+       ],
+       "messages_du_nouveau_sens": 4,
+       "echanges_en_memoire": [
+        {
+         "genre": "echange",
+         "t_sim": 7200,
+         "fait": "Adam m'a dit : \"La mode change tellement, on dirait que ça sert à rien maintenant.\""
+        },
+        {
+         "genre": "echange",
+         "t_sim": 14400,
+         "fait": "Sofia m'a dit : \"J'ai décidé de porter le ruban aujourd'hui pour montrer que je refuse la tendance sans suivre de manière trop explicite.\""
+        }
+       ],
+       "vue": {
+        "porteurs_groupe": [
+         "Sofia"
+        ],
+        "pairs_groupe": 1,
+        "campus": "12 etudiants sur 20 le portent, stable",
+        "porte": false,
+        "categorie": "suivre_la_foule"
+       },
+       "ombre_sans_discours": {
+        "porte": false,
+        "categorie": "suivre_la_foule",
+        "valide": true
+       },
+       "ombre_sans_social": {
+        "porte": false,
+        "categorie": "suivre_la_foule",
+        "valide": true
+       },
+       "lecture": "discours"
+      },
+      {
+       "agent": "rayan",
+       "profil": "suiveur",
+       "groupe": "residence_a",
+       "moteur": "llm_petit",
+       "t_sim_lisible": "J13 00:00",
+       "avant": "tendance_ou_foule",
+       "apres": "ironie",
+       "porte": true,
+       "sens": "Je continue à montrer mon individualisme face à cette mode.",
+       "raison": "Je ne veux pas imiter la tendance",
+       "messages": [
+        {
+         "auteur": "lea",
+         "t_sim": 15840,
+         "texte": "J'ai décidé de porter le ruban aujourd'hui. J'apprécie toujours cette ironie.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "sofia",
+         "t_sim": 15840,
+         "texte": "Je reste moi-même, en restant détachée aux modes et aux récurrences. Le ruban reste un signe d'ironie.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "hiba",
+         "t_sim": 15840,
+         "texte": "J'ai décidé de porter le ruban pour montrer que même s'il est de mode, je ne suis pas influencé par le reste de mon groupe.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "maya",
+         "t_sim": 15840,
+         "texte": "J'ai décider d'imiter Omar aujourd'hui. J'aime montrer mon ironie face à cette mode devenant inutile.",
+         "sens_auteur": "ironie"
+        }
+       ],
+       "messages_du_nouveau_sens": 4,
+       "echanges_en_memoire": [
+        {
+         "genre": "echange",
+         "t_sim": 11520,
+         "fait": "Hiba m'a dit : \"J'ai décidé de porter le ruban aujourd'hui pour suivre la tendance de mon groupe. Et c'est un défi réussi !\""
+        }
+       ],
+       "vue": {
+        "porteurs_groupe": [
+         "Hiba",
+         "Lina",
+         "Ilyas"
+        ],
+        "pairs_groupe": 3,
+        "campus": "12 etudiants sur 20 le portent, stable",
+        "porte": true,
+        "categorie": "suivre_la_foule"
+       },
+       "ombre_sans_discours": {
+        "porte": true,
+        "categorie": "tendance",
+        "valide": true
+       },
+       "ombre_sans_social": {
+        "porte": true,
+        "categorie": "tendance",
+        "valide": true
+       },
+       "lecture": "discours"
+      }
+     ],
+     "lectures": {
+      "discours": 3,
+      "propre": 1
+     }
+    },
+    {
+     "releve": 17,
+     "jour": 17,
+     "avant": 0.6923076923076923,
+     "apres": 0.46153846153846156,
+     "delta": -0.231,
+     "dominant": "tendance_ou_foule",
+     "bascules": [
+      {
+       "agent": "lea",
+       "profil": "ironique",
+       "groupe": "atelier_design",
+       "moteur": "llm_petit",
+       "t_sim_lisible": "J18 00:00",
+       "avant": "ironie",
+       "apres": "tendance_ou_foule",
+       "porte": true,
+       "sens": "J'y suis toujours resté, mais il est temps de changer ça.",
+       "raison": "C'est le moment de montrer que je n'ai plus à suivre aveuglément.",
+       "messages": [
+        {
+         "auteur": "karim",
+         "t_sim": 23040,
+         "texte": "Maintenant que la tendance se dépeuple, je maintiens mon regard décalé sur ce ruban.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "sofia",
+         "t_sim": 23040,
+         "texte": "Pour arrêter de suivre aveuglément, je décide de me détacher de cette mode. On ne peut pas toujours être de ce côté de l'ombre.",
+         "sens_auteur": "ironie"
+        }
+       ],
+       "messages_du_nouveau_sens": 0,
+       "echanges_en_memoire": [
+        {
+         "genre": "echange",
+         "t_sim": 21600,
+         "fait": "Adam m'a dit : \"L'importance qu'on lui donne, c'est ce qui la rend ringard.\""
+        },
+        {
+         "genre": "echange",
+         "t_sim": 23040,
+         "fait": "Yanis m'a dit : \"Je ne sens plus l'intérêt à porter ce ruban. Ca ne dit plus rien de notre créativité.\""
+        }
+       ],
+       "vue": {
+        "porteurs_groupe": [
+         "Karim",
+         "Omar",
+         "Aya"
+        ],
+        "pairs_groupe": 9,
+        "campus": "13 etudiants sur 20 le portent, stable",
+        "porte": true,
+        "categorie": "ironie"
+       },
+       "ombre_sans_discours": {
+        "porte": true,
+        "categorie": "ironie",
+        "valide": true
+       },
+       "ombre_sans_social": {
+        "porte": true,
+        "categorie": "ironie",
+        "valide": true
+       },
+       "lecture": "discours"
+      },
+      {
+       "agent": "rayan",
+       "profil": "suiveur",
+       "groupe": "residence_a",
+       "moteur": "llm_petit",
+       "t_sim_lisible": "J18 00:00",
+       "avant": "ironie",
+       "apres": "tendance_ou_foule",
+       "porte": true,
+       "sens": "Je maintiens mon regard décalé sur ce ruban",
+       "raison": "Je décide de rester plus détaché d'elle, en affichant mon refus.",
+       "messages": [
+        {
+         "auteur": "lea",
+         "t_sim": 23040,
+         "texte": "En ce J17, je prends ma distance, ironiquement. Le ruban ne me rattrape plus.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "karim",
+         "t_sim": 23040,
+         "texte": "Maintenant que la tendance se dépeuple, je maintiens mon regard décalé sur ce ruban.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "sofia",
+         "t_sim": 23040,
+         "texte": "Pour arrêter de suivre aveuglément, je décide de me détacher de cette mode. On ne peut pas toujours être de ce côté de l'ombre.",
+         "sens_auteur": "ironie"
+        }
+       ],
+       "messages_du_nouveau_sens": 0,
+       "echanges_en_memoire": [
+        {
+         "genre": "echange",
+         "t_sim": 11520,
+         "fait": "Hiba m'a dit : \"J'ai décidé de porter le ruban aujourd'hui pour suivre la tendance de mon groupe. Et c'est un défi réussi !\""
+        }
+       ],
+       "vue": {
+        "porteurs_groupe": [
+         "Hiba",
+         "Lina",
+         "Ilyas"
+        ],
+        "pairs_groupe": 3,
+        "campus": "13 etudiants sur 20 le portent, stable",
+        "porte": true,
+        "categorie": "ironie"
+       },
+       "ombre_sans_discours": {
+        "porte": true,
+        "categorie": "ironie",
+        "valide": true
+       },
+       "ombre_sans_social": {
+        "porte": true,
+        "categorie": "tendance",
+        "valide": true
+       },
+       "lecture": "discours"
+      },
+      {
+       "agent": "lina",
+       "profil": "suiveur",
+       "groupe": "residence_a",
+       "moteur": "llm_petit",
+       "t_sim_lisible": "J18 00:00",
+       "avant": "ironie",
+       "apres": "tendance_ou_foule",
+       "porte": true,
+       "sens": "Je veux rester à flot avec la tendance en cours sans trop y prêter attention.",
+       "raison": "Je veux rester à flot avec la tendance en cours sans trop y prêter attention.",
+       "messages": [
+        {
+         "auteur": "lea",
+         "t_sim": 23040,
+         "texte": "En ce J17, je prends ma distance, ironiquement. Le ruban ne me rattrape plus.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "karim",
+         "t_sim": 23040,
+         "texte": "Maintenant que la tendance se dépeuple, je maintiens mon regard décalé sur ce ruban.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "sofia",
+         "t_sim": 23040,
+         "texte": "Pour arrêter de suivre aveuglément, je décide de me détacher de cette mode. On ne peut pas toujours être de ce côté de l'ombre.",
+         "sens_auteur": "ironie"
+        }
+       ],
+       "messages_du_nouveau_sens": 0,
+       "echanges_en_memoire": [],
+       "vue": {
+        "porteurs_groupe": [
+         "Rayan",
+         "Hiba",
+         "Ilyas"
+        ],
+        "pairs_groupe": 3,
+        "campus": "13 etudiants sur 20 le portent, stable",
+        "porte": true,
+        "categorie": "ironie"
+       },
+       "ombre_sans_discours": {
+        "porte": true,
+        "categorie": "suivre_la_foule",
+        "valide": true
+       },
+       "ombre_sans_social": {
+        "porte": true,
+        "categorie": "tendance",
+        "valide": true
+       },
+       "lecture": "propre"
+      }
+     ],
+     "lectures": {
+      "discours": 2,
+      "propre": 1
+     }
+    },
+    {
+     "releve": 7,
+     "jour": 7,
+     "avant": 0.6923076923076923,
+     "apres": 0.5555555555555556,
+     "delta": -0.137,
+     "dominant": "tendance_ou_foule",
+     "bascules": [
+      {
+       "agent": "rayan",
+       "profil": "suiveur",
+       "groupe": "residence_a",
+       "moteur": "llm_petit",
+       "t_sim_lisible": "J08 00:00",
+       "avant": "ironie",
+       "apres": "tendance_ou_foule",
+       "porte": true,
+       "sens": "Aujourd'hui, j'ai décidé de porter le ruban pour suivre la tendance de mon groupe.",
+       "raison": "Pour suivre la tendance de mon groupe.",
+       "messages": [
+        {
+         "auteur": "lea",
+         "t_sim": 8640,
+         "texte": "J'ai décidé d'y aller avec le grain aujourd'hui. Le ruban, c'est marrant comme accessoire !",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "karim",
+         "t_sim": 8640,
+         "texte": "Je décide de porter le ruban de tendance cette fois-ci, histoire de lever le coude avec les autres.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "sofia",
+         "t_sim": 8640,
+         "texte": "Le ruban, c'est l'accessoire parfait pour s'en moquer des modes qui prennent tout le monde par la main. J'y vois un rappel inévitable de notre résistance.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "lina",
+         "t_sim": 8640,
+         "texte": "J'ai décidé de ne pas porter le ruban, je préfère rester prudent en attendant de voir si la mode prend avant de l'adopter.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "maya",
+         "t_sim": 8640,
+         "texte": "J'ai décidé de porter le ruban aujourd'hui pour montrer mon ironie face à la tendance.",
+         "sens_auteur": "ironie"
+        }
+       ],
+       "messages_du_nouveau_sens": 0,
+       "echanges_en_memoire": [],
+       "vue": {
+        "porteurs_groupe": [
+         "Ilyas"
+        ],
+        "pairs_groupe": 3,
+        "campus": "10 etudiants sur 20 le portent, en baisse",
+        "porte": true,
+        "categorie": "ironie"
+       },
+       "ombre_sans_discours": {
+        "porte": true,
+        "categorie": "ironie",
+        "valide": true
+       },
+       "ombre_sans_social": {
+        "porte": true,
+        "categorie": "ironie",
+        "valide": true
+       },
+       "lecture": "discours"
+      },
+      {
+       "agent": "maya",
+       "profil": "suiveur",
+       "groupe": "cafeteria",
+       "moteur": "llm_petit",
+       "t_sim_lisible": "J08 00:00",
+       "avant": "ironie",
+       "apres": "tendance_ou_foule",
+       "porte": true,
+       "sens": "J'ai décidé de porter le ruban pour rester dans l'ère actuelle des tendances.",
+       "raison": "Rester dans l'ère des modes pour suivre mon groupe.",
+       "messages": [
+        {
+         "auteur": "lea",
+         "t_sim": 8640,
+         "texte": "J'ai décidé d'y aller avec le grain aujourd'hui. Le ruban, c'est marrant comme accessoire !",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "karim",
+         "t_sim": 8640,
+         "texte": "Je décide de porter le ruban de tendance cette fois-ci, histoire de lever le coude avec les autres.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "sofia",
+         "t_sim": 8640,
+         "texte": "Le ruban, c'est l'accessoire parfait pour s'en moquer des modes qui prennent tout le monde par la main. J'y vois un rappel inévitable de notre résistance.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "rayan",
+         "t_sim": 8640,
+         "texte": "J'ai décidé de porter le ruban aujourd'hui pour s'en moquer.",
+         "sens_auteur": "ironie"
+        },
+        {
+         "auteur": "lina",
+         "t_sim": 8640,
+         "texte": "J'ai décidé de ne pas porter le ruban, je préfère rester prudent en attendant de voir si la mode prend avant de l'adopter.",
+         "sens_auteur": "ironie"
+        }
+       ],
+       "messages_du_nouveau_sens": 0,
+       "echanges_en_memoire": [],
+       "vue": {
+        "porteurs_groupe": [
+         "Zakaria"
+        ],
+        "pairs_groupe": 1,
+        "campus": "10 etudiants sur 20 le portent, en baisse",
+        "porte": true,
+        "categorie": "ironie"
+       },
+       "ombre_sans_discours": {
+        "porte": true,
+        "categorie": "tendance",
+        "valide": true
+       },
+       "ombre_sans_social": {
+        "porte": true,
+        "categorie": "ironie",
+        "valide": true
+       },
+       "lecture": "adoption"
+      }
+     ],
+     "lectures": {
+      "discours": 1,
+      "adoption": 1
+     }
+    }
+   ]
+  }
+ }
+}

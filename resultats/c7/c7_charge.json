@@ -1,0 +1,362 @@
+[
+ {
+  "run": "c7k_20261202_n20",
+  "serie": "kafka",
+  "agents": 20,
+  "concurrents": 0,
+  "evenements": 493,
+  "dans_le_journal": 493,
+  "complet": true,
+  "via_kafka": 493,
+  "rattrapes_du_journal": 0,
+  "debit_emission_evt_s": 352.1,
+  "debit_pont_evt_s": 354.9,
+  "traitement_ms": {
+   "mediane": 12.2,
+   "p95": 30.1,
+   "p99": 33.6,
+   "max": 36.4
+  },
+  "vers_indicateur_ms": {
+   "mediane": 17.0,
+   "p95": 37.0,
+   "max": 265.0
+  }
+ },
+ {
+  "run": "c7k_20261202_n40",
+  "serie": "kafka",
+  "agents": 40,
+  "concurrents": 0,
+  "evenements": 968,
+  "dans_le_journal": 968,
+  "complet": true,
+  "via_kafka": 968,
+  "rattrapes_du_journal": 0,
+  "debit_emission_evt_s": 1107.6,
+  "debit_pont_evt_s": 1120.4,
+  "traitement_ms": {
+   "mediane": 17.1,
+   "p95": 57.9,
+   "p99": 63.1,
+   "max": 66.4
+  },
+  "vers_indicateur_ms": {
+   "mediane": 25.0,
+   "p95": 64.0,
+   "max": 186.0
+  }
+ },
+ {
+  "run": "c7k_20261202_n60",
+  "serie": "kafka",
+  "agents": 60,
+  "concurrents": 0,
+  "evenements": 1443,
+  "dans_le_journal": 1443,
+  "complet": true,
+  "via_kafka": 1443,
+  "rattrapes_du_journal": 0,
+  "debit_emission_evt_s": 1.5,
+  "debit_pont_evt_s": 1.5,
+  "traitement_ms": {
+   "mediane": 222.9,
+   "p95": 327.7,
+   "p99": 342.5,
+   "max": 349.2
+  },
+  "vers_indicateur_ms": {
+   "mediane": 237.5,
+   "p95": 340.0,
+   "max": 957972.0
+  }
+ },
+ {
+  "run": "c7k_20261202_n60_c3",
+  "serie": "kafka",
+  "agents": 60,
+  "concurrents": 3,
+  "evenements": 1443,
+  "dans_le_journal": 1443,
+  "complet": true,
+  "via_kafka": 1443,
+  "rattrapes_du_journal": 0,
+  "debit_emission_evt_s": 622.5,
+  "debit_pont_evt_s": 515.7,
+  "traitement_ms": {
+   "mediane": 810.6,
+   "p95": 1689.5,
+   "p99": 1734.3,
+   "max": 1744.4
+  },
+  "vers_indicateur_ms": {
+   "mediane": 841.0,
+   "p95": 1712.0,
+   "max": 1754.0
+  }
+ },
+ {
+  "run": "c7k_20261202_n60_c6",
+  "serie": "kafka",
+  "agents": 60,
+  "concurrents": 6,
+  "evenements": 1443,
+  "dans_le_journal": 1443,
+  "complet": true,
+  "via_kafka": 1443,
+  "rattrapes_du_journal": 559,
+  "debit_emission_evt_s": 487.0,
+  "debit_pont_evt_s": 341.9,
+  "traitement_ms": {
+   "mediane": 1929.4,
+   "p95": 2787.8,
+   "p99": 2808.5,
+   "max": 2819.7
+  },
+  "vers_indicateur_ms": {
+   "mediane": 1998.5,
+   "p95": 2818.0,
+   "max": 2829.0
+  }
+ },
+ {
+  "run": "c7_20261202_n20",
+  "serie": "capacite",
+  "agents": 20,
+  "concurrents": 0,
+  "evenements": 1088,
+  "dans_le_journal": 1088,
+  "complet": true,
+  "via_kafka": 0,
+  "rattrapes_du_journal": 1088,
+  "debit_emission_evt_s": 1673.8,
+  "debit_pont_evt_s": 1869.4,
+  "traitement_ms": {
+   "mediane": 3048.3,
+   "p95": 3318.8,
+   "p99": 3346.4,
+   "max": 3352.0
+  },
+  "vers_indicateur_ms": {
+   "mediane": 3056.0,
+   "p95": 3326.0,
+   "max": 3352.0
+  }
+ },
+ {
+  "run": "c7_20261202_n50",
+  "serie": "capacite",
+  "agents": 50,
+  "concurrents": 0,
+  "evenements": 2672,
+  "dans_le_journal": 2672,
+  "complet": true,
+  "via_kafka": 0,
+  "rattrapes_du_journal": 2672,
+  "debit_emission_evt_s": 2188.4,
+  "debit_pont_evt_s": 930.0,
+  "traitement_ms": {
+   "mediane": 3614.6,
+   "p95": 4956.3,
+   "p99": 5084.9,
+   "max": 5118.2
+  },
+  "vers_indicateur_ms": {
+   "mediane": 3640.0,
+   "p95": 4989.0,
+   "max": 5126.0
+  }
+ },
+ {
+  "run": "c7_20261202_n100",
+  "serie": "capacite",
+  "agents": 100,
+  "concurrents": 0,
+  "evenements": 5322,
+  "dans_le_journal": 5322,
+  "complet": true,
+  "via_kafka": 0,
+  "rattrapes_du_journal": 5322,
+  "debit_emission_evt_s": 4680.7,
+  "debit_pont_evt_s": 430.1,
+  "traitement_ms": {
+   "mediane": 7691.4,
+   "p95": 13959.5,
+   "p99": 14602.6,
+   "max": 14769.0
+  },
+  "vers_indicateur_ms": {
+   "mediane": 7779.0,
+   "p95": 14091.0,
+   "max": 14783.0
+  }
+ },
+ {
+  "run": "c7_20261202_n200",
+  "serie": "capacite",
+  "agents": 200,
+  "concurrents": 0,
+  "evenements": 10357,
+  "dans_le_journal": 10357,
+  "complet": true,
+  "via_kafka": 0,
+  "rattrapes_du_journal": 10357,
+  "debit_emission_evt_s": 6747.2,
+  "debit_pont_evt_s": 238.7,
+  "traitement_ms": {
+   "mediane": 22989.3,
+   "p95": 43208.3,
+   "p99": 45040.1,
+   "max": 45605.0
+  },
+  "vers_indicateur_ms": {
+   "mediane": 23674.5,
+   "p95": 43625.0,
+   "max": 45632.0
+  }
+ },
+ {
+  "run": "c7_20261202_n500",
+  "serie": "capacite",
+  "agents": 500,
+  "concurrents": 0,
+  "evenements": 8842,
+  "dans_le_journal": 26081,
+  "complet": false,
+  "via_kafka": 0,
+  "rattrapes_du_journal": 26081,
+  "debit_emission_evt_s": 9134.3,
+  "debit_pont_evt_s": 84.6,
+  "traitement_ms": {
+   "mediane": 65410.1,
+   "p95": 106396.9,
+   "p99": 109464.9,
+   "max": 110004.7
+  },
+  "vers_indicateur_ms": {
+   "mediane": 71079.0,
+   "p95": 104072.0,
+   "max": 104128.0
+  }
+ },
+ {
+  "run": "c7_20261202_n1000",
+  "serie": "capacite",
+  "agents": 1000,
+  "concurrents": 0,
+  "evenements": 961,
+  "dans_le_journal": 51650,
+  "complet": false,
+  "via_kafka": 0,
+  "rattrapes_du_journal": 51650,
+  "debit_emission_evt_s": 2261.2,
+  "debit_pont_evt_s": 1.0,
+  "traitement_ms": {
+   "mediane": 14109.6,
+   "p95": 1008060.4,
+   "p99": 1008309.1,
+   "max": 1008365.5
+  },
+  "vers_indicateur_ms": {
+   "mediane": 10074.0,
+   "p95": 10075.0,
+   "max": 10075.0
+  }
+ },
+ {
+  "run": "c7k_20261202b_n60",
+  "serie": "kafka",
+  "agents": 60,
+  "concurrents": 0,
+  "evenements": 1443,
+  "dans_le_journal": 1443,
+  "complet": true,
+  "via_kafka": 1443,
+  "rattrapes_du_journal": 0,
+  "debit_emission_evt_s": 851.8,
+  "debit_pont_evt_s": 854.4,
+  "traitement_ms": {
+   "mediane": 243.4,
+   "p95": 656.4,
+   "p99": 697.1,
+   "max": 708.1
+  },
+  "vers_indicateur_ms": {
+   "mediane": 288.0,
+   "p95": 679.0,
+   "max": 717.0
+  }
+ },
+ {
+  "run": "explo_06_llm3b_g101",
+  "serie": "llm_existant",
+  "agents": 20,
+  "concurrents": 0,
+  "evenements": 2540,
+  "dans_le_journal": 2540,
+  "complet": true,
+  "via_kafka": 2540,
+  "rattrapes_du_journal": 0,
+  "debit_emission_evt_s": 0.5,
+  "debit_pont_evt_s": 0.5,
+  "traitement_ms": {
+   "mediane": 33.8,
+   "p95": 52.5,
+   "p99": 65.0,
+   "max": 95.5
+  },
+  "vers_indicateur_ms": {
+   "mediane": 48.0,
+   "p95": 65.0,
+   "max": 97.0
+  }
+ },
+ {
+  "run": "explo_04_llm7b_g101",
+  "serie": "llm_existant",
+  "agents": 20,
+  "concurrents": 0,
+  "evenements": 1588,
+  "dans_le_journal": 1588,
+  "complet": true,
+  "via_kafka": 1588,
+  "rattrapes_du_journal": 0,
+  "debit_emission_evt_s": 0.5,
+  "debit_pont_evt_s": 0.5,
+  "traitement_ms": {
+   "mediane": 26.1,
+   "p95": 36.5,
+   "p99": 44.1,
+   "max": 84.8
+  },
+  "vers_indicateur_ms": {
+   "mediane": 35.0,
+   "p95": 44.0,
+   "max": 89.0
+  }
+ },
+ {
+  "run": "explo_03_llm3b_g100",
+  "serie": "llm_existant",
+  "agents": 20,
+  "concurrents": 0,
+  "evenements": 1669,
+  "dans_le_journal": 1669,
+  "complet": true,
+  "via_kafka": 1669,
+  "rattrapes_du_journal": 0,
+  "debit_emission_evt_s": 0.8,
+  "debit_pont_evt_s": 0.8,
+  "traitement_ms": {
+   "mediane": 24.6,
+   "p95": 41.3,
+   "p99": 98.5,
+   "max": 101.2
+  },
+  "vers_indicateur_ms": {
+   "mediane": 34.0,
+   "p95": 46.0,
+   "max": 109.0
+  }
+ }
+]

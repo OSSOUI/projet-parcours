@@ -1,0 +1,951 @@
+{
+ "reference_donnees": "ref-phase1",
+ "commit_du_code": "91db84c",
+ "fichiers_python_non_commites": [
+  "M rejeu_integration.py",
+  "M verifier_comparabilite.py",
+  "?? rejeu_reference.py",
+  "?? tests/test_rejeu.py"
+ ],
+ "runs": 41,
+ "par_statut": {
+  "identique": 35,
+  "non_rejouable": 5,
+  "herite": 1,
+  "diverge": 0
+ },
+ "lignes": [
+  {
+   "run": "c1_llm_01",
+   "evenements": 217,
+   "statut": "non_rejouable",
+   "cause": "conversations privees : 8 replique(s) ou incident(s) de conversation, sans reponse brute du modele dans replique.v1 ; non rejouables sans modele",
+   "scene": {
+    "releves_identiques": 6,
+    "releves_compares": 6,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "c1_panne",
+   "evenements": 188,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 4,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_grand": 4,
+     "llm_petit": 8,
+     "regles": 8
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 5,
+    "releves_compares": 5,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "demo3d_g100",
+   "evenements": 1034,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 25,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_grand": 4,
+     "llm_petit": 6,
+     "regles": 10
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 26,
+    "releves_compares": 26,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "demo_d3_direct_llm_106",
+   "evenements": 1110,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 25,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_grand": 4,
+     "llm_petit": 7,
+     "regles": 9
+    },
+    "injections_rejouees": 6,
+    "injections_texte_du_code": 3
+   },
+   "scene": {
+    "releves_identiques": 26,
+    "releves_compares": 26,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "demo_essai_reparti",
+   "evenements": 72,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 1,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_grand": 4,
+     "llm_petit": 7,
+     "regles": 9
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 2,
+    "releves_compares": 2,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "demo_fumee",
+   "evenements": 293,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 4,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_grand": 4,
+     "llm_petit": 7,
+     "regles": 9
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 5,
+    "releves_compares": 5,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "demo_llm_105",
+   "evenements": 1160,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 25,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_grand": 4,
+     "llm_petit": 8,
+     "regles": 8
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 26,
+    "releves_compares": 26,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "demo_llm_105_50j",
+   "evenements": 2340,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 50,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_grand": 4,
+     "llm_petit": 8,
+     "regles": 8
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 51,
+    "releves_compares": 51,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "demo_sans_ombres_g200",
+   "evenements": 179,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 4,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_grand": 4,
+     "llm_petit": 7,
+     "regles": 9
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 5,
+    "releves_compares": 5,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "essai",
+   "evenements": 80,
+   "statut": "herite",
+   "cause": "produit le 21/10 (contrat 1.1.0) avant le commit d6ea8ac (21/10 09:34 UTC), qui a remplace la requete documentaire 'ruban au poignet mode du campus ...' par la requete actuelle (agents_llm.requete_de). Le journal porte l'ancienne requete ; le code de l'epoque n'a pas d'outil de rejeu, et le rejeu actuel ne peut pas restaurer cette fonction sans changer le moteur.",
+   "premier_ecart": {
+    "rang": 2,
+    "seq": 4,
+    "schema": "recuperation.v1",
+    "t_sim": 1440,
+    "agent": "ines",
+    "champs": {
+     "corpus": {
+      "attendu": {
+       "passages_demandes": 3
+      },
+      "obtenu": {
+       "passages_demandes": 2
+      }
+     },
+     "nb_resultats": {
+      "attendu": 3,
+      "obtenu": 2
+     },
+     "requete": {
+      "attendu": "ruban au poignet mode du campus je ne le porte pas aucun_sens populaire imite surprendre entrainer le campus",
+      "obtenu": "populaire imite surprendre entrainer equipe distinguer groupe refuser abandonner"
+     },
+     "resultats": {
+      "attendu": [
+       {
+        "id": "criee_bonnet",
+        "score": 6.974,
+        "jour": -90,
+        "numero": 1
+       },
+       {
+        "id": "criee_atelier_rentree",
+        "score": 5.24,
+        "jour": -14,
+        "numero": 1
+       },
+       {
+        "id": "criee_bonnet",
+        "score": 2.242,
+        "jour": -90,
+        "numero": 0
+       }
+      ],
+      "obtenu": [
+       {
+        "id": "criee_bonnet",
+        "score": 1.841,
+        "jour": -90,
+        "numero": 0
+       },
+       {
+        "id": "criee_lacets",
+        "score": 1.841,
+        "jour": -400,
+        "numero": 1
+       }
+      ]
+     }
+    }
+   },
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 3,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_grand": 3,
+     "llm_petit": 4,
+     "regles": 1
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 4,
+    "releves_compares": 4,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "essai2",
+   "evenements": 76,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 3,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_grand": 3,
+     "llm_petit": 4,
+     "regles": 1
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 4,
+    "releves_compares": 4,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "essai_dialogue_107",
+   "evenements": 188,
+   "statut": "non_rejouable",
+   "cause": "conversations privees : 2 replique(s) ou incident(s) de conversation, sans reponse brute du modele dans replique.v1 ; non rejouables sans modele",
+   "scene": {
+    "releves_identiques": 5,
+    "releves_compares": 5,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "exp_complet_llm_synchrone_01",
+   "evenements": 1032,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 25,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_grand": 4,
+     "llm_petit": 6,
+     "regles": 10
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 26,
+    "releves_compares": 26,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "exp_complet_llm_synchrone_02",
+   "evenements": 1169,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 25,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_grand": 4,
+     "llm_petit": 8,
+     "regles": 8
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 26,
+    "releves_compares": 26,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "exp_complet_llm_synchrone_03",
+   "evenements": 1212,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 25,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_grand": 4,
+     "llm_petit": 9,
+     "regles": 7
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 26,
+    "releves_compares": 26,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "exp_complet_llm_synchrone_04",
+   "evenements": 1170,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 25,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_grand": 4,
+     "llm_petit": 8,
+     "regles": 8
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 26,
+    "releves_compares": 26,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "exp_complet_llm_synchrone_05",
+   "evenements": 1220,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 25,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_grand": 4,
+     "llm_petit": 9,
+     "regles": 7
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 26,
+    "releves_compares": 26,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "exp_memoire_A_g105",
+   "evenements": 1701,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 25,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_grand": 4,
+     "llm_petit": 8,
+     "regles": 8
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 26,
+    "releves_compares": 26,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "exp_meneurs_llm_meneurs_01",
+   "evenements": 630,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 25,
+    "lassitude_suiveurs": true,
+    "moteurs": {
+     "llm_grand": 4,
+     "regles": 16
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 26,
+    "releves_compares": 26,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "exp_meneurs_llm_meneurs_02",
+   "evenements": 630,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 25,
+    "lassitude_suiveurs": true,
+    "moteurs": {
+     "llm_grand": 4,
+     "regles": 16
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 26,
+    "releves_compares": 26,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "exp_meneurs_llm_meneurs_03",
+   "evenements": 634,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 25,
+    "lassitude_suiveurs": true,
+    "moteurs": {
+     "llm_grand": 4,
+     "regles": 16
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 26,
+    "releves_compares": 26,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "exp_meneurs_llm_meneurs_04",
+   "evenements": 635,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 25,
+    "lassitude_suiveurs": true,
+    "moteurs": {
+     "llm_grand": 4,
+     "regles": 16
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 26,
+    "releves_compares": 26,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "exp_meneurs_llm_meneurs_05",
+   "evenements": 631,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 25,
+    "lassitude_suiveurs": true,
+    "moteurs": {
+     "llm_grand": 4,
+     "regles": 16
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 26,
+    "releves_compares": 26,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "exp_meneurs_llm_synchrone_01",
+   "evenements": 1046,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 25,
+    "lassitude_suiveurs": true,
+    "moteurs": {
+     "llm_grand": 4,
+     "llm_petit": 6,
+     "regles": 10
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 26,
+    "releves_compares": 26,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "exp_reference_llm_reference_01",
+   "evenements": 1451,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 25,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_grand": 4,
+     "llm_petit": 6,
+     "regles": 10
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 26,
+    "releves_compares": 26,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "exp_reference_llm_reference_02",
+   "evenements": 1679,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 25,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_grand": 4,
+     "llm_petit": 8,
+     "regles": 8
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 26,
+    "releves_compares": 26,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "exp_reference_llm_reference_03",
+   "evenements": 1785,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 25,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_grand": 4,
+     "llm_petit": 9,
+     "regles": 7
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 26,
+    "releves_compares": 26,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "exp_reference_llm_reference_04",
+   "evenements": 1683,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 25,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_grand": 4,
+     "llm_petit": 8,
+     "regles": 8
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 26,
+    "releves_compares": 26,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "exp_reference_llm_reference_05",
+   "evenements": 1779,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 25,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_grand": 4,
+     "llm_petit": 9,
+     "regles": 7
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 26,
+    "releves_compares": 26,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "exp_x0_repro_a",
+   "evenements": 120,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 2,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_grand": 4,
+     "llm_petit": 6,
+     "regles": 10
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 3,
+    "releves_compares": 3,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "exp_x0_repro_b",
+   "evenements": 122,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 2,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_grand": 4,
+     "llm_petit": 6,
+     "regles": 10
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 3,
+    "releves_compares": 3,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "explo_02_llm_g100",
+   "evenements": 1585,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 25,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_grand": 20
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 26,
+    "releves_compares": 26,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "explo_03_llm3b_g100",
+   "evenements": 1669,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 25,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_petit": 20
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 26,
+    "releves_compares": 26,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "explo_04_llm7b_g101",
+   "evenements": 1588,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 25,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_grand": 20
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 26,
+    "releves_compares": 26,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "explo_05_mixte_g100",
+   "evenements": 1028,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 25,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_grand": 4,
+     "llm_petit": 6,
+     "regles": 10
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 26,
+    "releves_compares": 26,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "explo_06_llm3b_g101",
+   "evenements": 2540,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 25,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_petit": 20
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 26,
+    "releves_compares": 26,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "frontiere_nettes_100_direct",
+   "evenements": 1064,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 25,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_grand": 4,
+     "llm_petit": 6,
+     "regles": 10
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 26,
+    "releves_compares": 26,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "n4_llm_suivi",
+   "evenements": 245,
+   "statut": "non_rejouable",
+   "cause": "conversations privees : 4 replique(s) ou incident(s) de conversation, sans reponse brute du modele dans replique.v1 ; non rejouables sans modele",
+   "scene": {
+    "releves_identiques": 6,
+    "releves_compares": 6,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "n5_llm_suivi",
+   "evenements": 242,
+   "statut": "non_rejouable",
+   "cause": "conversations privees : 6 replique(s) ou incident(s) de conversation, sans reponse brute du modele dans replique.v1 ; non rejouables sans modele",
+   "scene": {
+    "releves_identiques": 6,
+    "releves_compares": 6,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "n6_llm_suivi",
+   "evenements": 245,
+   "statut": "non_rejouable",
+   "cause": "conversations privees : 6 replique(s) ou incident(s) de conversation, sans reponse brute du modele dans replique.v1 ; non rejouables sans modele",
+   "scene": {
+    "releves_identiques": 6,
+    "releves_compares": 6,
+    "manquants": 0
+   }
+  },
+  {
+   "run": "verif_godot_hyp",
+   "evenements": 1032,
+   "statut": "identique",
+   "parametres": {
+    "pas_min": 1440,
+    "releve_min": 1440,
+    "jours": 25,
+    "lassitude_suiveurs": false,
+    "moteurs": {
+     "llm_grand": 4,
+     "llm_petit": 6,
+     "regles": 10
+    },
+    "injections_rejouees": 0,
+    "injections_texte_du_code": 0
+   },
+   "scene": {
+    "releves_identiques": 26,
+    "releves_compares": 26,
+    "manquants": 0
+   }
+  }
+ ]
+}

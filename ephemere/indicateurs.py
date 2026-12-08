@@ -76,7 +76,10 @@ def distributions_point_zero(reponses):
     for r in reponses:
         if r.get("incident") is None and r.get("categorie"):
             d[(r["profil"], r["taille"])][r["categorie"]] += 1
-    return d
+    # dict ordinaire : une classe absente doit lever KeyError dans modele_nul. Un
+    # defaultdict y rendait un Counter vide, et _tirer plantait en IndexError
+    # (emergence.py sur les runs 03, 04 et 06, dont des classes manquent au point zero).
+    return dict(d)
 
 
 def _tirer(rng, compte):
@@ -89,13 +92,23 @@ def _tirer(rng, compte):
     return sorted(compte)[-1]
 
 
+def _seuil(gains, releves):
+    """Centile CENTILE des gains nuls. Sans aucun gain mesurable (moins de releves que
+    la fenetre), leve ValueError : le seuil n'existe pas, il ne doit pas etre invente."""
+    if not gains:
+        raise ValueError(f"{releves} releves, moins que la fenetre de {FENETRE} : "
+                         "Delta A non mesurable")
+    return gains[min(len(gains) - 1, int(len(gains) * CENTILE))]
+
+
 def modele_nul(classes, distributions, releves, tirages=TIRAGES_NULS, graine=0,
                regroupement=None):
     """A0 et seuil de Delta A pour une population donnee.
 
     classes : la classe (profil, taille) de chaque agent dont on mesure le sens.
     Renvoie {"a0", "seuil", "gains"} ; une classe absente du point zero leve
-    KeyError, plutot que d'etre tiree d'une autre distribution en silence.
+    KeyError, plutot que d'etre tiree d'une autre distribution en silence ; moins de
+    releves que la fenetre leve ValueError.
     """
     rng = random.Random(graine)
     comptes = [distributions[c] for c in classes]
@@ -110,8 +123,7 @@ def modele_nul(classes, distributions, releves, tirages=TIRAGES_NULS, graine=0,
         if g is not None:
             gains.append(g)
     gains.sort()
-    return {"a0": a0, "seuil": gains[min(len(gains) - 1, int(len(gains) * CENTILE))],
-            "gains": gains}
+    return {"a0": a0, "seuil": _seuil(gains, releves), "gains": gains}
 
 
 def _jsd(p, q):
@@ -190,7 +202,7 @@ def modele_nul_markov(classes, distributions, releves, p, tirages=TIRAGES_NULS, 
             gains.append(g)
     gains.sort()
     return {"a0": nul["a0"], "persistance": p,
-            "seuil": gains[min(len(gains) - 1, int(len(gains) * CENTILE))], "gains": gains}
+            "seuil": _seuil(gains, releves), "gains": gains}
 
 
 def _series(decisions, releves, permutees=None):

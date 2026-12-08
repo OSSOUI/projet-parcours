@@ -79,6 +79,8 @@ def analyser(chemin, dist, permutations):
                           "emergent": gain is not None and gain > nul["seuil"]})
         except KeyError as manque:
             ligne["erreur"] = f"classe absente du point zero : {manque}"
+        except ValueError as court:
+            ligne["erreur"] = str(court)
         sortie["seuil_persistance"][lecture] = ligne
         for masque, paires in ombres.items():
             sortie["ombres"].setdefault(masque, {})[lecture] = I.ecart_ombres(
