@@ -114,6 +114,7 @@ class Journal:
         self.nb_ecrits = 0
         self.nb_rejets = 0
         self.regime = None      # celui de l'en-tete, fixe a son ecriture
+        self.derniere_raison = None   # raison du dernier rejet (incident V5)
         self._t_prec = None
         self._etat = "ouvert"   # ouvert, echec, ferme
         self._verrou = threading.Lock()
@@ -192,6 +193,49 @@ class Journal:
                     print(f"  [Kafka : publication impossible ({e}), le fichier continue]")
             return evt
 
+    def verifier_avant(self, schema, **corps):
+        """(ok, raison) qu'aurait ecrire(schema, **corps) maintenant, sans rien ecrire.
+
+        V5 (P4, P5) : un effet sur le monde (injection, publication) n'a lieu que si
+        l'evenement qui le decrit sera accepte. Memes controles qu'ecrire : contrat
+        dans le regime de l'en-tete, enveloppe, temps qui ne recule pas.
+        """
+        with self._verrou:
+            if self._etat != "ouvert" or self.nb_ecrits == 0:
+                return False, f"journal {self._etat}, ou sans en-tete"
+            reserves = sorted(set(corps) & set(ENVELOPPE))
+            if reserves:
+                return False, f"champs d'enveloppe dans le corps : {reserves}"
+            evt = {"schema": schema, "run": self.nom_run, "seq": self.nb_ecrits,
+                   "t_sim": self.horloge.minutes, "t_sim_lisible": self.horloge.lisible(),
+                   "t_emission": datetime.now().isoformat(timespec="milliseconds"),
+                   "t_traitement": None, **copy.deepcopy(corps)}
+            if schema in contrat.SCHEMAS_RUN or schema in contrat.SCHEMAS_OBSERVATEUR:
+                return False, f"{schema} : pas un evenement du monde"
+            ok, raison = contrat.verifier(evt, self.regime)
+            if ok and self._t_prec is not None and evt["t_sim"] < self._t_prec:
+                ok, raison = False, f"le temps simule recule : {evt['t_sim']} apres {self._t_prec}"
+            if ok:
+                try:
+                    json.dumps(evt, ensure_ascii=False, allow_nan=False)
+                except (TypeError, ValueError) as e:
+                    ok, raison = False, f"evenement non serialisable en JSON standard : {e}"[:300]
+            return ok, raison
+
+    def isoler(self, contenu, raison, origine):
+        """Isole dans les rejets une entree venue d'ailleurs que le simulateur.
+
+        origine dit d'ou elle vient ("commande" : topic des commandes de la scene).
+        Rien n'entre dans le journal du monde, aucun seq n'est consomme, rien ne
+        part dans Kafka : comme un evenement rejete, avec sa provenance en plus.
+        """
+        with self._verrou:
+            if self._etat == "ferme":
+                raise JournalInvalide(f"{self.chemin} : journal ferme")
+            if self._etat == "echec":
+                raise JournalEcriture(f"{self.chemin} : journal en echec, plus aucune ecriture")
+            self._rejeter(contenu, raison, origine)
+
     def _ajouter(self, fichier, ligne, compteur):
         """Ajoute une ligne entiere et incremente compteur, ou ni l'un ni l'autre.
 
@@ -218,10 +262,13 @@ class Journal:
             raise JournalEcriture(f"{fichier.chemin} : ecriture impossible ({e!r}) ; "
                                   "fichier ramene a sa derniere ligne complete") from e
 
-    def _rejeter(self, evt, raison):
+    def _rejeter(self, evt, raison, origine=None):
+        self.derniere_raison = raison
         rejet = {"raison": raison, "seq_suivant": self.nb_ecrits,
                  "t_rejet": datetime.now().isoformat(timespec="milliseconds"),
                  "evenement": evt}
+        if origine is not None:
+            rejet["origine"] = origine
         try:
             texte = json.dumps(rejet, ensure_ascii=False, allow_nan=False)
         except (TypeError, ValueError):

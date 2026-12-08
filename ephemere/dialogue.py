@@ -54,9 +54,21 @@ class Dialogue:
             for tour in range(2, self.repliques + 1):
                 agent, autre = monde.agents[parle], monde.agents[ecoute]
                 r = self.decideurs[parle].repondre(agent, autre, echanges, horloge.lisible())
-                journal.ecrire("replique.v1", conversation=ident, tour=tour, agent=parle,
-                               destinataire=ecoute, texte=r["texte"], categorie=r["categorie"],
-                               moteur=agent["moteur"], valide=r["valide"])
+                # latence_s : duree complete de l'appel, echec compris ; reponse_brute :
+                # le texte recu mot pour mot (P6), pour rejouer la conversation sans modele.
+                ecrit = journal.ecrire(
+                    "replique.v1", conversation=ident, tour=tour, agent=parle,
+                    destinataire=ecoute, texte=r["texte"], categorie=r["categorie"],
+                    moteur=agent["moteur"], valide=r["valide"],
+                    latence_s=(r.get("mesure") or {}).get("latence_s"),
+                    reponse_brute=r.get("brut"))
+                if ecrit is None:
+                    # V5 : une replique refusee par le contrat n'est pas remise.
+                    journal.ecrire("incident.v1", agent=parle, nature="evenement_non_conforme",
+                                   details={"schema": "replique.v1", "conversation": ident,
+                                            "tour": tour,
+                                            "raison": getattr(journal, "derniere_raison", None)})
+                    break
                 if not r["valide"]:
                     # La conversation s'arrete ; l'incident est compte (A4), a part
                     # des decisions grace au champ conversation.

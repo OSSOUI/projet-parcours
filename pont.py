@@ -40,6 +40,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+from ephemere import commandes as cmd
 from ephemere.bus import TOPIC
 from ephemere.campus import Campus, resumer_delais
 from ephemere.horloge import MINUTES_PAR_JOUR
@@ -230,11 +231,16 @@ class Pont:
         asyncio.run_coroutine_threadsafe(self.diffuser(evt, cle), self.boucle)
 
     # ------------------------------------------------------------ entree
-    async def accuser(self, ws, nature, ok, texte):
-        """Dit a la scene ce qu'il est advenu de sa demande, pour qu'elle l'affiche."""
+    async def accuser(self, ws, nature, ok, texte, commande_id=None):
+        """Dit a la scene ce qu'il est advenu de sa demande, pour qu'elle l'affiche.
+
+        commande_id (P5) : l'identifiant que portera injection.v1, pour relier
+        l'accuse a l'evenement du journal."""
+        accuse = {"type": "accuse", "nature": nature, "ok": ok, "texte": texte}
+        if commande_id is not None:
+            accuse["commande_id"] = commande_id
         try:
-            await ws.send(json.dumps({"type": "accuse", "nature": nature, "ok": ok,
-                                      "texte": texte}, ensure_ascii=False))
+            await ws.send(json.dumps(accuse, ensure_ascii=False))
         except Exception:
             pass
 
@@ -258,11 +264,17 @@ class Pont:
             return
         if demande.get("type") != "injection":
             return
-        commande = {"nature": demande.get("nature", "inconnue"),
-                    "details": demande.get("details", {}),
-                    "source": "scene_godot"}
+        # P5 : identifiant, run vise, heure reelle et minute affichee par la scene.
+        commande = cmd.nouvelle_commande(demande.get("nature", "inconnue"),
+                                         demande.get("details", {}), self.campus.run,
+                                         t_sim_scene=self.campus.t_sim)
         print(f"[pont] injection demandee : {commande['nature']} {commande['details']}")
         nature = commande["nature"]
+        raison = cmd.valider_commande(commande)
+        if raison:
+            print(f"[pont] commande refusee : {raison}")
+            await self.accuser(ws, nature, False, f"commande invalide : {raison}")
+            return
         if not self.injections:
             print("[pont] injection refusee : pont lance avec --sans-injections")
             await self.accuser(ws, nature, False, "demonstration : injections desactivees")
@@ -280,14 +292,16 @@ class Pont:
             if self.producteur_commandes is None:
                 from ephemere.bus import connecter
                 self.producteur_commandes = connecter(self.serveur_kafka)
-            self.producteur_commandes.send(TOPIC_COMMANDES, key="scene",
+            # Cle = run vise : les commandes d'un run restent ordonnees entre elles.
+            self.producteur_commandes.send(TOPIC_COMMANDES, key=commande["run"] or "scene",
                                            value=commande)
             self.producteur_commandes.flush(timeout=5)
         except Exception as e:
             print(f"[pont] injection non publiee : {e}")
             await self.accuser(ws, nature, False, "Kafka injoignable")
             return
-        await self.accuser(ws, nature, True, f"envoyee a {self.campus.t_sim_lisible}")
+        await self.accuser(ws, nature, True, f"envoyee a {self.campus.t_sim_lisible}",
+                           commande["commande_id"])
 
 
 def lire_kafka(pont, serveur, depuis_debut, run=None):

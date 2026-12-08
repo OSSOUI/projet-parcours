@@ -51,7 +51,7 @@ def courbe_v1(graine):
         with open(os.path.join(RACINE, "runs", f"{nom}.jsonl"), encoding="utf-8") as f:
             return [e["taux_adoption"] for e in map(json.loads, f) if e["schema"] == "indicateurs.v1"]
     finally:
-        for s in (".jsonl", ".direct.jsonl", ".rejets.jsonl"):
+        for s in (".jsonl", ".direct.jsonl", ".rejets.jsonl", ".archive.json"):
             p = os.path.join(RACINE, "runs", nom + s)
             if os.path.exists(p):
                 os.remove(p)

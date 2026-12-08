@@ -357,17 +357,23 @@ def souvenirs(agent, limite_recents=4, choisis=None, avec_sens=False):
     return "\n".join(lignes)
 
 
-def controler_c6(perception, t_sim):
+def controler_c6(perception, t_sim, simultane=False):
     """Verifie qu'aucune information du contexte ne vient du futur (exigence C6).
 
     Les filtres du fil, de la memoire et de la base empechent deja ces cas :
     ce controle independant les COMPTE, pour qu'un zero soit une mesure et pas
     une supposition. Un document vaut pour toute sa journee de parution.
+
+    simultane (mode synchrone, P4) : tous les agents d'un pas decident sur l'etat
+    du pas precedent. Un message d'un autre agent date du pas meme est donc deja
+    une fuite (>=, et non >). Les injections de la scene, appliquees au debut du
+    pas et avant toute decision (D3), restent visibles a leur instant.
     """
     jour = t_sim // 1440 + 1
     violations = []
     for m in perception["messages"]:
-        if m["t_sim"] > t_sim:
+        if m["t_sim"] > t_sim or (simultane and m["t_sim"] == t_sim
+                                  and m["auteur"] != "_injection"):
             violations.append({"source": "message", "auteur": m["auteur"], "t_sim": m["t_sim"]})
     for m in perception["souvenirs"]:
         if m.get("t_sim") is not None and m["t_sim"] > t_sim:
@@ -416,6 +422,9 @@ class DecideurLLM:
         courtes = definitions == "courtes"
         self.schema_decision = SCHEMA_DECISION if courtes else schema_decision(self.definitions)
         self.schema_replique = SCHEMA_REPLIQUE if courtes else schema_replique(self.definitions)
+        # Mode synchrone : C6 compte aussi un message du pas meme (controler_c6).
+        # Le simulateur le fixe ; il ne change ni le prompt ni la decision.
+        self.simultane = False
 
     def _situation(self, agent):
         """Ce que l'agent sait de SA propre histoire avec le ruban.
@@ -485,7 +494,7 @@ class DecideurLLM:
                     "campus": campus, "porte": agent["porte"],
                     "categorie": agent["categorie"]},
         }
-        perception["violations_c6"] = controler_c6(perception, t_sim)
+        perception["violations_c6"] = controler_c6(perception, t_sim, self.simultane)
         consigne = CONSIGNE.format(
             nom=agent["nom"], profil=agent["profil"].replace("_", " "), groupe=groupe,
             personnalite=agent.get("personnalite", ""),
@@ -519,12 +528,17 @@ class DecideurLLM:
                                                    f"decision:{agent['id']}:{t_sim}"))
         mesure = dict(self.client.derniere_mesure)
         brut = getattr(self.client, "dernier_brut", None)
-        perception["reponse_brute"] = None if brut is None else str(brut)[:4000]
+        # Mot pour mot, sans troncature (P6) : le rejeu la rend telle quelle.
+        perception["reponse_brute"] = None if brut is None else str(brut)
         nature, details = detecter_derive(reponse)
         if nature is None and self.structure:
             ecarts = valider(reponse, self.schema_decision)
             if ecarts:
                 nature, details = "schema_non_respecte", {"ecarts": ecarts[:5]}
+        if nature and mesure.get("echec"):
+            # Cause de l'echec cote transport (http_500, reseau, quota,
+            # reponse_malformee) : le rejeu en a besoin pour rendre le meme echec.
+            details = {**details, "echec": mesure["echec"]}
         if isinstance(reponse, dict) and "_categorie_brute" in reponse:
             # Champ facultatif de perception.v1 : faute de frappe ramenee.
             perception["categorie_corrigee"] = {"recu": str(reponse.pop("_categorie_brute"))[:80],
@@ -565,14 +579,20 @@ class DecideurLLM:
                                    **self._options(self.schema_decision,
                                                    f"decision:{agent['id']}:{t_sim}"))
         mesure = dict(self.client.derniere_mesure)
+        brut = getattr(self.client, "dernier_brut", None)
+        brut = None if brut is None else str(brut)
         nature, _ = detecter_derive(reponse)
         if nature is None and self.structure and valider(reponse, self.schema_decision):
             nature = "schema_non_respecte"
+        if nature and mesure.get("echec") == "reponse_malformee":
+            # Recue mais sans contenu exploitable : la reponse brute est le corps
+            # entier, qu'il ne faut pas relire comme une decision au rejeu.
+            nature = "reponse_malformee"
         if nature:
             return {"masque": masque, "porte": None, "categorie": None, "valide": False,
-                    "incident": nature, "mesure": mesure}
+                    "incident": nature, "mesure": mesure, "brut": brut}
         return {"masque": masque, "porte": reponse["porte"], "categorie": reponse["categorie"],
-                "valide": True, "incident": None, "mesure": mesure}
+                "valide": True, "incident": None, "mesure": mesure, "brut": brut}
 
     def _options(self, schema, cle):
         """Options d'appel : schema si sortie structuree, cle de graine si le
@@ -600,13 +620,18 @@ class DecideurLLM:
                                                    f"replique:{agent['id']}:{autre['id']}:"
                                                    f"{horloge_lisible}:{len(echanges)}"))
         mesure = dict(self.client.derniere_mesure)
+        brut = getattr(self.client, "dernier_brut", None)
+        brut = None if brut is None else str(brut)
         nature, details = derive_replique(reponse)
         if nature is None and self.structure:
             ecarts = valider(reponse, self.schema_replique)
             if ecarts:
                 nature, details = "schema_non_respecte", {"ecarts": ecarts[:5]}
+        if nature and mesure.get("echec"):
+            details = {**details, "echec": mesure["echec"]}
         if nature:
             return {"texte": "", "categorie": None, "valide": False,
-                    "incident": {"nature": nature, "details": details}, "mesure": mesure}
+                    "incident": {"nature": nature, "details": details}, "mesure": mesure,
+                    "brut": brut}
         return {"texte": str(reponse["texte"]).strip()[:280], "categorie": reponse["categorie"],
-                "valide": True, "incident": None, "mesure": mesure}
+                "valide": True, "incident": None, "mesure": mesure, "brut": brut}

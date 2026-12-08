@@ -57,7 +57,7 @@ subprocess.run([sys.executable, os.path.join(RACINE, "simuler.py"), "--modele-so
 try:
     c, evts = rejouer(os.path.join(RACINE, "runs", f"{nom}.jsonl"))
 finally:
-    for s in (".jsonl", ".direct.jsonl", ".rejets.jsonl"):
+    for s in (".jsonl", ".direct.jsonl", ".rejets.jsonl", ".archive.json"):
         p = os.path.join(RACINE, "runs", nom + s)
         if os.path.exists(p):
             os.remove(p)
