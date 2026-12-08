@@ -19,3 +19,6 @@ runs/*
 modeles/
 resultats/evaluation_humaine/cle_ne_pas_transmettre.json
 .vscode/
+
+# Index SQLite de F5 : reconstruit depuis runs/ par historique.py --construire
+resultats/f5/historique.sqlite

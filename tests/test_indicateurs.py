@@ -58,6 +58,28 @@ try:
     verifier("une classe absente du point zero est refusee", False)
 except KeyError:
     verifier("une classe absente du point zero est refusee", True)
+# Meme cas, avec les distributions telles que le point zero les produit
+# (distributions_point_zero), et non un dict ecrit a la main.
+reel = I.distributions_point_zero([{"profil": "suiveur", "taille": "llm_petit",
+                                    "categorie": "ironie", "incident": None}])
+try:
+    I.modele_nul([("pionnier", "llm_grand")], reel, releves=5, tirages=10)
+    verifier("point zero reel : une classe absente leve KeyError", False)
+except KeyError:
+    verifier("point zero reel : une classe absente leve KeyError", True)
+except IndexError:
+    verifier("point zero reel : une classe absente leve KeyError (et non IndexError)", False)
+
+# Moins de releves que la fenetre : aucun gain nul mesurable, le seuil n'existe pas
+# (run demo_essai_reparti, 2 releves) : ValueError explicite, et non IndexError.
+for fonction, args in ((I.modele_nul, ()), (I.modele_nul_markov, (0.5,))):
+    try:
+        fonction([("suiveur", "llm_petit")] * I.MIN_EXPRIMES, reel, I.FENETRE - 1, *args, tirages=10)
+        verifier(f"{fonction.__name__} : trop peu de releves leve ValueError", False)
+    except ValueError:
+        verifier(f"{fonction.__name__} : trop peu de releves leve ValueError", True)
+    except IndexError:
+        verifier(f"{fonction.__name__} : trop peu de releves leve ValueError (et non IndexError)", False)
 
 print("\nConvergence entre groupes")
 meme = {"a": ["ironie"] * 3 + ["tendance"], "b": ["ironie"] * 3 + ["tendance"]}

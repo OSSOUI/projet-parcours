@@ -1,0 +1,4 @@
+serie,runs,agents_llm,pic_moyen,pic_min,pic_max,jour_pic_moyen,finale_moyenne,finale_min,finale_max,sens_dominant_final
+exp_complet_baseline,5,0,0.47,0.15,0.75,4.0,0.4,0.15,0.6,suivre_la_foule aucun_sens aucun_sens suivre_la_foule suivre_la_foule
+exp_complet_llm_synchrone,5,13,0.72,0.65,0.8,10.6,0.69,0.65,0.75,suivre_la_foule ironie suivre_la_foule suivre_la_foule ironie
+exp_reference_llm_reference,5,13,0.74,0.65,0.8,9.8,0.71,0.65,0.75,suivre_la_foule ironie suivre_la_foule suivre_la_foule ironie
