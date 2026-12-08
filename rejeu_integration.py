@@ -12,36 +12,36 @@
 
     python3 rejeu_integration.py runs/demo_x.jsonl [--json runs/demo_x.rejeu.json]
 
-Limite : les conversations privees (--conversation) ne sont pas rejouees.
+Le monde est reconstruit depuis le journal (verifier_comparabilite.rejouer_journal) :
+population et moteurs de population.v1, modele social de l'en-tete, pas et releves
+lus dans les dates, injections rejouees a leur instant et dans leur ordre ; ce que
+le journal n'enregistre pas vient du commit de reference, pas de la copie de travail.
+La comparaison porte sur tous les champs, seq compris ; seuls t_emission,
+t_traitement et le nom du run sont volatils.
+
+Limites : les conversations privees (--conversation) et le mode asynchrone ne sont
+pas rejoues ; le run est alors declare non rejouable, avec la raison.
 """
 import argparse
-import contextlib
-import io
 import json
 import os
 import sys
-import tempfile
-import types
 
 RACINE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, RACINE)
 
-import simuler  # noqa: E402
 from ephemere import narration as N  # noqa: E402
-from ephemere import population  # noqa: E402
-from ephemere.agents_llm import DecideurLLM  # noqa: E402
 from ephemere.campus import Campus  # noqa: E402
 from ephemere.contrat import SENS  # noqa: E402
-from ephemere.horloge import Horloge  # noqa: E402
-from ephemere.journal import Journal  # noqa: E402
 from ephemere.llm import extraire_json  # noqa: E402
-from ephemere.monde import Monde  # noqa: E402
-from ephemere.rag import Base  # noqa: E402
-from ephemere.regles_v1 import Regles  # noqa: E402
 from narratrice import emergence_du_run  # noqa: E402
-from verifier_comparabilite import VOLATILS, lire, premier_ecart  # noqa: E402
+from verifier_comparabilite import (VOLATILS, VOLATILS_REJEU, NonRejouable,  # noqa: E402
+                                    detail_ecart, lire, rejouer_journal)
 
 HORS_MONDE = {"run.v1", "run.v2", "population.v1", "energie.v1", "coherence.v1", "bilan.v1", "ombre.v1"}
+# Champs d'un releve que la scene doit retrouver a l'identique (indicateurs.v1).
+CHAMPS_RELEVE = ("taux_adoption", "repartition_sens", "sens_dominant", "part_sens_dominant",
+                 "porteurs")
 
 
 class Rejeu:
@@ -68,45 +68,40 @@ class Rejeu:
         return {**reel, "porte": not reel.get("porte"), "categorie": autres[n % len(autres)]}
 
 
-def monde_de(evenements):
-    return [{k: v for k, v in e.items() if k not in VOLATILS}
+def monde_de(evenements, volatils=VOLATILS):
+    """Evenements du monde, sans les champs `volatils`. Par defaut seq est ecarte, pour
+    comparer deux runs differents (avec ou sans ombres) ; le rejeu d'un journal par
+    lui-meme passe VOLATILS_REJEU, qui garde seq."""
+    return [{k: v for k, v in e.items() if k not in volatils}
             for e in evenements if e["schema"] not in HORS_MONDE]
+
+
+def conversations_tenues(evs):
+    """Nombre de repliques et d'incidents de conversation enregistres."""
+    return sum(1 for e in evs if e["schema"] == "replique.v1"
+               or (e["schema"] == "incident.v1" and "conversation" in (e.get("details") or {})))
 
 
 def rejouer_monde(evs):
     tete = evs[0]
     if (tete.get("conversation") or {}).get("par_jour"):
-        return {"rejoue": False, "raison": "conversations privees : non rejouees"}
-    if tete.get("mode") != "synchrone":
-        return {"rejoue": False, "raison": "run asynchrone : le temps depend des latences"}
+        tenues = conversations_tenues(evs)
+        # Conversations activees mais jamais tenues : rien a rendre, le run se rejoue
+        # sans elles. Sinon les repliques n'ont pas de reponse brute (replique.v1) :
+        # le modele ne peut pas etre remplace.
+        if tenues:
+            return {"rejoue": False, "raison": (
+                f"conversations privees : {tenues} replique(s) ou incident(s) de conversation, "
+                "sans reponse brute du modele dans replique.v1 ; non rejouables sans modele")}
     client = Rejeu({(e["agent"], e["t_sim"]): e["reponse_brute"]
                     for e in evs if e["schema"] == "perception.v1"})
-    agents, config = population.construire(os.path.join(RACINE, "config", tete["config"]),
-                                           tete["nb_agents"], tete["graine"])
-    base = Base(os.path.join(RACINE, tete.get("corpus", "corpus")))
-    regles = Regles()
-    moteurs = {t: DecideurLLM(client, t, base=base, memoire_sens=bool(tete.get("memoire_sens")))
-               for t in {a["moteur"] for a in agents} - {"regles"}}
-    decideurs = {a["id"]: moteurs.get(a["moteur"], regles) for a in agents}
-    jours = max(e["t_sim"] for e in evs if e["schema"] == "indicateurs.v1") // simuler.MINUTES_PAR_JOUR
-    args = types.SimpleNamespace(jours=jours, pas_min=simuler.MINUTES_PAR_JOUR,
-                                 releve_min=simuler.MINUTES_PAR_JOUR,
-                                 ombres=list(tete.get("ombres") or []), telemetrie=None,
-                                 dialogue=None, pionnieres_simultanees=False)
-    with tempfile.TemporaryDirectory() as d:
-        with Journal(d, "rejeu", Horloge(0)) as j:
-            j.ecrire("run.v2", **{k: v for k, v in tete.items()
-                                  if k not in VOLATILS | {"schema", "t_sim", "t_sim_lisible"}})
-            j.ecrire("population.v1", resume=population.resume(agents), agents=[
-                {k: a[k] for k in ("id", "nom", "profil", "groupe", "moteur", "porte")}
-                for a in agents])
-            with contextlib.redirect_stdout(io.StringIO()):
-                simuler.tourner_synchrone(Monde(agents, config.get("perception")), decideurs, j,
-                                          j.horloge, args)
-            chemin = j.chemin
-        rejoue = lire(chemin)
-    attendu, obtenu = monde_de(evs), monde_de(rejoue)
-    ecart = premier_ecart(attendu, obtenu)
+    try:
+        rejoue, infos = rejouer_journal(evs, client, tete.get("ombres") or [],
+                                        bool(tete.get("memoire_sens")))
+    except NonRejouable as e:
+        return {"rejoue": False, "raison": str(e)}
+    attendu, obtenu = monde_de(evs, VOLATILS_REJEU), monde_de(rejoue, VOLATILS_REJEU)
+    ecart = detail_ecart(attendu, obtenu)
     cles = lambda x: sorted((e["agent"], e["t_decision"], e["masque"], e["reel_porte"],
                              e["reel_categorie"]) for e in x if e["schema"] == "ombre.v1")
     ombres_journal = [e for e in evs if e["schema"] == "ombre.v1"]
@@ -116,8 +111,8 @@ def rejouer_monde(evs):
                       and (e["porte"], e["categorie"]) != (e["reel_porte"], e["reel_categorie"]))
     return {"rejoue": True, "evenements_du_monde": len(attendu),
             "monde_identique": ecart is None,
-            "premier_ecart": None if ecart is None else repr(ecart)[:400],
-            "jours": jours, "memoire_sens": bool(tete.get("memoire_sens")),
+            "premier_ecart": ecart, **infos,
+            "memoire_sens": bool(tete.get("memoire_sens")),
             "ombres_journal": len(ombres_journal),
             "ombres_rejouees_avec_reponse_contraire": client.ombres_perturbees,
             "ombres_memes_cles_et_reel": cles(ombres_journal) == cles(rejoue),
@@ -145,17 +140,43 @@ def rejouer_narrations(chemin_run):
             "affirmations_rejetees": sum(1 for a in aff if a["statut"] == "rejetee")}
 
 
+def indicateurs_scene(c):
+    """Ce que la scene affiche, dans les champs d'indicateurs.v1."""
+    i = c.indicateurs()
+    i["porteurs"] = [a for a, x in c.agents.items() if x["porte"]]
+    return i
+
+
 def rejouer_scene(evs):
-    """L'etat que le pont construit et envoie a la scene, depuis le seul fichier."""
+    """L'etat que le pont construit et envoie a la scene, depuis le seul fichier.
+
+    A CHAQUE releve, tous les champs d'indicateurs.v1 sont compares a l'etat de la
+    scene a cet instant (meme ordre des porteurs : celui de la population)."""
     c = Campus(en_direct=False)
+    releves = identiques = 0
+    ecart = None
     for e in evs:
         c.appliquer(dict(e), evs[0]["run"])
+        if e["schema"] != "indicateurs.v1":
+            continue
+        releves += 1
+        i = indicateurs_scene(c)
+        champs = {k: {"attendu": e.get(k), "obtenu": i.get(k)}
+                  for k in CHAMPS_RELEVE if e.get(k) != i.get(k)}
+        if champs:
+            if ecart is None:
+                ecart = {"seq": e.get("seq"), "t_sim": e["t_sim"], "champs": champs}
+        else:
+            identiques += 1
     dernier = [e for e in evs if e["schema"] == "indicateurs.v1"][-1]
-    i = c.indicateurs()
+    i = indicateurs_scene(c)
     return {"evenements_appliques": c.vus, "evenements_du_journal": len(evs),
             "manquants": c.trous, "doublons": c.doublons,
             "adoption_scene": i["taux_adoption"], "adoption_journal": dernier["taux_adoption"],
-            "identique_au_dernier_releve": abs(i["taux_adoption"] - dernier["taux_adoption"]) < 1e-9}
+            "releves_compares": releves, "releves_identiques": identiques,
+            "premier_releve_different": ecart,
+            "identique_au_dernier_releve": all(dernier.get(k) == i.get(k) for k in CHAMPS_RELEVE),
+            "identique_a_chaque_releve": releves > 0 and identiques == releves}
 
 
 def main():
@@ -171,10 +192,15 @@ def main():
     if args.json:
         with open(args.json, "w", encoding="utf-8") as f:
             json.dump(r, f, ensure_ascii=False, indent=1)
-    ok = (r["monde"].get("monde_identique", False) and r["monde"].get("ombres_memes_cles_et_reel")
-          and r["scene"]["identique_au_dernier_releve"]
-          and (not r["narrations"]["rejoue"] or not r["narrations"]["ecarts"]))
-    return 0 if ok else 1
+    return 0 if identique(r) else 1
+
+
+def identique(r):
+    """Monde, ombres, scene a chaque releve et narrations : tout doit etre identique."""
+    return bool(r["monde"].get("monde_identique", False)
+                and r["monde"].get("ombres_memes_cles_et_reel")
+                and r["scene"]["identique_a_chaque_releve"] and r["scene"]["manquants"] == 0
+                and (not r["narrations"]["rejoue"] or not r["narrations"]["ecarts"]))
 
 
 if __name__ == "__main__":
