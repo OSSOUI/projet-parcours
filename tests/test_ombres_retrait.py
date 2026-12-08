@@ -28,6 +28,7 @@ import emergence  # noqa: E402
 import experience_memoire  # noqa: E402
 import rejeu_integration  # noqa: E402
 import simuler  # noqa: E402
+from verifier_comparabilite import projeter  # noqa: E402
 from ephemere import narration as N  # noqa: E402
 from ephemere import population  # noqa: E402
 from ephemere.agents_llm import DecideurLLM  # noqa: E402
@@ -178,10 +179,14 @@ if os.path.exists(DEMO):
     r0, r1 = prompts_reels(rejeux[()][1]), prompts_reels(rejeux[tuple(OMBRES_E)][1])
     verifier(f"demo_fumee : {len(r1)} prompts reels identiques avec 3 ombres et sans ombres",
              r0 == r1 and len(r0) == len(reponses))
+    # demo_fumee precede P3-P6 : les champs que le code ecrit depuis (liste fermee
+    # verifier_comparabilite.NOUVEAUX_CHAMPS) sont retires du rejeu s'ils manquent au journal.
+    monde_demo = rejeu_integration.monde_de(demo)
     verifier("demo_fumee rejoue AVEC ses 3 ombres : monde identique au journal enregistre",
-             rejeu_integration.monde_de(rejeux[tuple(OMBRES_E)][0]) == rejeu_integration.monde_de(demo))
+             projeter(monde_demo, rejeu_integration.monde_de(rejeux[tuple(OMBRES_E)][0]))
+             == monde_demo)
     verifier("demo_fumee rejoue SANS ombres : meme monde, sans aucun ombre.v1",
-             rejeu_integration.monde_de(rejeux[()][0]) == rejeu_integration.monde_de(demo)
+             projeter(monde_demo, rejeu_integration.monde_de(rejeux[()][0])) == monde_demo
              and not any(e["schema"] == "ombre.v1" for e in rejeux[()][0]))
 else:
     verifier("runs/demo_fumee.jsonl present", False)

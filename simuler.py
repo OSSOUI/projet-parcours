@@ -35,24 +35,29 @@ RACINE = os.path.dirname(os.path.abspath(__file__))
 EMPREINTE_PROMPT = hashlib.sha256((SYSTEME + CONSIGNE).encode("utf-8")).hexdigest()[:12]
 
 
-def reserver_nom(nom):
+def reserver_nom(nom, dossier=None):
     """Refuse un nom de run deja utilise (P2), avant tout fichier, bus, energie ou client.
 
     Le Journal refuse deja d'ecraser un journal, mais la telemetrie
-    (<run>.direct.jsonl) est ouverte avant lui : le controle doit venir ici.
+    (<run>.direct.jsonl) et l'archive (<run>.archive.json, P3) sont ecrites avant
+    lui : le controle doit venir ici.
     """
     try:
-        nom_libre(os.path.join(RACINE, "runs"), nom, autres=(".direct.jsonl",))
+        nom_libre(dossier or os.path.join(RACINE, "runs"), nom,
+                  autres=(".direct.jsonl", ".archive.json"))
     except JournalExistant as e:
         raise SystemExit(str(e))
 
 
-def fabriquer_decideurs(agents, args, config, base=None):
+def fabriquer_decideurs(agents, args, config, base=None, client=None):
     """Un moteur de decision par agent (exigences A5 et A6).
 
     Renvoie (decideurs, client). Les agents a regles et les agents LLM
     cohabitent dans le meme run : c'est A6. Deux tailles de modele sont
     reellement appelees : c'est A5.
+
+    client : un client deja construit (rejeu P7 : il rend les reponses
+    enregistrees). Sans lui, un ClientLLM est cree s'il y a des agents LLM.
     """
     regles = Regles(lassitude_suiveurs=getattr(args, "lassitude_suiveurs", False))
     if getattr(args, "tout_grand", False):
@@ -72,30 +77,48 @@ def fabriquer_decideurs(agents, args, config, base=None):
         return {a["id"]: regles for a in agents}, None
 
     tailles = sorted({a["moteur"] for a in agents if a["moteur"] != "regles"})
-    moteurs, client = {"regles": regles}, None
+    moteurs = {"regles": regles}
+    if not tailles:
+        client = None
     if tailles:
-        from ephemere.llm import ClientLLM, charger_env
-        charger_env(os.path.join(RACINE, ".env"))
         modeles = config.get("modeles", {}).get(args.fournisseur)
         if not modeles:
             raise SystemExit(f"Aucun modele configure pour {args.fournisseur} "
                              f"dans {os.path.basename(args.config)}.")
-        client = ClientLLM(args.fournisseur, modeles, pause=args.pause,
-                           attente_max=args.attente_max, graine=args.graine)
+        if client is None:
+            from ephemere.llm import ClientLLM, charger_env
+            charger_env(os.path.join(RACINE, ".env"))
+            client = ClientLLM(args.fournisseur, modeles, pause=args.pause,
+                               attente_max=args.attente_max, graine=args.graine)
         for taille in tailles:
             moteurs[taille] = DecideurLLM(client, taille, base=base, k=args.passages,
                                           structure=getattr(args, "sortie_structuree", False),
                                           definitions=getattr(args, "definitions", "courtes"),
                                           memoire_sens=getattr(args, "memoire_sens", False))
+            moteurs[taille].simultane = getattr(args, "mode", None) == "synchrone"
             print(f"  {taille:10s} -> {modeles[taille]}")
     return {a["id"]: moteurs[a["moteur"]] for a in agents}, client
 
 
-def enregistrer(journal, monde, agent, d, horloge, dialogue=None):
-    """Ecrit la decision, l'incident eventuel et la parole de l'agent."""
-    journal.ecrire("decision.v1", agent=agent["id"], porte=d["porte"],
-                   categorie=d["categorie"], sens=d["sens"], raison=d["raison"],
-                   moteur=agent["moteur"], valide=d["valide"])
+def _verifier_avant(journal, schema, **corps):
+    """V5 : (ok, raison) de l'evenement avant son effet. Un journal sans ce
+    controle (faux journal de test) laisse tout passer, comme avant P4."""
+    verifier = getattr(journal, "verifier_avant", None)
+    return (True, None) if verifier is None else verifier(schema, **corps)
+
+
+def _non_conforme(journal, agent_id, schema, t_decision=None, raison=None, **details):
+    """V5 : l'effet n'a pas eu lieu parce que son evenement a ete refuse."""
+    corps = {"t_decision": t_decision} if t_decision is not None else {}
+    journal.ecrire("incident.v1", agent=agent_id, nature="evenement_non_conforme",
+                   details={"schema": schema,
+                            "raison": raison or getattr(journal, "derniere_raison", None),
+                            **details},
+                   **corps)
+
+
+def _traces(journal, agent, d, t_dec):
+    """Recuperation (F2), perception (ce que l'agent a vu et recu) et incident du decideur."""
     rec = d.get("recuperation")
     if rec and rec.get("requete"):
         # Trace de ce qui a ete retrouve : c'est la preuve demandee par F2.
@@ -104,38 +127,103 @@ def enregistrer(journal, monde, agent, d, horloge, dialogue=None):
                                    "jour": r["jour"], "numero": r["numero"]}
                                   for r in rec["resultats"]],
                        nb_resultats=len(rec["resultats"]),
-                       corpus={"passages_demandes": len(rec["resultats"])})
+                       corpus={"passages_demandes": len(rec["resultats"])},
+                       t_decision=t_dec)
     perception = d.get("perception")
     if perception:
         journal.ecrire("perception.v1", agent=agent["id"], moteur=agent["moteur"],
-                       **perception)
+                       t_decision=t_dec, **perception)
         if perception["violations_c6"]:
             print(f"  [C6 : {len(perception['violations_c6'])} info(s) venue(s) du futur "
                   f"dans le contexte de {agent['nom']}]")
     if d.get("incident"):
         journal.ecrire("incident.v1", agent=agent["id"],
-                       nature=d["incident"]["nature"], details=d["incident"]["details"])
+                       nature=d["incident"]["nature"], details=d["incident"]["details"],
+                       t_decision=t_dec)
+
+
+def _ombres(journal, agent, d):
+    """Les ombres de la decision, avec leur latence et leur reponse brute (P6)."""
     for o in d.get("ombres", []):
         journal.ecrire("ombre.v1", agent=agent["id"], masque=o["masque"],
                        t_decision=d["t_decision"], porte=o["porte"], categorie=o["categorie"],
                        valide=o["valide"], incident=o["incident"], reel_porte=d["porte"],
-                       reel_categorie=d["categorie"], reel_valide=d["valide"])
+                       reel_categorie=d["categorie"], reel_valide=d["valide"],
+                       latence_s=(o.get("mesure") or {}).get("latence_s"),
+                       reponse_brute=o.get("brut"))
+
+
+def consigner_inachevees(journal, monde, en_reflexion, args):
+    """Asynchrone : decisions dont l'effet tomberait apres la fin du run.
+
+    L'appel au modele a eu lieu : sa reponse, sa latence et ses ombres sont
+    tracees (rejeu P7), sans aucun effet sur le monde. Un incident
+    decision_apres_fin dit pourquoi aucune decision.v1 ne suit.
+    """
+    for agent_id, d in en_reflexion.items():
+        agent = monde.agents[agent_id]
+        latence = (d.get("mesure") or {}).get("latence_s")
+        journal.ecrire("incident.v1", agent=agent_id, nature="decision_apres_fin",
+                       details={"latence_s": latence, "fin": args.jours * MINUTES_PAR_JOUR,
+                                "t_effet_prevu": d["t_decision"] + int(
+                                    (latence or 0) * args.minutes_par_seconde)},
+                       t_decision=d["t_decision"])
+        _traces(journal, agent, d, d["t_decision"])
+        _ombres(journal, agent, d)
+
+
+def enregistrer(journal, monde, agent, d, horloge, dialogue=None):
+    """Ecrit la decision, l'incident eventuel et la parole de l'agent.
+
+    Renvoie True si la decision est enregistree, et seulement alors elle peut
+    etre appliquee (V5, P4) : une decision refusee par le contrat ne change pas
+    l'etat de l'agent ; un incident evenement_non_conforme le dit.
+
+    Temps (P4) : t_decision = minute ou l'agent a percu et decide ; t_effet =
+    t_sim = minute de l'enregistrement ; reflexion_min = t_effet - t_decision
+    (0 en synchrone). latence_s : duree complete de l'appel au modele, echec
+    compris ; null pour un agent a regles. reponse_brute : texte recu, complet.
+    """
+    llm = agent["moteur"] != "regles"
+    t_dec = d.get("t_decision", horloge.minutes)
+    latence = (d.get("mesure") or {}).get("latence_s") if llm else None
+    perception = d.get("perception")
+    brut = (perception or {}).get("reponse_brute") if llm else None
+    ecrit = journal.ecrire("decision.v1", agent=agent["id"], porte=d["porte"],
+                           categorie=d["categorie"], sens=d["sens"], raison=d["raison"],
+                           moteur=agent["moteur"], valide=d["valide"],
+                           t_decision=t_dec, t_effet=horloge.minutes, latence_s=latence,
+                           reflexion_min=horloge.minutes - t_dec, reponse_brute=brut)
+    if ecrit is None:
+        # Ce qui a ete vu et recu reste trace (perception, reponse brute), sans effet.
+        _non_conforme(journal, agent["id"], "decision.v1", t_dec, latence_s=latence)
+    _traces(journal, agent, d, t_dec)
+    if ecrit is None:
+        return False
+    _ombres(journal, agent, d)
     texte = (d.get("publication") or "").strip()
     if not texte:
-        return
+        return True
+    ok, raison = _verifier_avant(journal, "publication.v1", agent=agent["id"], texte=texte,
+                                 portee="campus", destinataire=None, t_decision=t_dec)
+    if not ok:
+        # La decision est appliquee ; seule la parole, refusee, n'est pas publiee.
+        _non_conforme(journal, agent["id"], "publication.v1", t_dec, raison=raison)
+        return True
     nom_cible = (d.get("destinataire") or "").strip()
     cible = monde.adresser(agent["id"], nom_cible, texte,
                            horloge.minutes, horloge.lisible()) if nom_cible else None
     if cible:
         journal.ecrire("publication.v1", agent=agent["id"], texte=texte,
-                       portee="personne", destinataire=cible)
+                       portee="personne", destinataire=cible, t_decision=t_dec)
         if dialogue:
             dialogue.noter(monde, agent["id"], cible, texte, horloge.minutes)
     else:
         # Destinataire inconnu ou absent : le message part sur le reseau public.
         monde.publier(agent["id"], texte, horloge.minutes)
         journal.ecrire("publication.v1", agent=agent["id"], texte=texte,
-                       portee="campus", destinataire=None)
+                       portee="campus", destinataire=None, t_decision=t_dec)
+    return True
 
 
 def appliquer(agent, d, monde, horloge):
@@ -174,13 +262,44 @@ def tracer(horloge, agent, d):
 
 
 def traiter_injections(ecoute, monde, journal, horloge):
-    """Applique les injections venues de la scene, s'il y en a (exigence D3)."""
+    """Applique les injections venues de la scene, s'il y en a (exigence D3).
+
+    P5 : injection.v1 porte l'identifiant de la commande (ou local-<seq> si elle
+    n'en a pas), ses heures reelles de demande et de reception, la minute que la
+    scene affichait, et son statut. V5 : l'evenement est verifie AVANT l'effet ;
+    refuse, il n'est pas applique et la commande est isolee dans les rejets
+    (origine "commande"), comme les commandes illisibles ou invalides.
+    """
     if ecoute is None:
         return
-    for commande in ecoute.recuperer():
+    commandes = ecoute.recuperer()
+    for r in getattr(ecoute, "prendre_rejets", lambda: [])():
+        journal.isoler(r["commande"], r["raison"], "commande")
+        print(f"{horloge.lisible()}  >> COMMANDE REFUSEE {r['raison']}")
+    for commande in commandes:
+        nature = commande.get("nature", "inconnue")
+        source = commande.get("source", "inconnue")
+        details = commande.get("details")
+        champs = {"commande_id": (commande.get("commande_id")
+                                  or f"local-{getattr(journal, 'nb_ecrits', 0)}"),
+                  "t_reception_reel": commande.get("t_reception_reel") or cmd.heure_reelle(),
+                  "t_demande_reel": commande.get("t_demande_reel"),
+                  "t_sim_scene": commande.get("t_sim_scene")}
+        statut = "appliquee" if nature in cmd.NATURES else "ignoree"
+        ok, raison = _verifier_avant(
+            journal, "injection.v1", nature=nature,
+            details=(dict(details) if isinstance(details, dict) else details)
+            if statut == "appliquee" else {"ignoree": True},
+            source=source, statut=statut, **champs)
+        if not ok:
+            journal.isoler(commande, f"injection non conforme, non appliquee : {raison}",
+                           "commande")
+            print(f"{horloge.lisible()}  >> INJECTION REFUSEE {nature} : {raison}")
+            continue
         nature, details = cmd.appliquer(commande, monde, horloge)
-        journal.ecrire("injection.v1", nature=nature, details=details,
-                       source=commande.get("source", "inconnue"))
+        statut = "ignoree" if details.get("ignoree") else "appliquee"
+        journal.ecrire("injection.v1", nature=nature, details=details, source=source,
+                       statut=statut, **champs)
         print(f"{horloge.lisible()}  >> INJECTION {nature} {details}")
 
 
@@ -251,13 +370,15 @@ def _decider(decideurs, agent, monde, horloge, t_sim, args):
     decideur = decideurs[agent["id"]]
     t0 = time.perf_counter()
     d = decideur.decider(agent, monde, t_sim, horloge.lisible())
+    # Minute de la perception et de la decision, gardee pendant la reflexion
+    # (asynchrone) : enregistrer() en tire t_decision et reflexion_min (P4).
+    d["t_decision"] = t_sim
     tele = getattr(args, "telemetrie", None)
     if tele:
         tele.appel(horloge, agent, d, time.perf_counter() - t0)
     masques = getattr(args, "ombres", None) or []
     if masques and isinstance(decideur, DecideurLLM):
         documents = (d.get("recuperation") or {}).get("resultats") or []
-        d["t_decision"] = t_sim
         d["ombres"] = [decideur.ombre(agent, monde, t_sim, horloge.lisible(), m, documents)
                        for m in masques]
         args.appels_ombres = getattr(args, "appels_ombres", 0) + len(masques)
@@ -299,8 +420,8 @@ def tourner_synchrone(monde, decideurs, journal, horloge, args, ecoute=None):
         # Simultaneite : on n'applique qu'apres avoir interroge tout le monde.
         dialogue = getattr(args, "dialogue", None)
         for agent, d in decisions:
-            enregistrer(journal, monde, agent, d, horloge, dialogue)
-            appliquer(agent, d, monde, horloge)
+            if enregistrer(journal, monde, agent, d, horloge, dialogue):
+                appliquer(agent, d, monde, horloge)
         if dialogue:
             # Apres les decisions du pas : chacun parle depuis son choix du jour.
             dialogue.mener(journal, monde, horloge)
@@ -313,7 +434,13 @@ def tourner_asynchrone(monde, decideurs, journal, horloge, args, rng, ecoute=Non
 
     Le temps que met le modele a repondre est converti en temps simule
     (--minutes-par-seconde) : un gros modele lent reflechit donc plus
-    longtemps dans le monde, et son avis arrive apres celui des autres.
+    longtemps dans le monde, et son avis arrive apres celui des autres. La
+    latence est celle de l'appel complet, echec compris (P4) : un appel qui
+    echoue a pris du temps, il en consomme aussi dans le monde.
+
+    Releves (P4) : le releve de la minute R est fait apres tous les effets dates
+    R, et les releves continuent jusqu'a la fin du run, meme si plus aucun agent
+    ne se reveille avant.
     """
     fin = args.jours * MINUTES_PAR_JOUR
     echeancier = Echeancier()
@@ -330,7 +457,7 @@ def tourner_asynchrone(monde, decideurs, journal, horloge, args, rng, ecoute=Non
         t_sim, agent_id = echeancier.prochain()
         if t_sim > fin:
             break
-        while prochaine_releve + args.releve_min <= t_sim:
+        while prochaine_releve + args.releve_min < t_sim:
             prochaine_releve += args.releve_min
             horloge.aller_a(prochaine_releve)
             relever(monde, journal, horloge)
@@ -351,15 +478,22 @@ def tourner_asynchrone(monde, decideurs, journal, horloge, args, rng, ecoute=Non
                 continue
         tracer(horloge, agent, d)
         dialogue = getattr(args, "dialogue", None)
-        enregistrer(journal, monde, agent, d, horloge, dialogue)
-        appliquer(agent, d, monde, horloge)
+        if enregistrer(journal, monde, agent, d, horloge, dialogue):
+            appliquer(agent, d, monde, horloge)
         if dialogue:
             dialogue.mener(journal, monde, horloge)
         echeancier.planifier(horloge.minutes + agent["cadence_min"]
                              + rng.randint(-120, 120), agent_id)
+    # Releves restants jusqu'a la fin du run, effets de la derniere minute compris.
+    while prochaine_releve + args.releve_min <= fin:
+        prochaine_releve += args.releve_min
+        horloge.aller_a(prochaine_releve)
+        relever(monde, journal, horloge)
+    consigner_inachevees(journal, monde, en_reflexion, args)
 
 
-def main():
+def analyser(argv=None):
+    """Arguments de la ligne de commande (argv : None = sys.argv)."""
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--agents", type=int, default=12, help="nombre d'agents (C2)")
@@ -427,11 +561,39 @@ def main():
                    metavar="SERVEUR",
                    help="publie aussi les evenements dans Kafka (defaut localhost:9092)")
     p.add_argument("--nom", default=None)
-    args = p.parse_args()
+    return p.parse_args(argv)
+
+
+def main(argv=None):
+    args = analyser(argv)
     if args.modele_social == "v2":
         return executer_v2(args)
+    return executer_v1(args)
+
+
+def parametres_du_run(args):
+    """run.v2.parametres (contrat 1.11.0) : ce que le rejeu ne peut pas deduire du
+    journal. minutes_par_seconde est fige meme en synchrone (D3)."""
+    return {"pas_min": args.pas_min, "releve_min": args.releve_min,
+            "minutes_par_seconde": float(args.minutes_par_seconde),
+            "pionnieres_simultanees": bool(args.pionnieres_simultanees),
+            "passages": args.passages}
+
+
+def executer_v1(args, dossier=None, client=None, ecoute=None, entete_archive=None):
+    """Un run du modele social v1 (ou v1.1). Renvoie le chemin du journal.
+
+    Par defaut tout vient des arguments et le run est ecrit dans runs/, avec son
+    archive (P3). Le rejeu (P7) passe :
+      dossier         ou ecrire (un dossier temporaire, jamais runs/) ;
+      client          le client qui rend les reponses enregistrees ;
+      ecoute          les injections du journal ; lier(journal) est appele s'il existe ;
+      entete_archive  le champ archive de l'en-tete d'origine : aucune archive
+                      n'est ecrite, l'en-tete la reprend telle quelle.
+    """
+    dossier = dossier or os.path.join(RACINE, "runs")
     nom = args.nom or f"{args.mode}_{datetime.now():%Y%m%d_%H%M%S}"
-    reserver_nom(nom)
+    reserver_nom(nom, dossier)
 
     rng = random.Random(args.graine)
     agents, config = population.construire(args.config, args.agents, args.graine)
@@ -442,7 +604,7 @@ def main():
 
     base = Base(args.corpus)
     print(f"  corpus  : {base.resume()}")
-    decideurs, client = fabriquer_decideurs(agents, args, config, base=base)
+    decideurs, client = fabriquer_decideurs(agents, args, config, base=base, client=client)
     if args.conversation and client:
         from ephemere.dialogue import Dialogue
         args.dialogue = Dialogue(decideurs, args.conversation, args.repliques)
@@ -454,19 +616,32 @@ def main():
     monde = Monde(agents, config.get("perception"))
     horloge = Horloge(0)
 
-    bus, ecoute = None, None
+    bus = None
     if args.kafka:
         from ephemere.bus import Bus
         bus = Bus(args.kafka, nom_run=nom)   # echoue vite, avant tout appel LLM
-        ecoute = cmd.Ecoute(args.kafka)      # injections venues de la scene (D3)
+        if ecoute is None:
+            # Injections venues de la scene (D3), adressees a ce run seulement (P5).
+            ecoute = cmd.Ecoute(args.kafka, run=nom)
 
     if sum([args.tout_regles, args.tout_grand, args.meneurs_llm]) > 1:
         raise SystemExit("--tout-regles, --tout-grand et --meneurs-llm s'excluent.")
+    parametres = parametres_du_run(args)
+    if min(args.pas_min, args.releve_min) <= 0 or not args.minutes_par_seconde > 0 \
+            or args.passages < 0:
+        # Refuses par le contrat (run.v2.parametres) : arret avant tout fichier.
+        raise SystemExit(f"parametres invalides : {parametres}")
+    if entete_archive is None:
+        # P3 : config, corpus, prompts, arguments et etat du code, figes avant le run.
+        from ephemere import archive
+        entete_archive = archive.creer(dossier, nom, args, args.config, args.corpus)
     mesureur = Energie(args.energie == "auto", nom)
-    args.telemetrie = Telemetrie(os.path.join(RACINE, "runs", f"{nom}.direct.jsonl"))
+    args.telemetrie = Telemetrie(os.path.join(dossier, f"{nom}.direct.jsonl"))
     t0 = time.perf_counter()
     interrompu = False
-    with Journal(os.path.join(RACINE, "runs"), nom, horloge, bus=bus) as journal:
+    with Journal(dossier, nom, horloge, bus=bus) as journal:
+        if hasattr(ecoute, "lier"):
+            ecoute.lier(journal)
         journal.ecrire("run.v2", mode=args.mode, nb_agents=len(agents),
                        graine=args.graine, jours=args.jours,
                        config=os.path.basename(args.config),
@@ -482,7 +657,8 @@ def main():
                        memoire_sens=bool(args.memoire_sens and client),
                        temperature=client.temperature if client else None,
                        empreinte_prompt=EMPREINTE_PROMPT,
-                       modeles=client.empreintes() if client else None)
+                       modeles=client.empreintes() if client else None,
+                       parametres=parametres, archive=entete_archive)
         # Qui habite ce monde. Publie dans le flux pour que tout consommateur
         # puisse afficher des noms et des groupes sans fichier annexe.
         journal.ecrire("population.v1", resume=resume, agents=[
@@ -525,6 +701,7 @@ def main():
                   f"latence moyenne {c['latence_moy_s']}s")
         print(f"Temps : LLM {bilan['temps_llm_s']}s, attente {bilan['temps_attente_s']}s")
     print(f"Run enregistre dans {chemin}")
+    return chemin
 
 
 class Energie:
@@ -650,11 +827,14 @@ def _controler_coherence(chemin):
 
 
 def _compter_incidents(chemin):
-    """Nombre d'evenements incident.v1 du run (taux de sortie de role, A4)."""
+    """Nombre d'evenements incident.v1 du run (taux de sortie de role, A4).
+
+    Sans decision_apres_fin (asynchrone, P4) : une decision coupee par la fin du
+    run n'est pas une anomalie de l'agent."""
     n = 0
     with open(chemin, encoding="utf-8") as f:
         for ligne in f:
-            if '"incident.v1"' in ligne:
+            if '"incident.v1"' in ligne and '"decision_apres_fin"' not in ligne:
                 n += 1
     return n
 

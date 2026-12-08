@@ -6,6 +6,15 @@ c'est ce comptage qui prouve le levier de sobriete de l'exigence E5.
 
 Il chronometre chaque appel : la latence reelle sert aussi a convertir le temps
 de reflexion en temps simule dans le mode asynchrone.
+
+Deux durees par appel (P4) :
+  latence_s            duree COMPLETE de l'appel json(), pauses, attentes de quota
+                       et nouvelles tentatives comprises, mesuree aussi quand
+                       l'appel echoue : un echec reste un appel, et en
+                       asynchrone il consomme du temps simule ;
+  latence_tentative_s  duree de la seule tentative reussie (None sinon). C'est
+                       elle qui alimente le bilan de sobriete (E4, E5), comme
+                       avant P4.
 """
 import hashlib
 import json
@@ -135,13 +144,21 @@ class ClientLLM:
         graine = self.graine_appel(cle)
         if graine is not None:
             corps["seed"] = graine
-        attente = self.pause
         mesure = {"taille": taille, "modele": self.modeles[taille], "latence_s": None,
-                  "attente_s": 0.0, "essais": 0, "tokens_entree": 0, "tokens_sortie": 0,
-                  "graine": graine}
+                  "latence_tentative_s": None, "attente_s": 0.0, "essais": 0,
+                  "tokens_entree": 0, "tokens_sortie": 0, "graine": graine}
         self.derniere_mesure = mesure
         self.dernier_brut = None
+        debut = time.perf_counter()
+        try:
+            return self._essayer(corps, taille, casier, mesure, essais)
+        finally:
+            # Toute sortie, succes, echec ou exception : la duree complete est notee.
+            mesure["latence_s"] = round(time.perf_counter() - debut, 3)
 
+    def _essayer(self, corps, taille, casier, mesure, essais):
+        """Boucle des tentatives de json(). Renvoie un dict ou None."""
+        attente = self.pause
         for essai in range(essais):
             if attente:
                 time.sleep(attente)
@@ -178,7 +195,7 @@ class ClientLLM:
 
             mesure.pop("echec", None)
             latence = time.perf_counter() - t0
-            mesure["latence_s"] = round(latence, 3)
+            mesure["latence_tentative_s"] = round(latence, 3)
             casier["latences"].append(latence)
             casier["appels"] += 1
             usage = rep.get("usage") or {}
@@ -192,7 +209,8 @@ class ClientLLM:
                 mesure["echec"] = "reponse_malformee"
                 casier["erreurs"] += 1
                 self.nb_erreurs += 1
-                self.dernier_brut = json.dumps(rep, ensure_ascii=False)[:4000]
+                # Reponse complete, sans troncature : c'est ce qui a ete recu (P6).
+                self.dernier_brut = json.dumps(rep, ensure_ascii=False)
                 return None
             self.dernier_brut = texte if isinstance(texte, str) else repr(texte)
             return extraire_json(texte)

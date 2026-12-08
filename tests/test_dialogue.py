@@ -48,7 +48,9 @@ class Journal:
         self.evenements = []
 
     def ecrire(self, schema, **corps):
+        # Comme journal.Journal : renvoie l'evenement ecrit (None = rejete).
         self.evenements.append({"schema": schema, **corps})
+        return self.evenements[-1]
 
 
 def agent(i, moteur="llm_petit", categorie="tendance"):

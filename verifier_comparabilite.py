@@ -41,6 +41,7 @@ RACINE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, RACINE)
 
 import simuler  # noqa: E402
+from ephemere import commandes as cmd  # noqa: E402
 from ephemere import population  # noqa: E402
 from ephemere.agents_llm import DecideurLLM  # noqa: E402
 from ephemere.contrat import modele_social  # noqa: E402
@@ -62,6 +63,52 @@ HORS_MONDE = {"run.v1", "run.v2", "population.v1", "energie.v1", "coherence.v1",
               "ombre.v1"}
 # Commit dont on lit config et corpus pour les traits que le journal n'enregistre pas.
 REFERENCE = "ref-phase1"
+
+# Champs que les producteurs ecrivent depuis P3-P6 (champs facultatifs du contrat
+# 1.11.0). Un run anterieur ne les porte pas : son rejeu par le code actuel les
+# ajoute, et ils sont retires de l'evenement rejoue quand l'evenement d'origine
+# ne les a pas (projeter). Liste fermee : tout autre champ en plus reste un ecart.
+NOUVEAUX_CHAMPS = {
+    "decision.v1": {"t_decision", "t_effet", "latence_s", "reflexion_min", "reponse_brute"},
+    "perception.v1": {"t_decision"},
+    "recuperation.v1": {"t_decision"},
+    "publication.v1": {"t_decision"},
+    "incident.v1": {"t_decision"},
+    "ombre.v1": {"latence_s", "reponse_brute"},
+    "replique.v1": {"latence_s", "reponse_brute"},
+    "injection.v1": {"commande_id", "t_reception_reel", "statut", "t_demande_reel",
+                     "t_sim_scene"},
+    "run.v2": {"parametres", "archive"},
+}
+# Textes par defaut que commandes.appliquer recopie dans les details depuis P5 : retires
+# du rejeu seulement si l'injection d'origine ne les a pas ET si la valeur est ce defaut.
+DETAILS_PAR_DEFAUT = {("message", "texte"): cmd.TEXTE_MESSAGE,
+                      ("message", "auteur"): cmd.AUTEUR_MESSAGE,
+                      ("relais_massif", "texte"): cmd.TEXTE_RELAIS,
+                      ("tendance_rivale", "texte"): cmd.TEXTE_RIVALE}
+
+
+def projeter(attendu, obtenu):
+    """obtenu ramene, evenement par evenement, aux champs que l'original pouvait porter.
+
+    Seuls les NOUVEAUX_CHAMPS absents de l'evenement d'origine de meme rang et de
+    meme schema sont retires, et les DETAILS_PAR_DEFAUT d'une injection. Un run
+    produit apres P3-P6 porte ces champs : rien n'en est retire, tout est compare."""
+    sortie = []
+    for i, y in enumerate(obtenu):
+        x = attendu[i] if i < len(attendu) else None
+        if x is None or x.get("schema") != y.get("schema"):
+            sortie.append(y)
+            continue
+        nouveaux = NOUVEAUX_CHAMPS.get(y["schema"], ())
+        y = {k: v for k, v in y.items() if k in x or k not in nouveaux}
+        if y["schema"] == "injection.v1" and isinstance(y.get("details"), dict) \
+                and isinstance(x.get("details"), dict):
+            y["details"] = {k: v for k, v in y["details"].items()
+                            if k in x["details"]
+                            or DETAILS_PAR_DEFAUT.get((y.get("nature"), k), object()) != v}
+        sortie.append(y)
+    return sortie
 CHAMPS_POPULATION = ("id", "nom", "profil", "groupe", "porte")
 
 
@@ -70,18 +117,22 @@ class NonRejouable(Exception):
 
 
 class Rejeu:
-    """Client qui rend la reponse enregistree pour la cle (agent, instant)."""
+    """Client qui rend la reponse enregistree pour la cle (agent, instant).
+
+    latences : (agent, t_decision) -> latence_s de decision.v1, pour un run qui
+    l'enregistre (P4) ; 0.0 sinon, comme avant."""
 
     graine = 0   # une graine est presente : le decideur passe la cle de l'appel
 
-    def __init__(self, reponses):
+    def __init__(self, reponses, latences=None):
         self.reponses, self.consignes = reponses, []
+        self.latences = latences or {}
         self.derniere_mesure, self.dernier_brut = {}, None
 
     def json(self, systeme, consigne, taille="llm_petit", cle=None, **_):
         self.consignes.append((cle, consigne))
-        self.derniere_mesure = {"latence_s": 0.0}
         _, agent, t = cle.split(":")
+        self.derniere_mesure = {"latence_s": self.latences.get((agent, int(t)), 0.0)}
         self.dernier_brut = self.reponses.get((agent, int(t)))
         return None if self.dernier_brut is None else extraire_json(self.dernier_brut)
 
@@ -99,6 +150,13 @@ def lire(chemin):
 def monde_de(evenements, volatils=VOLATILS):
     return [{k: v for k, v in e.items() if k not in volatils}
             for e in evenements if e["schema"] not in HORS_MONDE]
+
+
+def latences_du_journal(gele):
+    """(agent, t_decision) -> latence_s des decisions LLM qui l'enregistrent (P4)."""
+    return {(e["agent"], e["t_decision"]): e["latence_s"] for e in gele
+            if e["schema"] == "decision.v1" and e.get("latence_s") is not None
+            and "t_decision" in e}
 
 
 # --------------------------------------------------------------- reconstruction (P0)
@@ -189,8 +247,12 @@ class EcouteRejouee:
         rendues = []
         while self.file and self.file[0]["t_sim"] == t:
             e = self.file.pop(0)
+            # Champs de la commande enregistres depuis P5 : rendus tels quels, pour
+            # que l'injection rejouee porte le meme identifiant et les memes heures.
             rendues.append({"nature": e["nature"], "details": dict(e["details"]),
-                            "source": e["source"]})
+                            "source": e["source"],
+                            **{k: e[k] for k in ("commande_id", "t_reception_reel",
+                                                 "t_demande_reel", "t_sim_scene") if k in e}})
         self.rendues += len(rendues)
         return rendues
 
@@ -220,6 +282,8 @@ def rejouer_journal(gele, client, ombres, memoire_sens, reference=REFERENCE):
                               structure=bool(tete.get("sortie_structuree")),
                               definitions=tete.get("definitions") or "courtes")
                for t in {a["moteur"] for a in agents} - {"regles"}}
+    for m in moteurs.values():
+        m.simultane = True   # mode synchrone : C6 strict, comme simuler.fabriquer_decideurs
     decideurs = {a["id"]: moteurs.get(a["moteur"], regles) for a in agents}
     args = types.SimpleNamespace(jours=jours, pas_min=pas, releve_min=releve,
                                  ombres=list(ombres), telemetrie=None, dialogue=None,
@@ -276,7 +340,7 @@ def rejouer(gele, ombres, memoire_sens):
     tete = gele[0]
     reponses = {(e["agent"], e["t_sim"]): e["reponse_brute"]
                 for e in gele if e["schema"] == "perception.v1"}
-    client = Rejeu(reponses)
+    client = Rejeu(reponses, latences_du_journal(gele))
     evenements, _ = rejouer_journal(gele, client, ombres, memoire_sens)
     return evenements, client
 
@@ -311,16 +375,18 @@ def verifier_run(chemin):
     # sont ecartes. Les deux rejeux suivants ajoutent ou retirent des ombres, donc des
     # evenements : seq y differe legitimement (VOLATILS).
     obtenu, c_ref = rejouer(gele, ombres, False)
-    ecart = detail_ecart(monde_de(gele, VOLATILS_REJEU), monde_de(obtenu, VOLATILS_REJEU))
+    a_rejeu = monde_de(gele, VOLATILS_REJEU)
+    ecart = detail_ecart(a_rejeu, projeter(a_rejeu, monde_de(obtenu, VOLATILS_REJEU)))
     res["identique_configuration_du_run"] = ecart is None
     if ecart:
         res["ecart"] = ecart
 
     obtenu, _ = rejouer(gele, list(ombres) + ["sans_souvenirs"], False)
-    res["identique_avec_sans_souvenirs"] = premier_ecart(attendu, monde_de(obtenu)) is None
+    res["identique_avec_sans_souvenirs"] = premier_ecart(
+        attendu, projeter(attendu, monde_de(obtenu))) is None
 
     obtenu, c_var = rejouer(gele, [], True)
-    m = monde_de(obtenu)
+    m = projeter(attendu, monde_de(obtenu))
     res["monde_identique_variante"] = (premier_ecart(attendu, sans_sens_affiche(m)) is None)
     # Prompts reels (decisions, pas les ombres) : la variante n'ajoute que la ligne du sens.
     reels_ref = [c for k, c in c_ref.consignes][::1 + len(ombres)]

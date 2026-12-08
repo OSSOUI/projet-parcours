@@ -36,7 +36,8 @@ from ephemere.contrat import SENS  # noqa: E402
 from ephemere.llm import extraire_json  # noqa: E402
 from narratrice import emergence_du_run  # noqa: E402
 from verifier_comparabilite import (VOLATILS, VOLATILS_REJEU, NonRejouable,  # noqa: E402
-                                    detail_ecart, lire, rejouer_journal)
+                                    detail_ecart, latences_du_journal, lire, projeter,
+                                    rejouer_journal)
 
 HORS_MONDE = {"run.v1", "run.v2", "population.v1", "energie.v1", "coherence.v1", "bilan.v1", "ombre.v1"}
 # Champs d'un releve que la scene doit retrouver a l'identique (indicateurs.v1).
@@ -50,14 +51,15 @@ class Rejeu:
 
     graine = 0
 
-    def __init__(self, reponses):
+    def __init__(self, reponses, latences=None):
         self.reponses, self.vus = reponses, {}
+        self.latences = latences or {}   # latence_s enregistree (P4), sinon 0.0
         self.derniere_mesure, self.dernier_brut = {}, None
         self.ombres_perturbees = 0
 
     def json(self, systeme, consigne, taille="llm_petit", cle=None, **_):
-        self.derniere_mesure = {"latence_s": 0.0}
         _, agent, t = cle.split(":")
+        self.derniere_mesure = {"latence_s": self.latences.get((agent, int(t)), 0.0)}
         n = self.vus[cle] = self.vus.get(cle, 0) + 1
         self.dernier_brut = self.reponses.get((agent, int(t)))
         reel = None if self.dernier_brut is None else extraire_json(self.dernier_brut)
@@ -94,13 +96,15 @@ def rejouer_monde(evs):
                 f"conversations privees : {tenues} replique(s) ou incident(s) de conversation, "
                 "sans reponse brute du modele dans replique.v1 ; non rejouables sans modele")}
     client = Rejeu({(e["agent"], e["t_sim"]): e["reponse_brute"]
-                    for e in evs if e["schema"] == "perception.v1"})
+                    for e in evs if e["schema"] == "perception.v1"}, latences_du_journal(evs))
     try:
         rejoue, infos = rejouer_journal(evs, client, tete.get("ombres") or [],
                                         bool(tete.get("memoire_sens")))
     except NonRejouable as e:
         return {"rejoue": False, "raison": str(e)}
-    attendu, obtenu = monde_de(evs, VOLATILS_REJEU), monde_de(rejoue, VOLATILS_REJEU)
+    attendu = monde_de(evs, VOLATILS_REJEU)
+    # Champs ajoutes par P3-P6, absents d'un run anterieur : retires (liste fermee).
+    obtenu = projeter(attendu, monde_de(rejoue, VOLATILS_REJEU))
     ecart = detail_ecart(attendu, obtenu)
     cles = lambda x: sorted((e["agent"], e["t_decision"], e["masque"], e["reel_porte"],
                              e["reel_categorie"]) for e in x if e["schema"] == "ombre.v1")

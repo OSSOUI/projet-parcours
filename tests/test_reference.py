@@ -55,7 +55,7 @@ def rejouer(graine, options):
     try:
         return entete(chemin), trace(chemin)
     finally:
-        for suffixe in (".jsonl", ".direct.jsonl", ".rejets.jsonl"):
+        for suffixe in (".jsonl", ".direct.jsonl", ".rejets.jsonl", ".archive.json"):
             p = os.path.join(RUNS, nom + suffixe)
             if os.path.exists(p):
                 os.remove(p)
