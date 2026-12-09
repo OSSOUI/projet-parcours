@@ -455,7 +455,9 @@ def verifier(evt, regime=None):
     if not isinstance(evt, dict):
         return False, "l'evenement n'est pas un objet"
     nom = evt.get("schema")
-    if nom not in CORPS:
+    # isinstance d'abord : une liste ou un objet n'est pas hashable, et `in CORPS`
+    # leverait TypeError au lieu de refuser l'evenement.
+    if not isinstance(nom, str) or nom not in CORPS:
         return False, f"schema inconnu : {nom!r}"
     for champ, attendu in {**ENVELOPPE, **CORPS[nom]}.items():
         if champ not in evt:
