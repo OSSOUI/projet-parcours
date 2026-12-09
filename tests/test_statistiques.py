@@ -88,6 +88,23 @@ verifier("effet net sur 10 unites : p = 1/1024",
 cst = st.bootstrap_grappes(list(range(10)), lambda t: 0.5, tirages=200)
 verifier("effet constant : intervalle degenere [0.5, 0.5]", cst["intervalle"] == [0.5, 0.5])
 
+print("5. comparaisons de runs independants (Phase 4)")
+r = st.permutation_independante([1, 2, 3], [4, 5, 6])
+verifier("separation totale 3 contre 3 : p exacte = 2/20", r["methode"] == "exacte"
+         and abs(r["p"] - 2 / 20) < 1e-15 and r["observe"] == -3.0, r)
+verifier("groupes identiques : p = 1", st.permutation_independante([2, 2], [2, 2])["p"] == 1.0)
+verifier("5 contre 5 : 252 affectations enumerees",
+         st.permutation_independante(range(5), range(5, 10))["affectations"] == 252)
+t = st.permutation_independante(list(range(15)), list(range(15, 30)))
+verifier("15 contre 15 : tiree, p = 1/1001 a la separation totale",
+         t["methode"] == "tiree" and t["p"] == 1 / 1001, t)
+verifier("groupe vide : non defini", st.permutation_independante([], [1])["p"] is None)
+g = st.hedges_g([1, 2, 3], [4, 5, 6])
+verifier("Hedges g de (1,2,3) contre (4,5,6) = -3 x (1 - 3/15)", abs(g - (-3 * (1 - 3 / 15))) < 1e-12, g)
+verifier("Hedges g : dispersion nulle -> non defini", st.hedges_g([1, 1], [1, 1]) is None)
+verifier("Cliff delta : separation totale -1, egalite 0",
+         st.cliff_delta([1, 2], [3, 4]) == -1.0 and st.cliff_delta([1, 2], [1, 2]) == 0.0)
+
 if echecs:
     print(f"\n{len(echecs)} verification(s) en echec : {echecs}")
     sys.exit(1)
