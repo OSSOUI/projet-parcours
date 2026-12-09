@@ -1,0 +1,141 @@
+{
+ "date": "2026-12-09T13:06:52",
+ "mesures": {
+  "options": [
+   "--agents",
+   "8",
+   "--jours",
+   "3",
+   "--graine",
+   "4242",
+   "--fournisseur",
+   "ollama",
+   "--mode",
+   "synchrone",
+   "--energie",
+   "non",
+   "--ombres",
+   "sans_souvenirs"
+  ],
+  "duree_run_1_s": 58.5,
+  "duree_run_2_s": 56.2,
+  "decisions_llm": 12,
+  "latence_s": {
+   "mediane": 2.978,
+   "max": 3.555
+  },
+  "modeles": [
+   "{\"empreinte\": \"357c53fb659c\", \"modele\": \"qwen2.5:3b\", \"quantification\": \"Q4_K_M\"}",
+   "{\"empreinte\": \"845dbda0ea48\", \"modele\": \"qwen2.5:7b\", \"quantification\": \"Q4_K_M\"}"
+  ],
+  "memoire": {
+   "prompts": 12,
+   "injectes_par_niveau": {
+    "L1": 24,
+    "L2": 6,
+    "L3": 37,
+    "L4 (D7)": 12
+   },
+   "acces_refuses": 0,
+   "sans_provenance": 0,
+   "agregat_campus_d7": 12
+  },
+  "reproduction": "12/12",
+  "reponses_brutes_identiques": "12/12",
+  "evenements_par_schema": {
+   "run1": [
+    [
+     "bilan.v1",
+     1
+    ],
+    [
+     "coherence.v1",
+     1
+    ],
+    [
+     "decision.v1",
+     21
+    ],
+    [
+     "energie.v1",
+     1
+    ],
+    [
+     "indicateurs.v1",
+     4
+    ],
+    [
+     "ombre.v1",
+     12
+    ],
+    [
+     "perception.v1",
+     12
+    ],
+    [
+     "population.v1",
+     1
+    ],
+    [
+     "publication.v1",
+     9
+    ],
+    [
+     "recuperation.v1",
+     12
+    ],
+    [
+     "run.v2",
+     1
+    ]
+   ],
+   "run2": [
+    [
+     "bilan.v1",
+     1
+    ],
+    [
+     "coherence.v1",
+     1
+    ],
+    [
+     "decision.v1",
+     21
+    ],
+    [
+     "energie.v1",
+     1
+    ],
+    [
+     "indicateurs.v1",
+     4
+    ],
+    [
+     "ombre.v1",
+     12
+    ],
+    [
+     "perception.v1",
+     12
+    ],
+    [
+     "population.v1",
+     1
+    ],
+    [
+     "publication.v1",
+     9
+    ],
+    [
+     "recuperation.v1",
+     12
+    ],
+    [
+     "run.v2",
+     1
+    ]
+   ]
+  }
+ },
+ "echecs": []
+}

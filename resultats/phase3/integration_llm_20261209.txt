@@ -1,0 +1,27 @@
+deux runs : 58.5 s et 56.2 s
+1. contrat
+  ok   p3_reel_1.jsonl : 75 evenements conformes
+  ok   p3_reel_2.jsonl : 75 evenements conformes
+2. traces de decision
+  ok   12 decisions LLM tracees
+  ok   perception : 12/12
+  ok   recuperation : 12/12
+  ok   reponse brute : 12/12
+  ok   latence reelle : 12/12
+  ok   t_decision : 12/12
+  ok   archive (commit, prompts, corpus) : 12/12
+  ok   empreinte du gabarit : 12/12
+  ok   nom du modele : 12/12
+  ok   graine de l'appel : 12/12
+  ok   ombres rattachees a chaque decision
+3. memoire L1-L4
+  ok   12 prompts : aucun acces refuse, tout a une provenance
+4. RAG : rejeu hors ligne
+  ok   C0_journal redonne le prompt reel : {'souvenirs': 1.0, 'documents': 1.0}
+5. reproductibilite (meme graine, meme modele)
+  ok   decisions identiques : 12/12
+       reponses brutes identiques mot pour mot : 12/12
+
+mesures : {"options": ["--agents", "8", "--jours", "3", "--graine", "4242", "--fournisseur", "ollama", "--mode", "synchrone", "--energie", "non", "--ombres", "sans_souvenirs"], "duree_run_1_s": 58.5, "duree_run_2_s": 56.2, "decisions_llm": 12, "latence_s": {"mediane": 2.978, "max": 3.555}, "modeles": ["{\"empreinte\": \"357c53fb659c\", \"modele\": \"qwen2.5:3b\", \"quantification\": \"Q4_K_M\"}", "{\"empreinte\": \"845dbda0ea48\", \"modele\": \"qwen2.5:7b\", \"quantification\": \"Q4_K_M\"}"], "memoire": {"prompts": 12, "injectes_par_niveau": {"L1": 24, "L2": 6, "L3": 37, "L4 (D7)": 12}, "acces_refuses": 0, "sans_provenance": 0, "agregat_campus_d7": 12}, "reproduction": "12/12", "reponses_brutes_identiques": "12/12", "evenements_par_schema": {"run1": [["bilan.v1", 1], ["coherence.v1", 1], ["decision.v1", 21], ["energie.v1", 1], ["indicateurs.v1", 4], ["ombre.v1", 12], ["perception.v1", 12], ["population.v1", 1], ["publication.v1", 9], ["recuperation.v1", 12], ["run.v2", 1]], "run2": [["bilan.v1", 1], ["coherence.v1", 1], ["decision.v1", 21], ["energie.v1", 1], ["indicateurs.v1", 4], ["ombre.v1", 12], ["perception.v1", 12], ["population.v1", 1], ["publication.v1", 9], ["recuperation.v1", 12], ["run.v2", 1]]}}
+
+Toutes les verifications passent.
