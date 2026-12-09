@@ -12,7 +12,32 @@
 | Contrôle positif sur données réelles | Chez les agents à règles v2, l'exposition entre dans le score : l'association exposition → adoption du ruban doit être positive | Positive dans les 15 runs `exp_tailles_v2` ; intervalle à 95 % hors de 0 dans 13 sur 15 (les deux autres : n20 graine 100 et n50 graine 100) |
 | Faux positifs | Adoption sans exposition (rumeur), lecture sans adoption, agent sans perception, décision en incident | Tous écartés ou classés à part |
 
-**Reste à faire :** un calibrage A/A. On compare deux moitiés de runs d'une **même** condition, et environ 5 % des comparaisons doivent sortir significatives au seuil de 0,05. C'est le contrôle du taux de faux positifs de toute la chaîne. Il est peu coûteux sur des runs à règles.
+### Calibrage A/A (fait le 9/12/2026)
+
+**Plan.**
+- 60 runs témoins **identiques**, dans la condition témoin de Q1 et Q2 : v2 à règles, 50 agents, 25 jours, `tessaline_v2`.
+- Graines 900 à 959, distinctes de celles des expériences.
+- Journaux dans `runs/p4_aa/`, ignorés par Git et régénérables à l'identique depuis leur graine (vérifié).
+- Script : `calibrage_aa.py` ; test : `tests/test_calibrage_aa.py` ; sortie : `resultats/phase4/calibrage_aa.json`.
+
+| Contrôle | Attendu | Obtenu |
+|---|---|---|
+| A/A fixé d'avance : graines paires contre impaires, 39 mesures | Environ 2 p brutes ≤ 0,05 ; aucune après Holm | 2 p brutes ≤ 0,05 (`lectures_jaccard_aretes`, `lectures_modularite`) ; **0 après Holm** |
+| 200 partages au hasard (30 contre 30) : taux de faux positifs par mesure | ≈ 5 % (écart-type binomial ≈ 1,5 point sur 200 partages) | **4,35 % en moyenne** sur les 31 mesures informatives, de 1,5 % à 6,5 % |
+| Partages où au moins une mesure sort, sans correction | Élevé avec plus de 30 mesures | **59 %** : la correction est indispensable |
+| Partages où au moins une mesure sort après Holm | ≤ 5 % | **0 %**. Holm est prudent ici, car les mesures sont corrélées |
+
+**Conséquences pour le choix des mesures primaires.**
+- **Exclues :** 8 mesures sont constantes ou presque toujours non définies dans cette condition, donc incapables de rien détecter : les parts mesurables, les parts attribuées de `cercle_creatif` et du ruban, la profondeur attribuée du ruban, et `lectures_modularite_z` (définie dans 8 runs sur 60).
+- **Effet minimal détectable** avec 30 contre 30, 3 mesures primaires sous Holm et une puissance de 0,8, soit 0,84 écart-type (0,87 pour « ringard », défini dans 57 runs). En unités naturelles :
+  - excès de divergence JS : 0,082 ;
+  - assortativité du sens : 0,097 ;
+  - part des adoptions de « ringard » attribuées : 0,056 ;
+  - profondeur attribuée de « ringard » : 1,8 ;
+  - jour de mi-diffusion : non calculé par run (à ajouter si retenu) ;
+  - association du ruban (fenêtre 3 jours) : 0,033.
+  - Un effet plus petit ne sera pas vu : il faut le dire d'avance.
+- **Limite.** Les 200 partages réutilisent les mêmes 60 runs : ils vérifient la chaîne (aucune dépendance entre l'étiquette et la valeur), pas la loi des mesures dans d'autres conditions. Il n'y a pas d'A/A LLM, faute de budget : les comparaisons LLM restent sans calibrage propre.
 
 ## Partie 2 — Les phénomènes : questions et plans
 

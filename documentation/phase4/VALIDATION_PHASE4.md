@@ -90,7 +90,6 @@ Elles se régénèrent par la commande en tête de `analyse_phase4.py`, et la so
 
 ## 6. Non terminé
 
-- Calibrage A/A du taux de faux positifs.
 - Résolution de Louvain et seuil de suivi : présents dans le code, pas encore variés par l'analyse.
 - Calque Godot et option `--reseau` du pont (proposition dans `INTEGRATION_GODOT.md`).
 - Protocole à geler et runs `p4_*` à lancer.
@@ -98,6 +97,17 @@ Elles se régénèrent par la commande en tête de `analyse_phase4.py`, et la so
 ## 7. Prochaines étapes proposées
 
 1. Faire valider le protocole et choisir 3 mesures primaires par question.
-2. Calibrage A/A, puis Q1 et Q2 sur des runs v2 à règles (30 par condition, quelques minutes de calcul).
+2. Q1 et Q2 sur des runs v2 à règles (30 par condition, quelques minutes de calcul). Le calibrage A/A est fait (§8).
 3. Calculer les mesures du réseau sur la série de référence LLM avec ombres (Q3, sans nouveau run).
 4. Seulement ensuite, la vue de diffusion dans Godot.
+
+## 8. Calibrage A/A (9/12/2026)
+
+60 runs témoins identiques (v2 à règles, n = 50, graines 900 à 959), comparés à eux-mêmes :
+- **A/A fixé d'avance**, graines paires contre impaires : 2 p brutes ≤ 0,05 sur 39 mesures, **0 après Holm** ;
+- **200 partages au hasard** : taux de faux positifs de 4,35 % en moyenne sur les 31 mesures informatives (de 1,5 % à 6,5 %) ;
+- au moins une mesure sort dans 59 % des partages sans correction, **0 %** après Holm.
+
+**La chaîne ne fabrique pas de différences.** La correction de Holm est nécessaire et suffisante. 8 mesures sont inutilisables comme mesures primaires. Le détail et l'effet minimal détectable par mesure sont dans `PROTOCOLE_EXPERIMENTAL.md`, Partie 1.
+
+Tests : `tests/test_calibrage_aa.py`, 9 vérifications : régénération depuis la graine, aucun écrasement, sortie cohérente, déterminisme, `runs/` intact.
