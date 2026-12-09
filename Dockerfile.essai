@@ -1,0 +1,30 @@
+# Image Python de l'essai reel (Windows, RTX 5090) : simulation, pont,
+# narratrice et suivi en direct. Voir documentation/integration/ESSAI_REEL_WINDOWS.md.
+#
+# Differences voulues avec le Dockerfile existant (qui reste inchange) :
+#  - Python 3.15.0, la version de l'environnement de reference (et non 3.12) ;
+#    image epinglee par son empreinte : un rebuild redonne la meme base ;
+#  - git installe : l'archive de run (P3, ephemere/archive.py) et
+#    rejeu_reference.py lisent le commit et la proprete de l'arbre ;
+#  - AUCUN code copie dans l'image : le depot est monte en /app par
+#    docker-compose.essai.yml. .git reste donc visible, et les journaux et
+#    archives sont ecrits directement dans runs/ du depot.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.essai.yml build simulation
+FROM python:3.15.0-slim-bookworm@sha256:0e019bbdfb5d9874cb2389f1c2884b64aa2ac97c99960b5bc521cef978c0617d
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git \
+    && rm -rf /var/lib/apt/lists/* \
+    # Depot monte depuis l'hote, proprietaire different : git refuserait de le lire.
+    && git config --system --add safe.directory /app
+
+COPY requirements-essai.txt /tmp/requirements-essai.txt
+RUN pip install --no-cache-dir -r /tmp/requirements-essai.txt
+
+# Pas de __pycache__ ecrit dans le depot monte ; sorties affichees sans tampon.
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
+WORKDIR /app
+CMD ["python3", "simuler.py", "--help"]

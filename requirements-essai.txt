@@ -1,0 +1,12 @@
+# Dependances de l'image Dockerfile.essai (essai reel Windows, RTX 5090).
+# Versions EXACTES de l'environnement de reference (.venv du Mac, Python 3.15.0),
+# relevees le 9/12/2026. Le moteur de simulation n'utilise que la bibliotheque
+# standard : ces paquets ne servent qu'a Kafka et au pont vers Godot.
+# Roues verifiees sur PyPI pour Python 3.15 / Linux x86_64 (aucune compilation).
+kafka-python==2.3.3        # publication et lecture des topics Kafka
+websockets==17.3           # pont.py -> scene Godot
+
+# Facultatif, NON installe par defaut : mesure de l'energie (exigence E4).
+# Dans un conteneur, CodeCarbon ne voit pas forcement le GPU : la mesure serait
+# partielle. A decider avant de l'activer (voir ESSAI_REEL_WINDOWS.md).
+# codecarbon==3.3.1
