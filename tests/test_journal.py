@@ -449,7 +449,20 @@ with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO(
 
 # ------------------------------------------------------------------ 11. historique
 
-print("\n11. Les 182 journaux et les 20 narrations restent lisibles")
+PROTEGES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                             "journaux_proteges.json"), encoding="utf-8"))
+
+
+def controler_proteges(cle, presents):
+    """Chaque fichier protege est present ; les fichiers apparus depuis sont acceptes
+    (et controles comme les autres par la boucle qui suit)."""
+    noms = {os.path.basename(f) for f in presents}
+    manquants = sorted(set(PROTEGES[cle]) - noms)
+    controler(f"{len(PROTEGES[cle])} {cle} proteges presents ({len(noms)} lus, "
+              f"{len(noms - set(PROTEGES[cle]))} apparus depuis le releve)", not manquants, manquants[:5])
+
+
+print("\n11. Les journaux et les narrations restent lisibles (tests/journaux_proteges.json)")
 mondes = [f for f in sorted(glob.glob(os.path.join(RUNS, "*.jsonl")))
           if os.path.basename(f).count(".") == 1]
 illisibles = []
@@ -458,8 +471,8 @@ for f in mondes:
         journal.lire(f)
     except journal.JournalIllisible as e:
         illisibles.append(str(e))
-controler(f"{len(mondes)} journaux lus par lire()", len(mondes) == 182 and not illisibles,
-          illisibles[:3])
+controler_proteges("journaux", mondes)
+controler(f"{len(mondes)} journaux lus par lire()", not illisibles, illisibles[:3])
 narrations = sorted(glob.glob(os.path.join(RUNS, "*.narration.jsonl")))
 mauvaises = []
 for f in narrations:
@@ -468,8 +481,9 @@ for f in narrations:
     if not b.endswith(b"\n") or [e["seq"] for e in lignes] != list(range(len(lignes))) \
             or lignes[0]["schema"] != "narratrice.v1":
         mauvaises.append(f)
+controler_proteges("narrations", narrations)
 controler(f"{len(narrations)} narrations lisibles (seq contigus, en-tete narratrice.v1)",
-          len(narrations) == 20 and not mauvaises, mauvaises[:3])
+          not mauvaises, mauvaises[:3])
 
 
 # ------------------------------------------------------------------ 12. octets identiques

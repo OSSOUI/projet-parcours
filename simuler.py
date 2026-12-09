@@ -744,8 +744,14 @@ class Energie:
                 "note": "inference locale comprise si le fournisseur est ollama"}
 
 
-def executer_v2(args):
-    """Un run du modele social v2. La graine est la repetition r (ephemere/graines.py)."""
+def executer_v2(args, dossier=None):
+    """Un run du modele social v2. La graine est la repetition r (ephemere/graines.py).
+
+    dossier : ou ecrire (defaut runs/), comme executer_v1 ; les tests passent un
+    dossier temporaire. Avec --kafka, les evenements sont publies apres leur
+    ecriture dans le journal, comme en v1 (Phase 2.1) : le bus ne lit rien et ne
+    change rien au run. Le v2 ne lit pas encore les commandes de la scene.
+    """
     from ephemere import boucle_v2, population_v2, reseau as reseau_v2
     from ephemere.regles_v2 import ReglesV2
 
@@ -754,8 +760,9 @@ def executer_v2(args):
                          "Les agents LLM v2 arrivent a l'etape 8.")
     if args.mode != "synchrone":
         raise SystemExit("v2 : seul le mode synchrone existe pour l'instant.")
+    dossier = dossier or os.path.join(RACINE, "runs")
     nom = args.nom or f"v2_{datetime.now():%Y%m%d_%H%M%S}"
-    reserver_nom(nom)
+    reserver_nom(nom, dossier)
     if args.config == os.path.join(RACINE, "config", "tessaline.json"):
         args.config = os.path.join(RACINE, "config", "tessaline_v2.json")
     reglages = {}
@@ -779,10 +786,14 @@ def executer_v2(args):
     print()
 
     horloge = Horloge(0)
+    bus = None
+    if args.kafka:
+        from ephemere.bus import Bus
+        bus = Bus(args.kafka, nom_run=nom)   # echoue vite, avant le premier evenement
     mesureur = Energie(args.energie == "auto", nom)
     t0 = time.perf_counter()
     interrompu = False
-    with Journal(os.path.join(RACINE, "runs"), nom, horloge) as journal:
+    with Journal(dossier, nom, horloge, bus=bus) as journal:
         journal.ecrire("run.v2", mode=args.mode, nb_agents=len(agents), graine=args.graine,
                        jours=args.jours, config=os.path.basename(args.config),
                        version_contrat=VERSION_CONTRAT, modele_social="v2",

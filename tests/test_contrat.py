@@ -131,7 +131,20 @@ TOLERANTS = (("1.x ancien", R1_ANCIEN), ("1.x courant", R1), ("aucun", None), ("
 
 # ------------------------------------------------------------------ 1. historique
 
-print("1. Les 182 journaux et les 20 narrations restent conformes")
+PROTEGES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                             "journaux_proteges.json"), encoding="utf-8"))
+
+
+def controler_proteges(cle, presents):
+    """Chaque fichier protege est present ; les fichiers apparus depuis sont acceptes
+    (et controles comme les autres par la boucle qui suit)."""
+    noms = {os.path.basename(f) for f in presents}
+    manquants = sorted(set(PROTEGES[cle]) - noms)
+    controler(f"{len(PROTEGES[cle])} {cle} proteges presents ({len(noms)} lus, "
+              f"{len(noms - set(PROTEGES[cle]))} apparus depuis le releve)", not manquants, manquants[:5])
+
+
+print("1. Les journaux et les narrations restent conformes (tests/journaux_proteges.json)")
 mondes = [f for f in sorted(glob.glob(os.path.join(RUNS, "*.jsonl")))
           if os.path.basename(f).count(".") == 1]
 narrations = sorted(glob.glob(os.path.join(RUNS, "*.narration.jsonl")))
@@ -147,7 +160,7 @@ for f in mondes:
             ok, raison = verifier(e, reg)
             if not ok:
                 refus.append((os.path.basename(f), e["seq"], raison))
-controler(f"182 journaux lus ({len(mondes)})", len(mondes) == 182)
+controler_proteges("journaux", mondes)
 controler(f"{n_evts} evenements conformes, avec et sans regime", not refus, refus[:3])
 controler(f"tous en regime 1.x tolerant ({len(versions)} versions de contrat)",
           regimes_lus == {(1, False)}, regimes_lus)
@@ -158,8 +171,8 @@ for f in narrations:
             ok, raison = verifier(json.loads(ligne))
             if not ok:
                 refus_n.append((os.path.basename(f), raison))
-controler(f"20 fichiers de narration conformes ({len(narrations)})",
-          len(narrations) == 20 and not refus_n, refus_n[:3])
+controler_proteges("narrations", narrations)
+controler(f"{len(narrations)} fichiers de narration conformes", not refus_n, refus_n[:3])
 
 
 # ------------------------------------------------------------------ 2. regimes
@@ -539,6 +552,20 @@ controler("aucun champ du corps historique redeclare facultatif",
           all(not set(contrat.FACULTATIFS.get(s, {})) & set(c) for s, c in contrat.CORPS.items()))
 controler("ombre.v1.t_decision reste obligatoire (corps), pas facultatif",
           contrat.CORPS["ombre.v1"]["t_decision"] is int)
+
+print("\n11. Un champ schema de type quelconque est refuse, jamais une exception")
+# Defaut releve par la Phase 2.3 : une liste ou un objet en guise de schema
+# levait TypeError (cle de dictionnaire non hashable) au lieu d'un refus.
+for valeur in (["decision.v1"], {"nom": "decision.v1"}, 5, 1.5, None, True, "", "licorne.v1"):
+    evt = env("decision.v1", t=60, seq=0)
+    evt["schema"] = valeur
+    for reg in (None, R1, R2):
+        try:
+            verdict = verifier(copy.deepcopy(evt), reg)
+        except Exception as e:  # noqa: BLE001
+            verdict = ("exception", repr(e)[:80])
+        controler(f"schema={valeur!r}, regime {'aucun' if reg is None else reg.majeure} : refuse",
+                  verdict == (False, f"schema inconnu : {valeur!r}"), verdict)
 touches = [f for f in glob.glob(os.path.join(RUNS, "*")) if os.path.getmtime(f) >= DEBUT]
 controler("aucun fichier de runs/ ecrit ou modifie par ce test", not touches, touches[:5])
 

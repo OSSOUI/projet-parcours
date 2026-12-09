@@ -1,0 +1,3506 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ephemere.local/schemas/evenements-1.11.0.schema.json",
+ "title": "Evenements d'Ephemere, contrat 1.11.0 (regime 1.x)",
+ "description": "Genere depuis ephemere/contrat.py par schema_json.py ; ne pas modifier a la main. Identifiant d'un evenement : run#seq. La reference reste contrat.verifier (voir x-ephemere.non_exprime).",
+ "x-ephemere": {
+  "version_contrat": "1.11.0",
+  "regime": "1.x",
+  "identifiant": "run#seq",
+  "non_exprime": [
+   "invariants temporels I1 a I6 (contrat._temps) : comparaisons entre champs, mode et parametres de l'en-tete",
+   "regime 2.x : champs inconnus refuses et champs exiges, selon l'en-tete du run",
+   "format ISO 8601 de t_reception_reel et t_demande_reel",
+   "run.v1 reserve aux contrats 1.x",
+   "injection.v1 : statut appliquee incompatible avec details.ignoree ; 0 <= t_sim_scene <= t_sim",
+   "champ (float, null) : le contrat refuse l'entier JSON (5), le schema l'accepte",
+   "champ entier : le contrat refuse 5.0, le schema l'accepte (JSON Schema : 5.0 est un entier)"
+  ],
+  "schemas_observateur": [
+   "narratrice.v1",
+   "narration.v1"
+  ]
+ },
+ "type": "object",
+ "required": [
+  "run",
+  "schema",
+  "t_emission",
+  "t_sim",
+  "t_sim_lisible",
+  "t_traitement"
+ ],
+ "properties": {
+  "schema": {
+   "enum": [
+    "bilan.v1",
+    "coherence.v1",
+    "decision.v1",
+    "decision.v2",
+    "energie.v1",
+    "incident.v1",
+    "indicateurs.v1",
+    "injection.v1",
+    "narration.v1",
+    "narratrice.v1",
+    "ombre.v1",
+    "perception.v1",
+    "perception.v2",
+    "population.v1",
+    "population.v2",
+    "publication.v1",
+    "publication.v2",
+    "recuperation.v1",
+    "replique.v1",
+    "reseau.v1",
+    "run.v1",
+    "run.v2"
+   ]
+  },
+  "run": {
+   "type": "string"
+  },
+  "t_sim": {
+   "type": "integer"
+  },
+  "t_sim_lisible": {
+   "type": "string"
+  },
+  "t_emission": {
+   "type": "string"
+  },
+  "t_traitement": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "seq": {
+   "type": "integer",
+   "minimum": 0
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "required": [
+     "schema"
+    ],
+    "properties": {
+     "schema": {
+      "const": "bilan.v1"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/$defs/bilan.v1"
+   }
+  },
+  {
+   "if": {
+    "required": [
+     "schema"
+    ],
+    "properties": {
+     "schema": {
+      "const": "coherence.v1"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/$defs/coherence.v1"
+   }
+  },
+  {
+   "if": {
+    "required": [
+     "schema"
+    ],
+    "properties": {
+     "schema": {
+      "const": "decision.v1"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/$defs/decision.v1"
+   }
+  },
+  {
+   "if": {
+    "required": [
+     "schema"
+    ],
+    "properties": {
+     "schema": {
+      "const": "decision.v2"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/$defs/decision.v2"
+   }
+  },
+  {
+   "if": {
+    "required": [
+     "schema"
+    ],
+    "properties": {
+     "schema": {
+      "const": "energie.v1"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/$defs/energie.v1"
+   }
+  },
+  {
+   "if": {
+    "required": [
+     "schema"
+    ],
+    "properties": {
+     "schema": {
+      "const": "incident.v1"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/$defs/incident.v1"
+   }
+  },
+  {
+   "if": {
+    "required": [
+     "schema"
+    ],
+    "properties": {
+     "schema": {
+      "const": "indicateurs.v1"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/$defs/indicateurs.v1"
+   }
+  },
+  {
+   "if": {
+    "required": [
+     "schema"
+    ],
+    "properties": {
+     "schema": {
+      "const": "injection.v1"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/$defs/injection.v1"
+   }
+  },
+  {
+   "if": {
+    "required": [
+     "schema"
+    ],
+    "properties": {
+     "schema": {
+      "const": "narration.v1"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/$defs/narration.v1"
+   }
+  },
+  {
+   "if": {
+    "required": [
+     "schema"
+    ],
+    "properties": {
+     "schema": {
+      "const": "narratrice.v1"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/$defs/narratrice.v1"
+   }
+  },
+  {
+   "if": {
+    "required": [
+     "schema"
+    ],
+    "properties": {
+     "schema": {
+      "const": "ombre.v1"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/$defs/ombre.v1"
+   }
+  },
+  {
+   "if": {
+    "required": [
+     "schema"
+    ],
+    "properties": {
+     "schema": {
+      "const": "perception.v1"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/$defs/perception.v1"
+   }
+  },
+  {
+   "if": {
+    "required": [
+     "schema"
+    ],
+    "properties": {
+     "schema": {
+      "const": "perception.v2"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/$defs/perception.v2"
+   }
+  },
+  {
+   "if": {
+    "required": [
+     "schema"
+    ],
+    "properties": {
+     "schema": {
+      "const": "population.v1"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/$defs/population.v1"
+   }
+  },
+  {
+   "if": {
+    "required": [
+     "schema"
+    ],
+    "properties": {
+     "schema": {
+      "const": "population.v2"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/$defs/population.v2"
+   }
+  },
+  {
+   "if": {
+    "required": [
+     "schema"
+    ],
+    "properties": {
+     "schema": {
+      "const": "publication.v1"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/$defs/publication.v1"
+   }
+  },
+  {
+   "if": {
+    "required": [
+     "schema"
+    ],
+    "properties": {
+     "schema": {
+      "const": "publication.v2"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/$defs/publication.v2"
+   }
+  },
+  {
+   "if": {
+    "required": [
+     "schema"
+    ],
+    "properties": {
+     "schema": {
+      "const": "recuperation.v1"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/$defs/recuperation.v1"
+   }
+  },
+  {
+   "if": {
+    "required": [
+     "schema"
+    ],
+    "properties": {
+     "schema": {
+      "const": "replique.v1"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/$defs/replique.v1"
+   }
+  },
+  {
+   "if": {
+    "required": [
+     "schema"
+    ],
+    "properties": {
+     "schema": {
+      "const": "reseau.v1"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/$defs/reseau.v1"
+   }
+  },
+  {
+   "if": {
+    "required": [
+     "schema"
+    ],
+    "properties": {
+     "schema": {
+      "const": "run.v1"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/$defs/run.v1"
+   }
+  },
+  {
+   "if": {
+    "required": [
+     "schema"
+    ],
+    "properties": {
+     "schema": {
+      "const": "run.v2"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/$defs/run.v2"
+   }
+  }
+ ],
+ "$defs": {
+  "bilan.v1": {
+   "type": "object",
+   "required": [
+    "appels",
+    "duree_run_s",
+    "incidents",
+    "interrompu",
+    "par_taille",
+    "tokens_entree",
+    "tokens_sortie"
+   ],
+   "properties": {
+    "appels": {
+     "type": "integer"
+    },
+    "tokens_entree": {
+     "type": "integer"
+    },
+    "tokens_sortie": {
+     "type": "integer"
+    },
+    "duree_run_s": {
+     "type": "number"
+    },
+    "interrompu": {
+     "type": "boolean"
+    },
+    "incidents": {
+     "type": "integer"
+    },
+    "par_taille": {
+     "type": "object"
+    },
+    "appels_ombres": {
+     "type": "integer"
+    },
+    "parametres": {
+     "type": "object",
+     "required": [
+      "minutes_par_seconde",
+      "pas_min",
+      "passages",
+      "pionnieres_simultanees",
+      "releve_min"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pas_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "releve_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "minutes_par_seconde": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "pionnieres_simultanees": {
+       "type": "boolean"
+      },
+      "passages": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "archive": {
+     "type": "object",
+     "required": [
+      "config",
+      "corpus",
+      "fichier",
+      "git_commit",
+      "git_propre",
+      "prompts"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "fichier": {
+       "type": "string",
+       "pattern": "^(?=.*\\S)[^/\\\\]+$"
+      },
+      "config": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "corpus": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "prompts": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "git_commit": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string",
+         "pattern": "^[0-9a-f]{7,40}$"
+        }
+       ]
+      },
+      "git_propre": {
+       "type": "boolean"
+      }
+     },
+     "allOf": [
+      {
+       "if": {
+        "properties": {
+         "git_propre": {
+          "const": true
+         }
+        }
+       },
+       "then": {
+        "properties": {
+         "git_commit": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "coherence.v1": {
+   "type": "object",
+   "required": [
+    "controles",
+    "details",
+    "violations"
+   ],
+   "properties": {
+    "controles": {
+     "type": "integer"
+    },
+    "violations": {
+     "type": "integer"
+    },
+    "details": {
+     "type": "array"
+    },
+    "parametres": {
+     "type": "object",
+     "required": [
+      "minutes_par_seconde",
+      "pas_min",
+      "passages",
+      "pionnieres_simultanees",
+      "releve_min"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pas_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "releve_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "minutes_par_seconde": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "pionnieres_simultanees": {
+       "type": "boolean"
+      },
+      "passages": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "archive": {
+     "type": "object",
+     "required": [
+      "config",
+      "corpus",
+      "fichier",
+      "git_commit",
+      "git_propre",
+      "prompts"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "fichier": {
+       "type": "string",
+       "pattern": "^(?=.*\\S)[^/\\\\]+$"
+      },
+      "config": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "corpus": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "prompts": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "git_commit": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string",
+         "pattern": "^[0-9a-f]{7,40}$"
+        }
+       ]
+      },
+      "git_propre": {
+       "type": "boolean"
+      }
+     },
+     "allOf": [
+      {
+       "if": {
+        "properties": {
+         "git_propre": {
+          "const": true
+         }
+        }
+       },
+       "then": {
+        "properties": {
+         "git_commit": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "decision.v1": {
+   "type": "object",
+   "required": [
+    "agent",
+    "categorie",
+    "moteur",
+    "porte",
+    "raison",
+    "sens",
+    "valide"
+   ],
+   "properties": {
+    "agent": {
+     "type": "string"
+    },
+    "porte": {
+     "type": "boolean"
+    },
+    "categorie": {
+     "type": "string",
+     "enum": [
+      "aucun_sens",
+      "cercle_creatif",
+      "ironie",
+      "ringard",
+      "suivre_la_foule",
+      "tendance"
+     ]
+    },
+    "sens": {
+     "type": "string"
+    },
+    "raison": {
+     "type": "string"
+    },
+    "moteur": {
+     "type": "string"
+    },
+    "valide": {
+     "type": "boolean"
+    },
+    "t_decision": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "t_effet": {
+     "type": "integer"
+    },
+    "latence_s": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "minimum": 0
+      }
+     ]
+    },
+    "reflexion_min": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "reponse_brute": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "parametres": {
+     "type": "object",
+     "required": [
+      "minutes_par_seconde",
+      "pas_min",
+      "passages",
+      "pionnieres_simultanees",
+      "releve_min"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pas_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "releve_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "minutes_par_seconde": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "pionnieres_simultanees": {
+       "type": "boolean"
+      },
+      "passages": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "archive": {
+     "type": "object",
+     "required": [
+      "config",
+      "corpus",
+      "fichier",
+      "git_commit",
+      "git_propre",
+      "prompts"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "fichier": {
+       "type": "string",
+       "pattern": "^(?=.*\\S)[^/\\\\]+$"
+      },
+      "config": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "corpus": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "prompts": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "git_commit": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string",
+         "pattern": "^[0-9a-f]{7,40}$"
+        }
+       ]
+      },
+      "git_propre": {
+       "type": "boolean"
+      }
+     },
+     "allOf": [
+      {
+       "if": {
+        "properties": {
+         "git_propre": {
+          "const": true
+         }
+        }
+       },
+       "then": {
+        "properties": {
+         "git_commit": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "decision.v2": {
+   "type": "object",
+   "required": [
+    "agent",
+    "categorie",
+    "confiance",
+    "moteur",
+    "porte",
+    "raison",
+    "sens",
+    "sens_percu",
+    "sources",
+    "valide"
+   ],
+   "properties": {
+    "agent": {
+     "type": "string"
+    },
+    "porte": {
+     "type": "boolean"
+    },
+    "categorie": {
+     "type": "string",
+     "enum": [
+      "aucun_sens",
+      "cercle_creatif",
+      "ironie",
+      "ringard",
+      "suivre_la_foule",
+      "tendance"
+     ]
+    },
+    "sens": {
+     "type": "string"
+    },
+    "sens_percu": {
+     "type": "string",
+     "enum": [
+      "aucun_sens",
+      "cercle_creatif",
+      "ironie",
+      "ringard",
+      "suivre_la_foule",
+      "tendance"
+     ]
+    },
+    "confiance": {
+     "type": "number"
+    },
+    "sources": {
+     "type": "array"
+    },
+    "raison": {
+     "type": "string"
+    },
+    "moteur": {
+     "type": "string"
+    },
+    "valide": {
+     "type": "boolean"
+    },
+    "termes": {
+     "type": [
+      "object",
+      "null"
+     ]
+    },
+    "parametres": {
+     "type": "object",
+     "required": [
+      "minutes_par_seconde",
+      "pas_min",
+      "passages",
+      "pionnieres_simultanees",
+      "releve_min"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pas_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "releve_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "minutes_par_seconde": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "pionnieres_simultanees": {
+       "type": "boolean"
+      },
+      "passages": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "archive": {
+     "type": "object",
+     "required": [
+      "config",
+      "corpus",
+      "fichier",
+      "git_commit",
+      "git_propre",
+      "prompts"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "fichier": {
+       "type": "string",
+       "pattern": "^(?=.*\\S)[^/\\\\]+$"
+      },
+      "config": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "corpus": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "prompts": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "git_commit": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string",
+         "pattern": "^[0-9a-f]{7,40}$"
+        }
+       ]
+      },
+      "git_propre": {
+       "type": "boolean"
+      }
+     },
+     "allOf": [
+      {
+       "if": {
+        "properties": {
+         "git_propre": {
+          "const": true
+         }
+        }
+       },
+       "then": {
+        "properties": {
+         "git_commit": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "energie.v1": {
+   "type": "object",
+   "required": [
+    "co2_kg",
+    "kwh",
+    "note",
+    "outil",
+    "portee"
+   ],
+   "properties": {
+    "outil": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "kwh": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "co2_kg": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "portee": {
+     "type": "string"
+    },
+    "note": {
+     "type": "string"
+    },
+    "parametres": {
+     "type": "object",
+     "required": [
+      "minutes_par_seconde",
+      "pas_min",
+      "passages",
+      "pionnieres_simultanees",
+      "releve_min"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pas_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "releve_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "minutes_par_seconde": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "pionnieres_simultanees": {
+       "type": "boolean"
+      },
+      "passages": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "archive": {
+     "type": "object",
+     "required": [
+      "config",
+      "corpus",
+      "fichier",
+      "git_commit",
+      "git_propre",
+      "prompts"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "fichier": {
+       "type": "string",
+       "pattern": "^(?=.*\\S)[^/\\\\]+$"
+      },
+      "config": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "corpus": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "prompts": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "git_commit": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string",
+         "pattern": "^[0-9a-f]{7,40}$"
+        }
+       ]
+      },
+      "git_propre": {
+       "type": "boolean"
+      }
+     },
+     "allOf": [
+      {
+       "if": {
+        "properties": {
+         "git_propre": {
+          "const": true
+         }
+        }
+       },
+       "then": {
+        "properties": {
+         "git_commit": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "incident.v1": {
+   "type": "object",
+   "required": [
+    "agent",
+    "details",
+    "nature"
+   ],
+   "properties": {
+    "agent": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "nature": {
+     "type": "string"
+    },
+    "details": {
+     "type": "object"
+    },
+    "t_decision": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "parametres": {
+     "type": "object",
+     "required": [
+      "minutes_par_seconde",
+      "pas_min",
+      "passages",
+      "pionnieres_simultanees",
+      "releve_min"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pas_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "releve_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "minutes_par_seconde": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "pionnieres_simultanees": {
+       "type": "boolean"
+      },
+      "passages": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "archive": {
+     "type": "object",
+     "required": [
+      "config",
+      "corpus",
+      "fichier",
+      "git_commit",
+      "git_propre",
+      "prompts"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "fichier": {
+       "type": "string",
+       "pattern": "^(?=.*\\S)[^/\\\\]+$"
+      },
+      "config": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "corpus": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "prompts": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "git_commit": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string",
+         "pattern": "^[0-9a-f]{7,40}$"
+        }
+       ]
+      },
+      "git_propre": {
+       "type": "boolean"
+      }
+     },
+     "allOf": [
+      {
+       "if": {
+        "properties": {
+         "git_propre": {
+          "const": true
+         }
+        }
+       },
+       "then": {
+        "properties": {
+         "git_commit": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "indicateurs.v1": {
+   "type": "object",
+   "required": [
+    "part_sens_dominant",
+    "porteurs",
+    "repartition_sens",
+    "sens_dominant",
+    "taux_adoption"
+   ],
+   "properties": {
+    "taux_adoption": {
+     "type": "number"
+    },
+    "repartition_sens": {
+     "type": "object"
+    },
+    "sens_dominant": {
+     "type": "string",
+     "enum": [
+      "aucun_sens",
+      "cercle_creatif",
+      "ironie",
+      "ringard",
+      "suivre_la_foule",
+      "tendance"
+     ]
+    },
+    "part_sens_dominant": {
+     "type": "number"
+    },
+    "porteurs": {
+     "type": "array"
+    },
+    "parametres": {
+     "type": "object",
+     "required": [
+      "minutes_par_seconde",
+      "pas_min",
+      "passages",
+      "pionnieres_simultanees",
+      "releve_min"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pas_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "releve_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "minutes_par_seconde": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "pionnieres_simultanees": {
+       "type": "boolean"
+      },
+      "passages": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "archive": {
+     "type": "object",
+     "required": [
+      "config",
+      "corpus",
+      "fichier",
+      "git_commit",
+      "git_propre",
+      "prompts"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "fichier": {
+       "type": "string",
+       "pattern": "^(?=.*\\S)[^/\\\\]+$"
+      },
+      "config": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "corpus": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "prompts": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "git_commit": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string",
+         "pattern": "^[0-9a-f]{7,40}$"
+        }
+       ]
+      },
+      "git_propre": {
+       "type": "boolean"
+      }
+     },
+     "allOf": [
+      {
+       "if": {
+        "properties": {
+         "git_propre": {
+          "const": true
+         }
+        }
+       },
+       "then": {
+        "properties": {
+         "git_commit": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "injection.v1": {
+   "type": "object",
+   "required": [
+    "details",
+    "nature",
+    "source"
+   ],
+   "properties": {
+    "nature": {
+     "type": "string"
+    },
+    "details": {
+     "type": "object"
+    },
+    "source": {
+     "type": "string"
+    },
+    "commande_id": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "t_reception_reel": {
+     "type": "string"
+    },
+    "statut": {
+     "type": "string",
+     "enum": [
+      "appliquee",
+      "ignoree"
+     ]
+    },
+    "t_demande_reel": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "t_sim_scene": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "parametres": {
+     "type": "object",
+     "required": [
+      "minutes_par_seconde",
+      "pas_min",
+      "passages",
+      "pionnieres_simultanees",
+      "releve_min"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pas_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "releve_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "minutes_par_seconde": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "pionnieres_simultanees": {
+       "type": "boolean"
+      },
+      "passages": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "archive": {
+     "type": "object",
+     "required": [
+      "config",
+      "corpus",
+      "fichier",
+      "git_commit",
+      "git_propre",
+      "prompts"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "fichier": {
+       "type": "string",
+       "pattern": "^(?=.*\\S)[^/\\\\]+$"
+      },
+      "config": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "corpus": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "prompts": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "git_commit": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string",
+         "pattern": "^[0-9a-f]{7,40}$"
+        }
+       ]
+      },
+      "git_propre": {
+       "type": "boolean"
+      }
+     },
+     "allOf": [
+      {
+       "if": {
+        "properties": {
+         "git_propre": {
+          "const": true
+         }
+        }
+       },
+       "then": {
+        "properties": {
+         "git_commit": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "narration.v1": {
+   "type": "object",
+   "required": [
+    "affirmations",
+    "affirmations_brutes",
+    "empreinte_faits",
+    "empreinte_prompt",
+    "fenetre",
+    "incident",
+    "indicateurs",
+    "mesure",
+    "modele",
+    "narration",
+    "reponse_brute",
+    "sources",
+    "statut",
+    "texte"
+   ],
+   "properties": {
+    "narration": {
+     "type": "string"
+    },
+    "fenetre": {
+     "type": "object"
+    },
+    "texte": {
+     "type": "string"
+    },
+    "affirmations": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "type"
+      ],
+      "properties": {
+       "type": {
+        "enum": [
+         "observation",
+         "mesure",
+         "interpretation",
+         "incertitude"
+        ]
+       }
+      }
+     }
+    },
+    "affirmations_brutes": {
+     "type": [
+      "array",
+      "null"
+     ]
+    },
+    "sources": {
+     "type": "array"
+    },
+    "indicateurs": {
+     "type": "array"
+    },
+    "empreinte_faits": {
+     "type": "string"
+    },
+    "modele": {
+     "type": "object"
+    },
+    "empreinte_prompt": {
+     "type": "string"
+    },
+    "statut": {
+     "type": "string",
+     "enum": [
+      "valide",
+      "partiel",
+      "vide",
+      "incident"
+     ]
+    },
+    "incident": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "reponse_brute": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "mesure": {
+     "type": "object"
+    },
+    "parametres": {
+     "type": "object",
+     "required": [
+      "minutes_par_seconde",
+      "pas_min",
+      "passages",
+      "pionnieres_simultanees",
+      "releve_min"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pas_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "releve_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "minutes_par_seconde": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "pionnieres_simultanees": {
+       "type": "boolean"
+      },
+      "passages": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "archive": {
+     "type": "object",
+     "required": [
+      "config",
+      "corpus",
+      "fichier",
+      "git_commit",
+      "git_propre",
+      "prompts"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "fichier": {
+       "type": "string",
+       "pattern": "^(?=.*\\S)[^/\\\\]+$"
+      },
+      "config": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "corpus": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "prompts": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "git_commit": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string",
+         "pattern": "^[0-9a-f]{7,40}$"
+        }
+       ]
+      },
+      "git_propre": {
+       "type": "boolean"
+      }
+     },
+     "allOf": [
+      {
+       "if": {
+        "properties": {
+         "git_propre": {
+          "const": true
+         }
+        }
+       },
+       "then": {
+        "properties": {
+         "git_commit": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "narratrice.v1": {
+   "type": "object",
+   "required": [
+    "empreinte_prompt",
+    "empreinte_source",
+    "mode",
+    "modele",
+    "periode",
+    "source",
+    "taille",
+    "temperature",
+    "version_contrat"
+   ],
+   "properties": {
+    "source": {
+     "type": "string"
+    },
+    "empreinte_source": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "mode": {
+     "type": "string"
+    },
+    "periode": {
+     "type": "integer"
+    },
+    "taille": {
+     "type": "string"
+    },
+    "modele": {
+     "type": "string"
+    },
+    "temperature": {
+     "type": "number"
+    },
+    "empreinte_prompt": {
+     "type": "string"
+    },
+    "version_contrat": {
+     "type": "string"
+    },
+    "parametres": {
+     "type": "object",
+     "required": [
+      "minutes_par_seconde",
+      "pas_min",
+      "passages",
+      "pionnieres_simultanees",
+      "releve_min"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pas_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "releve_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "minutes_par_seconde": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "pionnieres_simultanees": {
+       "type": "boolean"
+      },
+      "passages": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "archive": {
+     "type": "object",
+     "required": [
+      "config",
+      "corpus",
+      "fichier",
+      "git_commit",
+      "git_propre",
+      "prompts"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "fichier": {
+       "type": "string",
+       "pattern": "^(?=.*\\S)[^/\\\\]+$"
+      },
+      "config": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "corpus": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "prompts": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "git_commit": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string",
+         "pattern": "^[0-9a-f]{7,40}$"
+        }
+       ]
+      },
+      "git_propre": {
+       "type": "boolean"
+      }
+     },
+     "allOf": [
+      {
+       "if": {
+        "properties": {
+         "git_propre": {
+          "const": true
+         }
+        }
+       },
+       "then": {
+        "properties": {
+         "git_commit": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "ombre.v1": {
+   "type": "object",
+   "required": [
+    "agent",
+    "categorie",
+    "incident",
+    "masque",
+    "porte",
+    "reel_categorie",
+    "reel_porte",
+    "reel_valide",
+    "t_decision",
+    "valide"
+   ],
+   "properties": {
+    "agent": {
+     "type": "string"
+    },
+    "masque": {
+     "type": "string",
+     "enum": [
+      "sans_discours",
+      "sans_social",
+      "sans_souvenirs"
+     ]
+    },
+    "t_decision": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "porte": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "categorie": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "anyOf": [
+      {
+       "enum": [
+        "aucun_sens",
+        "cercle_creatif",
+        "ironie",
+        "ringard",
+        "suivre_la_foule",
+        "tendance"
+       ]
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "valide": {
+     "type": "boolean"
+    },
+    "incident": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "reel_porte": {
+     "type": "boolean"
+    },
+    "reel_categorie": {
+     "type": "string",
+     "enum": [
+      "aucun_sens",
+      "cercle_creatif",
+      "ironie",
+      "ringard",
+      "suivre_la_foule",
+      "tendance"
+     ]
+    },
+    "reel_valide": {
+     "type": "boolean"
+    },
+    "latence_s": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "minimum": 0
+      }
+     ]
+    },
+    "reponse_brute": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "parametres": {
+     "type": "object",
+     "required": [
+      "minutes_par_seconde",
+      "pas_min",
+      "passages",
+      "pionnieres_simultanees",
+      "releve_min"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pas_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "releve_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "minutes_par_seconde": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "pionnieres_simultanees": {
+       "type": "boolean"
+      },
+      "passages": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "archive": {
+     "type": "object",
+     "required": [
+      "config",
+      "corpus",
+      "fichier",
+      "git_commit",
+      "git_propre",
+      "prompts"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "fichier": {
+       "type": "string",
+       "pattern": "^(?=.*\\S)[^/\\\\]+$"
+      },
+      "config": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "corpus": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "prompts": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "git_commit": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string",
+         "pattern": "^[0-9a-f]{7,40}$"
+        }
+       ]
+      },
+      "git_propre": {
+       "type": "boolean"
+      }
+     },
+     "allOf": [
+      {
+       "if": {
+        "properties": {
+         "git_propre": {
+          "const": true
+         }
+        }
+       },
+       "then": {
+        "properties": {
+         "git_commit": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "perception.v1": {
+   "type": "object",
+   "required": [
+    "agent",
+    "documents",
+    "messages",
+    "moteur",
+    "reponse_brute",
+    "souvenirs",
+    "violations_c6",
+    "vue"
+   ],
+   "properties": {
+    "agent": {
+     "type": "string"
+    },
+    "moteur": {
+     "type": "string"
+    },
+    "messages": {
+     "type": "array"
+    },
+    "souvenirs": {
+     "type": "array"
+    },
+    "documents": {
+     "type": "array"
+    },
+    "vue": {
+     "type": "object"
+    },
+    "reponse_brute": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "violations_c6": {
+     "type": "array"
+    },
+    "categorie_corrigee": {
+     "type": "object"
+    },
+    "t_decision": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "parametres": {
+     "type": "object",
+     "required": [
+      "minutes_par_seconde",
+      "pas_min",
+      "passages",
+      "pionnieres_simultanees",
+      "releve_min"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pas_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "releve_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "minutes_par_seconde": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "pionnieres_simultanees": {
+       "type": "boolean"
+      },
+      "passages": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "archive": {
+     "type": "object",
+     "required": [
+      "config",
+      "corpus",
+      "fichier",
+      "git_commit",
+      "git_propre",
+      "prompts"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "fichier": {
+       "type": "string",
+       "pattern": "^(?=.*\\S)[^/\\\\]+$"
+      },
+      "config": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "corpus": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "prompts": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "git_commit": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string",
+         "pattern": "^[0-9a-f]{7,40}$"
+        }
+       ]
+      },
+      "git_propre": {
+       "type": "boolean"
+      }
+     },
+     "allOf": [
+      {
+       "if": {
+        "properties": {
+         "git_propre": {
+          "const": true
+         }
+        }
+       },
+       "then": {
+        "properties": {
+         "git_commit": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "perception.v2": {
+   "type": "object",
+   "required": [
+    "agent",
+    "documents",
+    "messages",
+    "moteur",
+    "observations",
+    "publications",
+    "souvenirs"
+   ],
+   "properties": {
+    "agent": {
+     "type": "string"
+    },
+    "moteur": {
+     "type": "string"
+    },
+    "observations": {
+     "type": "array"
+    },
+    "messages": {
+     "type": "array"
+    },
+    "publications": {
+     "type": "array"
+    },
+    "souvenirs": {
+     "type": "array"
+    },
+    "documents": {
+     "type": "array"
+    },
+    "parametres": {
+     "type": "object",
+     "required": [
+      "minutes_par_seconde",
+      "pas_min",
+      "passages",
+      "pionnieres_simultanees",
+      "releve_min"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pas_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "releve_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "minutes_par_seconde": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "pionnieres_simultanees": {
+       "type": "boolean"
+      },
+      "passages": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "archive": {
+     "type": "object",
+     "required": [
+      "config",
+      "corpus",
+      "fichier",
+      "git_commit",
+      "git_propre",
+      "prompts"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "fichier": {
+       "type": "string",
+       "pattern": "^(?=.*\\S)[^/\\\\]+$"
+      },
+      "config": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "corpus": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "prompts": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "git_commit": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string",
+         "pattern": "^[0-9a-f]{7,40}$"
+        }
+       ]
+      },
+      "git_propre": {
+       "type": "boolean"
+      }
+     },
+     "allOf": [
+      {
+       "if": {
+        "properties": {
+         "git_propre": {
+          "const": true
+         }
+        }
+       },
+       "then": {
+        "properties": {
+         "git_commit": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "population.v1": {
+   "type": "object",
+   "required": [
+    "agents",
+    "resume"
+   ],
+   "properties": {
+    "agents": {
+     "type": "array"
+    },
+    "resume": {
+     "type": "object"
+    },
+    "parametres": {
+     "type": "object",
+     "required": [
+      "minutes_par_seconde",
+      "pas_min",
+      "passages",
+      "pionnieres_simultanees",
+      "releve_min"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pas_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "releve_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "minutes_par_seconde": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "pionnieres_simultanees": {
+       "type": "boolean"
+      },
+      "passages": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "archive": {
+     "type": "object",
+     "required": [
+      "config",
+      "corpus",
+      "fichier",
+      "git_commit",
+      "git_propre",
+      "prompts"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "fichier": {
+       "type": "string",
+       "pattern": "^(?=.*\\S)[^/\\\\]+$"
+      },
+      "config": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "corpus": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "prompts": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "git_commit": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string",
+         "pattern": "^[0-9a-f]{7,40}$"
+        }
+       ]
+      },
+      "git_propre": {
+       "type": "boolean"
+      }
+     },
+     "allOf": [
+      {
+       "if": {
+        "properties": {
+         "git_propre": {
+          "const": true
+         }
+        }
+       },
+       "then": {
+        "properties": {
+         "git_commit": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "population.v2": {
+   "type": "object",
+   "required": [
+    "agents",
+    "graines",
+    "resume"
+   ],
+   "properties": {
+    "agents": {
+     "type": "array"
+    },
+    "resume": {
+     "type": "object"
+    },
+    "graines": {
+     "type": "object"
+    },
+    "parametres": {
+     "type": "object",
+     "required": [
+      "minutes_par_seconde",
+      "pas_min",
+      "passages",
+      "pionnieres_simultanees",
+      "releve_min"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pas_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "releve_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "minutes_par_seconde": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "pionnieres_simultanees": {
+       "type": "boolean"
+      },
+      "passages": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "archive": {
+     "type": "object",
+     "required": [
+      "config",
+      "corpus",
+      "fichier",
+      "git_commit",
+      "git_propre",
+      "prompts"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "fichier": {
+       "type": "string",
+       "pattern": "^(?=.*\\S)[^/\\\\]+$"
+      },
+      "config": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "corpus": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "prompts": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "git_commit": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string",
+         "pattern": "^[0-9a-f]{7,40}$"
+        }
+       ]
+      },
+      "git_propre": {
+       "type": "boolean"
+      }
+     },
+     "allOf": [
+      {
+       "if": {
+        "properties": {
+         "git_propre": {
+          "const": true
+         }
+        }
+       },
+       "then": {
+        "properties": {
+         "git_commit": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "publication.v1": {
+   "type": "object",
+   "required": [
+    "agent",
+    "destinataire",
+    "portee",
+    "texte"
+   ],
+   "properties": {
+    "agent": {
+     "type": "string"
+    },
+    "texte": {
+     "type": "string"
+    },
+    "portee": {
+     "type": "string"
+    },
+    "destinataire": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "t_decision": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "parametres": {
+     "type": "object",
+     "required": [
+      "minutes_par_seconde",
+      "pas_min",
+      "passages",
+      "pionnieres_simultanees",
+      "releve_min"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pas_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "releve_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "minutes_par_seconde": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "pionnieres_simultanees": {
+       "type": "boolean"
+      },
+      "passages": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "archive": {
+     "type": "object",
+     "required": [
+      "config",
+      "corpus",
+      "fichier",
+      "git_commit",
+      "git_propre",
+      "prompts"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "fichier": {
+       "type": "string",
+       "pattern": "^(?=.*\\S)[^/\\\\]+$"
+      },
+      "config": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "corpus": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "prompts": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "git_commit": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string",
+         "pattern": "^[0-9a-f]{7,40}$"
+        }
+       ]
+      },
+      "git_propre": {
+       "type": "boolean"
+      }
+     },
+     "allOf": [
+      {
+       "if": {
+        "properties": {
+         "git_propre": {
+          "const": true
+         }
+        }
+       },
+       "then": {
+        "properties": {
+         "git_commit": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "publication.v2": {
+   "type": "object",
+   "required": [
+    "agent",
+    "categorie",
+    "destinataire",
+    "id",
+    "portee",
+    "texte"
+   ],
+   "properties": {
+    "agent": {
+     "type": "string"
+    },
+    "id": {
+     "type": "string"
+    },
+    "texte": {
+     "type": "string"
+    },
+    "portee": {
+     "type": "string"
+    },
+    "destinataire": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "categorie": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "parametres": {
+     "type": "object",
+     "required": [
+      "minutes_par_seconde",
+      "pas_min",
+      "passages",
+      "pionnieres_simultanees",
+      "releve_min"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pas_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "releve_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "minutes_par_seconde": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "pionnieres_simultanees": {
+       "type": "boolean"
+      },
+      "passages": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "archive": {
+     "type": "object",
+     "required": [
+      "config",
+      "corpus",
+      "fichier",
+      "git_commit",
+      "git_propre",
+      "prompts"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "fichier": {
+       "type": "string",
+       "pattern": "^(?=.*\\S)[^/\\\\]+$"
+      },
+      "config": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "corpus": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "prompts": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "git_commit": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string",
+         "pattern": "^[0-9a-f]{7,40}$"
+        }
+       ]
+      },
+      "git_propre": {
+       "type": "boolean"
+      }
+     },
+     "allOf": [
+      {
+       "if": {
+        "properties": {
+         "git_propre": {
+          "const": true
+         }
+        }
+       },
+       "then": {
+        "properties": {
+         "git_commit": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "recuperation.v1": {
+   "type": "object",
+   "required": [
+    "agent",
+    "corpus",
+    "nb_resultats",
+    "requete",
+    "resultats"
+   ],
+   "properties": {
+    "agent": {
+     "type": "string"
+    },
+    "requete": {
+     "type": "string"
+    },
+    "resultats": {
+     "type": "array"
+    },
+    "nb_resultats": {
+     "type": "integer"
+    },
+    "corpus": {
+     "type": "object"
+    },
+    "t_decision": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "parametres": {
+     "type": "object",
+     "required": [
+      "minutes_par_seconde",
+      "pas_min",
+      "passages",
+      "pionnieres_simultanees",
+      "releve_min"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pas_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "releve_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "minutes_par_seconde": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "pionnieres_simultanees": {
+       "type": "boolean"
+      },
+      "passages": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "archive": {
+     "type": "object",
+     "required": [
+      "config",
+      "corpus",
+      "fichier",
+      "git_commit",
+      "git_propre",
+      "prompts"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "fichier": {
+       "type": "string",
+       "pattern": "^(?=.*\\S)[^/\\\\]+$"
+      },
+      "config": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "corpus": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "prompts": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "git_commit": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string",
+         "pattern": "^[0-9a-f]{7,40}$"
+        }
+       ]
+      },
+      "git_propre": {
+       "type": "boolean"
+      }
+     },
+     "allOf": [
+      {
+       "if": {
+        "properties": {
+         "git_propre": {
+          "const": true
+         }
+        }
+       },
+       "then": {
+        "properties": {
+         "git_commit": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "replique.v1": {
+   "type": "object",
+   "required": [
+    "agent",
+    "categorie",
+    "conversation",
+    "destinataire",
+    "moteur",
+    "texte",
+    "tour",
+    "valide"
+   ],
+   "properties": {
+    "conversation": {
+     "type": "string"
+    },
+    "tour": {
+     "type": "integer"
+    },
+    "agent": {
+     "type": "string"
+    },
+    "destinataire": {
+     "type": "string"
+    },
+    "texte": {
+     "type": "string"
+    },
+    "categorie": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "anyOf": [
+      {
+       "enum": [
+        "aucun_sens",
+        "cercle_creatif",
+        "ironie",
+        "ringard",
+        "suivre_la_foule",
+        "tendance"
+       ]
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "moteur": {
+     "type": "string"
+    },
+    "valide": {
+     "type": "boolean"
+    },
+    "latence_s": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "minimum": 0
+      }
+     ]
+    },
+    "reponse_brute": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "parametres": {
+     "type": "object",
+     "required": [
+      "minutes_par_seconde",
+      "pas_min",
+      "passages",
+      "pionnieres_simultanees",
+      "releve_min"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pas_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "releve_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "minutes_par_seconde": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "pionnieres_simultanees": {
+       "type": "boolean"
+      },
+      "passages": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "archive": {
+     "type": "object",
+     "required": [
+      "config",
+      "corpus",
+      "fichier",
+      "git_commit",
+      "git_propre",
+      "prompts"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "fichier": {
+       "type": "string",
+       "pattern": "^(?=.*\\S)[^/\\\\]+$"
+      },
+      "config": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "corpus": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "prompts": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "git_commit": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string",
+         "pattern": "^[0-9a-f]{7,40}$"
+        }
+       ]
+      },
+      "git_propre": {
+       "type": "boolean"
+      }
+     },
+     "allOf": [
+      {
+       "if": {
+        "properties": {
+         "git_propre": {
+          "const": true
+         }
+        }
+       },
+       "then": {
+        "properties": {
+         "git_commit": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "reseau.v1": {
+   "type": "object",
+   "required": [
+    "cloisonne",
+    "liens",
+    "resume"
+   ],
+   "properties": {
+    "liens": {
+     "type": "array"
+    },
+    "resume": {
+     "type": "object"
+    },
+    "cloisonne": {
+     "type": "boolean"
+    },
+    "parametres": {
+     "type": "object",
+     "required": [
+      "minutes_par_seconde",
+      "pas_min",
+      "passages",
+      "pionnieres_simultanees",
+      "releve_min"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pas_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "releve_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "minutes_par_seconde": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "pionnieres_simultanees": {
+       "type": "boolean"
+      },
+      "passages": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "archive": {
+     "type": "object",
+     "required": [
+      "config",
+      "corpus",
+      "fichier",
+      "git_commit",
+      "git_propre",
+      "prompts"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "fichier": {
+       "type": "string",
+       "pattern": "^(?=.*\\S)[^/\\\\]+$"
+      },
+      "config": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "corpus": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "prompts": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "git_commit": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string",
+         "pattern": "^[0-9a-f]{7,40}$"
+        }
+       ]
+      },
+      "git_propre": {
+       "type": "boolean"
+      }
+     },
+     "allOf": [
+      {
+       "if": {
+        "properties": {
+         "git_propre": {
+          "const": true
+         }
+        }
+       },
+       "then": {
+        "properties": {
+         "git_commit": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "run.v1": {
+   "type": "object",
+   "required": [
+    "config",
+    "graine",
+    "jours",
+    "mode",
+    "nb_agents",
+    "version_contrat"
+   ],
+   "properties": {
+    "mode": {
+     "type": "string"
+    },
+    "nb_agents": {
+     "type": "integer"
+    },
+    "graine": {
+     "type": "integer"
+    },
+    "jours": {
+     "type": "integer"
+    },
+    "config": {
+     "type": "string"
+    },
+    "version_contrat": {
+     "type": "string"
+    },
+    "parametres": {
+     "type": "object",
+     "required": [
+      "minutes_par_seconde",
+      "pas_min",
+      "passages",
+      "pionnieres_simultanees",
+      "releve_min"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pas_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "releve_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "minutes_par_seconde": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "pionnieres_simultanees": {
+       "type": "boolean"
+      },
+      "passages": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "archive": {
+     "type": "object",
+     "required": [
+      "config",
+      "corpus",
+      "fichier",
+      "git_commit",
+      "git_propre",
+      "prompts"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "fichier": {
+       "type": "string",
+       "pattern": "^(?=.*\\S)[^/\\\\]+$"
+      },
+      "config": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "corpus": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "prompts": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "git_commit": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string",
+         "pattern": "^[0-9a-f]{7,40}$"
+        }
+       ]
+      },
+      "git_propre": {
+       "type": "boolean"
+      }
+     },
+     "allOf": [
+      {
+       "if": {
+        "properties": {
+         "git_propre": {
+          "const": true
+         }
+        }
+       },
+       "then": {
+        "properties": {
+         "git_commit": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "run.v2": {
+   "type": "object",
+   "required": [
+    "config",
+    "graine",
+    "jours",
+    "mode",
+    "modele_social",
+    "nb_agents",
+    "version_contrat"
+   ],
+   "properties": {
+    "mode": {
+     "type": "string"
+    },
+    "nb_agents": {
+     "type": "integer"
+    },
+    "graine": {
+     "type": "integer"
+    },
+    "jours": {
+     "type": "integer"
+    },
+    "config": {
+     "type": "string"
+    },
+    "version_contrat": {
+     "type": "string"
+    },
+    "modele_social": {
+     "type": "string",
+     "enum": [
+      "v1",
+      "v1.1",
+      "v2"
+     ]
+    },
+    "corpus": {
+     "type": "string"
+    },
+    "graine_llm": {
+     "type": "boolean"
+    },
+    "sortie_structuree": {
+     "type": "boolean"
+    },
+    "definitions": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "conversation": {
+     "type": "object"
+    },
+    "ombres": {
+     "type": "array"
+    },
+    "memoire_sens": {
+     "type": "boolean"
+    },
+    "temperature": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "empreinte_prompt": {
+     "type": "string"
+    },
+    "modeles": {
+     "type": [
+      "object",
+      "null"
+     ]
+    },
+    "cloisonne": {
+     "type": "boolean"
+    },
+    "canal_public": {
+     "type": "boolean"
+    },
+    "reglages": {
+     "type": "object"
+    },
+    "decision": {
+     "type": "object"
+    },
+    "parametres": {
+     "type": "object",
+     "required": [
+      "minutes_par_seconde",
+      "pas_min",
+      "passages",
+      "pionnieres_simultanees",
+      "releve_min"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pas_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "releve_min": {
+       "type": "integer",
+       "exclusiveMinimum": 0
+      },
+      "minutes_par_seconde": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "pionnieres_simultanees": {
+       "type": "boolean"
+      },
+      "passages": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "archive": {
+     "type": "object",
+     "required": [
+      "config",
+      "corpus",
+      "fichier",
+      "git_commit",
+      "git_propre",
+      "prompts"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "fichier": {
+       "type": "string",
+       "pattern": "^(?=.*\\S)[^/\\\\]+$"
+      },
+      "config": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "corpus": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "prompts": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "git_commit": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string",
+         "pattern": "^[0-9a-f]{7,40}$"
+        }
+       ]
+      },
+      "git_propre": {
+       "type": "boolean"
+      }
+     },
+     "allOf": [
+      {
+       "if": {
+        "properties": {
+         "git_propre": {
+          "const": true
+         }
+        }
+       },
+       "then": {
+        "properties": {
+         "git_commit": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

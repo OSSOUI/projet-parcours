@@ -23,11 +23,16 @@ import json
 TOPIC = "ephemere.evenements"
 
 
-def connecter(serveurs, timeout_ms=5000):
+def connecter(serveurs, timeout_ms=5000, brut=False):
     """Cree le producteur, ou arrete le programme avec un message clair.
 
     On echoue AVANT le premier appel LLM : un run interrompu apres cinquante
     appels pour cause de Kafka absent, c'est du quota gratuit jete.
+
+    Producteur idempotent (Phase 2.2) : un renvoi apres une erreur passagere
+    n'ecrit pas le message deux fois dans le topic. L'ordre et acks=all ne
+    changent pas. brut=True : la valeur est envoyee telle quelle (des octets
+    deja serialises, la ligne du journal pour la republication).
     """
     try:
         from kafka import KafkaProducer
@@ -37,12 +42,14 @@ def connecter(serveurs, timeout_ms=5000):
         return KafkaProducer(
             bootstrap_servers=serveurs,
             key_serializer=lambda k: k.encode("utf-8"),
-            value_serializer=lambda v: json.dumps(v, ensure_ascii=False).encode("utf-8"),
+            value_serializer=None if brut else (
+                lambda v: json.dumps(v, ensure_ascii=False).encode("utf-8")),
             api_version_auto_timeout_ms=timeout_ms,
             max_block_ms=timeout_ms,
             acks="all",
             retries=5,
             max_in_flight_requests_per_connection=1,
+            enable_idempotence=True,
         )
     except Exception as e:
         raise SystemExit(f"Kafka injoignable sur {serveurs} ({e}).\n"

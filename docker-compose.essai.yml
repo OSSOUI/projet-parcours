@@ -1,0 +1,179 @@
+# Essai reel Ollama + Kafka + Godot, sur la machine Windows (RTX 5090, 128 Go).
+# Fichier SUPERPOSE a docker-compose.yml, qui reste inchange : sans ce fichier,
+# `docker compose up -d` et le profil colibri se comportent comme avant.
+#
+#   alias dc='docker compose -f docker-compose.yml -f docker-compose.essai.yml'
+#   dc --profile essai up -d kafka ollama-gpu      # broker + Ollama sur le GPU
+#   dc run --rm modeles-init                        # qwen2.5:7b et qwen2.5:3b
+#   dc run --rm verifier-modeles                    # empreintes = celles de la reference
+#   ESSAI_RUN=essai_sync_01 dc --profile essai up -d pont suivi
+#   dc run --rm simulation python3 simuler.py ... --mode synchrone \
+#       --fournisseur ollama --kafka kafka:19092 --nom essai_sync_01
+#
+# Godot reste sous Windows et se connecte a ws://localhost:8765 (godot/main.gd,
+# inchange) : le port du pont est publie sur la boucle locale de l'hote.
+# Procedure complete et tests : documentation/integration/ESSAI_REEL_WINDOWS.md
+
+x-journaux: &journaux
+  # Sortie console des conteneurs, bornee (5 x 10 Mo par service).
+  # Les resultats, eux, sont dans runs/ (journal, archive, telemetrie), jamais ici.
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+x-python: &python
+  build:
+    context: .
+    dockerfile: Dockerfile.essai
+  image: ephemere-essai:py3.15.0
+  profiles: [essai]
+  working_dir: /app
+  # Proprietaire des fichiers ecrits dans runs/ : l'utilisateur WSL (id -u / id -g).
+  user: "${ESSAI_UID:-1000}:${ESSAI_GID:-1000}"
+  volumes:
+    # Depot entier : code, config, corpus, .git (archive P3) ; runs/ et resultats/
+    # sont ecrits sur le disque de l'hote et survivent aux conteneurs.
+    - ./:/app
+  environment:
+    OLLAMA_URL: http://ollama-gpu:11434/v1/chat/completions
+    HOME: /tmp
+  logging: *journaux
+
+services:
+  # --- Kafka : service existant, complete ------------------------------------
+  # Un second point d'ecoute (INTERNE, kafka:19092) pour les conteneurs.
+  # localhost:9092 reste annonce pour l'hote : verifier_kafka.py, demo_integration.py
+  # et les commandes habituelles continuent de marcher depuis WSL.
+  # Pas de volume : le journal runs/<run>.jsonl est la source de verite, et le
+  # pont y rattrape tout evenement absent du topic.
+  kafka:
+    environment:
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,INTERNE://:19092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092,INTERNE://kafka:19092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,INTERNE:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 20s
+    logging: *journaux
+
+  # --- Ollama sur le GPU NVIDIA ------------------------------------------------
+  # 0.40.19 : derniere version des references Mac (T4, T5). Prise en charge de
+  # la RTX 5090 verifiee dans ses sources : build CUDA 12.8 compile pour sm_120,
+  # carte listee dans docs/gpu.mdx. Image epinglee par empreinte.
+  # Parallelisme NON defini (OLLAMA_NUM_PARALLEL, OLLAMA_MAX_LOADED_MODELS) :
+  # valeurs par defaut, comme sur le Mac de reference.
+  ollama-gpu:
+    image: ollama/ollama:0.40.19@sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4
+    profiles: [essai]
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama-essai:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+    logging: *journaux
+
+  # Telecharge les deux modeles de config/tessaline.json (modeles.ollama), puis s'arrete.
+  modeles-init:
+    image: ollama/ollama:0.40.19@sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4
+    profiles: [essai]
+    environment:
+      OLLAMA_HOST: ollama-gpu:11434
+    entrypoint: ["/bin/sh", "-c", "ollama pull qwen2.5:7b && ollama pull qwen2.5:3b"]
+    depends_on:
+      ollama-gpu:
+        condition: service_healthy
+    restart: "no"
+    logging: *journaux
+
+  # Refuse l'essai si un modele n'a pas l'empreinte des references (code de sortie 1).
+  # Lit les noms dans config/tessaline.json et les empreintes par ClientLLM.empreintes(),
+  # le meme code que celui qui les inscrit dans l'en-tete de chaque run.
+  verifier-modeles:
+    <<: *python
+    depends_on:
+      ollama-gpu:
+        condition: service_healthy
+    command:
+      - python3
+      - -c
+      - |
+        import json, sys
+        from ephemere.llm import ClientLLM
+        attendu = {"llm_grand": "845dbda0ea48", "llm_petit": "357c53fb659c"}
+        modeles = json.load(open("config/tessaline.json", encoding="utf-8"))["modeles"]["ollama"]
+        vu = ClientLLM("ollama", {t: modeles[t] for t in attendu}).empreintes()
+        ok = True
+        for t, e in attendu.items():
+            m = vu.get(t)
+            bon = bool(m) and m["empreinte"] == e
+            ok = ok and bon
+            print(("OK   " if bon else "ECHEC"), t, modeles[t], "attendu", e, "vu", m)
+        sys.exit(0 if ok else 1)
+
+  # --- Simulation : lancee a la demande (docker compose run --rm simulation ...) ----
+  simulation:
+    <<: *python
+    depends_on:
+      kafka:
+        condition: service_healthy
+
+  # --- Pont Kafka -> WebSocket, pour Godot sous Windows ------------------------
+  # --hote 0.0.0.0 dans le conteneur ; publie sur 127.0.0.1 de l'hote seulement.
+  # docker stop envoie SIGTERM : pont.py ecrit alors son bilan (runs/).
+  pont:
+    <<: *python
+    command:
+      - python3
+      - pont.py
+      - --kafka
+      - kafka:19092
+      - --hote
+      - 0.0.0.0
+      - --run
+      - ${ESSAI_RUN:-essai_sync_01}
+    ports:
+      - "127.0.0.1:8765:8765"
+    depends_on:
+      kafka:
+        condition: service_healthy
+    stop_grace_period: 20s
+
+  # Narratrice au fil du journal (appelle Ollama, ecrit runs/<run>.narration.jsonl).
+  narratrice:
+    <<: *python
+    command: ["python3", "narratrice.py", "runs/${ESSAI_RUN:-essai_sync_01}.jsonl", "--suivre"]
+    depends_on:
+      ollama-gpu:
+        condition: service_healthy
+
+  # Suivi en direct dans le navigateur Windows : http://localhost:8770
+  suivi:
+    <<: *python
+    command: ["python3", "direct.py", "--hote", "0.0.0.0"]
+    ports:
+      - "127.0.0.1:8770:8770"
+
+volumes:
+  ollama-essai:     # poids des modeles (~7 Go), conserves entre les essais
+
+networks:
+  default:
+    name: ephemere-essai

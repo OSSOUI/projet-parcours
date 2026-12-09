@@ -425,8 +425,8 @@ async def principal(args):
     pont = Pont(campus, serveur_kafka=None if args.rejeu else args.kafka,
                 injections=not args.sans_injections)
     pont.boucle = asyncio.get_running_loop()
-    async with websockets.serve(pont.accueil, "localhost", args.port):
-        print(f"[pont] WebSocket ouvert sur ws://localhost:{args.port}")
+    async with websockets.serve(pont.accueil, args.hote, args.port):
+        print(f"[pont] WebSocket ouvert sur ws://{args.hote}:{args.port}")
         if args.rejeu:
             await rejouer(pont, args.rejeu, args.vitesse)
             await asyncio.Future()
@@ -457,6 +457,9 @@ if __name__ == "__main__":
     p.add_argument("--vitesse", type=float, default=0.12,
                    help="secondes reelles entre deux evenements rejoues")
     p.add_argument("--port", type=int, default=8765)
+    p.add_argument("--hote", default="localhost",
+                   help="adresse d'ecoute du WebSocket ; 0.0.0.0 dans un conteneur Docker, "
+                        "pour que la scene Godot de l'hote puisse s'y connecter")
     p.add_argument("--run", help="ne suivre que ce run (cle Kafka), lu depuis le debut du topic")
     p.add_argument("--narrations", help="fichier .narration.jsonl a suivre "
                                         "(defaut avec --run : runs/<run>.narration.jsonl)")

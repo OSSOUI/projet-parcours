@@ -6,6 +6,7 @@ Bibliotheque standard seulement (sqlite3), comme le moteur. Aucun appel au model
     python3 historique.py --liste               # requetes disponibles (requetes/*.sql)
     python3 historique.py socle_contre_temoin   # execute requetes/socle_contre_temoin.sql
     python3 historique.py --toutes              # toutes, chacune en resultats/f5/<nom>.csv
+    python3 historique.py --base B --construire # autre emplacement (essais, tests)
 
 Reproductibilite :
   - la base est reconstruite entierement a partir des journaux, qui font foi ;
@@ -16,6 +17,11 @@ Reproductibilite :
 
 Seuls les journaux principaux sont indexes (runs/<run>.jsonl). Les fichiers
 annexes (.direct, .traitement, .rejets, .narration, .scene_temoin) ne le sont pas.
+
+Phase 2.5 : deux tables DERIVEES s'ajoutent, sans toucher aux autres :
+  interactions  qui a agi sur qui, evenement par evenement (interactions_sociales.py) ;
+  liens         les relations du reseau (reseau.v1).
+Elles se reconstruisent du journal comme le reste ; le simulateur n'ecrit rien de neuf.
 """
 import csv
 import glob
@@ -25,6 +31,8 @@ import os
 import re
 import sqlite3
 import sys
+
+from interactions_sociales import COLONNES, COLONNES_LIENS, Derivation
 
 BASE = "resultats/f5/historique.sqlite"
 REQUETES = "requetes"
@@ -53,7 +61,23 @@ CREATE TABLE ombres (run TEXT, t_decision INTEGER, agent TEXT, masque TEXT,
 CREATE INDEX i_ind ON indicateurs(run);
 CREATE INDEX i_dec ON decisions(run, agent);
 CREATE INDEX i_ag ON agents(run);
+CREATE TABLE interactions (run TEXT, seq INTEGER, rang INTEGER, schema_source TEXT,
+  t_sim INTEGER, type TEXT, emetteur TEXT, recepteur TEXT, canal TEXT, ref_seq INTEGER,
+  conversation TEXT, tour INTEGER, porte INTEGER);
+CREATE TABLE liens (run TEXT, seq INTEGER, a TEXT, b TEXT, type TEXT, poids REAL);
+CREATE INDEX i_int ON interactions(run, type);
+CREATE INDEX i_int_em ON interactions(run, emetteur);
+CREATE INDEX i_int_rec ON interactions(run, recepteur);
+CREATE INDEX i_liens ON liens(run);
 """
+INSERT_INTERACTION = (f"INSERT INTO interactions ({','.join(COLONNES)}) "
+                      f"VALUES ({','.join('?' * len(COLONNES))})")
+INSERT_LIEN = (f"INSERT INTO liens ({','.join(COLONNES_LIENS)}) "
+               f"VALUES ({','.join('?' * len(COLONNES_LIENS))})")
+
+
+def _sql(v):
+    return int(v) if isinstance(v, bool) else v
 
 
 def _serie(run):
@@ -84,6 +108,7 @@ def indexer(con, chemin):
     serie, rep = _serie(run)
     r = {"run": run, "serie": serie, "repetition": rep, "fichier": chemin, "sha256": _sha(chemin)}
     n = releve = 0
+    derivation = Derivation(run)
     with open(chemin, encoding="utf-8") as f:
         for i, ligne in enumerate(f):
             try:
@@ -94,6 +119,10 @@ def indexer(con, chemin):
             if not isinstance(e, dict):
                 continue
             s = e.get("schema") or ""
+            lignes = derivation.ajouter(e, e.get("seq", i))
+            if lignes:
+                con.executemany(INSERT_INTERACTION,
+                                [[_sql(l[c]) for c in COLONNES] for l in lignes])
             if s.startswith("run."):
                 r.update(version_contrat=e.get("version_contrat"), mode=e.get("mode"),
                          nb_agents=e.get("nb_agents"), jours=e.get("jours"),
@@ -137,6 +166,7 @@ def indexer(con, chemin):
             elif s == "coherence.v1":
                 r.update(c6_controles=e.get("controles"), c6_violations=e.get("violations"))
     r["evenements"] = n
+    con.executemany(INSERT_LIEN, [[l[c] for c in COLONNES_LIENS] for l in derivation.liens])
     colonnes = [c.split()[0] for c in SCHEMA.split("CREATE TABLE runs (")[1].split(");")[0]
                 .replace("\n", " ").split(",")]
     colonnes = [c.strip() for c in colonnes if c.strip()]
@@ -144,11 +174,12 @@ def indexer(con, chemin):
                 [r.get(c) for c in colonnes])
 
 
-def construire():
-    os.makedirs(os.path.dirname(BASE), exist_ok=True)
-    if os.path.exists(BASE):
-        os.remove(BASE)
-    con = sqlite3.connect(BASE)
+def construire(base=None):
+    base = base or BASE
+    os.makedirs(os.path.dirname(base) or ".", exist_ok=True)
+    if os.path.exists(base):
+        os.remove(base)
+    con = sqlite3.connect(base)
     con.executescript(SCHEMA)
     candidats = sorted(c for c in glob.glob("runs/*.jsonl") if not c.endswith(ANNEXES))
     chemins = [c for c in candidats if est_un_journal(c)]
@@ -163,20 +194,22 @@ def construire():
                          WHERE d.run = runs.run AND d.moteur = 'regles')""")
     con.commit()
     ecartes = [os.path.basename(c) for c in candidats if c not in chemins]
-    print(f"{len(chemins)} runs indexes dans {BASE} ; {len(ecartes)} fichier(s) sans en-tete "
+    print(f"{len(chemins)} runs indexes dans {base} ; {len(ecartes)} fichier(s) sans en-tete "
           f"run.* ecarte(s) : {', '.join(ecartes[:8])}{' ...' if len(ecartes) > 8 else ''}")
-    for t in ("runs", "agents", "indicateurs", "decisions", "incidents", "ombres"):
+    for t in ("runs", "agents", "indicateurs", "decisions", "incidents", "ombres",
+              "interactions", "liens"):
         print(f"  {t:12} {con.execute(f'SELECT COUNT(*) FROM {t}').fetchone()[0]:>8}")
 
 
-def executer(nom, ecrire=True):
+def executer(nom, ecrire=True, base=None):
+    base = base or BASE
     sql = open(os.path.join(REQUETES, f"{nom}.sql"), encoding="utf-8").read()
-    con = sqlite3.connect(BASE)
+    con = sqlite3.connect(base)
     cur = con.execute(sql)
     entetes = [d[0] for d in cur.description]
     lignes = cur.fetchall()
     if ecrire:
-        with open(os.path.join(os.path.dirname(BASE), f"{nom}.csv"), "w", encoding="utf-8",
+        with open(os.path.join(os.path.dirname(base) or ".", f"{nom}.csv"), "w", encoding="utf-8",
                   newline="") as f:
             w = csv.writer(f)
             w.writerow(entetes)
@@ -190,20 +223,27 @@ def executer(nom, ecrire=True):
 
 def main():
     a = sys.argv[1:]
+    base = None
+    if "--base" in a:
+        i = a.index("--base")
+        if i + 1 >= len(a):
+            sys.exit("--base attend un chemin de base SQLite")
+        base = a[i + 1]
+        del a[i:i + 2]
     if not a or "--aide" in a:
         print(__doc__)
     elif "--construire" in a:
-        construire()
+        construire(base)
     elif "--liste" in a:
         for f in sorted(glob.glob(os.path.join(REQUETES, "*.sql"))):
             premiere = open(f, encoding="utf-8").readline().strip("- \n")
             print(f"{os.path.basename(f)[:-4]:32} {premiere}")
     elif "--toutes" in a:
         for f in sorted(glob.glob(os.path.join(REQUETES, "*.sql"))):
-            executer(os.path.basename(f)[:-4])
+            executer(os.path.basename(f)[:-4], base=base)
     else:
         for nom in a:
-            executer(nom)
+            executer(nom, base=base)
 
 
 if __name__ == "__main__":
