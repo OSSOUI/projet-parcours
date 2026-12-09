@@ -1,0 +1,21 @@
+1. Fichier a jour
+  ok   schema regenere = fichier versionne
+  ok   un $defs par schema du contrat
+2. Evenements reels
+     203 fichiers, 259846 evenements, 15.4 s ; matrice (contrat, schema) : {'True/True': 259846}
+  ok   memes verdicts sur tous les evenements reels
+     schemas sans exemple reel (mutations impossibles) : aucun
+  ok   au moins 20 schemas sur 22 ont des exemples reels
+3. Mutations
+     1888 mutations, 1888 verdicts identiques
+  ok   memes verdicts sur toutes les mutations
+  ok   contrat.verifier ne leve aucune exception (reels et mutations)
+4. Divergences documentees (le schema est plus tolerant, jamais plus strict)
+  ok   latence_s entier dans un champ (float, null) : contrat refuse, schema accepte
+  ok   seq flottant 3.0 dans un champ entier : contrat refuse, schema accepte
+  ok   invariant temporel : t_decision posterieur a t_sim : contrat refuse, schema accepte
+  ok   chaque divergence est listee dans le schema
+5. Controle independant par la bibliotheque jsonschema
+     SAUTEE : jsonschema non installe (normal dans le .venv du projet)
+
+Toutes les verifications passent.
