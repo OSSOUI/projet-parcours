@@ -198,6 +198,9 @@ pc, _ = projeter("complet")
 sc = R.signification_modularite(R.graphe_agents(pc, ("A_OBSERVE",), oriente=False), 20)
 verifier("complet : rien a melanger, modularite non significative", sc["p"] == 1.0, sc)
 verifier("louvain deterministe", R.louvain(g) == R.louvain(g))
+s0 = R.signification_modularite(g, 0)
+verifier("aucun tirage demande : z et p non definis, pas d'erreur",
+         s0["z"] is None and s0["p"] is None and s0["observee"] == sig["observee"], s0)
 
 if echecs:
     print(f"\n{len(echecs)} verification(s) en echec : {echecs}")

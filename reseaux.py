@@ -462,6 +462,9 @@ def signification_modularite(g, tirages=99, graine=0):
     obs = louvain(b)["modularite"]
     if obs is None:
         return {"observee": None, "raison": "aucune arete"}
+    if tirages < 1:
+        return {"observee": obs, "z": None, "p": None, "raison": "aucun tirage demande",
+                "tirages": tirages, "graine": graine}
     rng = random.Random(graine)
     nuls = []
     for _ in range(tirages):

@@ -173,6 +173,46 @@ def adoptions(proj, valeur, fenetre_jours=FENETRE_JOURS):
     return lignes
 
 
+def attribution_intergroupe(proj, valeurs=("ringard", "cercle_creatif"),
+                            fenetre_jours=FENETRE_JOURS):
+    """Part des adoptions ATTRIBUEES dont une source soutenante vient d'un autre groupe.
+
+    Niveau de preuve : attribution par le moteur (decision.v2.sources), jamais
+    une influence inferee. Une adoption est intergroupe si au moins une source
+    qui la soutient (_soutient) a un emetteur d'un autre groupe que l'adoptant ;
+    une source sans emetteur connu ou sans groupe (injection) n'est pas comptee
+    comme intergroupe. Denominateur : les adoptions attribuees ; None s'il est nul.
+    """
+    groupe = {n["id"]: n.get("groupe") for n in proj.noeuds.values() if n["genre"] == "agent"}
+    sources = defaultdict(list)
+    for a in proj.aretes.values():
+        if a["type"] == "SOURCE_DECLAREE":
+            sources[a["seq"]].append(a)
+    total, inter = 0, 0
+    par_valeur, par_genre = {}, Counter()
+    for valeur in valeurs:
+        n_v, i_v = 0, 0
+        for l in adoptions(proj, valeur, fenetre_jours):
+            if not l["attribuee"]:
+                continue
+            g_ad = groupe.get(l["agent"])
+            dehors = [s for s in sources.get(l["seq"], []) if _soutient(s, valeur)
+                      and g_ad is not None and groupe.get(s["de"]) is not None
+                      and groupe.get(s["de"]) != g_ad]
+            n_v += 1
+            if dehors:
+                i_v += 1
+                for genre in sorted({s["attributs"].get("genre") for s in dehors}):
+                    par_genre[genre] += 1
+        par_valeur[valeur] = {"attribuees": n_v, "intergroupes": i_v,
+                              "part": i_v / n_v if n_v else None}
+        total += n_v
+        inter += i_v
+    return {"valeurs": list(valeurs), "attribuees": total, "intergroupes": inter,
+            "part": inter / total if total else None, "par_valeur": par_valeur,
+            "par_genre": dict(par_genre)}
+
+
 def _profondeurs(lignes, cle_parents, cle_sortie):
     """Profondeur de cascade : 1 + celle du parent a sa derniere adoption anterieure ;
     un parent qui tenait deja la valeur sans adoption observee est une racine (0)."""

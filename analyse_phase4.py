@@ -84,6 +84,7 @@ def mesures_run(chemin, tirages_nul=TIRAGES_NUL, graine=0):
         m[f"{cle}_part_attribuees"] = df["adoptions_attribuees"] / n if n else None
         m[f"{cle}_profondeur_attribuee"] = df["profondeur_max_attribuee"]
         m[f"{cle}_delai_median_jours"] = df["delai_median_jours"]
+        m[f"{cle}_jour_mi_diffusion"] = df["jour_mi_diffusion"]
         d[f"{cle}_adoptions_par_jour"] = df["adoptions_par_jour"]
     for f in FENETRES:
         a = P.association(p, P.RUBAN, fenetre_jours=f, tirages=1000, graine=graine)
@@ -102,6 +103,9 @@ def mesures_run(chemin, tirages_nul=TIRAGES_NUL, graine=0):
                                 tirages=199, graine=graine)
         m["divergence_js_exces_finale"] = dn.get("exces")
         d["divergence_js_nulle_finale"] = dn
+    ig = P.attribution_intergroupe(p)
+    m["sens_part_attribuee_intergroupe"] = ig["part"]
+    d["sens_attribution_intergroupe"] = ig
     rep = P.repulsions_declarees(p)
     m["abandons_ringard"] = rep["abandons_ringard"]
     m["repoussoirs_intergroupes"] = sum(rep["sources_repoussoirs"].values())
@@ -146,14 +150,23 @@ def holm(ps):
     return sortie
 
 
-def comparer(cond_a, cond_b, valeurs):
-    """Toutes les mesures, condition a contre condition b (runs independants)."""
+def comparer(cond_a, cond_b, valeurs, primaires=None, permutations=1000, graine=0):
+    """Toutes les mesures, condition a contre condition b (runs independants).
+
+    Sans primaires : Holm sur toutes les mesures (exploration). Avec primaires
+    (fixees avant les runs) : Holm sur elles seules ; les autres sont
+    secondaires, rapportees avec leur p brute, sans p de Holm ni conclusion.
+    """
     noms = sorted(set(valeurs[cond_a][0]) & set(valeurs[cond_b][0]))
+    if primaires:
+        absentes = sorted(set(primaires) - set(noms))
+        if absentes:
+            raise ValueError(f"mesures primaires inconnues : {absentes}")
     lignes = []
     for nom in noms:
         a = [r[nom] for r in valeurs[cond_a] if r[nom] is not None]
         b = [r[nom] for r in valeurs[cond_b] if r[nom] is not None]
-        t = S.permutation_independante(a, b)
+        t = S.permutation_independante(a, b, permutations=permutations, graine=graine)
         apparie = None
         if len(a) == len(b) == len(valeurs[cond_a]) == len(valeurs[cond_b]) and a:
             apparie = S.permutation_appariee(list(zip(a, b)),
@@ -162,9 +175,14 @@ def comparer(cond_a, cond_b, valeurs):
                        "moyenne_a": _moyenne(a), "moyenne_b": _moyenne(b),
                        "difference": t["observe"], "p": t["p"], "methode": t["methode"],
                        "hedges_g": S.hedges_g(a, b), "cliff_delta": S.cliff_delta(a, b),
-                       "p_apparie_par_graine": apparie})
-    for l, ph in zip(lignes, holm([l["p"] for l in lignes])):
+                       "p_apparie_par_graine": apparie,
+                       "role": ("primaire" if nom in primaires else "secondaire")
+                       if primaires else "exploratoire"})
+    tests = [l for l in lignes if not primaires or l["mesure"] in primaires]
+    for l, ph in zip(tests, holm([l["p"] for l in tests])):
         l["p_holm"] = ph
+    for l in lignes:
+        l.setdefault("p_holm", None)
     return lignes
 
 
@@ -175,6 +193,11 @@ def main(argv=None):
                     help="une condition : nom et motif de fichiers (glob)")
     ap.add_argument("--tirages-nul", type=int, default=TIRAGES_NUL)
     ap.add_argument("--graine", type=int, default=0)
+    ap.add_argument("--permutations", type=int, default=1000,
+                    help="permutations au hasard quand l'enumeration exacte est trop grande")
+    ap.add_argument("--primaires", default="",
+                    help="mesures primaires fixees d'avance, separees par des virgules : "
+                         "Holm sur elles seules")
     ap.add_argument("--sortie", help="fichier JSON (jamais d'ecrasement)")
     ap.add_argument("--vue", metavar="DOSSIER",
                     help="ecrit aussi <run>.reseau_jours.json par run (rejeu, jamais d'ecrasement)")
@@ -192,7 +215,9 @@ def main(argv=None):
     if args.journaux:
         conditions["_runs"] = args.journaux
     t0 = time.time()
+    primaires = [x for x in args.primaires.split(",") if x]
     resultat = {"parametres": {"tirages_nul": args.tirages_nul, "graine": args.graine,
+                               "permutations": args.permutations, "primaires": primaires,
                                "fenetres_jours": FENETRES, "lectures": LECTURES,
                                "observations": OBSERVATIONS},
                 "conditions": {}, "comparaisons": {}}
@@ -218,7 +243,8 @@ def main(argv=None):
     noms = [n for n in conditions if n != "_runs"]
     for i, a in enumerate(noms):
         for b in noms[i + 1:]:
-            resultat["comparaisons"][f"{a} vs {b}"] = comparer(a, b, valeurs)
+            resultat["comparaisons"][f"{a} vs {b}"] = comparer(a, b, valeurs, primaires,
+                                                            args.permutations, args.graine)
             print(f"\n{a} contre {b} (runs independants, Holm) :")
             for l in resultat["comparaisons"][f"{a} vs {b}"]:
                 if l["p_holm"] is not None and l["p_holm"] <= 0.05:

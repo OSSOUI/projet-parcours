@@ -1,6 +1,6 @@
 # Phase 4 — Validation (9 décembre 2026)
 
-**Verdict.** L'infrastructure d'analyse est **implémentée et validée sur des cas synthétiques**. Elle est **testée sur les journaux réels** (183 journaux, deux comparaisons de conditions). **Aucun phénomène émergent n'est démontré** : seules ses mesures sont en place, et le protocole qui permettrait de conclure est un projet non gelé. Rien n'est visualisé dans Godot.
+**Verdict.** L'infrastructure d'analyse est **implémentée et validée sur des cas synthétiques**. Elle est **testée sur les journaux réels** (183 journaux, deux comparaisons de conditions). **Aucun phénomène émergent n'est démontré** : seules ses mesures sont en place. Le protocole de Q1 et Q2 est **gelé** (9/12/2026, `resultats/phase4/GEL_Q1_Q2.md`), mais **aucun run d'expérience n'est lancé**. Rien n'est visualisé dans Godot.
 
 ## 1. Niveaux de preuve
 
@@ -21,13 +21,15 @@
 | Fichier | Vérifications | Résultat |
 |---|---|---|
 | `tests/test_graphe_social.py` | 44 | Toutes passent |
-| `tests/test_reseaux.py` | 51 | Toutes passent |
-| `tests/test_phenomenes.py` | 36 | Toutes passent |
-| `tests/test_analyse_phase4.py` | 17 | Toutes passent |
+| `tests/test_reseaux.py` | 52 | Toutes passent |
+| `tests/test_phenomenes.py` | 40 | Toutes passent |
+| `tests/test_analyse_phase4.py` | 22 | Toutes passent |
+| `tests/test_calibrage_aa.py` | 10 | Toutes passent |
+| `tests/test_experiences_phase4.py` | 12 | Toutes passent ; 3 vrais runs (graine 7) dans un dossier temporaire |
 | `tests/test_statistiques.py` (8 vérifications ajoutées, section 5) | 26 | Toutes passent ; identité avec les fonctions gelées inchangée |
 | `tests/croisement_networkx_phase4.py` (facultatif, networkx dans un environnement jetable) | 714 | 0 écart |
-| Suite complète `tests/test_*.py` (avec `.venv/bin/python`) | 34 fichiers | 34 au code 0 |
-| `reference_phase2.py --comparer` | — | **Aucune régression** (`resultats/phase4/comparaison_phase2_apres_phase4.txt`) |
+| Suite complète `tests/test_*.py` (avec `.venv/bin/python`) | 36 fichiers | 36 au code 0 |
+| `reference_phase2.py --comparer` | — | **Aucune régression** (`resultats/phase4/comparaison_phase2_apres_phase4.txt`, puis après le gel : `comparaison_phase2_apres_gel.txt`) |
 
 ## 3. Cas synthétiques
 
@@ -92,12 +94,12 @@ Elles se régénèrent par la commande en tête de `analyse_phase4.py`, et la so
 
 - Résolution de Louvain et seuil de suivi : présents dans le code, pas encore variés par l'analyse.
 - Calque Godot et option `--reseau` du pont (proposition dans `INTEGRATION_GODOT.md`).
-- Protocole à geler et runs `p4_*` à lancer.
+- Runs `p4_exp_*` de Q1 et Q2 à lancer (protocole gelé, §9).
 
 ## 7. Prochaines étapes proposées
 
-1. Faire valider le protocole et choisir 3 mesures primaires par question.
-2. Q1 et Q2 sur des runs v2 à règles (30 par condition, quelques minutes de calcul). Le calibrage A/A est fait (§8).
+1. Faire relire le gel de Q1 et Q2 (M. Baroud) ; tout changement passe par un additif daté, avant les runs.
+2. Lancer Q1 et Q2 : `experiences_phase4.py --simuler`, `--verifier`, `--analyser Q1`, `--analyser Q2` (90 runs, quelques minutes).
 3. Calculer les mesures du réseau sur la série de référence LLM avec ombres (Q3, sans nouveau run).
 4. Seulement ensuite, la vue de diffusion dans Godot.
 
@@ -110,4 +112,28 @@ Elles se régénèrent par la commande en tête de `analyse_phase4.py`, et la so
 
 **La chaîne ne fabrique pas de différences.** La correction de Holm est nécessaire et suffisante. 8 mesures sont inutilisables comme mesures primaires. Le détail et l'effet minimal détectable par mesure sont dans `PROTOCOLE_EXPERIMENTAL.md`, Partie 1.
 
-Tests : `tests/test_calibrage_aa.py`, 9 vérifications : régénération depuis la graine, aucun écrasement, sortie cohérente, déterminisme, `runs/` intact.
+Tests : `tests/test_calibrage_aa.py`, 10 vérifications : régénération depuis la graine, aucun écrasement, sortie cohérente, déterminisme, `runs/` intact.
+
+## 9. Finalisation des mesures et gel de Q1 et Q2 (9/12/2026)
+
+**Mesure intergroupe (Q1).** `phenomenes.attribution_intergroupe` donne la part des adoptions attribuées par le moteur (« ringard », « cercle_creatif ») dont au moins une source soutenante vient d'un autre groupe. Elle est ventilée par valeur et par genre de source. Dans `analyse_phase4.py`, c'est `sens_part_attribuee_intergroupe`.
+- Cas synthétiques : répulsion 1 sur 2 (observation) ; chaîne à un groupe 0 sur 4 ; chaîne avec un agent déplacé 2 sur 4 (messages) ; aucune adoption → None, pas 0.
+- Elle vaut 0 **par construction** en cloisonné (pilote : 5 sur 5). C'est donc un contrôle de manipulation, pas une mesure primaire.
+
+**Mesures de Q2.**
+
+| Vérification | Profondeur attribuée de « ringard » | Jour de mi-diffusion (nouveau par run) | Adoptions |
+|---|---|---|---|
+| Juste sur cas synthétiques | Oui (chaîne, étoile) | Oui (chaîne : jour 3) | Oui |
+| Définie dans l'A/A | 60 sur 60 | 57 sur 60 | 60 sur 60 |
+| Faux positifs A/A | 5,5 % | 6,0 % | 4,5 % |
+| Définie dans le pilote, 3 conditions | 15 sur 15 | 15 sur 15 | 15 sur 15 |
+
+L'association du ruban et la part attribuée de « ringard » sont écartées : la première mesure autre chose que la manipulation, la seconde est au plafond. Les raisons sont dans `PROTOCOLE_EXPERIMENTAL.md`, Partie 2.
+
+**Outils du gel :**
+- `analyse_phase4.py --primaires` (Holm sur les seules primaires) et `--permutations` ;
+- `experiences_phase4.py` : le plan en constantes, la simulation, les contrôles de manipulation lus dans chaque journal, et une analyse qui refuse de tourner si un contrôle échoue ;
+- correction de `reseaux.signification_modularite` avec 0 tirage : erreur de division, maintenant z et p non définis.
+
+**A/A final** sur 43 mesures : 0 après Holm ; faux positifs 3,6 % en moyenne ; les 39 mesures communes sont identiques, run par run, à la première sortie.

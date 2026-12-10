@@ -144,6 +144,27 @@ verifier("repulsion : 2 abandons pour ringard, 1 seul vers un groupe d'affinite 
          r["abandons_ringard"] == att["abandons"] and r["sources_repoussoirs"] == att["repoussoirs"], r)
 verifier("valence des interactions declaree non observable",
          r["valence_des_interactions"] == "non observable dans le contrat")
+p, _ = projeter("repulsion")
+ig = P.attribution_intergroupe(p, valeurs=("ringard",))
+verifier("intergroupe : 1 adoption attribuee sur 2 vient d'un autre groupe (a1 <- b1 ; a2 <- a3 intra)",
+         (ig["attribuees"], ig["intergroupes"], ig["part"], ig["par_genre"])
+         == (2, 1, 0.5, {"observation": 1}), ig)
+p, _ = projeter("chaine")
+ig = P.attribution_intergroupe(p, valeurs=("ironie",))
+verifier("intergroupe : chaine dans un seul groupe = 0 sur 4", (ig["attribuees"], ig["part"]) == (4, 0.0), ig)
+evts, _ = SY.chaine()
+evts = copy.deepcopy(evts)
+for e in evts:
+    if e["schema"].startswith("population"):
+        for a in e["agents"]:
+            if a["id"] == "c":
+                a["groupe"] = "g2"
+ig = P.attribution_intergroupe(G.projeter(evts), valeurs=("ironie",))
+verifier("intergroupe : c dans un autre groupe, b->c et c->d intergroupes (2 sur 4, par message)",
+         (ig["intergroupes"], ig["part"], ig["par_genre"]) == (2, 0.5, {"message": 2}), ig)
+ig = P.attribution_intergroupe(G.projeter(SY.vide()[0]))
+verifier("intergroupe : aucune adoption attribuee -> part None (pas 0)",
+         ig["attribuees"] == 0 and ig["part"] is None, ig)
 p, _ = projeter("deux_communautes")
 c = P.communautes(p, ("A_ENVOYE",))
 verifier("communautes = groupes declares (NMI = ARI = 1)",
