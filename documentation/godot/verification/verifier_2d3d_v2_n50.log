@@ -1,0 +1,40 @@
+run p4_aa_n50_g900.jsonl : 2642 événements, 0 narrations enregistrées
+WARNING: res://main.tscn:3 - ext_resource, invalid UID: uid://b06objdkgrumr - using text path instead: res://main.gd
+     at: load (scene/resources/resource_format_text.cpp:501)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://verifier_2d3d.gd:136)
+  ok    1-2. l'application démarre et se connecte au pont
+  ok    1-2. campus 3D stylisé construit (50 personnages pour 50 agents)
+  image  3d_stylise_vue_ensemble.png
+  image  3d_stylise_reseau.png
+  ok    3. mêmes identifiants : état = plan 2D = campus 3D = 3D d'origine (50)
+  ok    4. chaque étudiant est dans la zone de son groupe en 2D
+  ok    4. chaque étudiant est devant le bâtiment de son groupe en 3D
+  ok    4. même ordre dans chaque groupe (rang de l'état) en 2D et en 3D
+  image  3d_stylise_agent_suivi.png
+  ok    6. sélection 3D = fiche du même agent (adam)
+  image  3d_stylise_batiment.png
+  ok    6. fiche du bâtiment asso_sportive : effectif et porteurs tirés de l'état
+  image  3d_stylise_plein_ecran.png
+  ok    panneaux repliés : le campus 3D occupe la fenêtre
+  image  3d_origine_secours.png
+  ok    5. V ×4 et Maj+V ×2 : jour, agents, indicateurs, sélection, Journal, Criée, récit, onglet inchangés
+  ok    5. même état (le même objet) et mêmes personnages 3D (aucune reconstruction)
+  image  2d_plan.png
+  image  2d_journal.png
+  image  2d_criee.png
+  ok    9. en pause : aucune animation sans événement
+  ok    6. Journal : les 670 événements reçus pendant la lecture, dans l'ordre du run (600 retenus, plafond 600)
+  ok    6. Journal : chaque ligne porte le run#seq de l'événement
+  ok    7. La Criée : les 9 publications publiques de la lecture y sont (aucun message privé)
+  --    8. ce run n'a pas de narrations : contrôle fait sur un run v1
+  ok    9. campus 3D : 16 événements visibles, 16 traités (marche 4, bille 0, onde 4, prolongée 1, hors champ 0, vue cachée 7)
+  ok    10. adoption affichée 0.82 = porteurs / agents (41/50) = rubans du campus 3D (41), en 2D comme en 3D (dernier relevé périodique du run : 0.82)
+  ok    11. rejeu J3 → J2 → J3 : même état des agents, mêmes places 3D
+MESURE {"mode":"construction_campus_3d","ms":7.8}
+MESURE {"appels_dessin":614,"img_s":244.3,"memoire_mo":167.5,"mode":"3D_stylise_haute","noeuds":2006,"pire_ms":18.4,"primitives":318651,"video_mo":1263.2}
+MESURE {"appels_dessin":614,"img_s":404.7,"memoire_mo":167.0,"mode":"3D_stylise_legere","noeuds":2006,"pire_ms":22.2,"primitives":318651,"video_mo":827.4}
+MESURE {"appels_dessin":530,"img_s":204.4,"memoire_mo":167.2,"mode":"3D_stylise_plein_ecran","noeuds":2006,"pire_ms":14.2,"primitives":317028,"video_mo":1321.6}
+MESURE {"appels_dessin":816,"img_s":184.4,"memoire_mo":167.0,"mode":"3D_origine","noeuds":2006,"pire_ms":11.8,"primitives":1836803,"video_mo":1211.2}
+MESURE {"appels_dessin":1009,"img_s":122.9,"memoire_mo":168.3,"mode":"2D","noeuds":2006,"pire_ms":10.7,"primitives":38183,"video_mo":1214.0}
+Toutes les verifications passent.

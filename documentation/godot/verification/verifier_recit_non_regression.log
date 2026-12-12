@@ -1,0 +1,8 @@
+  ok    la narration est reçue par la scène
+  ok    le récit est la vue par défaut
+  ok    hypothèses et incertitudes masquées par défaut
+  ok    les canaux restent séparés dans la scène
+  ok    H affiche les hypothèses et incertitudes
+  ok    H les masque de nouveau
+  ok    N passe au réseau interne
+  ok    un instantané qui apporte les narrations les remplace
