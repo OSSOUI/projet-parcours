@@ -1,0 +1,16 @@
+broker jetable p2-idempotence-1797064012 (port 29192), relais 29193
+  ok   broker joignable par le relais
+A. temoin : producteur non idempotent
+  ok   une reponse Produce avalee
+  ok   provocation effective : le renvoi a cree un doublon (6 messages pour 5)
+B. producteur du projet (bus.connecter)
+  ok   une reponse Produce avalee
+  ok   aucun doublon : 5 messages, chacun une fois, dans l'ordre
+C. Bus du projet
+Kafka : 5 evenements envoyes, 5 confirmes, 0 perdus (topic p2.bus, cle p2_idem_bus)
+  ok   une reponse Produce avalee
+  ok   bilan : publies = confirmes, aucune perte, aucun sans reponse
+  ok   topic : chaque seq une fois
+broker p2-idempotence-1797064012 supprime
+
+Toutes les verifications passent.

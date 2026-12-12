@@ -101,12 +101,28 @@ class Pont:
         if self.campus.deja_vu(evt, cle):
             return
         seq, dernier = evt.get("seq"), self.campus.dernier_seq
+        run_evt = cle or evt.get("run")
+        tete_perdue = 0
+        # Premier evenement recu d'un run, mais pas son debut (seq > 0) : broker
+        # absent au lancement, topic republie (les manquants arrivent apres), ou
+        # pont lance en cours de run. Le debut est repris dans le journal ; sans
+        # lui, l'etat n'aurait ni en-tete, ni population, ni reseau, et les
+        # evenements republies plus tard seraient ecartes comme doublons.
+        if (rattrapage and seq is not None and seq > 0 and run_evt
+                and (run_evt != self.campus.run or dernier is None)):
+            trouves = self.rattraper(run_evt, 0, seq)
+            for manquant in trouves:
+                await self.diffuser(manquant, cle, rattrapage=False)
+            if not trouves:
+                tete_perdue = seq   # compte comme manquant, jamais silencieux
+            dernier = self.campus.dernier_seq
         if (rattrapage and seq is not None and dernier is not None and seq > dernier + 1
-                and (cle or evt.get("run")) == self.campus.run):
+                and run_evt == self.campus.run):
             for manquant in self.rattraper(self.campus.run, dernier + 1, seq):
                 await self.diffuser(manquant, cle, rattrapage=False)
         t0 = time.perf_counter()
         self.campus.appliquer(evt, cle)
+        self.campus.trous += tete_perdue
         charge = json.dumps({"type": "evenement", "evenement": evt,
                              "etat": self.etat()}, ensure_ascii=False)
         self.campus.latences_ms.append((time.perf_counter() - t0) * 1000)
