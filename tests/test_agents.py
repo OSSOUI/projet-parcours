@@ -292,14 +292,16 @@ print("\n11. Le delai emission -> traitement est mesure (C7)")
 from datetime import datetime, timedelta
 from ephemere.campus import Campus
 emis = (datetime.now() - timedelta(milliseconds=250)).isoformat(timespec="milliseconds")
-campus = Campus()
+# Evenements partiels construits a la main : seule l'horloge de traitement est
+# testee ici, la validation du contrat (F4) est desactivee pour ces deux campus.
+campus = Campus(valider=False)
 evt = campus.appliquer({"schema": "decision.v1", "agent": "lea", "porte": True,
                         "t_sim": 600, "t_emission": emis}, "r")
 verifier("t_traitement est horodate a la milliseconde", len(evt["t_traitement"]) == 23)
 verifier("le delai est calcule", evt["delai_ms"] is not None and evt["delai_ms"] >= 250)
 verifier("il remonte dans les indicateurs",
          campus.indicateurs()["delai_traitement_ms"]["n"] == 1)
-rejeu = Campus(en_direct=False)
+rejeu = Campus(en_direct=False, valider=False)
 verifier("pas de delai en rejeu", rejeu.appliquer(
     {"schema": "run.v1", "t_sim": 0, "t_emission": emis}, "r")["delai_ms"] is None)
 

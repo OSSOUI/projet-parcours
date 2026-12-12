@@ -27,7 +27,7 @@ sys.path.insert(0, RACINE)
 
 import rejeu_integration as R  # noqa: E402
 from ephemere import journal  # noqa: E402
-from verifier_comparabilite import REFERENCE  # noqa: E402
+from verifier_comparabilite import REFERENCE, source_reference  # noqa: E402
 
 SORTIE = os.path.join(RACINE, "resultats", "rejeu", "reference_p0.json")
 
@@ -100,6 +100,7 @@ def main():
     modifie = subprocess.run(["git", "-C", RACINE, "status", "--porcelain", "--", "*.py"],
                              capture_output=True, text=True).stdout.strip()
     bilan = {"reference_donnees": REFERENCE,
+             "source_donnees": source_reference(),
              "commit_du_code": commit,
              # Le code qui a produit la liste : le commit, plus ces fichiers non commites.
              "fichiers_python_non_commites": [l.strip() for l in modifie.splitlines()], "runs": len(lignes),
@@ -114,6 +115,13 @@ def main():
             avant = {l["run"]: l["statut"] for l in json.load(f)["lignes"]}
         perdus = [l["run"] for l in lignes
                   if avant.get(l["run"]) == "identique" and l["statut"] != "identique"]
+        # Runs de la liste absents du disque (clone neuf : journaux non versionnes).
+        # Ils ne sont pas comptes comme regressions, mais jamais passes sous silence.
+        presents = {l["run"] for l in lignes}
+        absents = sorted(r for r in avant if r not in presents)
+        print(f"donnees de reference : {source_reference()}")
+        print(f"runs de la liste rejoues : {len(avant) - len(absents)} sur {len(avant)}"
+              + (f" ; absents du disque, non verifies : {', '.join(absents)}" if absents else ""))
         print("regressions :", perdus or "aucune")
         return 1 if perdus else 0
     os.makedirs(os.path.dirname(SORTIE), exist_ok=True)

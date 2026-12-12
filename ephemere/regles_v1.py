@@ -64,3 +64,33 @@ class Regles:
                 "raison": f"regle a seuil, adoption percue {percu:.0%}",
                 "publication": "", "destinataire": "",
                 "valide": True, "moteur": "regles"}
+
+
+# La regle de chaque profil, en clair, pour l'inspection (D2). Elle decrit
+# Regles.decider ci-dessus : a modifier ensemble. {seuil} = seuil personnel de
+# l'agent (population.v1, depuis contrat 1.11 et cette version du producteur).
+REGLES_LISIBLES = {
+    "pionnier": "porte tant que l'adoption perçue reste sous {seuil} ; au-delà, "
+                "c'est devenu banal et il l'enlève",
+    "suiveur": "met le ruban quand l'adoption perçue atteint {seuil}, le garde "
+               "tant qu'elle reste au moins à 20 %",
+    "figure_populaire": "met le ruban quand l'adoption perçue atteint {seuil}, "
+                        "puis le garde, jusqu'à s'en lasser après "
+                        f"{Regles.lassitude_minutes // 1440} jours de port",
+    "refractaire": "ne porte jamais le ruban (seuil personnel non utilisé)",
+    "ironique": f"porte le ruban par ironie dès que l'adoption perçue atteint "
+                f"{Regles.seuil_banalite:.0%}, seuil commun (seuil personnel non utilisé)",
+}
+LASSITUDE_SUIVEURS_LISIBLE = " ; l'enlève dès qu'aucun meneur ne le porte plus (v1.1)"
+
+
+def regle_lisible(profil, seuil=None, lassitude_suiveurs=False):
+    """La regle appliquee par un agent a regles, ou None pour un profil inconnu."""
+    modele = REGLES_LISIBLES.get(profil)
+    if modele is None:
+        return None
+    texte = modele.format(seuil=f"{seuil:.0%}" if isinstance(seuil, (int, float))
+                          else "son seuil (non publié dans ce run)")
+    if profil == "suiveur" and lassitude_suiveurs:
+        texte += LASSITUDE_SUIVEURS_LISIBLE
+    return texte

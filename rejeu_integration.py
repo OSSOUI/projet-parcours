@@ -176,6 +176,9 @@ def rejouer_scene(evs):
     i = indicateurs_scene(c)
     return {"evenements_appliques": c.vus, "evenements_du_journal": len(evs),
             "manquants": c.trous, "doublons": c.doublons,
+            # F4 : le pont valide chaque evenement ; un rejet du journal lui-meme
+            # serait un desaccord entre producteur et consommateur.
+            "rejetes": c.rejets, "rejets_par_raison": dict(c.rejets_par_raison),
             "adoption_scene": i["taux_adoption"], "adoption_journal": dernier["taux_adoption"],
             "releves_compares": releves, "releves_identiques": identiques,
             "premier_releve_different": ecart,
@@ -204,6 +207,7 @@ def identique(r):
     return bool(r["monde"].get("monde_identique", False)
                 and r["monde"].get("ombres_memes_cles_et_reel")
                 and r["scene"]["identique_a_chaque_releve"] and r["scene"]["manquants"] == 0
+                and r["scene"].get("rejetes", 0) == 0
                 and (not r["narrations"]["rejoue"] or not r["narrations"]["ecarts"]))
 
 

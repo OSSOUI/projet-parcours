@@ -661,8 +661,12 @@ def executer_v1(args, dossier=None, client=None, ecoute=None, entete_archive=Non
                        parametres=parametres, archive=entete_archive)
         # Qui habite ce monde. Publie dans le flux pour que tout consommateur
         # puisse afficher des noms et des groupes sans fichier annexe.
+        # seuil (D2) : le seuil personnel d'un agent a regles, pour que
+        # l'inspection montre la regle reellement appliquee. Les elements de la
+        # liste sont libres en contrat 1.x : ajout sans changement de version.
         journal.ecrire("population.v1", resume=resume, agents=[
-            {k: a[k] for k in ("id", "nom", "profil", "groupe", "moteur", "porte")}
+            {**{k: a[k] for k in ("id", "nom", "profil", "groupe", "moteur", "porte")},
+             **({"seuil": a["seuil"]} if a["moteur"] == "regles" and "seuil" in a else {})}
             for a in agents])
         mesureur.demarrer()
         try:

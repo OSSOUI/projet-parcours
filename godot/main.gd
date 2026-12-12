@@ -834,6 +834,11 @@ func _entete() -> void:
 			details += ", cloisonné"
 		details += "   %d événements reçus" % int(ind.get("evenements_vus", 0))
 		_txt(Vector2(250, 66), details, 12, DOUX)
+		# F4 : un message rejeté par le pont ne passe jamais inaperçu.
+		var rejetes := int(ind.get("evenements_rejetes", 0))
+		if rejetes > 0:
+			_txt(Vector2(250 + _largeur(details, 12) + 12, 66),
+				"%d rejeté%s par le pont" % [rejetes, "s" if rejetes > 1 else ""], 12, ALERTE)
 
 	var etiquette := "pont connecté" if connecte else "pont absent, nouvel essai..."
 	if connecte and etat.has("rejeu"):
@@ -1374,17 +1379,60 @@ func _panneau() -> void:
 		y += 18
 		y = _bloc(x + 16, y, l - 32, _lisible(str(agent.get("raison", ""))), bas)
 	y += 10
-	if y < bas - 40:
-		_txt(Vector2(x + 16, y), "mémoire", 12, DOUX)
+	for section in _lignes_memoire(agent):
+		if y > bas - 40:
+			break
+		_txt(Vector2(x + 16, y), section["titre"], 12,
+			ALERTE if section.get("alerte", false) else DOUX)
 		y += 18
-		var memoire: Array = agent.get("memoire", [])
-		for i in range(memoire.size() - 1, -1, -1):
+		for ligne in section["lignes"]:
 			if y > bas - 20:
 				break
-			var m: Dictionary = memoire[i]
-			y = _bloc(x + 16, y, l - 32, "%s  %s" % [m.get("t_sim_lisible", ""),
-				_lisible(str(m.get("fait", "")))], bas, 2)
+			y = _bloc(x + 16, y, l - 32, _lisible(str(ligne)), bas, section.get("max_lignes", 2),
+				ALERTE if section.get("alerte", false) else ENCRE)
 			y += 2
+		y += 6
+
+
+func _lignes_memoire(agent: Dictionary) -> Array:
+	## Ce que le panneau montre sous la décision (exigence D2), en sections
+	## {titre, lignes, alerte, max_lignes}. Fonction pure : vérifiée sans dessin.
+	##   agent LLM v1  : la mémoire RÉELLEMENT injectée dans son dernier prompt,
+	##                   lignes envoyées par le pont telles que le prompt les a lues ;
+	##   agent à règles : sa règle et son seuil, puis ses décisions récentes,
+	##                   dites reconstruites (il n'a pas de mémoire injectée) ;
+	##   modèle v2, ou agent LLM sans perception reçue : la mémoire reconstruite
+	##                   depuis le journal, comme avant, et dite telle en v1.
+	var sections: Array = []
+	var reconstruite: Array = []
+	var memoire: Array = agent.get("memoire", [])
+	for i in range(memoire.size() - 1, -1, -1):
+		var m: Dictionary = memoire[i]
+		reconstruite.append("%s  %s" % [m.get("t_sim_lisible", ""), str(m.get("fait", ""))])
+	if agent.get("termes") != null:
+		sections.append({"titre": "mémoire", "lignes": reconstruite})
+		return sections
+	var injectee = agent.get("memoire_injectee")
+	if typeof(injectee) == TYPE_DICTIONARY:
+		var titre := "mémoire injectée (décision du %s)" % str(injectee.get("t_sim_lisible", ""))
+		sections.append({"titre": titre, "lignes": injectee.get("lignes", []), "max_lignes": 3})
+		if not injectee.get("complet", true):
+			sections.append({"titre": "raison introuvable dans le flux reçu", "alerte": true,
+				"lignes": ["souvenir(s) du %s affiché(s) sans leur raison"
+					% ", ".join(PackedStringArray(injectee.get("raisons_introuvables", [])))]})
+		return sections
+	if str(agent.get("moteur", "")) == "regles":
+		var regle = agent.get("regle")
+		var seuil = agent.get("seuil")
+		var lignes: Array = [str(regle) if regle != null else "règle inconnue pour ce profil"]
+		if seuil != null:
+			lignes.append("seuil personnel : %d %%" % int(round(float(seuil) * 100)))
+		sections.append({"titre": "agent à règles", "lignes": lignes, "max_lignes": 4})
+		sections.append({"titre": "décisions récentes (reconstruites depuis le journal)",
+			"lignes": reconstruite})
+		return sections
+	sections.append({"titre": "mémoire (reconstruite depuis le journal)", "lignes": reconstruite})
+	return sections
 
 
 func _sens_par_groupe(x: float, y: float, l: float) -> float:

@@ -94,6 +94,9 @@ CORPS = {
     # indiscernable d'un autre ; c'est ce que v2 interdit.
     "run.v2": {"mode": str, "nb_agents": int, "graine": int, "jours": int,
                "config": str, "version_contrat": str, "modele_social": str},
+    # agents : id, nom, profil, groupe, moteur, porte ; un agent a regles porte
+    # aussi seuil (float) dans les runs produits apres le lot 1 (D2). Ajout libre
+    # en 1.x (les elements de la liste ne sont pas verifies), pas de version.
     "population.v1": {"agents": list, "resume": dict},
     # v2 : chaque agent porte ses traits ; graines = les cinq flux du run.
     "population.v2": {"agents": list, "resume": dict, "graines": dict},

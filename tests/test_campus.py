@@ -117,7 +117,9 @@ verifier("le fil regroupe les messages identiques",
 verifier("l'etat se serialise en JSON", bool(json.dumps(etat, ensure_ascii=False)))
 
 print("\nContre-tendance")
-t = Campus(en_direct=False)
+# Evenements reduits aux champs que lit la contre-tendance, construits a la main :
+# validation du contrat desactivee pour ce campus seulement (F4).
+t = Campus(en_direct=False, valider=False)
 t.appliquer({"schema": "population.v2", "t_sim": 0, "agents": [
     {"id": f"a{i}", "nom": f"A{i}", "groupe": "g", "porte": i < 3} for i in range(10)]}, "t")
 ind = {"schema": "indicateurs.v1", "taux_adoption": 0, "sens_dominant": "aucun_sens",
@@ -136,7 +138,9 @@ t.appliquer({**ind, "t_sim": 2880}, "t")
 verifier("un seul agent qui passe a l'ironie : rien", len(t.instantane()["contre_tendances"]) == 1)
 
 print("\nInjection")
-c.appliquer({"schema": "injection.v1", "t_sim": 2880, "t_sim_lisible": "J03 00:00",
+# Evenement complet (enveloppe comprise) : ce campus valide le contrat (F4).
+c.appliquer({"schema": "injection.v1", "run": c.run, "t_sim": 2880, "t_sim_lisible": "J03 00:00",
+             "t_emission": "2026-01-01T00:00:00.000", "t_traitement": None,
              "nature": "relais_massif", "details": {}, "source": "scene_godot"}, c.run)
 verifier("une injection est reperee pour la courbe",
          c.instantane()["injections"][-1]["nature"] == "relais_massif")

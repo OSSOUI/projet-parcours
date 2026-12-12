@@ -1,0 +1,35 @@
+{
+ "reference": "ref-phase1",
+ "commit": "91db84c1c17683943fbf7c802d887f7986f7c063",
+ "arbres": {
+  "config": "348bc843173ab2206b0fbedf6a7592f3c39e8913",
+  "corpus": "a326946978a183654675df447ebd2c4d19a02d85",
+  "corpus_neutre": "9965b26a522d16e0ea71992c6595ff2301a45630"
+ },
+ "fichiers": {
+  "config/explo_03_tout_petit.json": "sha256:5769b78291b80d21a5c3df2a63ac4f7127551e279bd9ed7b013192bda8e7a897",
+  "config/tessaline.json": "sha256:f619f8d505d09c1c9431605578d09c3bd1fe18eb9d86345db5eb0bc91157df0c",
+  "config/tessaline_cloisonne.json": "sha256:42b7f363c8bf280fd7377826bf560aaabf9b753898d268a528a42d3ea2180546",
+  "config/tessaline_v2.json": "sha256:f432854047a356b368fb238d4275772db4d428868d9fc91a48b05c87f9474810",
+  "corpus/00_README.md": "sha256:c3ac474225a6ddaa7642bff65fc4bccd0fe852254ac566d1640537000e7448b1",
+  "corpus/charte_atelier.md": "sha256:556f941d181a4bb4b4e436c11400c71269bc9a40efd0864043f5b6ce73b42249",
+  "corpus/charte_humour.md": "sha256:2ccd429ff88c2e15889f70a7effffde03737131c272636d29dd7e3ece0ed98c0",
+  "corpus/charte_sportive.md": "sha256:c68007061a9f9e3d8876e827aec224266109235d04fc83270cecb7e66ba9b6d4",
+  "corpus/criee_atelier_rentree.md": "sha256:dda027e7ddaf26777b06ebf7503e491d0eeefe0b065f9974f3bcf953ed368649",
+  "corpus/criee_enquete_ruban.md": "sha256:975d0653c293a5be07dd41e652aff4c86cc9a370b0f67675cee048c99b6fe067",
+  "corpus/journal_badges.md": "sha256:e1676127b20619d0bf2a7c9327ac7e617c66d0f3f879294a545410e99be8ef2a",
+  "corpus/journal_bonnet.md": "sha256:e0efbf7e1967f8b1b73b099bbc1d95afdb0758636dffffd545b536ba135a5600",
+  "corpus/journal_lacets.md": "sha256:990305d64b9c28a5aa42bb8ae698cc08c099a44bbd7c0a122ef01677bbe2037b",
+  "corpus/reglement_residences.md": "sha256:0e44d7580f2a7a0ac354bb58b9d3b3279415d39023ec37e04c80bd8125abd8cf",
+  "corpus_neutre/00_README.md": "sha256:d973a2864002ff72bfa02edf79d34ade74f22ffa4177ba232b9f5ad9b989d2a7",
+  "corpus_neutre/charte_atelier.md": "sha256:556f941d181a4bb4b4e436c11400c71269bc9a40efd0864043f5b6ce73b42249",
+  "corpus_neutre/charte_humour.md": "sha256:2ccd429ff88c2e15889f70a7effffde03737131c272636d29dd7e3ece0ed98c0",
+  "corpus_neutre/charte_sportive.md": "sha256:c68007061a9f9e3d8876e827aec224266109235d04fc83270cecb7e66ba9b6d4",
+  "corpus_neutre/criee_atelier_rentree.md": "sha256:82555ca920658f820106f7f492cc32faf538055f81b8f19e22ceba5d8742d19b",
+  "corpus_neutre/criee_enquete_ruban.md": "sha256:06739070e016fd30e6f9e2b88cdebf94b49e28c6fdc1fc2e0a0f2d7c4ed8110c",
+  "corpus_neutre/journal_badges.md": "sha256:91f821fa70e964cbacf99ffcf1907211978f9597f0ac2f593d846051f7239e7d",
+  "corpus_neutre/journal_bonnet.md": "sha256:c1ca4172c535a8f5b17d160307988718a1d5c4e9e5f96da4960cd0418922dcf0",
+  "corpus_neutre/journal_lacets.md": "sha256:dc82f7acabde21f4305a2a55d97e9aaca2023d059339637854ab93cc138446eb",
+  "corpus_neutre/reglement_residences.md": "sha256:0e44d7580f2a7a0ac354bb58b9d3b3279415d39023ec37e04c80bd8125abd8cf"
+ }
+}

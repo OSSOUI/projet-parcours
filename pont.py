@@ -19,6 +19,12 @@ Les narrations (runs/<run>.narration.jsonl, ecrites par narratrice.py) sont lues
 dans leur fichier, jamais dans Kafka, et envoyees a la scene en trois canaux :
 constats verifies, hypotheses, incertitudes. Rien ne repart vers la simulation.
 
+Robustesse (F4) : un message mal forme (JSON illisible, schema ou version
+inconnus, champ obligatoire absent ou mal type) est rejete sans arreter le pont :
+l'etat n'est pas touche, les evenements suivants sont traites. Chaque rejet est
+annonce en console, compte (bilan runs/<run>.pont.json et indicateurs envoyes a
+la scene) et trace ligne a ligne dans runs/<run>.pont_rejets.jsonl.
+
 Le mode rejeu est le filet de la soutenance : si un quota tombe pendant la demo,
 on rejoue un run enregistre et la scene se comporte exactement pareil.
 
@@ -81,6 +87,8 @@ class Pont:
         self.mesures = None       # runs/<run>.traitement.jsonl, exigence C7
         self.run_mesure = None
         self.rejeu = None         # en rejeu : evenements, position, pause
+        self.illisibles = 0       # messages dont le JSON ne se lit pas (aucun evenement)
+        self.rejets_ecrits = 0    # lignes ecrites dans les fichiers .pont_rejets.jsonl
 
     # ------------------------------------------------------------ sortie
     async def accueil(self, ws):
@@ -96,11 +104,59 @@ class Pont:
             self.clients.discard(ws)
             print(f"[pont] scene deconnectee ({len(self.clients)} client(s))")
 
-    async def diffuser(self, evt, cle=None, rattrapage=True):
+    def rejeter(self, origine, raison=None, evt=None, brut=None, cle=None):
+        """Un message refuse : annonce en console, compte, trace dans le fichier
+        de rejets du run, puis le pont passe au message suivant.
+
+        raison=None : le campus vient de refuser evt et a deja note le rejet.
+        Sinon le rejet est note ici ; brut = texte d'un message illisible."""
+        if raison is not None:
+            if brut is not None:
+                self.illisibles += 1
+            self.campus.rejeter(evt, raison, cle)
+        r = dict(self.campus.dernier_rejet)
+        r["origine"] = origine
+        if brut is not None:
+            r["extrait"] = brut[:200] if isinstance(brut, str) else repr(brut[:200])
+        print(f"[pont] evenement rejete ({origine}"
+              + (f", seq {r['seq']}" if r["seq"] is not None else "")
+              + (f", {r['schema']}" if r["schema"] else "") + f") : {r['raison']}")
+        run = r["run"] or self.campus.run or "sans_run"
+        try:
+            dossier = os.path.join(RACINE, "runs")
+            os.makedirs(dossier, exist_ok=True)
+            with open(os.path.join(dossier, f"{run}.pont_rejets.jsonl"), "a",
+                      encoding="utf-8") as f:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+            self.rejets_ecrits += 1
+        except OSError as e:
+            print(f"[pont] trace du rejet impossible ({e}) ; il reste compte")
+        return r
+
+    def lire_message(self, brut, origine, cle=None):
+        """JSON d'un message, ou None s'il est illisible (le rejet est alors note)."""
+        try:
+            if isinstance(brut, bytes):
+                brut = brut.decode("utf-8")
+            return json.loads(brut)
+        except (ValueError, UnicodeDecodeError) as e:
+            self.rejeter(origine, f"JSON illisible : {e}", brut=brut, cle=cle)
+            return None
+
+    async def diffuser(self, evt, cle=None, rattrapage=True, origine="flux"):
         import websockets
+        if not isinstance(evt, dict):
+            self.rejeter(origine, f"l'evenement n'est pas un objet ({type(evt).__name__})",
+                         evt=evt, cle=cle)
+            return
         if self.campus.deja_vu(evt, cle):
             return
-        seq, dernier = evt.get("seq"), self.campus.dernier_seq
+        # Un seq qui n'est pas un entier ne sert pas au rattrapage : l'evenement
+        # sera rejete par le campus, sans comparaison qui leverait TypeError.
+        seq = evt.get("seq")
+        if not isinstance(seq, int) or isinstance(seq, bool):
+            seq = None
+        dernier = self.campus.dernier_seq
         run_evt = cle or evt.get("run")
         tete_perdue = 0
         # Premier evenement recu d'un run, mais pas son debut (seq > 0) : broker
@@ -112,16 +168,21 @@ class Pont:
                 and (run_evt != self.campus.run or dernier is None)):
             trouves = self.rattraper(run_evt, 0, seq)
             for manquant in trouves:
-                await self.diffuser(manquant, cle, rattrapage=False)
+                await self.diffuser(manquant, cle, rattrapage=False, origine="journal")
             if not trouves:
                 tete_perdue = seq   # compte comme manquant, jamais silencieux
             dernier = self.campus.dernier_seq
         if (rattrapage and seq is not None and dernier is not None and seq > dernier + 1
                 and run_evt == self.campus.run):
             for manquant in self.rattraper(self.campus.run, dernier + 1, seq):
-                await self.diffuser(manquant, cle, rattrapage=False)
+                await self.diffuser(manquant, cle, rattrapage=False, origine="journal")
         t0 = time.perf_counter()
-        self.campus.appliquer(evt, cle)
+        if self.campus.appliquer(evt, cle) is None:
+            # Rejete : rien n'est diffuse, l'etat est celui d'avant. Le compte
+            # part avec le prochain etat envoye a la scene.
+            self.campus.trous += tete_perdue
+            self.rejeter(origine, evt=evt, cle=cle)
+            return
         self.campus.trous += tete_perdue
         charge = json.dumps({"type": "evenement", "evenement": evt,
                              "etat": self.etat()}, ensure_ascii=False)
@@ -148,8 +209,11 @@ class Pont:
                     if i >= a:
                         break
                     if i >= de:
-                        trouves.append(json.loads(ligne))
-        except (OSError, ValueError) as e:
+                        # Ligne illisible : rejetee seule, les autres sont reprises.
+                        evt = self.lire_message(ligne, f"journal ligne {i}", run)
+                        if evt is not None:
+                            trouves.append(evt)
+        except (OSError, UnicodeDecodeError) as e:
             print(f"[pont] rattrapage impossible ({e}) : {a - de} evenement(s) manquant(s)")
             return []
         self.rattrapes += len(trouves)
@@ -177,6 +241,11 @@ class Pont:
                  "doublons_ecartes": self.campus.doublons,
                  "rattrapes_du_journal": self.rattrapes,
                  "manquants_non_rattrapes": self.campus.trous,
+                 "evenements_rejetes": self.campus.rejets_du_run,
+                 "rejets_toutes_sources": self.campus.rejets,
+                 "dont_json_illisible": self.illisibles,
+                 "rejets_par_raison": dict(self.campus.rejets_par_raison),
+                 "dernier_rejet": self.campus.dernier_rejet,
                  "narrations_lues": len(self.narrations),
                  "constats_lus": sum(len(n["constats"]) for n in self.narrations),
                  "envois_a_la_scene": dict(self.envois), "scenes_connectees": len(self.clients),
@@ -201,11 +270,16 @@ class Pont:
         r = self.rejeu
         jour = max(0, min(int(jour), r["jours"]))
         limite = jour * MINUTES_PAR_JOUR
+        ancien = self.campus
         self.campus = Campus(en_direct=False)
         i = 0
         while i < len(r["evenements"]) and r["evenements"][i].get("t_sim", 0) <= limite:
             self.campus.appliquer(dict(r["evenements"][i]), r["cle"])
             i += 1
+        # Les compteurs de rejet cumules survivent au saut : un evenement du
+        # fichier rejete de nouveau ici a deja ete compte et trace a sa lecture.
+        for champ in ("rejets", "rejets_par_raison", "derniers_rejets", "dernier_rejet"):
+            setattr(self.campus, champ, getattr(ancien, champ))
         r["i"] = i
         r["n"] = sum(1 for n in r["narrations"] if n["t_sim"] <= limite)
         self.narrations = [canaux(n) for n in r["narrations"][:r["n"]]]
@@ -246,6 +320,15 @@ class Pont:
     def depuis_thread(self, evt, cle=None):
         asyncio.run_coroutine_threadsafe(self.diffuser(evt, cle), self.boucle)
 
+    def depuis_thread_brut(self, brut, cle=None, origine="kafka"):
+        asyncio.run_coroutine_threadsafe(self.recevoir_brut(brut, cle, origine), self.boucle)
+
+    async def recevoir_brut(self, brut, cle=None, origine="kafka"):
+        """Un message tel que Kafka le livre (octets) : lu, puis diffuse ou rejete."""
+        evt = self.lire_message(brut, origine, cle)
+        if evt is not None:
+            await self.diffuser(evt, cle, origine=origine)
+
     # ------------------------------------------------------------ entree
     async def accuser(self, ws, nature, ok, texte, commande_id=None):
         """Dit a la scene ce qu'il est advenu de sa demande, pour qu'elle l'affiche.
@@ -264,7 +347,13 @@ class Pont:
         """Une demande venue de la scene : injection d'un evenement (D3)."""
         try:
             demande = json.loads(message)
-        except ValueError:
+        except (ValueError, TypeError) as e:
+            print(f"[pont] message de la scene illisible, ignore : {e}")
+            await self.accuser(ws, "message", False, "message illisible pour le pont")
+            return
+        if not isinstance(demande, dict):
+            print(f"[pont] message de la scene ignore : {type(demande).__name__} au lieu d'un objet")
+            await self.accuser(ws, "message", False, "message illisible pour le pont")
             return
         if demande.get("type") == "rejeu" and self.rejeu:
             action = demande.get("action")
@@ -333,11 +422,9 @@ def lire_kafka(pont, serveur, depuis_debut, run=None):
             continue
         pont.messages_kafka += 1
         pont.dernier_message = time.time()
-        try:
-            evt = json.loads(m.value.decode("utf-8"))
-        except (ValueError, UnicodeDecodeError):
-            continue
-        pont.depuis_thread(evt, cle)
+        # Le JSON est lu dans la boucle du pont, comme le reste : un message
+        # illisible y est rejete, compte et trace, puis la lecture continue.
+        pont.depuis_thread_brut(m.value, cle, f"kafka offset {m.offset}")
 
 
 async def veiller(pont, run, silence=60.0):
@@ -395,13 +482,25 @@ def lire_narrations(pont, chemin):
         time.sleep(0.5)
 
 
+def lire_fichier(pont, chemin, cle):
+    """Les evenements d'un journal ; une ligne illisible est rejetee (comptee,
+    tracee) et la lecture continue."""
+    evenements = []
+    with open(chemin, encoding="utf-8", errors="replace") as f:
+        for i, ligne in enumerate(f):
+            if ligne.strip():
+                evt = pont.lire_message(ligne, f"fichier ligne {i}", cle)
+                if evt is not None:
+                    evenements.append(evt)
+    return evenements
+
+
 async def rejouer(pont, chemin, vitesse, attendre_scene=True):
     while attendre_scene and not pont.clients:
         print("[pont] en attente de la scene Godot...", end="\r")
         await asyncio.sleep(0.5)
     cle = os.path.basename(chemin).rsplit(".", 1)[0]
-    with open(chemin, encoding="utf-8") as f:
-        evenements = [json.loads(l) for l in f if l.strip()]
+    evenements = lire_fichier(pont, chemin, cle)
     narrations = []
     chemin_n = chemin[:-len(".jsonl")] + ".narration.jsonl"
     if os.path.exists(chemin_n):
@@ -426,7 +525,7 @@ async def rejouer(pont, chemin, vitesse, attendre_scene=True):
         fini = False
         evt = dict(evenements[r["i"]])
         r["i"] += 1
-        await pont.diffuser(evt, cle)
+        await pont.diffuser(evt, cle, origine="fichier")
         # Une narration arrive quand sa fenetre est close, apres le releve qui la ferme.
         while r["n"] < len(narrations) and narrations[r["n"]]["t_sim"] <= pont.campus.t_sim \
                 and evt.get("schema") == "indicateurs.v1":

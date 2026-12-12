@@ -19,8 +19,10 @@ journal enregistre fait foi. La population vient de population.v1 (identite,
 profil, groupe, port initial, MOTEUR), le modele social de l'en-tete, le pas et
 l'intervalle des releves des dates du journal, les injections de injection.v1.
 Ce que le journal n'enregistre pas (seuils, cadences, personnalites, poids de
-perception, corpus) est lu au commit de reference REFERENCE, jamais dans la copie
-de travail : une config modifiee sur le disque ne change pas le rejeu. Toute
+perception, corpus) est lu dans la reference REFERENCE, jamais dans la copie de
+travail : une config modifiee sur le disque ne change pas le rejeu. La reference
+est archivee dans references/ref-phase1/ (reference_figee.py), ce qui rend le
+rejeu possible depuis un clone neuf, sans le tag local ni git. Toute
 contradiction entre cette reconstruction et le journal rend le run NonRejouable,
 avec sa cause.
 """
@@ -40,6 +42,7 @@ import types
 RACINE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, RACINE)
 
+import reference_figee  # noqa: E402
 import simuler  # noqa: E402
 from ephemere import commandes as cmd  # noqa: E402
 from ephemere import population  # noqa: E402
@@ -161,12 +164,35 @@ def latences_du_journal(gele):
 
 # --------------------------------------------------------------- reconstruction (P0)
 
+def source_reference(reference=REFERENCE):
+    """D'ou donnees_reference lira `reference` : l'archive figee du depot, ou git."""
+    if reference_figee.existe(reference):
+        return f"archive figee references/{reference} (manifeste verifie)"
+    return f"git {reference}"
+
+
 def donnees_reference(dossier, chemins, reference=REFERENCE):
-    """Extrait `chemins` (config, corpus) du commit `reference` dans `dossier`."""
-    p = subprocess.run(["git", "-C", RACINE, "archive", "--format=tar", reference, *chemins],
-                       capture_output=True)
+    """Extrait `chemins` (config, corpus) de la reference `reference` dans `dossier`.
+
+    Portabilite (E3) : l'archive figee references/<reference>/ passe en premier.
+    Elle ne depend ni d'un tag local ni de l'historique git, et son manifeste est
+    verifie a chaque lecture ; alteree, elle rend le run NonRejouable, sans retour a
+    git (une alteration ne doit jamais etre masquee). Sans archive, le commit ou tag
+    `reference` est lu dans git, comme avant."""
+    if reference_figee.existe(reference):
+        try:
+            return reference_figee.extraire(reference, chemins, dossier)
+        except reference_figee.ReferenceAlteree as e:
+            raise NonRejouable(f"donnees de reference inutilisables ({e})")
+    try:
+        p = subprocess.run(["git", "-C", RACINE, "archive", "--format=tar", reference, *chemins],
+                           capture_output=True)
+    except OSError as e:   # git absent de la machine
+        raise NonRejouable(f"donnees de reference introuvables ({reference} : ni archive "
+                           f"figee, ni git : {e})")
     if p.returncode:
-        raise NonRejouable(f"donnees de reference introuvables ({reference} : "
+        raise NonRejouable(f"donnees de reference introuvables ({reference} : ni archive "
+                           f"figee dans references/, ni dans git : "
                            f"{p.stderr.decode(errors='replace').strip()[:200]})")
     with tarfile.open(fileobj=io.BytesIO(p.stdout)) as t:
         t.extractall(dossier, filter="data")

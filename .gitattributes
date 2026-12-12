@@ -1,0 +1,3 @@
+# Donnees de reference figees (reference_figee.py) : octets exacts, jamais convertis.
+# Le manifeste les verifie par SHA-256 ; une conversion de fin de ligne les rendrait inutilisables.
+references/** -text
