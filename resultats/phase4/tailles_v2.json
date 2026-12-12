@@ -1,0 +1,4982 @@
+{
+ "comparaisons": {
+  "n20 vs n100": [
+   {
+    "cliff_delta": -1.0,
+    "difference": -65.60000000000001,
+    "hedges_g": -4.517893128821424,
+    "mesure": "abandons_ringard",
+    "methode": "exacte",
+    "moyenne_a": 16.8,
+    "moyenne_b": 82.4,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.007936507936507936,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.30952380952380953
+   },
+   {
+    "cliff_delta": -0.36,
+    "difference": -0.0772387340852386,
+    "hedges_g": -0.6218000171143674,
+    "mesure": "assortativite_sens_finale",
+    "methode": "exacte",
+    "moyenne_a": 0.10345260514752039,
+    "moyenne_b": 0.18069133923275899,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.30158730158730157,
+    "p_apparie_par_graine": 0.4375,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -1.0,
+    "difference": -10.2,
+    "hedges_g": -2.6763156526111387,
+    "mesure": "cercle_creatif_adoptions",
+    "methode": "exacte",
+    "moyenne_a": 0.8,
+    "moyenne_b": 11.0,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.007936507936507936,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.30952380952380953
+   },
+   {
+    "cliff_delta": -0.8,
+    "difference": -1.1,
+    "hedges_g": -1.744125944030985,
+    "mesure": "cercle_creatif_delai_median_jours",
+    "methode": "exacte",
+    "moyenne_a": 0.5,
+    "moyenne_b": 1.6,
+    "n": [
+     4,
+     5
+    ],
+    "p": 0.07936507936507936,
+    "p_apparie_par_graine": null,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.0,
+    "difference": 0.0,
+    "hedges_g": null,
+    "mesure": "cercle_creatif_part_attribuees",
+    "methode": "exacte",
+    "moyenne_a": 1.0,
+    "moyenne_b": 1.0,
+    "n": [
+     4,
+     5
+    ],
+    "p": 1.0,
+    "p_apparie_par_graine": null,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.0,
+    "difference": 0.0,
+    "hedges_g": null,
+    "mesure": "cercle_creatif_part_exposees",
+    "methode": "exacte",
+    "moyenne_a": 1.0,
+    "moyenne_b": 1.0,
+    "n": [
+     4,
+     5
+    ],
+    "p": 1.0,
+    "p_apparie_par_graine": null,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.0,
+    "difference": 0.0,
+    "hedges_g": null,
+    "mesure": "cercle_creatif_part_mesurable",
+    "methode": "exacte",
+    "moyenne_a": 1.0,
+    "moyenne_b": 1.0,
+    "n": [
+     4,
+     5
+    ],
+    "p": 1.0,
+    "p_apparie_par_graine": null,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -1.0,
+    "difference": -2.2,
+    "hedges_g": -2.5653309045846977,
+    "mesure": "cercle_creatif_profondeur_attribuee",
+    "methode": "exacte",
+    "moyenne_a": 0.8,
+    "moyenne_b": 3.0,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.007936507936507936,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.30952380952380953
+   },
+   {
+    "cliff_delta": 0.6,
+    "difference": 0.18116201340388446,
+    "hedges_g": 1.485175791536792,
+    "mesure": "divergence_js_exces_finale",
+    "methode": "exacte",
+    "moyenne_a": 0.22285772985293267,
+    "moyenne_b": 0.04169571644904821,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.047619047619047616,
+    "p_apparie_par_graine": 0.125,
+    "p_holm": 0.9047619047619047
+   },
+   {
+    "cliff_delta": 0.84,
+    "difference": 0.28780460242915096,
+    "hedges_g": 2.079621500729533,
+    "mesure": "divergence_js_finale",
+    "methode": "exacte",
+    "moyenne_a": 0.38065264033140217,
+    "moyenne_b": 0.09284803790225118,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.023809523809523808,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.5238095238095237
+   },
+   {
+    "cliff_delta": -0.92,
+    "difference": -0.19575567265767474,
+    "hedges_g": -2.5810320976542163,
+    "mesure": "ei_groupes_moyen",
+    "methode": "exacte",
+    "moyenne_a": 0.2224038362859284,
+    "moyenne_b": 0.41815950894360315,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.015873015873015872,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.42857142857142855
+   },
+   {
+    "cliff_delta": 1.0,
+    "difference": 0.1980393407761829,
+    "hedges_g": 2.637145540322274,
+    "mesure": "lectures_densite",
+    "methode": "exacte",
+    "moyenne_a": 0.8094736842105263,
+    "moyenne_b": 0.6114343434343434,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.007936507936507936,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.30952380952380953
+   },
+   {
+    "cliff_delta": 0.92,
+    "difference": 0.05276815615247622,
+    "hedges_g": 2.3022469480017835,
+    "mesure": "lectures_jaccard_aretes",
+    "methode": "exacte",
+    "moyenne_a": 0.16764265386047444,
+    "moyenne_b": 0.11487449770799822,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.015873015873015872,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.42857142857142855
+   },
+   {
+    "cliff_delta": 0.92,
+    "difference": 0.011264706175555854,
+    "hedges_g": 1.9377711301636535,
+    "mesure": "lectures_modularite",
+    "methode": "exacte",
+    "moyenne_a": 0.024232996183581053,
+    "moyenne_b": 0.012968290008025199,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.015873015873015872,
+    "p_apparie_par_graine": 0.125,
+    "p_holm": 0.42857142857142855
+   },
+   {
+    "cliff_delta": -1.0,
+    "difference": -1.5094312794984965,
+    "hedges_g": null,
+    "mesure": "lectures_modularite_z",
+    "methode": "exacte",
+    "moyenne_a": -0.9949366763261821,
+    "moyenne_b": 0.5144946031723145,
+    "n": [
+     1,
+     5
+    ],
+    "p": 0.16666666666666666,
+    "p_apparie_par_graine": null,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.6,
+    "difference": 0.15134538960288585,
+    "hedges_g": 1.252582023436976,
+    "mesure": "lectures_nmi_groupes",
+    "methode": "exacte",
+    "moyenne_a": 0.41030265205570365,
+    "moyenne_b": 0.2589572624528178,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.07142857142857142,
+    "p_apparie_par_graine": 0.125,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -0.92,
+    "difference": -0.13815191001770905,
+    "hedges_g": -2.2849137332708143,
+    "mesure": "lectures_stabilite_communautes",
+    "methode": "exacte",
+    "moyenne_a": 0.2738164750856922,
+    "moyenne_b": 0.4119683851034012,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.015873015873015872,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.42857142857142855
+   },
+   {
+    "cliff_delta": 1.0,
+    "difference": 0.09170015948963317,
+    "hedges_g": 2.101390957727931,
+    "mesure": "observations_densite",
+    "methode": "exacte",
+    "moyenne_a": 0.29157894736842105,
+    "moyenne_b": 0.19987878787878788,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.007936507936507936,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.30952380952380953
+   },
+   {
+    "cliff_delta": 1.0,
+    "difference": 0.46675985814994725,
+    "hedges_g": 9.396967855037873,
+    "mesure": "observations_jaccard_aretes",
+    "methode": "exacte",
+    "moyenne_a": 0.9399559073374298,
+    "moyenne_b": 0.4731960491874826,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.007936507936507936,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.30952380952380953
+   },
+   {
+    "cliff_delta": -1.0,
+    "difference": -0.14697551998543967,
+    "hedges_g": -2.169285939543385,
+    "mesure": "observations_modularite",
+    "methode": "exacte",
+    "moyenne_a": 0.3439376051453763,
+    "moyenne_b": 0.490913125130816,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.007936507936507936,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.30952380952380953
+   },
+   {
+    "cliff_delta": -1.0,
+    "difference": -79.87747614803874,
+    "hedges_g": -18.55038838397385,
+    "mesure": "observations_modularite_z",
+    "methode": "exacte",
+    "moyenne_a": 5.363399924362261,
+    "moyenne_b": 85.240876072401,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.007936507936507936,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.30952380952380953
+   },
+   {
+    "cliff_delta": -0.84,
+    "difference": -0.22664763536659616,
+    "hedges_g": -1.605160958925796,
+    "mesure": "observations_nmi_groupes",
+    "methode": "exacte",
+    "moyenne_a": 0.7143012597780096,
+    "moyenne_b": 0.9409488951446058,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.031746031746031744,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.6666666666666666
+   },
+   {
+    "cliff_delta": 0.12,
+    "difference": 0.013451579130615676,
+    "hedges_g": 0.07080485305341132,
+    "mesure": "observations_stabilite_communautes",
+    "methode": "exacte",
+    "moyenne_a": 0.7796736435931627,
+    "moyenne_b": 0.766222064462547,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.9047619047619048,
+    "p_apparie_par_graine": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -1.0,
+    "difference": -34.8,
+    "hedges_g": -3.633119468804607,
+    "mesure": "repoussoirs_intergroupes",
+    "methode": "exacte",
+    "moyenne_a": 10.0,
+    "moyenne_b": 44.8,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.007936507936507936,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.30952380952380953
+   },
+   {
+    "cliff_delta": -1.0,
+    "difference": -45.8,
+    "hedges_g": -5.099749789500808,
+    "mesure": "ringard_adoptions",
+    "methode": "exacte",
+    "moyenne_a": 12.6,
+    "moyenne_b": 58.4,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.007936507936507936,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.30952380952380953
+   },
+   {
+    "cliff_delta": -0.2,
+    "difference": -0.19999999999999996,
+    "hedges_g": -0.5712501579659006,
+    "mesure": "ringard_delai_median_jours",
+    "methode": "exacte",
+    "moyenne_a": 1.8,
+    "moyenne_b": 2.0,
+    "n": [
+     5,
+     5
+    ],
+    "p": 1.0,
+    "p_apparie_par_graine": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.32,
+    "difference": 0.0344874431436486,
+    "hedges_g": 0.6148015652398152,
+    "mesure": "ringard_part_attribuees",
+    "methode": "exacte",
+    "moyenne_a": 0.9526515151515152,
+    "moyenne_b": 0.9181640720078666,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.373015873015873,
+    "p_apparie_par_graine": 0.4375,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -0.92,
+    "difference": -0.1699978784930738,
+    "hedges_g": -1.6606023229689402,
+    "mesure": "ringard_part_exposees",
+    "methode": "exacte",
+    "moyenne_a": 0.7866550116550116,
+    "moyenne_b": 0.9566528901480854,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.015873015873015872,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.42857142857142855
+   },
+   {
+    "cliff_delta": 0.0,
+    "difference": 0.0,
+    "hedges_g": null,
+    "mesure": "ringard_part_mesurable",
+    "methode": "exacte",
+    "moyenne_a": 1.0,
+    "moyenne_b": 1.0,
+    "n": [
+     5,
+     5
+    ],
+    "p": 1.0,
+    "p_apparie_par_graine": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -1.0,
+    "difference": -3.0,
+    "hedges_g": -2.4236091627094494,
+    "mesure": "ringard_profondeur_attribuee",
+    "methode": "exacte",
+    "moyenne_a": 5.0,
+    "moyenne_b": 8.0,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.007936507936507936,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.30952380952380953
+   },
+   {
+    "cliff_delta": -1.0,
+    "difference": -98.2,
+    "hedges_g": -6.2138249790597415,
+    "mesure": "ruban_adoptions",
+    "methode": "exacte",
+    "moyenne_a": 22.2,
+    "moyenne_b": 120.4,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.007936507936507936,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.30952380952380953
+   },
+   {
+    "cliff_delta": -0.6,
+    "difference": -0.022922178538197113,
+    "hedges_g": -0.9418284009704527,
+    "mesure": "ruban_association_f1",
+    "methode": "exacte",
+    "moyenne_a": 0.10177164170169647,
+    "moyenne_b": 0.12469382023989359,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.1349206349206349,
+    "p_apparie_par_graine": 0.1875,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -0.6,
+    "difference": -0.02537674391291081,
+    "hedges_g": -1.0324245619886365,
+    "mesure": "ruban_association_f3",
+    "methode": "exacte",
+    "moyenne_a": 0.09685613891123424,
+    "moyenne_b": 0.12223288282414504,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.1111111111111111,
+    "p_apparie_par_graine": 0.1875,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -0.76,
+    "difference": -0.030273475860434093,
+    "hedges_g": -1.42771931040371,
+    "mesure": "ruban_association_f7",
+    "methode": "exacte",
+    "moyenne_a": 0.09574188920273381,
+    "moyenne_b": 0.1260153650631679,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.03968253968253968,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.7936507936507936
+   },
+   {
+    "cliff_delta": -0.4,
+    "difference": -0.6,
+    "hedges_g": -0.6257731949926266,
+    "mesure": "ruban_delai_median_jours",
+    "methode": "exacte",
+    "moyenne_a": 0.6,
+    "moyenne_b": 1.2,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.47619047619047616,
+    "p_apparie_par_graine": 0.25,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.0,
+    "difference": 0.0,
+    "hedges_g": null,
+    "mesure": "ruban_part_attribuees",
+    "methode": "exacte",
+    "moyenne_a": 0.0,
+    "moyenne_b": 0.0,
+    "n": [
+     5,
+     5
+    ],
+    "p": 1.0,
+    "p_apparie_par_graine": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.08,
+    "difference": -0.009909440236304246,
+    "hedges_g": -0.46289071076105137,
+    "mesure": "ruban_part_exposees",
+    "methode": "exacte",
+    "moyenne_a": 0.9815686274509805,
+    "moyenne_b": 0.9914780676872847,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.5158730158730159,
+    "p_apparie_par_graine": 0.625,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.0,
+    "difference": 0.0,
+    "hedges_g": null,
+    "mesure": "ruban_part_mesurable",
+    "methode": "exacte",
+    "moyenne_a": 1.0,
+    "moyenne_b": 1.0,
+    "n": [
+     5,
+     5
+    ],
+    "p": 1.0,
+    "p_apparie_par_graine": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.0,
+    "difference": 0.0,
+    "hedges_g": null,
+    "mesure": "ruban_profondeur_attribuee",
+    "methode": "exacte",
+    "moyenne_a": 0.0,
+    "moyenne_b": 0.0,
+    "n": [
+     5,
+     5
+    ],
+    "p": 1.0,
+    "p_apparie_par_graine": 1.0,
+    "p_holm": 1.0
+   }
+  ],
+  "n20 vs n50": [
+   {
+    "cliff_delta": -0.92,
+    "difference": -20.2,
+    "hedges_g": -1.9778025245719348,
+    "mesure": "abandons_ringard",
+    "methode": "exacte",
+    "moyenne_a": 16.8,
+    "moyenne_b": 37.0,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.015873015873015872,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.5555555555555556
+   },
+   {
+    "cliff_delta": -0.44,
+    "difference": -0.07529911530081487,
+    "hedges_g": -0.5454769223916597,
+    "mesure": "assortativite_sens_finale",
+    "methode": "exacte",
+    "moyenne_a": 0.10345260514752039,
+    "moyenne_b": 0.17875172044833526,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.36507936507936506,
+    "p_apparie_par_graine": 0.5,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -0.84,
+    "difference": -1.9999999999999998,
+    "hedges_g": -1.649057162381145,
+    "mesure": "cercle_creatif_adoptions",
+    "methode": "exacte",
+    "moyenne_a": 0.8,
+    "moyenne_b": 2.8,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.03968253968253968,
+    "p_apparie_par_graine": 0.125,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -0.5,
+    "difference": -0.6000000000000001,
+    "hedges_g": -0.7888106377466154,
+    "mesure": "cercle_creatif_delai_median_jours",
+    "methode": "exacte",
+    "moyenne_a": 0.5,
+    "moyenne_b": 1.1,
+    "n": [
+     4,
+     5
+    ],
+    "p": 0.2698412698412698,
+    "p_apparie_par_graine": null,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.0,
+    "difference": 0.0,
+    "hedges_g": null,
+    "mesure": "cercle_creatif_part_attribuees",
+    "methode": "exacte",
+    "moyenne_a": 1.0,
+    "moyenne_b": 1.0,
+    "n": [
+     4,
+     5
+    ],
+    "p": 1.0,
+    "p_apparie_par_graine": null,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.0,
+    "difference": 0.0,
+    "hedges_g": null,
+    "mesure": "cercle_creatif_part_exposees",
+    "methode": "exacte",
+    "moyenne_a": 1.0,
+    "moyenne_b": 1.0,
+    "n": [
+     4,
+     5
+    ],
+    "p": 1.0,
+    "p_apparie_par_graine": null,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.0,
+    "difference": 0.0,
+    "hedges_g": null,
+    "mesure": "cercle_creatif_part_mesurable",
+    "methode": "exacte",
+    "moyenne_a": 1.0,
+    "moyenne_b": 1.0,
+    "n": [
+     4,
+     5
+    ],
+    "p": 1.0,
+    "p_apparie_par_graine": null,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -0.52,
+    "difference": -0.8,
+    "hedges_g": -1.0218833482953977,
+    "mesure": "cercle_creatif_profondeur_attribuee",
+    "methode": "exacte",
+    "moyenne_a": 0.8,
+    "moyenne_b": 1.6,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.2777777777777778,
+    "p_apparie_par_graine": 0.5,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.52,
+    "difference": 0.13682791520411994,
+    "hedges_g": 1.0358872692290764,
+    "mesure": "divergence_js_exces_finale",
+    "methode": "exacte",
+    "moyenne_a": 0.22285772985293267,
+    "moyenne_b": 0.08602981464881274,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.1111111111111111,
+    "p_apparie_par_graine": 0.25,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.6,
+    "difference": 0.20386717297153845,
+    "hedges_g": 1.3420541616913608,
+    "mesure": "divergence_js_finale",
+    "methode": "exacte",
+    "moyenne_a": 0.38065264033140217,
+    "moyenne_b": 0.17678546735986372,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.06349206349206349,
+    "p_apparie_par_graine": 0.125,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -0.76,
+    "difference": -0.10833369795845427,
+    "hedges_g": -1.1629955731776607,
+    "mesure": "ei_groupes_moyen",
+    "methode": "exacte",
+    "moyenne_a": 0.2224038362859284,
+    "moyenne_b": 0.3307375342443827,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.06349206349206349,
+    "p_apparie_par_graine": 0.1875,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.44,
+    "difference": 0.06775939849624069,
+    "hedges_g": 0.7675398147878019,
+    "mesure": "lectures_densite",
+    "methode": "exacte",
+    "moyenne_a": 0.8094736842105263,
+    "moyenne_b": 0.7417142857142857,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.21428571428571427,
+    "p_apparie_par_graine": 0.375,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.84,
+    "difference": 0.03898764399885421,
+    "hedges_g": 1.5978988036166506,
+    "mesure": "lectures_jaccard_aretes",
+    "methode": "exacte",
+    "moyenne_a": 0.16764265386047444,
+    "moyenne_b": 0.12865500986162023,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.023809523809523808,
+    "p_apparie_par_graine": 0.125,
+    "p_holm": 0.7857142857142857
+   },
+   {
+    "cliff_delta": 0.84,
+    "difference": 0.00911175743028591,
+    "hedges_g": 1.4540488478066045,
+    "mesure": "lectures_modularite",
+    "methode": "exacte",
+    "moyenne_a": 0.024232996183581053,
+    "moyenne_b": 0.015121238753295144,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.031746031746031744,
+    "p_apparie_par_graine": 0.125,
+    "p_holm": 0.9841269841269841
+   },
+   {
+    "cliff_delta": -1.0,
+    "difference": -0.8094127315786342,
+    "hedges_g": null,
+    "mesure": "lectures_modularite_z",
+    "methode": "exacte",
+    "moyenne_a": -0.9949366763261821,
+    "moyenne_b": -0.18552394474754783,
+    "n": [
+     1,
+     1
+    ],
+    "p": 1.0,
+    "p_apparie_par_graine": null,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.04,
+    "difference": 0.024724902823128392,
+    "hedges_g": 0.16844554899697362,
+    "mesure": "lectures_nmi_groupes",
+    "methode": "exacte",
+    "moyenne_a": 0.41030265205570365,
+    "moyenne_b": 0.38557774923257526,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.7698412698412699,
+    "p_apparie_par_graine": 0.75,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -0.12,
+    "difference": -0.021615084754457947,
+    "hedges_g": -0.3401097447152304,
+    "mesure": "lectures_stabilite_communautes",
+    "methode": "exacte",
+    "moyenne_a": 0.2738164750856922,
+    "moyenne_b": 0.2954315598401501,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.6031746031746031,
+    "p_apparie_par_graine": 0.5625,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.84,
+    "difference": 0.07002792696025778,
+    "hedges_g": 1.5229882095828378,
+    "mesure": "observations_densite",
+    "methode": "exacte",
+    "moyenne_a": 0.29157894736842105,
+    "moyenne_b": 0.22155102040816327,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.031746031746031744,
+    "p_apparie_par_graine": 0.125,
+    "p_holm": 0.9841269841269841
+   },
+   {
+    "cliff_delta": 1.0,
+    "difference": 0.2642488677915391,
+    "hedges_g": 5.038222983371418,
+    "mesure": "observations_jaccard_aretes",
+    "methode": "exacte",
+    "moyenne_a": 0.9399559073374298,
+    "moyenne_b": 0.6757070395458907,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.007936507936507936,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.30952380952380953
+   },
+   {
+    "cliff_delta": -0.92,
+    "difference": -0.12904104446729597,
+    "hedges_g": -1.7838046408178518,
+    "mesure": "observations_modularite",
+    "methode": "exacte",
+    "moyenne_a": 0.3439376051453763,
+    "moyenne_b": 0.4729786496126723,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.015873015873015872,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.5555555555555556
+   },
+   {
+    "cliff_delta": -1.0,
+    "difference": -27.179059438140712,
+    "hedges_g": -10.51308803874412,
+    "mesure": "observations_modularite_z",
+    "methode": "exacte",
+    "moyenne_a": 5.363399924362261,
+    "moyenne_b": 32.542459362502974,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.007936507936507936,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.30952380952380953
+   },
+   {
+    "cliff_delta": -0.84,
+    "difference": -0.22601432052962933,
+    "hedges_g": -1.7268562730602153,
+    "mesure": "observations_nmi_groupes",
+    "methode": "exacte",
+    "moyenne_a": 0.7143012597780096,
+    "moyenne_b": 0.940315580307639,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.023809523809523808,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.7857142857142857
+   },
+   {
+    "cliff_delta": -0.2,
+    "difference": -0.09275415260777742,
+    "hedges_g": -0.49651439891754745,
+    "mesure": "observations_stabilite_communautes",
+    "methode": "exacte",
+    "moyenne_a": 0.7796736435931627,
+    "moyenne_b": 0.8724277962009401,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.40476190476190477,
+    "p_apparie_par_graine": 0.5,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -0.64,
+    "difference": -8.399999999999999,
+    "hedges_g": -1.1899955808467888,
+    "mesure": "repoussoirs_intergroupes",
+    "methode": "exacte",
+    "moyenne_a": 10.0,
+    "moyenne_b": 18.4,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.09523809523809523,
+    "p_apparie_par_graine": 0.125,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -1.0,
+    "difference": -20.199999999999996,
+    "hedges_g": -6.2580386939743855,
+    "mesure": "ringard_adoptions",
+    "methode": "exacte",
+    "moyenne_a": 12.6,
+    "moyenne_b": 32.8,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.007936507936507936,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.30952380952380953
+   },
+   {
+    "cliff_delta": -0.2,
+    "difference": -0.19999999999999996,
+    "hedges_g": -0.5712501579659006,
+    "mesure": "ringard_delai_median_jours",
+    "methode": "exacte",
+    "moyenne_a": 1.8,
+    "moyenne_b": 2.0,
+    "n": [
+     5,
+     5
+    ],
+    "p": 1.0,
+    "p_apparie_par_graine": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -0.28,
+    "difference": -0.015730069457249862,
+    "hedges_g": -0.36620569478465975,
+    "mesure": "ringard_part_attribuees",
+    "methode": "exacte",
+    "moyenne_a": 0.9526515151515152,
+    "moyenne_b": 0.9683815846087651,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.5555555555555556,
+    "p_apparie_par_graine": 0.625,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -0.84,
+    "difference": -0.16174624226348366,
+    "hedges_g": -1.493852398586465,
+    "mesure": "ringard_part_exposees",
+    "methode": "exacte",
+    "moyenne_a": 0.7866550116550116,
+    "moyenne_b": 0.9484012539184953,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.031746031746031744,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.9841269841269841
+   },
+   {
+    "cliff_delta": 0.0,
+    "difference": 0.0,
+    "hedges_g": null,
+    "mesure": "ringard_part_mesurable",
+    "methode": "exacte",
+    "moyenne_a": 1.0,
+    "moyenne_b": 1.0,
+    "n": [
+     5,
+     5
+    ],
+    "p": 1.0,
+    "p_apparie_par_graine": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -0.64,
+    "difference": -1.4000000000000004,
+    "hedges_g": -1.1791673704200099,
+    "mesure": "ringard_profondeur_attribuee",
+    "methode": "exacte",
+    "moyenne_a": 5.0,
+    "moyenne_b": 6.4,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.1349206349206349,
+    "p_apparie_par_graine": 0.25,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -1.0,
+    "difference": -34.2,
+    "hedges_g": -3.1445520437443477,
+    "mesure": "ruban_adoptions",
+    "methode": "exacte",
+    "moyenne_a": 22.2,
+    "moyenne_b": 56.4,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.007936507936507936,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.30952380952380953
+   },
+   {
+    "cliff_delta": -0.12,
+    "difference": -0.005247728119940814,
+    "hedges_g": -0.23806259435400237,
+    "mesure": "ruban_association_f1",
+    "methode": "exacte",
+    "moyenne_a": 0.10177164170169647,
+    "moyenne_b": 0.10701936982163729,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.6904761904761905,
+    "p_apparie_par_graine": 0.75,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -0.04,
+    "difference": -0.0020816812260238404,
+    "hedges_g": -0.0790909375511049,
+    "mesure": "ruban_association_f3",
+    "methode": "exacte",
+    "moyenne_a": 0.09685613891123424,
+    "moyenne_b": 0.09893782013725808,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.8968253968253969,
+    "p_apparie_par_graine": 0.9375,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -0.12,
+    "difference": 0.003922394673892243,
+    "hedges_g": 0.1222323693289434,
+    "mesure": "ruban_association_f7",
+    "methode": "exacte",
+    "moyenne_a": 0.09574188920273381,
+    "moyenne_b": 0.09181949452884157,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.8412698412698413,
+    "p_apparie_par_graine": 0.8125,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.0,
+    "difference": 0.0,
+    "hedges_g": 0.0,
+    "mesure": "ruban_delai_median_jours",
+    "methode": "exacte",
+    "moyenne_a": 0.6,
+    "moyenne_b": 0.6,
+    "n": [
+     5,
+     5
+    ],
+    "p": 1.0,
+    "p_apparie_par_graine": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.0,
+    "difference": 0.0,
+    "hedges_g": null,
+    "mesure": "ruban_part_attribuees",
+    "methode": "exacte",
+    "moyenne_a": 0.0,
+    "moyenne_b": 0.0,
+    "n": [
+     5,
+     5
+    ],
+    "p": 1.0,
+    "p_apparie_par_graine": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -0.08,
+    "difference": -0.003738390092879129,
+    "hedges_g": -0.13509909434668999,
+    "mesure": "ruban_part_exposees",
+    "methode": "exacte",
+    "moyenne_a": 0.9815686274509805,
+    "moyenne_b": 0.9853070175438596,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.8412698412698413,
+    "p_apparie_par_graine": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.0,
+    "difference": 0.0,
+    "hedges_g": null,
+    "mesure": "ruban_part_mesurable",
+    "methode": "exacte",
+    "moyenne_a": 1.0,
+    "moyenne_b": 1.0,
+    "n": [
+     5,
+     5
+    ],
+    "p": 1.0,
+    "p_apparie_par_graine": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.0,
+    "difference": 0.0,
+    "hedges_g": null,
+    "mesure": "ruban_profondeur_attribuee",
+    "methode": "exacte",
+    "moyenne_a": 0.0,
+    "moyenne_b": 0.0,
+    "n": [
+     5,
+     5
+    ],
+    "p": 1.0,
+    "p_apparie_par_graine": 1.0,
+    "p_holm": 1.0
+   }
+  ],
+  "n50 vs n100": [
+   {
+    "cliff_delta": -1.0,
+    "difference": -45.400000000000006,
+    "hedges_g": -2.623019924918515,
+    "mesure": "abandons_ringard",
+    "methode": "exacte",
+    "moyenne_a": 37.0,
+    "moyenne_b": 82.4,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.007936507936507936,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.30952380952380953
+   },
+   {
+    "cliff_delta": -0.12,
+    "difference": -0.0019396187844237245,
+    "hedges_g": -0.016849813124942176,
+    "mesure": "assortativite_sens_finale",
+    "methode": "exacte",
+    "moyenne_a": 0.17875172044833526,
+    "moyenne_b": 0.18069133923275899,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.9761904761904762,
+    "p_apparie_par_graine": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -0.96,
+    "difference": -8.2,
+    "hedges_g": -2.0661346736907027,
+    "mesure": "cercle_creatif_adoptions",
+    "methode": "exacte",
+    "moyenne_a": 2.8,
+    "moyenne_b": 11.0,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.015873015873015872,
+    "p_apparie_par_graine": 0.125,
+    "p_holm": 0.5079365079365079
+   },
+   {
+    "cliff_delta": -0.4,
+    "difference": -0.5,
+    "hedges_g": -0.6927425705718184,
+    "mesure": "cercle_creatif_delai_median_jours",
+    "methode": "exacte",
+    "moyenne_a": 1.1,
+    "moyenne_b": 1.6,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.36507936507936506,
+    "p_apparie_par_graine": 0.5,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.0,
+    "difference": 0.0,
+    "hedges_g": null,
+    "mesure": "cercle_creatif_part_attribuees",
+    "methode": "exacte",
+    "moyenne_a": 1.0,
+    "moyenne_b": 1.0,
+    "n": [
+     5,
+     5
+    ],
+    "p": 1.0,
+    "p_apparie_par_graine": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.0,
+    "difference": 0.0,
+    "hedges_g": null,
+    "mesure": "cercle_creatif_part_exposees",
+    "methode": "exacte",
+    "moyenne_a": 1.0,
+    "moyenne_b": 1.0,
+    "n": [
+     5,
+     5
+    ],
+    "p": 1.0,
+    "p_apparie_par_graine": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.0,
+    "difference": 0.0,
+    "hedges_g": null,
+    "mesure": "cercle_creatif_part_mesurable",
+    "methode": "exacte",
+    "moyenne_a": 1.0,
+    "moyenne_b": 1.0,
+    "n": [
+     5,
+     5
+    ],
+    "p": 1.0,
+    "p_apparie_par_graine": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -0.72,
+    "difference": -1.4,
+    "hedges_g": -1.3329170352537685,
+    "mesure": "cercle_creatif_profondeur_attribuee",
+    "methode": "exacte",
+    "moyenne_a": 1.6,
+    "moyenne_b": 3.0,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.09523809523809523,
+    "p_apparie_par_graine": 0.1875,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.44,
+    "difference": 0.04433409819976453,
+    "hedges_g": 0.7298086831927544,
+    "mesure": "divergence_js_exces_finale",
+    "methode": "exacte",
+    "moyenne_a": 0.08602981464881274,
+    "moyenne_b": 0.04169571644904821,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.24603174603174602,
+    "p_apparie_par_graine": 0.3125,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.76,
+    "difference": 0.08393742945761254,
+    "hedges_g": 1.165955702897326,
+    "mesure": "divergence_js_finale",
+    "methode": "exacte",
+    "moyenne_a": 0.17678546735986372,
+    "moyenne_b": 0.09284803790225118,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.03968253968253968,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -0.76,
+    "difference": -0.08742197469922047,
+    "hedges_g": -1.2751024538486455,
+    "mesure": "ei_groupes_moyen",
+    "methode": "exacte",
+    "moyenne_a": 0.3307375342443827,
+    "moyenne_b": 0.41815950894360315,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.05555555555555555,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.76,
+    "difference": 0.13027994227994222,
+    "hedges_g": 1.330403322011113,
+    "mesure": "lectures_densite",
+    "methode": "exacte",
+    "moyenne_a": 0.7417142857142857,
+    "moyenne_b": 0.6114343434343434,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.06349206349206349,
+    "p_apparie_par_graine": 0.125,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.44,
+    "difference": 0.013780512153622013,
+    "hedges_g": 0.6313289573157705,
+    "mesure": "lectures_jaccard_aretes",
+    "methode": "exacte",
+    "moyenne_a": 0.12865500986162023,
+    "moyenne_b": 0.11487449770799822,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.3412698412698413,
+    "p_apparie_par_graine": 0.3125,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.28,
+    "difference": 0.0021529487452699447,
+    "hedges_g": 0.4288806671052746,
+    "mesure": "lectures_modularite",
+    "methode": "exacte",
+    "moyenne_a": 0.015121238753295144,
+    "moyenne_b": 0.012968290008025199,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.4603174603174603,
+    "p_apparie_par_graine": 0.3125,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -1.0,
+    "difference": -0.7000185479198624,
+    "hedges_g": null,
+    "mesure": "lectures_modularite_z",
+    "methode": "exacte",
+    "moyenne_a": -0.18552394474754783,
+    "moyenne_b": 0.5144946031723145,
+    "n": [
+     1,
+     5
+    ],
+    "p": 0.5,
+    "p_apparie_par_graine": null,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.76,
+    "difference": 0.12662048677975746,
+    "hedges_g": 1.182326384536268,
+    "mesure": "lectures_nmi_groupes",
+    "methode": "exacte",
+    "moyenne_a": 0.38557774923257526,
+    "moyenne_b": 0.2589572624528178,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.05555555555555555,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -1.0,
+    "difference": -0.1165368252632511,
+    "hedges_g": -2.320527523496198,
+    "mesure": "lectures_stabilite_communautes",
+    "methode": "exacte",
+    "moyenne_a": 0.2954315598401501,
+    "moyenne_b": 0.4119683851034012,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.007936507936507936,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.30952380952380953
+   },
+   {
+    "cliff_delta": 0.68,
+    "difference": 0.02167223252937539,
+    "hedges_g": 1.3537354429801907,
+    "mesure": "observations_densite",
+    "methode": "exacte",
+    "moyenne_a": 0.22155102040816327,
+    "moyenne_b": 0.19987878787878788,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.047619047619047616,
+    "p_apparie_par_graine": 0.125,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 1.0,
+    "difference": 0.20251099035840814,
+    "hedges_g": 7.392348323971292,
+    "mesure": "observations_jaccard_aretes",
+    "methode": "exacte",
+    "moyenne_a": 0.6757070395458907,
+    "moyenne_b": 0.4731960491874826,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.007936507936507936,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.30952380952380953
+   },
+   {
+    "cliff_delta": -0.12,
+    "difference": -0.0179344755181437,
+    "hedges_g": -0.6500698614269976,
+    "mesure": "observations_modularite",
+    "methode": "exacte",
+    "moyenne_a": 0.4729786496126723,
+    "moyenne_b": 0.490913125130816,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.3492063492063492,
+    "p_apparie_par_graine": 0.4375,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -1.0,
+    "difference": -52.69841670989802,
+    "hedges_g": -12.357674601136845,
+    "mesure": "observations_modularite_z",
+    "methode": "exacte",
+    "moyenne_a": 32.542459362502974,
+    "moyenne_b": 85.240876072401,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.007936507936507936,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.30952380952380953
+   },
+   {
+    "cliff_delta": -0.12,
+    "difference": -0.0006333148369668251,
+    "hedges_g": -0.006961666529851507,
+    "mesure": "observations_nmi_groupes",
+    "methode": "exacte",
+    "moyenne_a": 0.940315580307639,
+    "moyenne_b": 0.9409488951446058,
+    "n": [
+     5,
+     5
+    ],
+    "p": 1.0,
+    "p_apparie_par_graine": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.68,
+    "difference": 0.1062057317383931,
+    "hedges_g": 0.9635056009609901,
+    "mesure": "observations_stabilite_communautes",
+    "methode": "exacte",
+    "moyenne_a": 0.8724277962009401,
+    "moyenne_b": 0.766222064462547,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.1111111111111111,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -1.0,
+    "difference": -26.4,
+    "hedges_g": -2.682790246337151,
+    "mesure": "repoussoirs_intergroupes",
+    "methode": "exacte",
+    "moyenne_a": 18.4,
+    "moyenne_b": 44.8,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.007936507936507936,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.30952380952380953
+   },
+   {
+    "cliff_delta": -1.0,
+    "difference": -25.6,
+    "hedges_g": -2.7636769908738494,
+    "mesure": "ringard_adoptions",
+    "methode": "exacte",
+    "moyenne_a": 32.8,
+    "moyenne_b": 58.4,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.007936507936507936,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.30952380952380953
+   },
+   {
+    "cliff_delta": 0.0,
+    "difference": 0.0,
+    "hedges_g": null,
+    "mesure": "ringard_delai_median_jours",
+    "methode": "exacte",
+    "moyenne_a": 2.0,
+    "moyenne_b": 2.0,
+    "n": [
+     5,
+     5
+    ],
+    "p": 1.0,
+    "p_apparie_par_graine": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.6,
+    "difference": 0.05021751260089846,
+    "hedges_g": 0.9907539832098312,
+    "mesure": "ringard_part_attribuees",
+    "methode": "exacte",
+    "moyenne_a": 0.9683815846087651,
+    "moyenne_b": 0.9181640720078666,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.1349206349206349,
+    "p_apparie_par_graine": 0.25,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.12,
+    "difference": -0.008251636229590131,
+    "hedges_g": -0.1559600592737312,
+    "mesure": "ringard_part_exposees",
+    "methode": "exacte",
+    "moyenne_a": 0.9484012539184953,
+    "moyenne_b": 0.9566528901480854,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.8968253968253969,
+    "p_apparie_par_graine": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.0,
+    "difference": 0.0,
+    "hedges_g": null,
+    "mesure": "ringard_part_mesurable",
+    "methode": "exacte",
+    "moyenne_a": 1.0,
+    "moyenne_b": 1.0,
+    "n": [
+     5,
+     5
+    ],
+    "p": 1.0,
+    "p_apparie_par_graine": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -0.68,
+    "difference": -1.5999999999999996,
+    "hedges_g": -1.2213842132850816,
+    "mesure": "ringard_profondeur_attribuee",
+    "methode": "exacte",
+    "moyenne_a": 6.4,
+    "moyenne_b": 8.0,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.1111111111111111,
+    "p_apparie_par_graine": 0.25,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -1.0,
+    "difference": -64.0,
+    "hedges_g": -3.520923939925931,
+    "mesure": "ruban_adoptions",
+    "methode": "exacte",
+    "moyenne_a": 56.4,
+    "moyenne_b": 120.4,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.007936507936507936,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.30952380952380953
+   },
+   {
+    "cliff_delta": -0.6,
+    "difference": -0.0176744504182563,
+    "hedges_g": -0.9590675072970001,
+    "mesure": "ruban_association_f1",
+    "methode": "exacte",
+    "moyenne_a": 0.10701936982163729,
+    "moyenne_b": 0.12469382023989359,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.15079365079365079,
+    "p_apparie_par_graine": 0.125,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -0.68,
+    "difference": -0.02329506268688697,
+    "hedges_g": -1.0867862896835887,
+    "mesure": "ruban_association_f3",
+    "methode": "exacte",
+    "moyenne_a": 0.09893782013725808,
+    "moyenne_b": 0.12223288282414504,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.0873015873015873,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": -0.92,
+    "difference": -0.034195870534326336,
+    "hedges_g": -1.26784488961209,
+    "mesure": "ruban_association_f7",
+    "methode": "exacte",
+    "moyenne_a": 0.09181949452884157,
+    "moyenne_b": 0.1260153650631679,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.015873015873015872,
+    "p_apparie_par_graine": 0.0625,
+    "p_holm": 0.5079365079365079
+   },
+   {
+    "cliff_delta": -0.4,
+    "difference": -0.6,
+    "hedges_g": -0.6257731949926266,
+    "mesure": "ruban_delai_median_jours",
+    "methode": "exacte",
+    "moyenne_a": 0.6,
+    "moyenne_b": 1.2,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.47619047619047616,
+    "p_apparie_par_graine": 0.25,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.0,
+    "difference": 0.0,
+    "hedges_g": null,
+    "mesure": "ruban_part_attribuees",
+    "methode": "exacte",
+    "moyenne_a": 0.0,
+    "moyenne_b": 0.0,
+    "n": [
+     5,
+     5
+    ],
+    "p": 1.0,
+    "p_apparie_par_graine": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.08,
+    "difference": -0.006171050143425116,
+    "hedges_g": -0.3328782918423111,
+    "mesure": "ruban_part_exposees",
+    "methode": "exacte",
+    "moyenne_a": 0.9853070175438596,
+    "moyenne_b": 0.9914780676872847,
+    "n": [
+     5,
+     5
+    ],
+    "p": 0.7222222222222222,
+    "p_apparie_par_graine": 0.625,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.0,
+    "difference": 0.0,
+    "hedges_g": null,
+    "mesure": "ruban_part_mesurable",
+    "methode": "exacte",
+    "moyenne_a": 1.0,
+    "moyenne_b": 1.0,
+    "n": [
+     5,
+     5
+    ],
+    "p": 1.0,
+    "p_apparie_par_graine": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "cliff_delta": 0.0,
+    "difference": 0.0,
+    "hedges_g": null,
+    "mesure": "ruban_profondeur_attribuee",
+    "methode": "exacte",
+    "moyenne_a": 0.0,
+    "moyenne_b": 0.0,
+    "n": [
+     5,
+     5
+    ],
+    "p": 1.0,
+    "p_apparie_par_graine": 1.0,
+    "p_holm": 1.0
+   }
+  ]
+ },
+ "conditions": {
+  "n100": [
+   {
+    "details": {
+     "cercle_creatif_adoptions_par_jour": {
+      "2": 2,
+      "3": 1,
+      "10": 1,
+      "14": 2,
+      "22": 1
+     },
+     "controle": {
+      "boucles": 0,
+      "cibles_inconnues": 0,
+      "conflits": 0,
+      "doublons": 0,
+      "evenements": 5322,
+      "lectures": {
+       "ambigues": 0,
+       "non_rattachees": 0,
+       "rattachees": 10566
+      },
+      "prenoms_non_resolus": 0,
+      "seq_manquants": 0,
+      "sources": {
+       "citees": 1111,
+       "non_resolues": 0,
+       "resolues_non_vues": 0,
+       "resolues_vues": 1111
+      }
+     },
+     "divergence_js_nulle_finale": {
+      "exces": -0.002703878422331496,
+      "hasard_moyenne": 0.053065699068525846,
+      "observee": 0.05036182064619435,
+      "p": 0.475,
+      "tirages": 199
+     },
+     "lectures_durees_relations": {
+      "1": 6870,
+      "2": 1013,
+      "3": 286,
+      "4": 119,
+      "5": 17,
+      "6": 5,
+      "7": 2,
+      "8": 1
+     },
+     "lectures_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 8.282780079354547e-05,
+      "hasard_moyenne": 0.0025365590433469995,
+      "observee": 0.0025647334334843036,
+      "p": 0.82,
+      "tirages": 99,
+      "z": 0.3401562019922626
+     },
+     "observations_durees_relations": {
+      "1": 2746,
+      "2": 715,
+      "3": 244,
+      "4": 92,
+      "5": 37,
+      "6": 18,
+      "7": 5,
+      "8": 4,
+      "9": 1,
+      "10": 2,
+      "12": 1,
+      "17": 1,
+      "25": 190
+     },
+     "observations_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 0.00516888004926027,
+      "hasard_moyenne": 0.15173018897915747,
+      "observee": 0.6282422292642069,
+      "p": 0.01,
+      "tirages": 99,
+      "z": 92.18864352505997
+     },
+     "polarisation_graphe": "CONNAIT",
+     "ringard_adoptions_par_jour": {
+      "2": 1,
+      "3": 6,
+      "4": 1,
+      "6": 1,
+      "8": 2,
+      "9": 3,
+      "11": 1,
+      "13": 16,
+      "14": 3,
+      "15": 7,
+      "16": 5,
+      "17": 5,
+      "18": 2,
+      "19": 1,
+      "20": 2,
+      "21": 1,
+      "22": 1,
+      "23": 4,
+      "24": 3,
+      "25": 2
+     },
+     "ruban_adoptions_par_jour": {
+      "1": 16,
+      "2": 22,
+      "3": 14,
+      "4": 13,
+      "5": 6,
+      "6": 5,
+      "7": 1,
+      "9": 2,
+      "10": 5,
+      "12": 2,
+      "15": 2,
+      "16": 7,
+      "17": 3,
+      "18": 9,
+      "19": 2,
+      "20": 4,
+      "21": 4,
+      "22": 6,
+      "23": 3,
+      "24": 5,
+      "25": 5
+     },
+     "ruban_association_f1": {
+      "agents": 99,
+      "decisions": 1245,
+      "difference": 0.09602976135346238,
+      "exposees": 1062,
+      "fenetre_jours": 1,
+      "intervalle_95": [
+       0.05354717201263365,
+       0.1441717791411043
+      ],
+      "non_exposees": 183,
+      "p_adoption_exposees": 0.12335216572504708,
+      "p_adoption_non_exposees": 0.0273224043715847,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "ruban_association_f3": {
+      "agents": 99,
+      "decisions": 1245,
+      "difference": 0.09703056768558951,
+      "exposees": 1145,
+      "fenetre_jours": 3,
+      "intervalle_95": [
+       0.0571484596278705,
+       0.14205607476635515
+      ],
+      "non_exposees": 100,
+      "p_adoption_exposees": 0.11703056768558952,
+      "p_adoption_non_exposees": 0.02,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "ruban_association_f7": {
+      "agents": 99,
+      "decisions": 1245,
+      "difference": 0.11724137931034483,
+      "exposees": 1160,
+      "fenetre_jours": 7,
+      "intervalle_95": [
+       0.08546325878594249,
+       0.16175071360608945
+      ],
+      "non_exposees": 85,
+      "p_adoption_exposees": 0.11724137931034483,
+      "p_adoption_non_exposees": 0.0,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "run": "exp_tailles_v2_n100_01",
+     "sha256": "941f232a3d8577d2c468f962788ab1ecfc026c85a4380f562e98e2e07adb7326"
+    },
+    "fichier": "runs/exp_tailles_v2_n100_01.jsonl",
+    "mesures": {
+     "abandons_ringard": 92,
+     "assortativite_sens_finale": 0.06264275055577548,
+     "cercle_creatif_adoptions": 7,
+     "cercle_creatif_delai_median_jours": 1.0,
+     "cercle_creatif_part_attribuees": 1.0,
+     "cercle_creatif_part_exposees": 1.0,
+     "cercle_creatif_part_mesurable": 1.0,
+     "cercle_creatif_profondeur_attribuee": 2,
+     "divergence_js_exces_finale": -0.002703878422331496,
+     "divergence_js_finale": 0.05036182064619435,
+     "ei_groupes_moyen": 0.35421605955120533,
+     "lectures_densite": 0.6684848484848485,
+     "lectures_jaccard_aretes": 0.1386625825700283,
+     "lectures_modularite": 0.01153033670950658,
+     "lectures_modularite_z": 0.3401562019922626,
+     "lectures_nmi_groupes": 0.2935826530729014,
+     "lectures_stabilite_communautes": 0.41940411733403155,
+     "observations_densite": 0.20565656565656565,
+     "observations_jaccard_aretes": 0.4673033367394525,
+     "observations_modularite": 0.48296855464833793,
+     "observations_modularite_z": 92.18864352505997,
+     "observations_nmi_groupes": 0.7745517432370735,
+     "observations_stabilite_communautes": 0.6450950694200334,
+     "repoussoirs_intergroupes": 33,
+     "ringard_adoptions": 67,
+     "ringard_delai_median_jours": 2.0,
+     "ringard_part_attribuees": 0.9402985074626866,
+     "ringard_part_exposees": 0.9850746268656716,
+     "ringard_part_mesurable": 1.0,
+     "ringard_profondeur_attribuee": 7,
+     "ruban_adoptions": 136,
+     "ruban_association_f1": 0.09602976135346238,
+     "ruban_association_f3": 0.09703056768558951,
+     "ruban_association_f7": 0.11724137931034483,
+     "ruban_delai_median_jours": 2.0,
+     "ruban_part_attribuees": 0.0,
+     "ruban_part_exposees": 0.9852941176470589,
+     "ruban_part_mesurable": 1.0,
+     "ruban_profondeur_attribuee": 0
+    }
+   },
+   {
+    "details": {
+     "cercle_creatif_adoptions_par_jour": {
+      "5": 2,
+      "6": 2,
+      "8": 2,
+      "9": 2,
+      "10": 2,
+      "12": 2,
+      "21": 1,
+      "24": 2
+     },
+     "controle": {
+      "boucles": 0,
+      "cibles_inconnues": 0,
+      "conflits": 0,
+      "doublons": 0,
+      "evenements": 5282,
+      "lectures": {
+       "ambigues": 0,
+       "non_rattachees": 0,
+       "rattachees": 10043
+      },
+      "prenoms_non_resolus": 0,
+      "seq_manquants": 0,
+      "sources": {
+       "citees": 1984,
+       "non_resolues": 0,
+       "resolues_non_vues": 0,
+       "resolues_vues": 1984
+      }
+     },
+     "divergence_js_nulle_finale": {
+      "exces": 0.071279462327542,
+      "hasard_moyenne": 0.06204153272098355,
+      "observee": 0.13332099504852554,
+      "p": 0.02,
+      "tirages": 199
+     },
+     "lectures_durees_relations": {
+      "1": 6115,
+      "2": 1360,
+      "3": 271,
+      "4": 40,
+      "5": 16,
+      "7": 1
+     },
+     "lectures_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 1.2780088019974357e-05,
+      "hasard_moyenne": 0.002186112484083466,
+      "observee": 0.0021873969312577075,
+      "p": 0.99,
+      "tirages": 99,
+      "z": 0.10050378152591606
+     },
+     "observations_durees_relations": {
+      "1": 2764,
+      "2": 764,
+      "3": 229,
+      "4": 69,
+      "5": 23,
+      "6": 6,
+      "7": 3,
+      "8": 5,
+      "9": 2,
+      "10": 2,
+      "11": 1,
+      "12": 2,
+      "13": 1,
+      "14": 1,
+      "21": 1,
+      "25": 193
+     },
+     "observations_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 0.005955550014763727,
+      "hasard_moyenne": 0.1602107418918021,
+      "observee": 0.6646175256841212,
+      "p": 0.01,
+      "tirages": 99,
+      "z": 84.69524771715487
+     },
+     "polarisation_graphe": "CONNAIT",
+     "ringard_adoptions_par_jour": {
+      "2": 1,
+      "5": 2,
+      "7": 1,
+      "10": 1,
+      "13": 4,
+      "14": 1,
+      "15": 1,
+      "16": 13,
+      "17": 6,
+      "18": 2,
+      "19": 2,
+      "20": 1,
+      "21": 1,
+      "22": 3,
+      "23": 3,
+      "24": 2,
+      "25": 4
+     },
+     "ruban_adoptions_par_jour": {
+      "1": 22,
+      "2": 23,
+      "3": 20,
+      "4": 7,
+      "5": 1,
+      "6": 2,
+      "9": 1,
+      "11": 3,
+      "12": 1,
+      "13": 1,
+      "14": 3,
+      "17": 2,
+      "18": 18,
+      "19": 1,
+      "20": 2,
+      "21": 1,
+      "22": 3,
+      "23": 3,
+      "24": 3,
+      "25": 2
+     },
+     "ruban_association_f1": {
+      "agents": 98,
+      "decisions": 863,
+      "difference": 0.13641285956006768,
+      "exposees": 788,
+      "fenetre_jours": 1,
+      "intervalle_95": [
+       0.08534449942900647,
+       0.1988555078683834
+      ],
+      "non_exposees": 75,
+      "p_adoption_exposees": 0.14974619289340102,
+      "p_adoption_non_exposees": 0.013333333333333334,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "ruban_association_f3": {
+      "agents": 98,
+      "decisions": 863,
+      "difference": 0.13528936648405673,
+      "exposees": 791,
+      "fenetre_jours": 3,
+      "intervalle_95": [
+       0.08347227256252265,
+       0.198005698005698
+      ],
+      "non_exposees": 72,
+      "p_adoption_exposees": 0.14917825537294563,
+      "p_adoption_non_exposees": 0.013888888888888888,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "ruban_association_f7": {
+      "agents": 98,
+      "decisions": 863,
+      "difference": 0.13528936648405673,
+      "exposees": 791,
+      "fenetre_jours": 7,
+      "intervalle_95": [
+       0.08347227256252265,
+       0.198005698005698
+      ],
+      "non_exposees": 72,
+      "p_adoption_exposees": 0.14917825537294563,
+      "p_adoption_non_exposees": 0.013888888888888888,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "run": "exp_tailles_v2_n100_02",
+     "sha256": "1930b050820e24fe17d807ba23848b523f871cc23121184d91edd1a041704153"
+    },
+    "fichier": "runs/exp_tailles_v2_n100_02.jsonl",
+    "mesures": {
+     "abandons_ringard": 72,
+     "assortativite_sens_finale": 0.2401288541187299,
+     "cercle_creatif_adoptions": 15,
+     "cercle_creatif_delai_median_jours": 2.0,
+     "cercle_creatif_part_attribuees": 1.0,
+     "cercle_creatif_part_exposees": 1.0,
+     "cercle_creatif_part_mesurable": 1.0,
+     "cercle_creatif_profondeur_attribuee": 4,
+     "divergence_js_exces_finale": 0.071279462327542,
+     "divergence_js_finale": 0.13332099504852554,
+     "ei_groupes_moyen": 0.4400421896848388,
+     "lectures_densite": 0.5680808080808081,
+     "lectures_jaccard_aretes": 0.1199139767369977,
+     "lectures_modularite": 0.009344774828439057,
+     "lectures_modularite_z": 0.10050378152591606,
+     "lectures_nmi_groupes": 0.20873345755146228,
+     "lectures_stabilite_communautes": 0.3935427905127696,
+     "observations_densite": 0.1991919191919192,
+     "observations_jaccard_aretes": 0.4650010624266096,
+     "observations_modularite": 0.5071266731923818,
+     "observations_modularite_z": 84.69524771715487,
+     "observations_nmi_groupes": 0.9781073637305586,
+     "observations_stabilite_communautes": 0.8317256736359456,
+     "repoussoirs_intergroupes": 38,
+     "ringard_adoptions": 48,
+     "ringard_delai_median_jours": 2.0,
+     "ringard_part_attribuees": 0.9166666666666666,
+     "ringard_part_exposees": 0.9791666666666666,
+     "ringard_part_mesurable": 1.0,
+     "ringard_profondeur_attribuee": 7,
+     "ruban_adoptions": 119,
+     "ruban_association_f1": 0.13641285956006768,
+     "ruban_association_f3": 0.13528936648405673,
+     "ruban_association_f7": 0.13528936648405673,
+     "ruban_delai_median_jours": 1.0,
+     "ruban_part_attribuees": 0.0,
+     "ruban_part_exposees": 0.9915966386554622,
+     "ruban_part_mesurable": 1.0,
+     "ruban_profondeur_attribuee": 0
+    }
+   },
+   {
+    "details": {
+     "cercle_creatif_adoptions_par_jour": {
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1,
+      "6": 1,
+      "7": 1,
+      "9": 2,
+      "11": 1,
+      "12": 1,
+      "13": 3,
+      "17": 1,
+      "20": 1,
+      "24": 1
+     },
+     "controle": {
+      "boucles": 0,
+      "cibles_inconnues": 0,
+      "conflits": 0,
+      "doublons": 0,
+      "evenements": 5316,
+      "lectures": {
+       "ambigues": 0,
+       "non_rattachees": 0,
+       "rattachees": 9104
+      },
+      "prenoms_non_resolus": 0,
+      "seq_manquants": 0,
+      "sources": {
+       "citees": 1817,
+       "non_resolues": 0,
+       "resolues_non_vues": 0,
+       "resolues_vues": 1817
+      }
+     },
+     "divergence_js_nulle_finale": {
+      "exces": 0.06812323256539421,
+      "hasard_moyenne": 0.045894561254429415,
+      "observee": 0.11401779381982362,
+      "p": 0.005,
+      "tirages": 199
+     },
+     "lectures_durees_relations": {
+      "1": 6628,
+      "2": 700,
+      "3": 251,
+      "4": 20,
+      "5": 16,
+      "6": 6,
+      "7": 2
+     },
+     "lectures_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 1.0897197764273165e-19,
+      "hasard_moyenne": 0.0006668919919485789,
+      "observee": 0.000666891991948579,
+      "p": 1.0,
+      "tirages": 99,
+      "z": 0.9949366763261821
+     },
+     "observations_durees_relations": {
+      "1": 2662,
+      "2": 757,
+      "3": 241,
+      "4": 91,
+      "5": 34,
+      "6": 20,
+      "7": 8,
+      "8": 5,
+      "9": 1,
+      "25": 226
+     },
+     "observations_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 0.005893099940124687,
+      "hasard_moyenne": 0.163350758212674,
+      "observee": 0.6523341841273539,
+      "p": 0.01,
+      "tirages": 99,
+      "z": 82.9755868529075
+     },
+     "polarisation_graphe": "CONNAIT",
+     "ringard_adoptions_par_jour": {
+      "3": 1,
+      "4": 3,
+      "7": 2,
+      "12": 22,
+      "13": 1,
+      "14": 3,
+      "15": 4,
+      "16": 6,
+      "17": 3,
+      "18": 7,
+      "19": 6,
+      "20": 3,
+      "21": 2,
+      "22": 1,
+      "23": 6,
+      "24": 1,
+      "25": 2
+     },
+     "ruban_adoptions_par_jour": {
+      "1": 24,
+      "2": 26,
+      "3": 18,
+      "4": 3,
+      "5": 2,
+      "6": 3,
+      "8": 1,
+      "10": 1,
+      "13": 22,
+      "14": 2,
+      "18": 1,
+      "19": 3,
+      "20": 4,
+      "21": 5,
+      "22": 6,
+      "23": 4,
+      "24": 6,
+      "25": 6
+     },
+     "ruban_association_f1": {
+      "agents": 100,
+      "decisions": 1051,
+      "difference": 0.14621131270010673,
+      "exposees": 937,
+      "fenetre_jours": 1,
+      "intervalle_95": [
+       0.11121408711770157,
+       0.19143239625167335
+      ],
+      "non_exposees": 114,
+      "p_adoption_exposees": 0.14621131270010673,
+      "p_adoption_non_exposees": 0.0,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "ruban_association_f3": {
+      "agents": 100,
+      "decisions": 1051,
+      "difference": 0.14123711340206185,
+      "exposees": 970,
+      "fenetre_jours": 3,
+      "intervalle_95": [
+       0.10798946444249341,
+       0.1836283185840708
+      ],
+      "non_exposees": 81,
+      "p_adoption_exposees": 0.14123711340206185,
+      "p_adoption_non_exposees": 0.0,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "ruban_association_f7": {
+      "agents": 100,
+      "decisions": 1051,
+      "difference": 0.13993871297242083,
+      "exposees": 979,
+      "fenetre_jours": 7,
+      "intervalle_95": [
+       0.10666666666666667,
+       0.1816009557945042
+      ],
+      "non_exposees": 72,
+      "p_adoption_exposees": 0.13993871297242083,
+      "p_adoption_non_exposees": 0.0,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "run": "exp_tailles_v2_n100_03",
+     "sha256": "d6926759fd4ce066e01406a3128755faa534412103105ba479ade48e93293b7f"
+    },
+    "fichier": "runs/exp_tailles_v2_n100_03.jsonl",
+    "mesures": {
+     "abandons_ringard": 108,
+     "assortativite_sens_finale": 0.2840819097182939,
+     "cercle_creatif_adoptions": 16,
+     "cercle_creatif_delai_median_jours": 2.0,
+     "cercle_creatif_part_attribuees": 1.0,
+     "cercle_creatif_part_exposees": 1.0,
+     "cercle_creatif_part_mesurable": 1.0,
+     "cercle_creatif_profondeur_attribuee": 3,
+     "divergence_js_exces_finale": 0.06812323256539421,
+     "divergence_js_finale": 0.11401779381982362,
+     "ei_groupes_moyen": 0.4525625872308151,
+     "lectures_densite": 0.6901010101010101,
+     "lectures_jaccard_aretes": 0.09590752229623249,
+     "lectures_modularite": 0.019355723730160587,
+     "lectures_modularite_z": 0.9949366763261821,
+     "lectures_nmi_groupes": 0.30035247372693674,
+     "lectures_stabilite_communautes": 0.45704621238805704,
+     "observations_densite": 0.19454545454545455,
+     "observations_jaccard_aretes": 0.502976671931134,
+     "observations_modularite": 0.49294454591379727,
+     "observations_modularite_z": 82.9755868529075,
+     "observations_nmi_groupes": 1.0,
+     "observations_stabilite_communautes": 0.9067801736058981,
+     "repoussoirs_intergroupes": 55,
+     "ringard_adoptions": 73,
+     "ringard_delai_median_jours": 2.0,
+     "ringard_part_attribuees": 0.8767123287671232,
+     "ringard_part_exposees": 0.958904109589041,
+     "ringard_part_mesurable": 1.0,
+     "ringard_profondeur_attribuee": 10,
+     "ruban_adoptions": 137,
+     "ruban_association_f1": 0.14621131270010673,
+     "ruban_association_f3": 0.14123711340206185,
+     "ruban_association_f7": 0.13993871297242083,
+     "ruban_delai_median_jours": 2.0,
+     "ruban_part_attribuees": 0.0,
+     "ruban_part_exposees": 1.0,
+     "ruban_part_mesurable": 1.0,
+     "ruban_profondeur_attribuee": 0
+    }
+   },
+   {
+    "details": {
+     "cercle_creatif_adoptions_par_jour": {
+      "3": 1,
+      "4": 2,
+      "6": 1,
+      "7": 2,
+      "8": 2,
+      "13": 1,
+      "14": 1,
+      "19": 1,
+      "25": 1
+     },
+     "controle": {
+      "boucles": 0,
+      "cibles_inconnues": 0,
+      "conflits": 0,
+      "doublons": 0,
+      "evenements": 5288,
+      "lectures": {
+       "ambigues": 0,
+       "non_rattachees": 0,
+       "rattachees": 10047
+      },
+      "prenoms_non_resolus": 0,
+      "seq_manquants": 0,
+      "sources": {
+       "citees": 1992,
+       "non_resolues": 0,
+       "resolues_non_vues": 0,
+       "resolues_vues": 1992
+      }
+     },
+     "divergence_js_nulle_finale": {
+      "exces": 0.030891832099400954,
+      "hasard_moyenne": 0.048181326138893005,
+      "observee": 0.07907315823829396,
+      "p": 0.08,
+      "tirages": 199
+     },
+     "lectures_durees_relations": {
+      "1": 6798,
+      "2": 1012,
+      "3": 286,
+      "4": 31,
+      "5": 9,
+      "6": 3,
+      "10": 1,
+      "11": 1
+     },
+     "lectures_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 1.0897197764273165e-19,
+      "hasard_moyenne": 0.0008700351333937199,
+      "observee": 0.00087003513339372,
+      "p": 1.0,
+      "tirages": 99,
+      "z": 0.9949366763261821
+     },
+     "observations_durees_relations": {
+      "1": 2680,
+      "2": 771,
+      "3": 212,
+      "4": 78,
+      "5": 43,
+      "6": 16,
+      "7": 14,
+      "8": 5,
+      "9": 2,
+      "25": 200
+     },
+     "observations_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 0.005423016183944712,
+      "hasard_moyenne": 0.15360157243611977,
+      "observee": 0.627585093198564,
+      "p": 0.01,
+      "tirages": 99,
+      "z": 87.40219550989202
+     },
+     "polarisation_graphe": "CONNAIT",
+     "ringard_adoptions_par_jour": {
+      "2": 2,
+      "3": 1,
+      "5": 2,
+      "8": 2,
+      "9": 1,
+      "12": 17,
+      "13": 2,
+      "14": 1,
+      "15": 5,
+      "16": 4,
+      "17": 2,
+      "18": 3,
+      "19": 3,
+      "20": 3,
+      "21": 3,
+      "22": 1,
+      "24": 2,
+      "25": 2
+     },
+     "ruban_adoptions_par_jour": {
+      "1": 25,
+      "2": 29,
+      "3": 17,
+      "4": 3,
+      "5": 1,
+      "6": 1,
+      "7": 2,
+      "8": 1,
+      "9": 3,
+      "10": 1,
+      "13": 16,
+      "14": 6,
+      "18": 1,
+      "19": 1,
+      "20": 2,
+      "21": 2,
+      "22": 4,
+      "23": 3,
+      "25": 3
+     },
+     "ruban_association_f1": {
+      "agents": 100,
+      "decisions": 931,
+      "difference": 0.12580843357909713,
+      "exposees": 859,
+      "fenetre_jours": 1,
+      "intervalle_95": [
+       0.0827753370701409,
+       0.17350993377483442
+      ],
+      "non_exposees": 72,
+      "p_adoption_exposees": 0.13969732246798602,
+      "p_adoption_non_exposees": 0.013888888888888888,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "ruban_association_f3": {
+      "agents": 100,
+      "decisions": 931,
+      "difference": 0.12196072608485838,
+      "exposees": 869,
+      "fenetre_jours": 3,
+      "intervalle_95": [
+       0.07690774392877313,
+       0.17070063694267515
+      ],
+      "non_exposees": 62,
+      "p_adoption_exposees": 0.1380897583429229,
+      "p_adoption_non_exposees": 0.016129032258064516,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "ruban_association_f7": {
+      "agents": 100,
+      "decisions": 931,
+      "difference": 0.12196072608485838,
+      "exposees": 869,
+      "fenetre_jours": 7,
+      "intervalle_95": [
+       0.07690774392877313,
+       0.17070063694267515
+      ],
+      "non_exposees": 62,
+      "p_adoption_exposees": 0.1380897583429229,
+      "p_adoption_non_exposees": 0.016129032258064516,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "run": "exp_tailles_v2_n100_04",
+     "sha256": "5c7ba2869ee0b7c09c95a5b1daec04bf3225eac979d03af7b11e588eec5b8a52"
+    },
+    "fichier": "runs/exp_tailles_v2_n100_04.jsonl",
+    "mesures": {
+     "abandons_ringard": 79,
+     "assortativite_sens_finale": 0.12476903627346113,
+     "cercle_creatif_adoptions": 12,
+     "cercle_creatif_delai_median_jours": 2.0,
+     "cercle_creatif_part_attribuees": 1.0,
+     "cercle_creatif_part_exposees": 1.0,
+     "cercle_creatif_part_mesurable": 1.0,
+     "cercle_creatif_profondeur_attribuee": 4,
+     "divergence_js_exces_finale": 0.030891832099400954,
+     "divergence_js_finale": 0.07907315823829396,
+     "ei_groupes_moyen": 0.4192889827756528,
+     "lectures_densite": 0.6311111111111111,
+     "lectures_jaccard_aretes": 0.0971619444292321,
+     "lectures_modularite": 0.010370024490048963,
+     "lectures_modularite_z": 0.9949366763261821,
+     "lectures_nmi_groupes": 0.3131129674980198,
+     "lectures_stabilite_communautes": 0.3503624059425079,
+     "observations_densite": 0.20666666666666667,
+     "observations_jaccard_aretes": 0.47969339242606396,
+     "observations_modularite": 0.48445756651604127,
+     "observations_modularite_z": 87.40219550989202,
+     "observations_nmi_groupes": 0.9520853687553971,
+     "observations_stabilite_communautes": 0.6990364387088789,
+     "repoussoirs_intergroupes": 41,
+     "ringard_adoptions": 56,
+     "ringard_delai_median_jours": 2.0,
+     "ringard_part_attribuees": 0.8571428571428571,
+     "ringard_part_exposees": 0.9642857142857143,
+     "ringard_part_mesurable": 1.0,
+     "ringard_profondeur_attribuee": 8,
+     "ruban_adoptions": 121,
+     "ruban_association_f1": 0.12580843357909713,
+     "ruban_association_f3": 0.12196072608485838,
+     "ruban_association_f7": 0.12196072608485838,
+     "ruban_delai_median_jours": 1.0,
+     "ruban_part_attribuees": 0.0,
+     "ruban_part_exposees": 0.9917355371900827,
+     "ruban_part_mesurable": 1.0,
+     "ruban_profondeur_attribuee": 0
+    }
+   },
+   {
+    "details": {
+     "cercle_creatif_adoptions_par_jour": {
+      "2": 1,
+      "3": 2,
+      "13": 1,
+      "15": 1
+     },
+     "controle": {
+      "boucles": 0,
+      "cibles_inconnues": 0,
+      "conflits": 0,
+      "doublons": 0,
+      "evenements": 5194,
+      "lectures": {
+       "ambigues": 0,
+       "non_rattachees": 0,
+       "rattachees": 7209
+      },
+      "prenoms_non_resolus": 0,
+      "seq_manquants": 0,
+      "sources": {
+       "citees": 892,
+       "non_resolues": 0,
+       "resolues_non_vues": 0,
+       "resolues_vues": 892
+      }
+     },
+     "divergence_js_nulle_finale": {
+      "exces": 0.04088793367523539,
+      "hasard_moyenne": 0.04657848808318311,
+      "observee": 0.0874664217584185,
+      "p": 0.025,
+      "tirages": 199
+     },
+     "lectures_durees_relations": {
+      "1": 4324,
+      "2": 958,
+      "3": 124,
+      "4": 114,
+      "5": 7,
+      "6": 4,
+      "7": 1,
+      "8": 1
+     },
+     "lectures_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 2.8089328374556064e-05,
+      "hasard_moyenne": 0.0029021049285388755,
+      "observee": 0.002906091918811096,
+      "p": 0.98,
+      "tirages": 99,
+      "z": 0.14193967969103025
+     },
+     "observations_durees_relations": {
+      "1": 2795,
+      "2": 807,
+      "3": 225,
+      "4": 82,
+      "5": 25,
+      "6": 14,
+      "7": 5,
+      "8": 3,
+      "11": 1,
+      "12": 1,
+      "14": 1,
+      "25": 182
+     },
+     "observations_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 0.006561565441574665,
+      "hasard_moyenne": 0.16630792793893914,
+      "observee": 0.684295664459971,
+      "p": 0.01,
+      "tirages": 99,
+      "z": 78.94270675699055
+     },
+     "polarisation_graphe": "CONNAIT",
+     "ringard_adoptions_par_jour": {
+      "2": 1,
+      "3": 2,
+      "9": 1,
+      "10": 2,
+      "13": 2,
+      "16": 1,
+      "17": 1,
+      "18": 1,
+      "20": 1,
+      "22": 4,
+      "23": 21,
+      "24": 8,
+      "25": 3
+     },
+     "ruban_adoptions_par_jour": {
+      "1": 17,
+      "2": 24,
+      "3": 18,
+      "4": 7,
+      "5": 3,
+      "6": 3,
+      "10": 1,
+      "11": 1,
+      "13": 1,
+      "14": 2,
+      "15": 2,
+      "16": 1,
+      "17": 1,
+      "19": 2,
+      "20": 1,
+      "21": 3,
+      "24": 1,
+      "25": 1
+     },
+     "ruban_association_f1": {
+      "agents": 99,
+      "decisions": 763,
+      "difference": 0.11900673400673399,
+      "exposees": 675,
+      "fenetre_jours": 1,
+      "intervalle_95": [
+       0.07378862318671853,
+       0.187997761418916
+      ],
+      "non_exposees": 88,
+      "p_adoption_exposees": 0.13037037037037036,
+      "p_adoption_non_exposees": 0.011363636363636364,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "ruban_association_f3": {
+      "agents": 99,
+      "decisions": 763,
+      "difference": 0.11564664046415872,
+      "exposees": 685,
+      "fenetre_jours": 3,
+      "intervalle_95": [
+       0.06858138345480118,
+       0.18288590604026847
+      ],
+      "non_exposees": 78,
+      "p_adoption_exposees": 0.12846715328467154,
+      "p_adoption_non_exposees": 0.01282051282051282,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "ruban_association_f7": {
+      "agents": 99,
+      "decisions": 763,
+      "difference": 0.11564664046415872,
+      "exposees": 685,
+      "fenetre_jours": 7,
+      "intervalle_95": [
+       0.06858138345480118,
+       0.18288590604026847
+      ],
+      "non_exposees": 78,
+      "p_adoption_exposees": 0.12846715328467154,
+      "p_adoption_non_exposees": 0.01282051282051282,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "run": "exp_tailles_v2_n100_05",
+     "sha256": "ea6ba7d2e58330fe49d2b810959e3fee516d80ccb7291c16ee7db99f7020621a"
+    },
+    "fichier": "runs/exp_tailles_v2_n100_05.jsonl",
+    "mesures": {
+     "abandons_ringard": 61,
+     "assortativite_sens_finale": 0.1918341454975346,
+     "cercle_creatif_adoptions": 5,
+     "cercle_creatif_delai_median_jours": 1.0,
+     "cercle_creatif_part_attribuees": 1.0,
+     "cercle_creatif_part_exposees": 1.0,
+     "cercle_creatif_part_mesurable": 1.0,
+     "cercle_creatif_profondeur_attribuee": 2,
+     "divergence_js_exces_finale": 0.04088793367523539,
+     "divergence_js_finale": 0.0874664217584185,
+     "ei_groupes_moyen": 0.42468772547550393,
+     "lectures_densite": 0.4993939393939394,
+     "lectures_jaccard_aretes": 0.12272646250750048,
+     "lectures_modularite": 0.014240590281970809,
+     "lectures_modularite_z": 0.14193967969103025,
+     "lectures_nmi_groupes": 0.1790047604147689,
+     "lectures_stabilite_communautes": 0.43948639933964007,
+     "observations_densite": 0.19333333333333333,
+     "observations_jaccard_aretes": 0.45100578241415307,
+     "observations_modularite": 0.4870682853835214,
+     "observations_modularite_z": 78.94270675699055,
+     "observations_nmi_groupes": 1.0,
+     "observations_stabilite_communautes": 0.748472966941979,
+     "repoussoirs_intergroupes": 57,
+     "ringard_adoptions": 48,
+     "ringard_delai_median_jours": 2.0,
+     "ringard_part_attribuees": 1.0,
+     "ringard_part_exposees": 0.8958333333333334,
+     "ringard_part_mesurable": 1.0,
+     "ringard_profondeur_attribuee": 8,
+     "ruban_adoptions": 89,
+     "ruban_association_f1": 0.11900673400673399,
+     "ruban_association_f3": 0.11564664046415872,
+     "ruban_association_f7": 0.11564664046415872,
+     "ruban_delai_median_jours": 0.0,
+     "ruban_part_attribuees": 0.0,
+     "ruban_part_exposees": 0.9887640449438202,
+     "ruban_part_mesurable": 1.0,
+     "ruban_profondeur_attribuee": 0
+    }
+   }
+  ],
+  "n20": [
+   {
+    "details": {
+     "cercle_creatif_adoptions_par_jour": {
+      "3": 1
+     },
+     "controle": {
+      "boucles": 0,
+      "cibles_inconnues": 0,
+      "conflits": 0,
+      "doublons": 0,
+      "evenements": 1088,
+      "lectures": {
+       "ambigues": 0,
+       "non_rattachees": 0,
+       "rattachees": 612
+      },
+      "prenoms_non_resolus": 0,
+      "seq_manquants": 0,
+      "sources": {
+       "citees": 338,
+       "non_resolues": 0,
+       "resolues_non_vues": 0,
+       "resolues_vues": 338
+      }
+     },
+     "divergence_js_nulle_finale": {
+      "exces": 0.19644456188992204,
+      "hasard_moyenne": 0.16049632109085693,
+      "observee": 0.356940882980779,
+      "p": 0.04,
+      "tirages": 199
+     },
+     "lectures_durees_relations": {
+      "1": 298,
+      "2": 118,
+      "3": 10,
+      "4": 2,
+      "5": 4,
+      "7": 1
+     },
+     "lectures_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 4.358879105709266e-19,
+      "hasard_moyenne": 0.003892733564013801,
+      "observee": 0.0038927335640138007,
+      "p": 1.0,
+      "tirages": 99,
+      "z": -0.9949366763261821
+     },
+     "observations_durees_relations": {
+      "25": 43
+     },
+     "observations_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 0.029578688953940675,
+      "hasard_moyenne": 0.31060742634566324,
+      "observee": 0.41076257436452135,
+      "p": 0.01,
+      "tirages": 99,
+      "z": 3.386057717933937
+     },
+     "polarisation_graphe": "CONNAIT",
+     "ringard_adoptions_par_jour": {
+      "2": 1,
+      "4": 1,
+      "5": 2,
+      "8": 1,
+      "10": 1,
+      "12": 1,
+      "14": 1,
+      "15": 1,
+      "21": 1,
+      "24": 1
+     },
+     "ruban_adoptions_par_jour": {
+      "1": 4,
+      "2": 5,
+      "3": 3,
+      "6": 1,
+      "9": 1,
+      "10": 1,
+      "14": 1,
+      "15": 1,
+      "16": 2,
+      "17": 1,
+      "18": 1,
+      "19": 1,
+      "20": 2,
+      "21": 1,
+      "22": 2,
+      "23": 1,
+      "24": 1,
+      "25": 1
+     },
+     "ruban_association_f1": {
+      "agents": 20,
+      "decisions": 249,
+      "difference": 0.11375598086124403,
+      "exposees": 209,
+      "fenetre_jours": 1,
+      "intervalle_95": [
+       -0.01433691756272401,
+       0.27365079365079364
+      ],
+      "non_exposees": 40,
+      "p_adoption_exposees": 0.13875598086124402,
+      "p_adoption_non_exposees": 0.025,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "ruban_association_f3": {
+      "agents": 20,
+      "decisions": 249,
+      "difference": 0.10395622895622897,
+      "exposees": 216,
+      "fenetre_jours": 3,
+      "intervalle_95": [
+       -0.06429391504018371,
+       0.2609043617446979
+      ],
+      "non_exposees": 33,
+      "p_adoption_exposees": 0.13425925925925927,
+      "p_adoption_non_exposees": 0.030303030303030304,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "ruban_association_f7": {
+      "agents": 20,
+      "decisions": 249,
+      "difference": 0.09908675799086758,
+      "exposees": 219,
+      "fenetre_jours": 7,
+      "intervalle_95": [
+       -0.06429391504018371,
+       0.25142857142857145
+      ],
+      "non_exposees": 30,
+      "p_adoption_exposees": 0.1324200913242009,
+      "p_adoption_non_exposees": 0.03333333333333333,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "run": "exp_tailles_v2_n20_01",
+     "sha256": "48620e8e3142d7c414f093a8e23e001923addf0d52d71778fca80e2a29549162"
+    },
+    "fichier": "runs/exp_tailles_v2_n20_01.jsonl",
+    "mesures": {
+     "abandons_ringard": 22,
+     "assortativite_sens_finale": 0.3,
+     "cercle_creatif_adoptions": 1,
+     "cercle_creatif_delai_median_jours": 1.0,
+     "cercle_creatif_part_attribuees": 1.0,
+     "cercle_creatif_part_exposees": 1.0,
+     "cercle_creatif_part_mesurable": 1.0,
+     "cercle_creatif_profondeur_attribuee": 1,
+     "divergence_js_exces_finale": 0.19644456188992204,
+     "divergence_js_finale": 0.356940882980779,
+     "ei_groupes_moyen": 0.17219791009071087,
+     "lectures_densite": 0.7157894736842105,
+     "lectures_jaccard_aretes": 0.1750690599225927,
+     "lectures_modularite": 0.02094334678216856,
+     "lectures_modularite_z": -0.9949366763261821,
+     "lectures_nmi_groupes": 0.28361535069393673,
+     "lectures_stabilite_communautes": 0.3505345865928714,
+     "observations_densite": 0.22631578947368422,
+     "observations_jaccard_aretes": 1.0,
+     "observations_modularite": 0.40878006976210957,
+     "observations_modularite_z": 3.386057717933937,
+     "observations_nmi_groupes": 0.699016554434775,
+     "observations_stabilite_communautes": 0.8537761663702285,
+     "repoussoirs_intergroupes": 4,
+     "ringard_adoptions": 11,
+     "ringard_delai_median_jours": 2.0,
+     "ringard_part_attribuees": 0.9090909090909091,
+     "ringard_part_exposees": 0.6363636363636364,
+     "ringard_part_mesurable": 1.0,
+     "ringard_profondeur_attribuee": 5,
+     "ruban_adoptions": 30,
+     "ruban_association_f1": 0.11375598086124403,
+     "ruban_association_f3": 0.10395622895622897,
+     "ruban_association_f7": 0.09908675799086758,
+     "ruban_delai_median_jours": 2.0,
+     "ruban_part_attribuees": 0.0,
+     "ruban_part_exposees": 0.9666666666666667,
+     "ruban_part_mesurable": 1.0,
+     "ruban_profondeur_attribuee": 0
+    }
+   },
+   {
+    "details": {
+     "cercle_creatif_adoptions_par_jour": {
+      "10": 1
+     },
+     "controle": {
+      "boucles": 0,
+      "cibles_inconnues": 0,
+      "conflits": 0,
+      "doublons": 0,
+      "evenements": 1099,
+      "lectures": {
+       "ambigues": 0,
+       "non_rattachees": 0,
+       "rattachees": 815
+      },
+      "prenoms_non_resolus": 0,
+      "seq_manquants": 0,
+      "sources": {
+       "citees": 218,
+       "non_resolues": 0,
+       "resolues_non_vues": 0,
+       "resolues_vues": 218
+      }
+     },
+     "divergence_js_nulle_finale": {
+      "exces": 0.22292213242062478,
+      "hasard_moyenne": 0.1802550106684326,
+      "observee": 0.4031771430890574,
+      "p": 0.025,
+      "tirages": 199
+     },
+     "lectures_durees_relations": {
+      "1": 459,
+      "2": 81,
+      "3": 16,
+      "4": 23,
+      "5": 4,
+      "6": 2
+     },
+     "lectures_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 0.0,
+      "hasard_moyenne": 0.0,
+      "observee": 0.0,
+      "p": 1.0,
+      "tirages": 99,
+      "z": null
+     },
+     "observations_durees_relations": {
+      "1": 28,
+      "2": 13,
+      "3": 13,
+      "4": 12,
+      "5": 4,
+      "6": 5,
+      "7": 4,
+      "8": 3,
+      "9": 1,
+      "10": 2,
+      "11": 1,
+      "12": 2,
+      "13": 2,
+      "25": 38
+     },
+     "observations_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 0.022559113150221903,
+      "hasard_moyenne": 0.21995786951144092,
+      "observee": 0.2909757653061224,
+      "p": 0.01,
+      "tirages": 99,
+      "z": 3.1480801271650574
+     },
+     "polarisation_graphe": "CONNAIT",
+     "ringard_adoptions_par_jour": {
+      "4": 1,
+      "6": 1,
+      "8": 1,
+      "9": 2,
+      "10": 1,
+      "12": 1,
+      "13": 2,
+      "16": 1,
+      "22": 1
+     },
+     "ruban_adoptions_par_jour": {
+      "1": 9,
+      "2": 5,
+      "3": 1,
+      "11": 1,
+      "13": 1,
+      "17": 1,
+      "20": 1,
+      "23": 2,
+      "25": 1
+     },
+     "ruban_association_f1": {
+      "agents": 20,
+      "decisions": 174,
+      "difference": 0.13095238095238096,
+      "exposees": 168,
+      "fenetre_jours": 1,
+      "intervalle_95": [
+       0.06367041198501873,
+       0.28205128205128205
+      ],
+      "non_exposees": 6,
+      "p_adoption_exposees": 0.13095238095238096,
+      "p_adoption_non_exposees": 0.0,
+      "tirages_valides": 999,
+      "valeur": "ruban"
+     },
+     "ruban_association_f3": {
+      "agents": 20,
+      "decisions": 174,
+      "difference": 0.13095238095238096,
+      "exposees": 168,
+      "fenetre_jours": 3,
+      "intervalle_95": [
+       0.06367041198501873,
+       0.28205128205128205
+      ],
+      "non_exposees": 6,
+      "p_adoption_exposees": 0.13095238095238096,
+      "p_adoption_non_exposees": 0.0,
+      "tirages_valides": 999,
+      "valeur": "ruban"
+     },
+     "ruban_association_f7": {
+      "agents": 20,
+      "decisions": 174,
+      "difference": 0.13095238095238096,
+      "exposees": 168,
+      "fenetre_jours": 7,
+      "intervalle_95": [
+       0.06367041198501873,
+       0.28205128205128205
+      ],
+      "non_exposees": 6,
+      "p_adoption_exposees": 0.13095238095238096,
+      "p_adoption_non_exposees": 0.0,
+      "tirages_valides": 999,
+      "valeur": "ruban"
+     },
+     "run": "exp_tailles_v2_n20_02",
+     "sha256": "469f09a828b244ddb29b02432d76ceff518e30a70e188a25af368773e6d8a938"
+    },
+    "fichier": "runs/exp_tailles_v2_n20_02.jsonl",
+    "mesures": {
+     "abandons_ringard": 14,
+     "assortativite_sens_finale": -0.05000000000000004,
+     "cercle_creatif_adoptions": 1,
+     "cercle_creatif_delai_median_jours": 0.0,
+     "cercle_creatif_part_attribuees": 1.0,
+     "cercle_creatif_part_exposees": 1.0,
+     "cercle_creatif_part_mesurable": 1.0,
+     "cercle_creatif_profondeur_attribuee": 1,
+     "divergence_js_exces_finale": 0.22292213242062478,
+     "divergence_js_finale": 0.4031771430890574,
+     "ei_groupes_moyen": 0.3556876381974931,
+     "lectures_densite": 0.8105263157894737,
+     "lectures_jaccard_aretes": 0.1607296190249964,
+     "lectures_modularite": 0.020247409372871027,
+     "lectures_modularite_z": null,
+     "lectures_nmi_groupes": 0.2979541658120231,
+     "lectures_stabilite_communautes": 0.33905014923194365,
+     "observations_densite": 0.29473684210526313,
+     "observations_jaccard_aretes": 0.8833835415399881,
+     "observations_modularite": 0.26717269137470995,
+     "observations_modularite_z": 3.1480801271650574,
+     "observations_nmi_groupes": 0.6193082113410828,
+     "observations_stabilite_communautes": 0.49017343281420594,
+     "repoussoirs_intergroupes": 10,
+     "ringard_adoptions": 11,
+     "ringard_delai_median_jours": 2.0,
+     "ringard_part_attribuees": 1.0,
+     "ringard_part_exposees": 0.9090909090909091,
+     "ringard_part_mesurable": 1.0,
+     "ringard_profondeur_attribuee": 6,
+     "ruban_adoptions": 22,
+     "ruban_association_f1": 0.13095238095238096,
+     "ruban_association_f3": 0.13095238095238096,
+     "ruban_association_f7": 0.13095238095238096,
+     "ruban_delai_median_jours": 0.0,
+     "ruban_part_attribuees": 0.0,
+     "ruban_part_exposees": 1.0,
+     "ruban_part_mesurable": 1.0,
+     "ruban_profondeur_attribuee": 0
+    }
+   },
+   {
+    "details": {
+     "cercle_creatif_adoptions_par_jour": {
+      "3": 1
+     },
+     "controle": {
+      "boucles": 0,
+      "cibles_inconnues": 0,
+      "conflits": 0,
+      "doublons": 0,
+      "evenements": 1105,
+      "lectures": {
+       "ambigues": 0,
+       "non_rattachees": 0,
+       "rattachees": 789
+      },
+      "prenoms_non_resolus": 0,
+      "seq_manquants": 0,
+      "sources": {
+       "citees": 101,
+       "non_resolues": 0,
+       "resolues_non_vues": 0,
+       "resolues_vues": 101
+      }
+     },
+     "divergence_js_nulle_finale": {
+      "exces": 0.3161741724943485,
+      "hasard_moyenne": 0.18382582750565152,
+      "observee": 0.5,
+      "p": 0.02,
+      "tirages": 199
+     },
+     "lectures_durees_relations": {
+      "1": 372,
+      "2": 119,
+      "3": 17,
+      "4": 20,
+      "5": 5,
+      "7": 1
+     },
+     "lectures_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 0.0,
+      "hasard_moyenne": 0.0,
+      "observee": 0.0,
+      "p": 1.0,
+      "tirages": 99,
+      "z": null
+     },
+     "observations_durees_relations": {
+      "1": 27,
+      "2": 28,
+      "3": 15,
+      "4": 8,
+      "5": 18,
+      "6": 10,
+      "7": 4,
+      "8": 6,
+      "9": 3,
+      "10": 2,
+      "11": 2,
+      "12": 1,
+      "14": 2,
+      "15": 2,
+      "16": 1,
+      "21": 1,
+      "23": 1,
+      "25": 41
+     },
+     "observations_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 0.017131831692186177,
+      "hasard_moyenne": 0.16527417027417027,
+      "observee": 0.24540816326530607,
+      "p": 0.01,
+      "tirages": 99,
+      "z": 4.677491259016097
+     },
+     "polarisation_graphe": "CONNAIT",
+     "ringard_adoptions_par_jour": {
+      "2": 1,
+      "3": 1,
+      "6": 4,
+      "7": 1,
+      "8": 1,
+      "10": 2,
+      "18": 1,
+      "19": 1,
+      "22": 1
+     },
+     "ruban_adoptions_par_jour": {
+      "1": 6,
+      "2": 6,
+      "3": 3,
+      "6": 1,
+      "12": 1,
+      "14": 1,
+      "15": 1,
+      "19": 1,
+      "20": 2,
+      "21": 1,
+      "22": 1,
+      "25": 1
+     },
+     "ruban_association_f1": {
+      "agents": 20,
+      "decisions": 258,
+      "difference": 0.11061946902654868,
+      "exposees": 226,
+      "fenetre_jours": 1,
+      "intervalle_95": [
+       0.059602649006622516,
+       0.19402985074626866
+      ],
+      "non_exposees": 32,
+      "p_adoption_exposees": 0.11061946902654868,
+      "p_adoption_non_exposees": 0.0,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "ruban_association_f3": {
+      "agents": 20,
+      "decisions": 258,
+      "difference": 0.1072961373390558,
+      "exposees": 233,
+      "fenetre_jours": 3,
+      "intervalle_95": [
+       0.05732484076433121,
+       0.18571428571428572
+      ],
+      "non_exposees": 25,
+      "p_adoption_exposees": 0.1072961373390558,
+      "p_adoption_non_exposees": 0.0,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "ruban_association_f7": {
+      "agents": 20,
+      "decisions": 258,
+      "difference": 0.10460251046025104,
+      "exposees": 239,
+      "fenetre_jours": 7,
+      "intervalle_95": [
+       0.05521472392638037,
+       0.17901234567901234
+      ],
+      "non_exposees": 19,
+      "p_adoption_exposees": 0.10460251046025104,
+      "p_adoption_non_exposees": 0.0,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "run": "exp_tailles_v2_n20_03",
+     "sha256": "792919139abdc20b634b8174c0ff113baf26446e3b503d488c31f6ad02184c07"
+    },
+    "fichier": "runs/exp_tailles_v2_n20_03.jsonl",
+    "mesures": {
+     "abandons_ringard": 19,
+     "assortativite_sens_finale": 0.03703703703703697,
+     "cercle_creatif_adoptions": 1,
+     "cercle_creatif_delai_median_jours": 0.0,
+     "cercle_creatif_part_attribuees": 1.0,
+     "cercle_creatif_part_exposees": 1.0,
+     "cercle_creatif_part_mesurable": 1.0,
+     "cercle_creatif_profondeur_attribuee": 1,
+     "divergence_js_exces_finale": 0.3161741724943485,
+     "divergence_js_finale": 0.5,
+     "ei_groupes_moyen": 0.11886781969485588,
+     "lectures_densite": 0.8526315789473684,
+     "lectures_jaccard_aretes": 0.199042785289716,
+     "lectures_modularite": 0.01906900654372403,
+     "lectures_modularite_z": null,
+     "lectures_nmi_groupes": 0.37416674367063674,
+     "lectures_stabilite_communautes": 0.22703938615798921,
+     "observations_densite": 0.3684210526315789,
+     "observations_jaccard_aretes": 0.8711658868609092,
+     "observations_modularite": 0.23895934826757953,
+     "observations_modularite_z": 4.677491259016097,
+     "observations_nmi_groupes": 0.5202613609035031,
+     "observations_stabilite_communautes": 0.6126561666740994,
+     "repoussoirs_intergroupes": 20,
+     "ringard_adoptions": 13,
+     "ringard_delai_median_jours": 2.0,
+     "ringard_part_attribuees": 1.0,
+     "ringard_part_exposees": 0.8461538461538461,
+     "ringard_part_mesurable": 1.0,
+     "ringard_profondeur_attribuee": 6,
+     "ruban_adoptions": 25,
+     "ruban_association_f1": 0.11061946902654868,
+     "ruban_association_f3": 0.1072961373390558,
+     "ruban_association_f7": 0.10460251046025104,
+     "ruban_delai_median_jours": 1.0,
+     "ruban_part_attribuees": 0.0,
+     "ruban_part_exposees": 1.0,
+     "ruban_part_mesurable": 1.0,
+     "ruban_profondeur_attribuee": 0
+    }
+   },
+   {
+    "details": {
+     "cercle_creatif_adoptions_par_jour": {},
+     "controle": {
+      "boucles": 0,
+      "cibles_inconnues": 0,
+      "conflits": 0,
+      "doublons": 0,
+      "evenements": 1107,
+      "lectures": {
+       "ambigues": 0,
+       "non_rattachees": 0,
+       "rattachees": 826
+      },
+      "prenoms_non_resolus": 0,
+      "seq_manquants": 0,
+      "sources": {
+       "citees": 199,
+       "non_resolues": 0,
+       "resolues_non_vues": 0,
+       "resolues_vues": 199
+      }
+     },
+     "divergence_js_nulle_finale": {
+      "exces": 0.39161029098126987,
+      "hasard_moyenne": 0.15199332765004772,
+      "observee": 0.5436036186313176,
+      "p": 0.005,
+      "tirages": 199
+     },
+     "lectures_durees_relations": {
+      "1": 405,
+      "2": 114,
+      "3": 30,
+      "4": 6,
+      "5": 8,
+      "8": 1,
+      "9": 1
+     },
+     "lectures_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 0.0,
+      "hasard_moyenne": 0.0,
+      "observee": 0.0,
+      "p": 1.0,
+      "tirages": 99,
+      "z": null
+     },
+     "observations_durees_relations": {
+      "4": 1,
+      "6": 1,
+      "11": 1,
+      "13": 1,
+      "18": 1,
+      "20": 1,
+      "24": 1,
+      "25": 44
+     },
+     "observations_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 0.023711640381426907,
+      "hasard_moyenne": 0.27466286125140293,
+      "observee": 0.4372829861111111,
+      "p": 0.01,
+      "tirages": 99,
+      "z": 6.858240182618783
+     },
+     "polarisation_graphe": "CONNAIT",
+     "ringard_adoptions_par_jour": {
+      "2": 1,
+      "3": 3,
+      "5": 1,
+      "6": 1,
+      "7": 4,
+      "9": 1,
+      "24": 1
+     },
+     "ruban_adoptions_par_jour": {
+      "1": 6,
+      "2": 4,
+      "3": 2,
+      "4": 5
+     },
+     "ruban_association_f1": {
+      "agents": 20,
+      "decisions": 319,
+      "difference": 0.07019704433497537,
+      "exposees": 203,
+      "fenetre_jours": 1,
+      "intervalle_95": [
+       0.02873405777250175,
+       0.14285714285714285
+      ],
+      "non_exposees": 116,
+      "p_adoption_exposees": 0.07881773399014778,
+      "p_adoption_non_exposees": 0.008620689655172414,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "ruban_association_f3": {
+      "agents": 20,
+      "decisions": 319,
+      "difference": 0.06480322003577818,
+      "exposees": 215,
+      "fenetre_jours": 3,
+      "intervalle_95": [
+       0.024817832271248418,
+       0.12635092180546725
+      ],
+      "non_exposees": 104,
+      "p_adoption_exposees": 0.07441860465116279,
+      "p_adoption_non_exposees": 0.009615384615384616,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "ruban_association_f7": {
+      "agents": 20,
+      "decisions": 319,
+      "difference": 0.07203389830508475,
+      "exposees": 236,
+      "fenetre_jours": 7,
+      "intervalle_95": [
+       0.040892193308550186,
+       0.12138728323699421
+      ],
+      "non_exposees": 83,
+      "p_adoption_exposees": 0.07203389830508475,
+      "p_adoption_non_exposees": 0.0,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "run": "exp_tailles_v2_n20_04",
+     "sha256": "c0cb74f75cb0eb36f65a1f9f5b8bdbd163f64526a3888fd206152ae5cf519549"
+    },
+    "fichier": "runs/exp_tailles_v2_n20_04.jsonl",
+    "mesures": {
+     "abandons_ringard": 14,
+     "assortativite_sens_finale": 0.15000000000000013,
+     "cercle_creatif_adoptions": 0,
+     "cercle_creatif_delai_median_jours": null,
+     "cercle_creatif_part_attribuees": null,
+     "cercle_creatif_part_exposees": null,
+     "cercle_creatif_part_mesurable": null,
+     "cercle_creatif_profondeur_attribuee": 0,
+     "divergence_js_exces_finale": 0.39161029098126987,
+     "divergence_js_finale": 0.5436036186313176,
+     "ei_groupes_moyen": 0.24896318260155512,
+     "lectures_densite": 0.8526315789473684,
+     "lectures_jaccard_aretes": 0.16756194272854655,
+     "lectures_modularite": 0.026885537430320475,
+     "lectures_modularite_z": null,
+     "lectures_nmi_groupes": 0.6275251172319953,
+     "lectures_stabilite_communautes": 0.22294254861374305,
+     "observations_densite": 0.25263157894736843,
+     "observations_jaccard_aretes": 0.9939236111111112,
+     "observations_modularite": 0.43087052171807416,
+     "observations_modularite_z": 6.858240182618783,
+     "observations_nmi_groupes": 0.8857070549592083,
+     "observations_stabilite_communautes": 0.9417624521072797,
+     "repoussoirs_intergroupes": 7,
+     "ringard_adoptions": 12,
+     "ringard_delai_median_jours": 1.0,
+     "ringard_part_attribuees": 0.9166666666666666,
+     "ringard_part_exposees": 0.6666666666666666,
+     "ringard_part_mesurable": 1.0,
+     "ringard_profondeur_attribuee": 4,
+     "ruban_adoptions": 17,
+     "ruban_association_f1": 0.07019704433497537,
+     "ruban_association_f3": 0.06480322003577818,
+     "ruban_association_f7": 0.07203389830508475,
+     "ruban_delai_median_jours": 0.0,
+     "ruban_part_attribuees": 0.0,
+     "ruban_part_exposees": 0.9411764705882353,
+     "ruban_part_mesurable": 1.0,
+     "ruban_profondeur_attribuee": 0
+    }
+   },
+   {
+    "details": {
+     "cercle_creatif_adoptions_par_jour": {
+      "6": 1
+     },
+     "controle": {
+      "boucles": 0,
+      "cibles_inconnues": 0,
+      "conflits": 0,
+      "doublons": 0,
+      "evenements": 1102,
+      "lectures": {
+       "ambigues": 0,
+       "non_rattachees": 0,
+       "rattachees": 640
+      },
+      "prenoms_non_resolus": 0,
+      "seq_manquants": 0,
+      "sources": {
+       "citees": 123,
+       "non_resolues": 0,
+       "resolues_non_vues": 0,
+       "resolues_vues": 123
+      }
+     },
+     "divergence_js_nulle_finale": {
+      "exces": -0.012862508521501892,
+      "hasard_moyenne": 0.11240406547735872,
+      "observee": 0.09954155695585683,
+      "p": 0.58,
+      "tirages": 199
+     },
+     "lectures_durees_relations": {
+      "1": 404,
+      "2": 58,
+      "3": 19,
+      "4": 6,
+      "5": 3,
+      "6": 3,
+      "8": 1
+     },
+     "lectures_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 0.0,
+      "hasard_moyenne": 0.0,
+      "observee": 0.0,
+      "p": 1.0,
+      "tirages": 99,
+      "z": null
+     },
+     "observations_durees_relations": {
+      "1": 7,
+      "2": 9,
+      "3": 6,
+      "4": 5,
+      "5": 1,
+      "6": 2,
+      "7": 3,
+      "8": 2,
+      "9": 1,
+      "10": 2,
+      "11": 1,
+      "12": 3,
+      "15": 1,
+      "18": 2,
+      "20": 1,
+      "23": 2,
+      "25": 46
+     },
+     "observations_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 0.018926361041798904,
+      "hasard_moyenne": 0.22069865319865317,
+      "observee": 0.38625000000000004,
+      "p": 0.01,
+      "tirages": 99,
+      "z": 8.747130335077431
+     },
+     "polarisation_graphe": "CONNAIT",
+     "ringard_adoptions_par_jour": {
+      "3": 2,
+      "9": 1,
+      "12": 5,
+      "13": 4,
+      "14": 1,
+      "15": 1,
+      "20": 1,
+      "22": 1
+     },
+     "ruban_adoptions_par_jour": {
+      "1": 4,
+      "2": 5,
+      "3": 3,
+      "4": 3,
+      "14": 2
+     },
+     "ruban_association_f1": {
+      "agents": 20,
+      "decisions": 263,
+      "difference": 0.08333333333333333,
+      "exposees": 204,
+      "fenetre_jours": 1,
+      "intervalle_95": [
+       0.04580152671755725,
+       0.13924050632911392
+      ],
+      "non_exposees": 59,
+      "p_adoption_exposees": 0.08333333333333333,
+      "p_adoption_non_exposees": 0.0,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "ruban_association_f3": {
+      "agents": 20,
+      "decisions": 263,
+      "difference": 0.07727272727272727,
+      "exposees": 220,
+      "fenetre_jours": 3,
+      "intervalle_95": [
+       0.041811846689895474,
+       0.1276595744680851
+      ],
+      "non_exposees": 43,
+      "p_adoption_exposees": 0.07727272727272727,
+      "p_adoption_non_exposees": 0.0,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "ruban_association_f7": {
+      "agents": 20,
+      "decisions": 263,
+      "difference": 0.07203389830508475,
+      "exposees": 236,
+      "fenetre_jours": 7,
+      "intervalle_95": [
+       0.038869257950530034,
+       0.11695906432748537
+      ],
+      "non_exposees": 27,
+      "p_adoption_exposees": 0.07203389830508475,
+      "p_adoption_non_exposees": 0.0,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "run": "exp_tailles_v2_n20_05",
+     "sha256": "3a522eb3e73aed07be2a1bdb4ac6bc7cadf7ebeba0428790814be2db883dc6c0"
+    },
+    "fichier": "runs/exp_tailles_v2_n20_05.jsonl",
+    "mesures": {
+     "abandons_ringard": 15,
+     "assortativite_sens_finale": 0.08022598870056494,
+     "cercle_creatif_adoptions": 1,
+     "cercle_creatif_delai_median_jours": 1.0,
+     "cercle_creatif_part_attribuees": 1.0,
+     "cercle_creatif_part_exposees": 1.0,
+     "cercle_creatif_part_mesurable": 1.0,
+     "cercle_creatif_profondeur_attribuee": 1,
+     "divergence_js_exces_finale": -0.012862508521501892,
+     "divergence_js_finale": 0.09954155695585683,
+     "ei_groupes_moyen": 0.21630263084502713,
+     "lectures_densite": 0.8157894736842105,
+     "lectures_jaccard_aretes": 0.13580986233652065,
+     "lectures_modularite": 0.03401968078882116,
+     "lectures_modularite_z": null,
+     "lectures_nmi_groupes": 0.46825188286992625,
+     "lectures_stabilite_communautes": 0.2295157048319135,
+     "observations_densite": 0.3157894736842105,
+     "observations_jaccard_aretes": 0.9513064971751413,
+     "observations_modularite": 0.37390539460440814,
+     "observations_modularite_z": 8.747130335077431,
+     "observations_nmi_groupes": 0.8472131172514791,
+     "observations_stabilite_communautes": 1.0,
+     "repoussoirs_intergroupes": 9,
+     "ringard_adoptions": 16,
+     "ringard_delai_median_jours": 2.0,
+     "ringard_part_attribuees": 0.9375,
+     "ringard_part_exposees": 0.875,
+     "ringard_part_mesurable": 1.0,
+     "ringard_profondeur_attribuee": 4,
+     "ruban_adoptions": 17,
+     "ruban_association_f1": 0.08333333333333333,
+     "ruban_association_f3": 0.07727272727272727,
+     "ruban_association_f7": 0.07203389830508475,
+     "ruban_delai_median_jours": 0.0,
+     "ruban_part_attribuees": 0.0,
+     "ruban_part_exposees": 1.0,
+     "ruban_part_mesurable": 1.0,
+     "ruban_profondeur_attribuee": 0
+    }
+   }
+  ],
+  "n50": [
+   {
+    "details": {
+     "cercle_creatif_adoptions_par_jour": {
+      "3": 1,
+      "4": 1,
+      "8": 1
+     },
+     "controle": {
+      "boucles": 0,
+      "cibles_inconnues": 0,
+      "conflits": 0,
+      "doublons": 0,
+      "evenements": 2672,
+      "lectures": {
+       "ambigues": 0,
+       "non_rattachees": 0,
+       "rattachees": 3208
+      },
+      "prenoms_non_resolus": 0,
+      "seq_manquants": 0,
+      "sources": {
+       "citees": 377,
+       "non_resolues": 0,
+       "resolues_non_vues": 0,
+       "resolues_vues": 377
+      }
+     },
+     "divergence_js_nulle_finale": {
+      "exces": 0.1965776984768027,
+      "hasard_moyenne": 0.12690351702801458,
+      "observee": 0.3234812155048173,
+      "p": 0.005,
+      "tirages": 199
+     },
+     "lectures_durees_relations": {
+      "1": 1984,
+      "2": 404,
+      "3": 76,
+      "4": 15,
+      "5": 10,
+      "8": 1,
+      "9": 1
+     },
+     "lectures_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 0.0,
+      "hasard_moyenne": 0.0,
+      "observee": 0.0,
+      "p": 1.0,
+      "tirages": 99,
+      "z": null
+     },
+     "observations_durees_relations": {
+      "1": 663,
+      "2": 229,
+      "3": 114,
+      "4": 55,
+      "5": 22,
+      "6": 11,
+      "7": 10,
+      "8": 8,
+      "9": 5,
+      "10": 3,
+      "11": 4,
+      "12": 1,
+      "13": 4,
+      "14": 1,
+      "16": 3,
+      "17": 1,
+      "25": 102
+     },
+     "observations_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 0.010319788533247283,
+      "hasard_moyenne": 0.18917888597209265,
+      "observee": 0.5168551759484676,
+      "p": 0.01,
+      "tirages": 99,
+      "z": 31.7522291198797
+     },
+     "polarisation_graphe": "CONNAIT",
+     "ringard_adoptions_par_jour": {
+      "2": 1,
+      "3": 2,
+      "4": 1,
+      "6": 1,
+      "11": 5,
+      "12": 5,
+      "13": 4,
+      "14": 4,
+      "15": 1,
+      "18": 2,
+      "19": 1,
+      "20": 2,
+      "23": 1,
+      "24": 3
+     },
+     "ruban_adoptions_par_jour": {
+      "1": 14,
+      "2": 15,
+      "3": 5,
+      "4": 2,
+      "5": 2,
+      "6": 1,
+      "7": 1,
+      "12": 1,
+      "14": 2,
+      "15": 4,
+      "16": 2,
+      "17": 3,
+      "18": 3,
+      "19": 3,
+      "20": 4,
+      "21": 4,
+      "22": 1,
+      "23": 4,
+      "24": 2,
+      "25": 3
+     },
+     "ruban_association_f1": {
+      "agents": 50,
+      "decisions": 608,
+      "difference": 0.10240787392348702,
+      "exposees": 507,
+      "fenetre_jours": 1,
+      "intervalle_95": [
+       0.03782894736842106,
+       0.1841164095371669
+      ],
+      "non_exposees": 101,
+      "p_adoption_exposees": 0.14201183431952663,
+      "p_adoption_non_exposees": 0.039603960396039604,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "ruban_association_f3": {
+      "agents": 50,
+      "decisions": 608,
+      "difference": 0.06472019464720195,
+      "exposees": 548,
+      "fenetre_jours": 3,
+      "intervalle_95": [
+       -0.008806142970321174,
+       0.1505918289423444
+      ],
+      "non_exposees": 60,
+      "p_adoption_exposees": 0.13138686131386862,
+      "p_adoption_non_exposees": 0.06666666666666667,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "ruban_association_f7": {
+      "agents": 50,
+      "decisions": 608,
+      "difference": 0.03604743083003953,
+      "exposees": 575,
+      "fenetre_jours": 7,
+      "intervalle_95": [
+       -0.06725146198830409,
+       0.137524557956778
+      ],
+      "non_exposees": 33,
+      "p_adoption_exposees": 0.12695652173913044,
+      "p_adoption_non_exposees": 0.09090909090909091,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "run": "exp_tailles_v2_n50_01",
+     "sha256": "348b5fe25d4dc9439b6eda0f996d548b74ac93f8a5313094f460da3931d6d0a5"
+    },
+    "fichier": "runs/exp_tailles_v2_n50_01.jsonl",
+    "mesures": {
+     "abandons_ringard": 55,
+     "assortativite_sens_finale": 0.09561940650023569,
+     "cercle_creatif_adoptions": 3,
+     "cercle_creatif_delai_median_jours": 1.0,
+     "cercle_creatif_part_attribuees": 1.0,
+     "cercle_creatif_part_exposees": 1.0,
+     "cercle_creatif_part_mesurable": 1.0,
+     "cercle_creatif_profondeur_attribuee": 1,
+     "divergence_js_exces_finale": 0.1965776984768027,
+     "divergence_js_finale": 0.3234812155048173,
+     "ei_groupes_moyen": 0.23956909652726366,
+     "lectures_densite": 0.7559183673469387,
+     "lectures_jaccard_aretes": 0.1387013075437493,
+     "lectures_modularite": 0.01996198626494222,
+     "lectures_modularite_z": null,
+     "lectures_nmi_groupes": 0.3176295442798948,
+     "lectures_stabilite_communautes": 0.33469877008708354,
+     "observations_densite": 0.23918367346938776,
+     "observations_jaccard_aretes": 0.631151650751487,
+     "observations_modularite": 0.4205506572037836,
+     "observations_modularite_z": 31.7522291198797,
+     "observations_nmi_groupes": 0.8395930108444561,
+     "observations_stabilite_communautes": 0.7174343235366853,
+     "repoussoirs_intergroupes": 17,
+     "ringard_adoptions": 33,
+     "ringard_delai_median_jours": 2.0,
+     "ringard_part_attribuees": 0.9696969696969697,
+     "ringard_part_exposees": 0.8787878787878788,
+     "ringard_part_mesurable": 1.0,
+     "ringard_profondeur_attribuee": 5,
+     "ruban_adoptions": 76,
+     "ruban_association_f1": 0.10240787392348702,
+     "ruban_association_f3": 0.06472019464720195,
+     "ruban_association_f7": 0.03604743083003953,
+     "ruban_delai_median_jours": 2.0,
+     "ruban_part_attribuees": 0.0,
+     "ruban_part_exposees": 0.9473684210526315,
+     "ruban_part_mesurable": 1.0,
+     "ruban_profondeur_attribuee": 0
+    }
+   },
+   {
+    "details": {
+     "cercle_creatif_adoptions_par_jour": {
+      "10": 1,
+      "11": 1
+     },
+     "controle": {
+      "boucles": 0,
+      "cibles_inconnues": 0,
+      "conflits": 0,
+      "doublons": 0,
+      "evenements": 2678,
+      "lectures": {
+       "ambigues": 0,
+       "non_rattachees": 0,
+       "rattachees": 3222
+      },
+      "prenoms_non_resolus": 0,
+      "seq_manquants": 0,
+      "sources": {
+       "citees": 254,
+       "non_resolues": 0,
+       "resolues_non_vues": 0,
+       "resolues_vues": 254
+      }
+     },
+     "divergence_js_nulle_finale": {
+      "exces": 0.08123543488168342,
+      "hasard_moyenne": 0.08363641911360112,
+      "observee": 0.16487185399528453,
+      "p": 0.045,
+      "tirages": 199
+     },
+     "lectures_durees_relations": {
+      "1": 2062,
+      "2": 426,
+      "3": 52,
+      "4": 13,
+      "5": 4
+     },
+     "lectures_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 0.0,
+      "hasard_moyenne": 0.0,
+      "observee": 0.0,
+      "p": 1.0,
+      "tirages": 99,
+      "z": null
+     },
+     "observations_durees_relations": {
+      "1": 566,
+      "2": 240,
+      "3": 121,
+      "4": 50,
+      "5": 27,
+      "6": 20,
+      "7": 6,
+      "8": 3,
+      "9": 4,
+      "10": 1,
+      "11": 1,
+      "13": 1,
+      "17": 1,
+      "25": 123
+     },
+     "observations_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 0.009183729057785984,
+      "hasard_moyenne": 0.18424462726402,
+      "observee": 0.5196686570788402,
+      "p": 0.01,
+      "tirages": 99,
+      "z": 36.52372883653912
+     },
+     "polarisation_graphe": "CONNAIT",
+     "ringard_adoptions_par_jour": {
+      "8": 1,
+      "9": 1,
+      "11": 7,
+      "12": 2,
+      "13": 2,
+      "14": 3,
+      "15": 4,
+      "16": 3,
+      "17": 3,
+      "18": 1,
+      "19": 1,
+      "21": 2,
+      "22": 3,
+      "23": 2,
+      "24": 1,
+      "25": 2
+     },
+     "ruban_adoptions_par_jour": {
+      "1": 12,
+      "2": 13,
+      "3": 6,
+      "4": 2,
+      "6": 1,
+      "9": 1,
+      "10": 1,
+      "13": 2,
+      "15": 1,
+      "16": 1,
+      "17": 3,
+      "18": 2,
+      "19": 1,
+      "21": 2,
+      "22": 2,
+      "23": 1,
+      "24": 3,
+      "25": 1
+     },
+     "ruban_association_f1": {
+      "agents": 50,
+      "decisions": 524,
+      "difference": 0.11293634496919917,
+      "exposees": 487,
+      "fenetre_jours": 1,
+      "intervalle_95": [
+       0.07192982456140351,
+       0.17391304347826086
+      ],
+      "non_exposees": 37,
+      "p_adoption_exposees": 0.11293634496919917,
+      "p_adoption_non_exposees": 0.0,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "ruban_association_f3": {
+      "agents": 50,
+      "decisions": 524,
+      "difference": 0.11178861788617886,
+      "exposees": 492,
+      "fenetre_jours": 3,
+      "intervalle_95": [
+       0.07092198581560284,
+       0.17312072892938496
+      ],
+      "non_exposees": 32,
+      "p_adoption_exposees": 0.11178861788617886,
+      "p_adoption_non_exposees": 0.0,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "ruban_association_f7": {
+      "agents": 50,
+      "decisions": 524,
+      "difference": 0.11156186612576065,
+      "exposees": 493,
+      "fenetre_jours": 7,
+      "intervalle_95": [
+       0.07081174438687392,
+       0.17274939172749393
+      ],
+      "non_exposees": 31,
+      "p_adoption_exposees": 0.11156186612576065,
+      "p_adoption_non_exposees": 0.0,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "run": "exp_tailles_v2_n50_02",
+     "sha256": "a98ed9512988d6dc2e413ccfd9b34b1d351d6d8b62e723427c88e9dc62075ebf"
+    },
+    "fichier": "runs/exp_tailles_v2_n50_02.jsonl",
+    "mesures": {
+     "abandons_ringard": 34,
+     "assortativite_sens_finale": 0.061136002312473084,
+     "cercle_creatif_adoptions": 2,
+     "cercle_creatif_delai_median_jours": 1.5,
+     "cercle_creatif_part_attribuees": 1.0,
+     "cercle_creatif_part_exposees": 1.0,
+     "cercle_creatif_part_mesurable": 1.0,
+     "cercle_creatif_profondeur_attribuee": 1,
+     "divergence_js_exces_finale": 0.08123543488168342,
+     "divergence_js_finale": 0.16487185399528453,
+     "ei_groupes_moyen": 0.25421331274865444,
+     "lectures_densite": 0.830204081632653,
+     "lectures_jaccard_aretes": 0.11622868444755748,
+     "lectures_modularite": 0.015965576814700594,
+     "lectures_modularite_z": null,
+     "lectures_nmi_groupes": 0.42722150875817133,
+     "lectures_stabilite_communautes": 0.27909378956220793,
+     "observations_densite": 0.24571428571428572,
+     "observations_jaccard_aretes": 0.6726186418240273,
+     "observations_modularite": 0.4578072918242175,
+     "observations_modularite_z": 36.52372883653912,
+     "observations_nmi_groupes": 0.9451781780372661,
+     "observations_stabilite_communautes": 0.9425762048079993,
+     "repoussoirs_intergroupes": 9,
+     "ringard_adoptions": 38,
+     "ringard_delai_median_jours": 2.0,
+     "ringard_part_attribuees": 1.0,
+     "ringard_part_exposees": 1.0,
+     "ringard_part_mesurable": 1.0,
+     "ringard_profondeur_attribuee": 7,
+     "ruban_adoptions": 55,
+     "ruban_association_f1": 0.11293634496919917,
+     "ruban_association_f3": 0.11178861788617886,
+     "ruban_association_f7": 0.11156186612576065,
+     "ruban_delai_median_jours": 0.0,
+     "ruban_part_attribuees": 0.0,
+     "ruban_part_exposees": 1.0,
+     "ruban_part_mesurable": 1.0,
+     "ruban_profondeur_attribuee": 0
+    }
+   },
+   {
+    "details": {
+     "cercle_creatif_adoptions_par_jour": {
+      "10": 1
+     },
+     "controle": {
+      "boucles": 0,
+      "cibles_inconnues": 0,
+      "conflits": 0,
+      "doublons": 0,
+      "evenements": 2695,
+      "lectures": {
+       "ambigues": 0,
+       "non_rattachees": 0,
+       "rattachees": 3725
+      },
+      "prenoms_non_resolus": 0,
+      "seq_manquants": 0,
+      "sources": {
+       "citees": 500,
+       "non_resolues": 0,
+       "resolues_non_vues": 0,
+       "resolues_vues": 500
+      }
+     },
+     "divergence_js_nulle_finale": {
+      "exces": 0.10225092830976346,
+      "hasard_moyenne": 0.06605675873562572,
+      "observee": 0.16830768704538918,
+      "p": 0.03,
+      "tirages": 199
+     },
+     "lectures_durees_relations": {
+      "1": 2460,
+      "2": 404,
+      "3": 55,
+      "4": 12,
+      "5": 19,
+      "6": 3,
+      "7": 1,
+      "8": 1
+     },
+     "lectures_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 0.0,
+      "hasard_moyenne": 0.0,
+      "observee": 0.0,
+      "p": 1.0,
+      "tirages": 99,
+      "z": null
+     },
+     "observations_durees_relations": {
+      "1": 523,
+      "2": 204,
+      "3": 100,
+      "4": 49,
+      "5": 33,
+      "6": 18,
+      "7": 8,
+      "8": 8,
+      "9": 3,
+      "10": 3,
+      "11": 2,
+      "12": 2,
+      "13": 6,
+      "14": 1,
+      "17": 1,
+      "19": 1,
+      "20": 1,
+      "21": 1,
+      "22": 1,
+      "25": 101
+     },
+     "observations_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 0.011035291331796744,
+      "hasard_moyenne": 0.215104539916272,
+      "observee": 0.5703307350156339,
+      "p": 0.01,
+      "tirages": 99,
+      "z": 32.19001514493997
+     },
+     "polarisation_graphe": "CONNAIT",
+     "ringard_adoptions_par_jour": {
+      "4": 1,
+      "5": 6,
+      "8": 1,
+      "9": 7,
+      "10": 5,
+      "11": 1,
+      "12": 2,
+      "13": 2,
+      "14": 1,
+      "15": 1,
+      "16": 2,
+      "20": 1,
+      "22": 2,
+      "23": 1,
+      "25": 1
+     },
+     "ruban_adoptions_par_jour": {
+      "1": 15,
+      "2": 10,
+      "3": 10,
+      "4": 3,
+      "5": 1,
+      "6": 6,
+      "11": 2,
+      "12": 1,
+      "13": 1,
+      "14": 2,
+      "15": 2,
+      "17": 2,
+      "18": 1,
+      "19": 1,
+      "20": 1,
+      "22": 1,
+      "23": 1
+     },
+     "ruban_association_f1": {
+      "agents": 50,
+      "decisions": 565,
+      "difference": 0.1214574898785425,
+      "exposees": 494,
+      "fenetre_jours": 1,
+      "intervalle_95": [
+       0.07753164556962025,
+       0.18575063613231552
+      ],
+      "non_exposees": 71,
+      "p_adoption_exposees": 0.1214574898785425,
+      "p_adoption_non_exposees": 0.0,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "ruban_association_f3": {
+      "agents": 50,
+      "decisions": 565,
+      "difference": 0.11857707509881422,
+      "exposees": 506,
+      "fenetre_jours": 3,
+      "intervalle_95": [
+       0.07620528771384137,
+       0.181058495821727
+      ],
+      "non_exposees": 59,
+      "p_adoption_exposees": 0.11857707509881422,
+      "p_adoption_non_exposees": 0.0,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "ruban_association_f7": {
+      "agents": 50,
+      "decisions": 565,
+      "difference": 0.11583011583011583,
+      "exposees": 518,
+      "fenetre_jours": 7,
+      "intervalle_95": [
+       0.07445008460236886,
+       0.17482517482517482
+      ],
+      "non_exposees": 47,
+      "p_adoption_exposees": 0.11583011583011583,
+      "p_adoption_non_exposees": 0.0,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "run": "exp_tailles_v2_n50_03",
+     "sha256": "5e2d06bdc1b8b61ceb0d724f3725c09ba9513a641df297fa1bef1ced21c38724"
+    },
+    "fichier": "runs/exp_tailles_v2_n50_03.jsonl",
+    "mesures": {
+     "abandons_ringard": 42,
+     "assortativite_sens_finale": 0.35997442455242956,
+     "cercle_creatif_adoptions": 1,
+     "cercle_creatif_delai_median_jours": 0.0,
+     "cercle_creatif_part_attribuees": 1.0,
+     "cercle_creatif_part_exposees": 1.0,
+     "cercle_creatif_part_mesurable": 1.0,
+     "cercle_creatif_profondeur_attribuee": 1,
+     "divergence_js_exces_finale": 0.10225092830976346,
+     "divergence_js_finale": 0.16830768704538918,
+     "ei_groupes_moyen": 0.39950006373121577,
+     "lectures_densite": 0.8293877551020408,
+     "lectures_jaccard_aretes": 0.09948835097274877,
+     "lectures_modularite": 0.019617962107025218,
+     "lectures_modularite_z": null,
+     "lectures_nmi_groupes": 0.5457430243053216,
+     "lectures_stabilite_communautes": 0.34762754096124876,
+     "observations_densite": 0.21306122448979592,
+     "observations_jaccard_aretes": 0.6712258002271434,
+     "observations_modularite": 0.49022144299912696,
+     "observations_modularite_z": 32.19001514493997,
+     "observations_nmi_groupes": 0.9168067126564727,
+     "observations_stabilite_communautes": 0.9427282537871435,
+     "repoussoirs_intergroupes": 22,
+     "ringard_adoptions": 34,
+     "ringard_delai_median_jours": 2.0,
+     "ringard_part_attribuees": 0.9411764705882353,
+     "ringard_part_exposees": 1.0,
+     "ringard_part_mesurable": 1.0,
+     "ringard_profondeur_attribuee": 6,
+     "ruban_adoptions": 60,
+     "ruban_association_f1": 0.1214574898785425,
+     "ruban_association_f3": 0.11857707509881422,
+     "ruban_association_f7": 0.11583011583011583,
+     "ruban_delai_median_jours": 1.0,
+     "ruban_part_attribuees": 0.0,
+     "ruban_part_exposees": 1.0,
+     "ruban_part_mesurable": 1.0,
+     "ruban_profondeur_attribuee": 0
+    }
+   },
+   {
+    "details": {
+     "cercle_creatif_adoptions_par_jour": {
+      "6": 1,
+      "8": 1,
+      "19": 1
+     },
+     "controle": {
+      "boucles": 0,
+      "cibles_inconnues": 0,
+      "conflits": 0,
+      "doublons": 0,
+      "evenements": 2666,
+      "lectures": {
+       "ambigues": 0,
+       "non_rattachees": 0,
+       "rattachees": 3299
+      },
+      "prenoms_non_resolus": 0,
+      "seq_manquants": 0,
+      "sources": {
+       "citees": 346,
+       "non_resolues": 0,
+       "resolues_non_vues": 0,
+       "resolues_vues": 346
+      }
+     },
+     "divergence_js_nulle_finale": {
+      "exces": 0.04047770177899829,
+      "hasard_moyenne": 0.07466099590236681,
+      "observee": 0.1151386976813651,
+      "p": 0.165,
+      "tirages": 199
+     },
+     "lectures_durees_relations": {
+      "1": 1914,
+      "2": 486,
+      "3": 83,
+      "4": 15,
+      "5": 2,
+      "6": 1,
+      "7": 1,
+      "8": 2
+     },
+     "lectures_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 0.0001342561763777428,
+      "hasard_moyenne": 0.005771479467364001,
+      "observee": 0.00574657173191568,
+      "p": 0.97,
+      "tirages": 99,
+      "z": -0.18552394474754783
+     },
+     "observations_durees_relations": {
+      "1": 434,
+      "2": 193,
+      "3": 88,
+      "4": 48,
+      "5": 29,
+      "6": 19,
+      "7": 11,
+      "8": 7,
+      "9": 7,
+      "10": 4,
+      "11": 1,
+      "12": 3,
+      "13": 3,
+      "14": 2,
+      "15": 2,
+      "17": 4,
+      "18": 1,
+      "19": 2,
+      "20": 1,
+      "21": 1,
+      "22": 1,
+      "23": 1,
+      "25": 99
+     },
+     "observations_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 0.011609958493224562,
+      "hasard_moyenne": 0.22410907699236454,
+      "observee": 0.584276440056507,
+      "p": 0.01,
+      "tirages": 99,
+      "z": 31.022278268637397
+     },
+     "polarisation_graphe": "CONNAIT",
+     "ringard_adoptions_par_jour": {
+      "4": 1,
+      "5": 1,
+      "8": 1,
+      "11": 1,
+      "12": 1,
+      "14": 1,
+      "18": 12,
+      "19": 6,
+      "20": 2,
+      "21": 2,
+      "22": 1,
+      "23": 1
+     },
+     "ruban_adoptions_par_jour": {
+      "1": 8,
+      "2": 12,
+      "3": 13,
+      "4": 3,
+      "5": 2,
+      "9": 1,
+      "11": 1,
+      "13": 1,
+      "20": 1,
+      "22": 2,
+      "23": 2,
+      "24": 1,
+      "25": 1
+     },
+     "ruban_association_f1": {
+      "agents": 50,
+      "decisions": 408,
+      "difference": 0.11279170267934312,
+      "exposees": 356,
+      "fenetre_jours": 1,
+      "intervalle_95": [
+       0.04782608695652174,
+       0.1900695762175838
+      ],
+      "non_exposees": 52,
+      "p_adoption_exposees": 0.13202247191011235,
+      "p_adoption_non_exposees": 0.019230769230769232,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "ruban_association_f3": {
+      "agents": 50,
+      "decisions": 408,
+      "difference": 0.10551130933418286,
+      "exposees": 365,
+      "fenetre_jours": 3,
+      "intervalle_95": [
+       0.031534217981213655,
+       0.18241042345276873
+      ],
+      "non_exposees": 43,
+      "p_adoption_exposees": 0.12876712328767123,
+      "p_adoption_non_exposees": 0.023255813953488372,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "ruban_association_f7": {
+      "agents": 50,
+      "decisions": 408,
+      "difference": 0.10551130933418286,
+      "exposees": 365,
+      "fenetre_jours": 7,
+      "intervalle_95": [
+       0.031534217981213655,
+       0.18241042345276873
+      ],
+      "non_exposees": 43,
+      "p_adoption_exposees": 0.12876712328767123,
+      "p_adoption_non_exposees": 0.023255813953488372,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "run": "exp_tailles_v2_n50_04",
+     "sha256": "de5a7fb262ca02a938187742b48e1e145a513c98538d99502babc948b86c9854"
+    },
+    "fichier": "runs/exp_tailles_v2_n50_04.jsonl",
+    "mesures": {
+     "abandons_ringard": 33,
+     "assortativite_sens_finale": 0.21396841066140188,
+     "cercle_creatif_adoptions": 3,
+     "cercle_creatif_delai_median_jours": 2.0,
+     "cercle_creatif_part_attribuees": 1.0,
+     "cercle_creatif_part_exposees": 1.0,
+     "cercle_creatif_part_mesurable": 1.0,
+     "cercle_creatif_profondeur_attribuee": 2,
+     "divergence_js_exces_finale": 0.04047770177899829,
+     "divergence_js_finale": 0.1151386976813651,
+     "ei_groupes_moyen": 0.35681586063361215,
+     "lectures_densite": 0.5991836734693877,
+     "lectures_jaccard_aretes": 0.13495349534886497,
+     "lectures_modularite": 0.0114265568795776,
+     "lectures_modularite_z": -0.18552394474754783,
+     "lectures_nmi_groupes": 0.4164495667152291,
+     "lectures_stabilite_communautes": 0.22526742667446978,
+     "observations_densite": 0.20489795918367346,
+     "observations_jaccard_aretes": 0.7009773422631067,
+     "observations_modularite": 0.5024508177845155,
+     "observations_modularite_z": 31.022278268637397,
+     "observations_nmi_groupes": 1.0,
+     "observations_stabilite_communautes": 0.8500375119166974,
+     "repoussoirs_intergroupes": 27,
+     "ringard_adoptions": 30,
+     "ringard_delai_median_jours": 2.0,
+     "ringard_part_attribuees": 1.0,
+     "ringard_part_exposees": 0.9666666666666667,
+     "ringard_part_mesurable": 1.0,
+     "ringard_profondeur_attribuee": 8,
+     "ruban_adoptions": 48,
+     "ruban_association_f1": 0.11279170267934312,
+     "ruban_association_f3": 0.10551130933418286,
+     "ruban_association_f7": 0.10551130933418286,
+     "ruban_delai_median_jours": 0.0,
+     "ruban_part_attribuees": 0.0,
+     "ruban_part_exposees": 0.9791666666666666,
+     "ruban_part_mesurable": 1.0,
+     "ruban_profondeur_attribuee": 0
+    }
+   },
+   {
+    "details": {
+     "cercle_creatif_adoptions_par_jour": {
+      "2": 2,
+      "15": 2,
+      "21": 1
+     },
+     "controle": {
+      "boucles": 0,
+      "cibles_inconnues": 0,
+      "conflits": 0,
+      "doublons": 0,
+      "evenements": 2685,
+      "lectures": {
+       "ambigues": 0,
+       "non_rattachees": 0,
+       "rattachees": 3951
+      },
+      "prenoms_non_resolus": 0,
+      "seq_manquants": 0,
+      "sources": {
+       "citees": 302,
+       "non_resolues": 0,
+       "resolues_non_vues": 0,
+       "resolues_vues": 302
+      }
+     },
+     "divergence_js_nulle_finale": {
+      "exces": 0.009607309796815802,
+      "hasard_moyenne": 0.10252057277564669,
+      "observee": 0.11212788257246249,
+      "p": 0.315,
+      "tirages": 199
+     },
+     "lectures_durees_relations": {
+      "1": 2327,
+      "2": 467,
+      "3": 149,
+      "4": 20,
+      "5": 6,
+      "6": 1,
+      "7": 1
+     },
+     "lectures_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 0.0,
+      "hasard_moyenne": 0.0016442906574395504,
+      "observee": 0.0016442906574395504,
+      "p": 1.0,
+      "tirages": 99,
+      "z": null
+     },
+     "observations_durees_relations": {
+      "1": 443,
+      "2": 177,
+      "3": 105,
+      "4": 56,
+      "5": 36,
+      "6": 18,
+      "7": 8,
+      "8": 6,
+      "9": 6,
+      "10": 6,
+      "11": 4,
+      "12": 2,
+      "14": 2,
+      "15": 2,
+      "16": 2,
+      "18": 2,
+      "19": 1,
+      "21": 1,
+      "23": 3,
+      "24": 1,
+      "25": 103
+     },
+     "observations_signification": {
+      "graine": 0,
+      "hasard_ecart_type": 0.01159403295833429,
+      "hasard_moyenne": 0.22520028942942866,
+      "observee": 0.5872129013825178,
+      "p": 0.01,
+      "tirages": 99,
+      "z": 31.22404544251868
+     },
+     "polarisation_graphe": "CONNAIT",
+     "ringard_adoptions_par_jour": {
+      "3": 3,
+      "5": 1,
+      "7": 1,
+      "10": 10,
+      "11": 2,
+      "12": 2,
+      "13": 1,
+      "14": 1,
+      "16": 1,
+      "17": 1,
+      "18": 2,
+      "19": 1,
+      "20": 1,
+      "23": 1,
+      "25": 1
+     },
+     "ruban_adoptions_par_jour": {
+      "1": 10,
+      "2": 17,
+      "3": 5,
+      "4": 5,
+      "8": 1,
+      "18": 2,
+      "21": 1,
+      "23": 1,
+      "25": 1
+     },
+     "ruban_association_f1": {
+      "agents": 50,
+      "decisions": 520,
+      "difference": 0.08550343765761462,
+      "exposees": 433,
+      "fenetre_jours": 1,
+      "intervalle_95": [
+       0.03801215142545568,
+       0.14041019709035904
+      ],
+      "non_exposees": 87,
+      "p_adoption_exposees": 0.09699769053117784,
+      "p_adoption_non_exposees": 0.011494252873563218,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "ruban_association_f3": {
+      "agents": 50,
+      "decisions": 520,
+      "difference": 0.09409190371991247,
+      "exposees": 457,
+      "fenetre_jours": 3,
+      "intervalle_95": [
+       0.060550458715596334,
+       0.14705882352941177
+      ],
+      "non_exposees": 63,
+      "p_adoption_exposees": 0.09409190371991247,
+      "p_adoption_non_exposees": 0.0,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "ruban_association_f7": {
+      "agents": 50,
+      "decisions": 520,
+      "difference": 0.09014675052410902,
+      "exposees": 477,
+      "fenetre_jours": 7,
+      "intervalle_95": [
+       0.05802047781569966,
+       0.14175257731958762
+      ],
+      "non_exposees": 43,
+      "p_adoption_exposees": 0.09014675052410902,
+      "p_adoption_non_exposees": 0.0,
+      "tirages_valides": 1000,
+      "valeur": "ruban"
+     },
+     "run": "exp_tailles_v2_n50_05",
+     "sha256": "8285c1eba29104638ede6b0771a0cc571f113aaf50b988826dcbec181b64da56"
+    },
+    "fichier": "runs/exp_tailles_v2_n50_05.jsonl",
+    "mesures": {
+     "abandons_ringard": 21,
+     "assortativite_sens_finale": 0.16306035821513604,
+     "cercle_creatif_adoptions": 5,
+     "cercle_creatif_delai_median_jours": 1.0,
+     "cercle_creatif_part_attribuees": 1.0,
+     "cercle_creatif_part_exposees": 1.0,
+     "cercle_creatif_part_mesurable": 1.0,
+     "cercle_creatif_profondeur_attribuee": 3,
+     "divergence_js_exces_finale": 0.009607309796815802,
+     "divergence_js_finale": 0.11212788257246249,
+     "ei_groupes_moyen": 0.4035893375811672,
+     "lectures_densite": 0.6938775510204082,
+     "lectures_jaccard_aretes": 0.15390321099518067,
+     "lectures_modularite": 0.008634111700230089,
+     "lectures_modularite_z": null,
+     "lectures_nmi_groupes": 0.22084510210425962,
+     "lectures_stabilite_communautes": 0.29047027191574065,
+     "observations_densite": 0.20489795918367346,
+     "observations_jaccard_aretes": 0.7025617626636889,
+     "observations_modularite": 0.493863038251718,
+     "observations_modularite_z": 31.22404544251868,
+     "observations_nmi_groupes": 1.0,
+     "observations_stabilite_communautes": 0.9093626869561745,
+     "repoussoirs_intergroupes": 17,
+     "ringard_adoptions": 29,
+     "ringard_delai_median_jours": 2.0,
+     "ringard_part_attribuees": 0.9310344827586207,
+     "ringard_part_exposees": 0.896551724137931,
+     "ringard_part_mesurable": 1.0,
+     "ringard_profondeur_attribuee": 6,
+     "ruban_adoptions": 43,
+     "ruban_association_f1": 0.08550343765761462,
+     "ruban_association_f3": 0.09409190371991247,
+     "ruban_association_f7": 0.09014675052410902,
+     "ruban_delai_median_jours": 0.0,
+     "ruban_part_attribuees": 0.0,
+     "ruban_part_exposees": 1.0,
+     "ruban_part_mesurable": 1.0,
+     "ruban_profondeur_attribuee": 0
+    }
+   }
+  ]
+ },
+ "duree_s": 34.2,
+ "parametres": {
+  "fenetres_jours": [
+   1,
+   3,
+   7
+  ],
+  "graine": 0,
+  "lectures": [
+   "A_LU",
+   "A_ENVOYE",
+   "A_REPONDU"
+  ],
+  "observations": [
+   "A_OBSERVE",
+   "A_VU_PORTER"
+  ],
+  "tirages_nul": 99
+ }
+}

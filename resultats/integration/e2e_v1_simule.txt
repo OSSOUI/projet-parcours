@@ -1,0 +1,82 @@
+/Users/chiaramegane/projet-parcours/pont.py:394: RuntimeWarning: coroutine 'Pont.narrer' was never awaited
+  asyncio.run_coroutine_threadsafe(pont.narrer(n), pont.boucle)
+RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+broker jetable ephemere-e2e-1797068301 sur 127.0.0.1:53760
+[pont] scene deconnectee (0 client(s))
+
+  run e2e_v1_simule : 96 evenements en 5 s, 10 agents dont 3 LLM (ines, karim, sofia)
+1-5. moteur, agents, interactions, modele, memoire
+  ok   en-tete run.v2 et population.v1 en tete du journal
+  ok   decisions LLM et a regles dans le meme run
+  ok   chaque decision LLM a sa perception (memoire presentee : souvenirs, fil, documents)
+  ok   memoire consultee : au moins un prompt avec souvenirs et un avec documents
+  ok   bilan.v1 en fin de run, sans rejet ni violation C6
+6-7. journal puis Kafka
+  ok   topic : les 96 evenements du journal, memes seq, aucun doublon applique
+  ok   contenu du topic identique au journal, evenement par evenement
+8-10. pont, etat du campus, scene (client temoin = flux de Godot)
+  ok   pont arrete au jour 4 puis relance
+  ok   pont relance : tous les evenements appliques, aucun manquant
+  ok   le client s'est reconnecte apres la coupure (comme main.gd)
+  ok   le client a recu des evenements en direct
+  ok   etat final affiche : meme taux d'adoption que le dernier releve du journal
+11. Relais massif : demande de la scene -> commande -> injection -> propagation
+  ok   le client a envoye le message de main.gd::_injecter
+  ok   accuse du pont : envoyee, avec commande_id
+  ok   la commande est dans le topic des commandes, adressee a ce run
+  ok   une seule injection.v1, celle de cette commande (commande_id identique)
+  ok   injection appliquee : texte de l'article et agents touches ecrits dans l'evenement
+  ok   chronologie reelle : demande (pont) <= reception (simulateur) ; scene a vu J >= 2
+  ok   propagation : l'article est dans la perception de 3/3 agents LLM a leur decision suivante
+  ok   le texte est dans 3 consignes envoyees au modele
+  ok   la scene a recu l'evenement injection.v1 (nature et texte de l'article inclus) ; main.gd l'affiche en bandeau
+  ok   la scene a recu le repere de l'injection sur la courbe
+  ok   commande inconnue refusee par le pont, rien au journal ni dans le topic
+12. narratrice
+  ok   6 narrations ecrites pendant le run (une par jour clos)
+  ok   chaque source citee par la narratrice existe dans le journal
+  ok   constats verifies : au moins une affirmation verifiee, aucune inventee affichee
+  ok   narrations rejouees sans modele : 0 ecart avec le recalcul
+  ok   la scene a recu des narrations du pont
+13. traces
+  ok   une trace par decision LLM, jointe a sa perception et sa recuperation
+  ok   memoire : contextes rejoues = prompts reels (souvenirs et documents), 0 fuite
+  ok   memoire : l'article injecte a une provenance (0 element sans provenance)
+  ok   audit des prompts : 0 acces refuse
+14. rejeu et coherence
+  ok   rejeu du monde sans modele (reponses brutes, injection rejouee) : identique
+  ok   rejeu de la scene : identique a chaque releve, aucun manquant
+  ok   rejeu complet (monde, ombres, scene, narrations) : rejeu_integration.identique
+
+pannes isolees
+  ok   Kafka injoignable : arret avant tout appel (SystemExit, 0 s), aucun journal
+  ok   modele injoignable : 2 incidents, decisions LLM non valides, run complet
+  ok   modele injoignable : l'agent garde son etat (repli explicite, pas de decision inventee)
+  ok   reponse invalide : incident ecrit, decision marquee non valide, reponse brute gardee
+  [evenement non conforme isole : porte : str au lieu de <class 'bool'>]
+  ok   evenement invalide : 1 rejete, isole dans .rejets.jsonl, absent du journal
+  ok   corpus absent : run complet, aucun document presente, rien d'invente
+  ok   v2 : injection refusee par le pont avec un accuse explicite, rien publie
+
+integrite
+  ok   conteneur jetable supprime
+  ok   runs/ et resultats/f5/ inchanges (noms, tailles, dates)
+{
+ "modele": "simule",
+ "evenements": 96,
+ "agents_llm": 3,
+ "lu_par": [
+  "ines",
+  "karim",
+  "sofia"
+ ],
+ "narrations": 6,
+ "duree_s": 4.6,
+ "connexions_client": 2,
+ "commande_id": "097e90e52e1d466fb83d9c3f35b0a611",
+ "verifications": 44,
+ "echecs": [],
+ "constats": [
+  "l'article injecte n'apparait pas dans le fil affiche par la scene (present au fil : False) ; la scene montre le bandeau et le repere"
+ ]
+}

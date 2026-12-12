@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-12T08:23:37",
+ "kafka": "127.0.0.1:29092",
+ "mesures": {
+  "A_v2": 666,
+  "B_v1": 493,
+  "C_topics": {
+   "ephemere.evenements": [
+    "non_conforme",
+    "corrige",
+    "conforme"
+   ],
+   "ephemere.commandes": [
+    "non_conforme",
+    "corrige",
+    "conforme"
+   ]
+  },
+  "D_perte": {
+   "manquants": 68,
+   "republies": 68,
+   "seconde": 0
+  },
+  "F_coupure": 666,
+  "G_panne": {
+   "journal": 666,
+   "dans_topic_avant": 156,
+   "confirmes": 156,
+   "perdus": 0,
+   "sans_reponse": 510,
+   "republies": 510,
+   "seconde": 0
+  }
+ },
+ "echecs": []
+}

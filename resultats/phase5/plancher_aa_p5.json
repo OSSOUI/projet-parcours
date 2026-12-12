@@ -1,0 +1,238 @@
+{
+ "evenements_communautes_total": {
+  "continuation": 7569,
+  "disparition": 91,
+  "fusion": 132,
+  "naissance": 98,
+  "scission": 121
+ },
+ "indicateurs": {
+  "abandons": {
+   "ecart_type": 11.218364181789351,
+   "max": 49,
+   "min": 3,
+   "moyenne": 30.75,
+   "n": 60
+  },
+  "activite_difference_relative": {
+   "ecart_type": 0.14806772763741038,
+   "max": 0.6016819571865444,
+   "min": -0.002953724975385625,
+   "moyenne": 0.3312116299795472,
+   "n": 60
+  },
+  "cohesion_interne_difference": {
+   "ecart_type": 0.024986526484901645,
+   "max": 0.09361236655644556,
+   "min": -0.03456540837974664,
+   "moyenne": 0.022076348772189936,
+   "n": 60
+  },
+  "communautes_moyenne": {
+   "ecart_type": 0.4259911672514715,
+   "max": 6.04,
+   "min": 4.56,
+   "moyenne": 5.574,
+   "n": 60
+  },
+  "entropie_debut": {
+   "ecart_type": 0.12813808476949007,
+   "max": 1.036647748858611,
+   "min": 0.5293608652873644,
+   "moyenne": 0.7653035770523687,
+   "n": 60
+  },
+  "entropie_fin": {
+   "ecart_type": 0.20106417011780645,
+   "max": 1.4201608898119586,
+   "min": 0.5124881032180468,
+   "moyenne": 1.0628935235208354,
+   "n": 60
+  },
+  "fidelite": {
+   "ecart_type": 0.1190621261430229,
+   "max": 0.6595744680851063,
+   "min": 0.12582781456953643,
+   "moyenne": 0.3392693358657375,
+   "n": 60
+  },
+  "instabilite_ari_moyenne": {
+   "ecart_type": 0.08632926082094579,
+   "max": 0.3671819493868098,
+   "min": 0.00784910862599402,
+   "moyenne": 0.1397503419517399,
+   "n": 60
+  },
+  "js_veille_max": {
+   "ecart_type": 0.02860486515138959,
+   "max": 0.13510545132266194,
+   "min": 0.0006383465628790417,
+   "moyenne": 0.04064967451263245,
+   "n": 60
+  },
+  "mobilite_moyenne": {
+   "ecart_type": 0.03259883699315331,
+   "max": 0.14675776691688566,
+   "min": 0.0033333333333333335,
+   "moyenne": 0.04680671487600741,
+   "n": 60
+  },
+  "part_appui_sens_percu": {
+   "ecart_type": 0.11902908627563194,
+   "max": 0.8741721854304636,
+   "min": 0.3404255319148936,
+   "moyenne": 0.6605677581742861,
+   "n": 60
+  },
+  "part_changees_hors_sens_percu": {
+   "ecart_type": 0.010308438744688762,
+   "max": 0.058823529411764705,
+   "min": 0.0,
+   "moyenne": 0.0027680258664031484,
+   "n": 60
+  },
+  "part_changements": {
+   "ecart_type": 0.0005722865962648673,
+   "max": 0.002793296089385475,
+   "min": 0.0,
+   "moyenne": 0.00016290595997637983,
+   "n": 60
+  },
+  "part_geante_difference": {
+   "ecart_type": 0.0,
+   "max": 0.0,
+   "min": 0.0,
+   "moyenne": 0.0,
+   "n": 60
+  },
+  "part_intercommunautes": {
+   "ecart_type": 0.056207794353858594,
+   "max": 0.8317757009345794,
+   "min": 0.5689655172413793,
+   "moyenne": 0.738817974387194,
+   "n": 60
+  },
+  "part_intergroupe": {
+   "ecart_type": 0.06801827382101377,
+   "max": 0.8395303326810176,
+   "min": 0.47878787878787876,
+   "moyenne": 0.7255500166237782,
+   "n": 60
+  },
+  "part_interrompues": {
+   "ecart_type": 0.30447808615000144,
+   "max": 1.0,
+   "min": 0.017241379310344827,
+   "moyenne": 0.5874973403068763,
+   "n": 60
+  },
+  "part_jamais_repris": {
+   "ecart_type": 0.1008615890123257,
+   "max": 0.9156626506024097,
+   "min": 0.4516129032258065,
+   "moyenne": 0.7099014898365505,
+   "n": 60
+  },
+  "part_transformees": {
+   "ecart_type": 0.19048459177115748,
+   "max": 0.8793103448275862,
+   "min": 0.08695652173913043,
+   "moyenne": 0.3146716135663956,
+   "n": 60
+  },
+  "persistance_relations_moyenne": {
+   "ecart_type": 0.03908649337988064,
+   "max": 0.603817219078721,
+   "min": 0.4106342872610415,
+   "moyenne": 0.4789747153511315,
+   "n": 60
+  },
+  "profondeur_max_information": {
+   "ecart_type": 0.9199606967777587,
+   "max": 6,
+   "min": 2,
+   "moyenne": 3.6333333333333333,
+   "n": 60
+  }
+ },
+ "journaux_intacts": true,
+ "jours_rupture": {},
+ "parametres": {
+  "largeur_jours": 1,
+  "seuils": {
+   "baisse_activite": 0.7,
+   "convergence_dominante": 0.6,
+   "convergence_entropie": -0.5,
+   "divergence_entropie": 0.5,
+   "fragmentation_composantes": 1.0,
+   "fragmentation_geante": -0.2,
+   "hausse_isolement": 0.2,
+   "perte_cohesion": -0.2,
+   "polarisation_exces": 0.2,
+   "polarisation_hausse": 0.3,
+   "polarisation_intra": 0.3,
+   "rupture_js": 0.3
+  },
+  "tirages_nul": 199,
+  "types": [
+   "A_LU",
+   "A_ENVOYE",
+   "A_REPONDU",
+   "A_OBSERVE",
+   "A_VU_PORTER"
+  ]
+ },
+ "runs": 60,
+ "signaux": {
+  "baisse_activite": {
+   "definis": 60,
+   "part": 0.0,
+   "vrais": 0
+  },
+  "baisse_activite_seule": {
+   "definis": 60,
+   "part": 0.0,
+   "vrais": 0
+  },
+  "convergence": {
+   "definis": 60,
+   "part": 0.0,
+   "vrais": 0
+  },
+  "declin_structurel": {
+   "definis": 60,
+   "part": 0.0,
+   "vrais": 0
+  },
+  "divergence_sens": {
+   "definis": 60,
+   "part": 0.2,
+   "vrais": 12
+  },
+  "fragmentation": {
+   "definis": 60,
+   "part": 0.0,
+   "vrais": 0
+  },
+  "hausse_isolement": {
+   "definis": 60,
+   "part": 0.0,
+   "vrais": 0
+  },
+  "perte_cohesion": {
+   "definis": 60,
+   "part": 0.0,
+   "vrais": 0
+  },
+  "polarisation": {
+   "definis": 60,
+   "part": 0.03333333333333333,
+   "vrais": 2
+  },
+  "rupture": {
+   "definis": 60,
+   "part": 0.0,
+   "vrais": 0
+  }
+ }
+}

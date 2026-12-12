@@ -1,0 +1,10 @@
+  ok    l'application démarre et se connecte au pont
+  ok    tous les événements du rejeu sont reçus (1032)
+  ok    adoption affichée = dernier relevé du journal (0.75)
+  ok    des narrations sont affichées (12), avec 17 constats
+  ok    des hypothèses sont reçues (4) mais masquées par défaut
+  ok    H : hypothèses affichées, à part
+  ok    H : hypothèses de nouveau masquées
+  ok    espace : le pont accuse la commande de lecture (bandeau « rejeu : … »)
+  ok    flèche gauche : retour au jour 24
+  ok    au jour précédent : moins d'événements vus (989), 12 narrations affichées, aucune après J24 (la plus récente : J24)

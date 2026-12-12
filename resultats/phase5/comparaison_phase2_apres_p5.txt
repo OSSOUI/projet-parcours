@@ -1,0 +1,142 @@
+runs (avant)
+  runs/ : 650 fichiers
+tests
+  test_agents.py                   code 0  ok   83  echecs 0
+  test_analyse_phase4.py           code 0  ok   22  echecs 0
+  test_calibrage_aa.py             code 0  ok   10  echecs 0
+  test_campus.py                   code 0  ok   26  echecs 0
+  test_coherence_v2.py             code 0  ok    0  echecs 1
+  test_contrat.py                  code 0  ok  178  echecs 0
+  test_dialogue.py                 code 0  ok   21  echecs 0
+  test_experiences_phase4.py       code 0  ok   12  echecs 0
+  test_graphe_social.py            code 0  ok   44  echecs 0
+  test_identifiants.py             code 0  ok   21  echecs 0
+  test_indicateurs.py              code 0  ok   16  echecs 0
+  test_interactions.py             code 0  ok   24  echecs 0
+  test_journal.py                  code 0  ok   87  echecs 0
+  test_kafka_durable.py            code 0  ok   24  echecs 0
+  test_kafka_v2.py                 code 0  ok   17  echecs 0
+  test_memoire.py                  code 0  ok   22  echecs 0
+  test_memoire_niveaux.py          code 0  ok   37  echecs 0
+  test_mesures_llm.py              code 0  ok   18  echecs 0
+  test_monde_v2.py                 code 0  ok   22  echecs 0
+  test_narratrice.py               code 0  ok   68  echecs 0
+  test_ombres.py                   code 0  ok   20  echecs 0
+  test_ombres_retrait.py           code 0  ok   33  echecs 0
+  test_phenomenes.py               code 0  ok   40  echecs 0
+  test_pont_rattrapage.py          code 0  ok    9  echecs 0
+  test_population_v2.py            code 0  ok   48  echecs 0
+  test_profondeur_contenus.py      code 0  ok   11  echecs 0
+  test_rag.py                      code 0  ok   28  echecs 0
+  test_rag_memoire.py              code 0  ok   38  echecs 0
+  test_reference.py                code 0  ok   34  echecs 0
+  test_reference_phase2.py         code 0  ok   16  echecs 0
+  test_regles_v2.py                code 0  ok   37  echecs 0
+  test_rejeu.py                    code 0  ok   44  echecs 0
+  test_rejeu_complet.py            code 0  ok   99  echecs 0
+  test_reseau.py                   code 0  ok   18  echecs 0
+  test_reseaux.py                  code 0  ok   52  echecs 0
+  test_schema_json.py              code 0  ok   10  echecs 0
+  test_statistiques.py             code 0  ok   26  echecs 0
+  test_trace_decisions.py          code 0  ok   11  echecs 0
+  test_transformation.py           code 0  ok   63  echecs 0
+p0
+  P0 : {'non_rejouable': 5, 'identique': 35, 'herite': 1}  regressions : aucune
+empreintes
+contrat
+  contrat : {'journaux': 183, 'evenements': 259494, 'conformes': 259494}
+comportement
+  v1_regles_g42          493 evenements  4fb006aed69615f4
+  v1_regles_g100         493 evenements  199e2d203d90bbd2
+  v1_regles_async_g7     258 evenements  0bcf6ffe6d77e400
+  v2_regles_g3           666 evenements  b6765fd20103e04a
+  v2_regles_g100         658 evenements  7887dddec07a333b
+runs (apres)
+  runs/ : 650 fichiers
+
+== remarques
+  test test_contrat.py corrige : echecs ['ECHEC 182 journaux lus (183)'] -> []
+  test test_journal.py corrige : echecs ['ECHEC 183 journaux lus par lire()'] -> []
+  test nouveau : test_analyse_phase4.py (code 0, ok 22)
+  test nouveau : test_calibrage_aa.py (code 0, ok 10)
+  test nouveau : test_experiences_phase4.py (code 0, ok 12)
+  test nouveau : test_graphe_social.py (code 0, ok 44)
+  test nouveau : test_interactions.py (code 0, ok 24)
+  test nouveau : test_kafka_durable.py (code 0, ok 24)
+  test nouveau : test_kafka_v2.py (code 0, ok 17)
+  test nouveau : test_memoire_niveaux.py (code 0, ok 37)
+  test nouveau : test_phenomenes.py (code 0, ok 40)
+  test nouveau : test_pont_rattrapage.py (code 0, ok 9)
+  test nouveau : test_profondeur_contenus.py (code 0, ok 11)
+  test nouveau : test_rag_memoire.py (code 0, ok 38)
+  test nouveau : test_reference_phase2.py (code 0, ok 16)
+  test nouveau : test_reseaux.py (code 0, ok 52)
+  test nouveau : test_schema_json.py (code 0, ok 10)
+  test nouveau : test_statistiques.py (code 0, ok 26)
+  test nouveau : test_trace_decisions.py (code 0, ok 11)
+  test nouveau : test_transformation.py (code 0, ok 63)
+  fichier du moteur modifie : ephemere/bus.py
+  fichier du moteur modifie : ephemere/contrat.py
+  fichier du moteur modifie : simuler.py
+  runs/p4_aa/p4_aa_n50_g900.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g901.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g902.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g903.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g904.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g905.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g906.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g907.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g908.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g909.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g910.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g911.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g912.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g913.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g914.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g915.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g916.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g917.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g918.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g919.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g920.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g921.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g922.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g923.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g924.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g925.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g926.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g927.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g928.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g929.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g930.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g931.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g932.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g933.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g934.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g935.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g936.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g937.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g938.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g939.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g940.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g941.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g942.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g943.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g944.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g945.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g946.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g947.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g948.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g949.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g950.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g951.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g952.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g953.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g954.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g955.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g956.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g957.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g958.jsonl apparu
+  runs/p4_aa/p4_aa_n50_g959.jsonl apparu
+== regressions
+  aucune

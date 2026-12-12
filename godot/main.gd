@@ -22,14 +22,23 @@ extends Node2D
 ## perception.v2. Ces regards sont la seule rencontre que le modèle connaît.
 ## Le relief des bâtiments est un simple effet de dessin, en 2D.
 ##
-## Vue 3D (campus3d.gd, demandée par l'encadrant) : elle prend la place du plan,
-## avec les mêmes données et les mêmes règles de lecture ; le panneau, le
-## tableau B1, la courbe et les boutons restent en 2D. V bascule 3D / plan 2D.
+## Deux représentations du même état (refonte du 12/12) :
+##   - plan 2D : ce fichier, inchangé dans son dessin ;
+##   - campus 3D stylisé (campus3d_stylise.gd) : personnages et bâtiments
+##     construits en code, caméra hybride ;
+##   - la 3D d'origine (campus3d.gd) reste disponible en secours (Maj+V).
+## Les trois lisent le MÊME modèle de représentation (representation.gd),
+## construit une fois par message du pont. Basculer ne reconstruit rien et ne
+## touche pas à la simulation : le jour, la sélection, le Journal, La Criée et
+## le récit sont dans cette scène, communs aux modes.
 ##
-## Clavier : L passe des regards du jour au réseau, Échap désélectionne,
+## Clavier : V bascule plan 2D / campus 3D, Maj+V la 3D d'origine (secours),
+## P replie les panneaux (3D : le campus prend toute la fenêtre),
+## L passe des regards du jour au réseau, Échap désélectionne,
 ## G bascule le rendu 3D entre haute qualité et léger.
-## N passe du récit de l'observatrice au réseau interne, H montre ou masque
-## ses hypothèses et incertitudes (masquées par défaut).
+## N passe d'un onglet du panneau au suivant (Récit, Journal, La Criée, Réseau
+## interne), H montre ou masque les hypothèses de l'observatrice (masquées par
+## défaut). Caméra 3D : voir campus3d_stylise.gd (C recentre, F suit).
 ##
 ## Récit : les narrations arrivent du pont, lues dans leur fichier (jamais de
 ## Kafka, et rien ne repart vers la simulation). Le récit principal ne montre
@@ -106,17 +115,19 @@ var CHEMIN := Color("#d6d0bd")
 const PANNEAU_X := 920.0
 const ZONE_GROUPES := Rect2(28, 118, 842, 382)
 const PROFONDEUR := Vector2(12, -10)   # relief des bâtiments
-# Place de chaque bâtiment sur le plan, en case (colonne, ligne). Un groupe
-# absent de cette table prend la première case libre.
-const PLAN := {
-	"atelier_design": Vector2i(0, 0), "cafeteria": Vector2i(1, 0),
-	"asso_sportive": Vector2i(2, 0), "residence_a": Vector2i(0, 1),
-	"club_humour": Vector2i(1, 1), "residence_b": Vector2i(2, 1),
-}
+# Place de chaque bâtiment sur le plan : representation.gd (PLAN), commune aux modes.
+const Representation := preload("res://representation.gd")
 const ECART := Vector2(52, 60)
 const COURBE := Rect2(28, 516, 854, 150)
 const RECT_3D := Rect2(18, 100, 874, 408)
+const RECT_3D_PLEIN := Rect2(18, 100, 1284, 664)   # panneaux repliés (P)
 const BOUTON_VUE := Rect2(770, 50, 112, 24)
+const BOUTON_PANNEAUX := Rect2(650, 50, 112, 24)
+const ONGLETS := ["recit", "journal", "criee", "reseau"]
+const TITRES_ONGLETS := {"recit": "Récit", "journal": "Journal", "criee": "La Criée",
+	"reseau": "Réseau interne"}
+const JOURNAL_MAX := 600
+const CRIEE_MAX := 120
 
 var ws := WebSocketPeer.new()
 var connecte := false
@@ -141,9 +152,27 @@ var police_forte: Font
 var regles_prenoms := []
 var boutons := []
 var bouton_lecture := Rect2()
-var vue3d               # campus3d.gd
+var rep = Representation.new()   # modèle de représentation commun (representation.gd)
+var vue3d               # campus3d_stylise.gd : le campus 3D de la refonte
+var vue3d_secours       # campus3d.gd : la 3D d'origine, gardée en secours
 var en_3d := true
+var secours := false    # vrai : la 3D affichée est celle d'origine
+var panneaux_replies := false
+var selection_batiment := ""   # groupe dont la fiche est ouverte (clic sur un bâtiment)
 var tableau := {}      # géométrie du tableau B1, pour les clics
+var onglet := "recit"
+var rects_onglets := {}        # onglet -> Rect2, pour les clics
+var rect_filtre := Rect2()     # Journal : bascule des perceptions
+# Journal : les événements REÇUS par la scène, dans l'ordre, avec run#seq. Le
+# journal de référence est runs/<run>.jsonl ; après une connexion tardive ou un
+# saut de rejeu, la scène ne reçoit qu'un instantané : ce panneau le dit.
+var journal := []
+var journal_depuis := ""
+var journal_perceptions := false   # perceptions et récupérations masquées par défaut
+var journal_decalage := 0
+# La Criée : publications publiques et articles injectés, à part des messages privés.
+var criee := []
+var criee_depuis := ""
 
 # Animations, toutes en secondes restantes.
 var vols := []      # {de, vers, couleur, reste}
@@ -170,16 +199,27 @@ func _ready() -> void:
 		re.compile("\\b%s\\b" % p[0])
 		regles_prenoms.append([re, p[1]])
 	_poser_boutons()
-	vue3d = preload("res://campus3d.gd").new()
+	vue3d = preload("res://campus3d_stylise.gd").new()
 	vue3d.position = RECT_3D.position
 	vue3d.size = RECT_3D.size
 	vue3d.couleurs = COULEURS
-	vue3d.plan = PLAN
 	vue3d.police = police_forte
 	vue3d.groupes_lisibles = GROUPES
 	vue3d.lisible = _prenom
 	add_child(vue3d)
 	vue3d.agent_clique.connect(_choisir)
+	vue3d.batiment_clique.connect(_choisir_batiment)
+	vue3d_secours = preload("res://campus3d.gd").new()
+	vue3d_secours.position = RECT_3D.position
+	vue3d_secours.size = RECT_3D.size
+	vue3d_secours.couleurs = COULEURS
+	vue3d_secours.plan = Representation.PLAN
+	vue3d_secours.police = police_forte
+	vue3d_secours.groupes_lisibles = GROUPES
+	vue3d_secours.lisible = _prenom
+	vue3d_secours.visible = false
+	add_child(vue3d_secours)
+	vue3d_secours.agent_clique.connect(_choisir)
 	var chemin_trace := OS.get_environment("EPHEMERE_TRACE")
 	if chemin_trace != "":
 		trace = FileAccess.open(chemin_trace, FileAccess.WRITE)
@@ -195,6 +235,18 @@ func _connecter() -> void:
 
 func _choisir(id: String) -> void:
 	selection = id
+	if id != "":
+		selection_batiment = ""
+
+
+func _choisir_batiment(groupe: String) -> void:
+	selection_batiment = groupe
+	if groupe != "":
+		selection = ""
+
+
+func _vue3d_active():
+	return vue3d_secours if secours else vue3d
 
 
 func _charger_police(chemin: String) -> Font:
@@ -235,9 +287,11 @@ func _process(delta: float) -> void:
 			delai_reco = 2.0
 			_connecter()
 	_vieillir(delta)
-	vue3d.selection = selection
-	vue3d.voir_reseau = voir_reseau
-	survol = vue3d.survol if en_3d else _agent_sous(get_global_mouse_position())
+	for v in [vue3d, vue3d_secours]:
+		v.selection = selection
+		v.voir_reseau = voir_reseau
+	vue3d.selection_batiment = selection_batiment
+	survol = _vue3d_active().survol if en_3d else _agent_sous(get_global_mouse_position())
 	queue_redraw()
 
 
@@ -270,9 +324,6 @@ func _recevoir(brut: String) -> void:
 	if lu.get("type", "") == "narration":
 		_recevoir_narration(lu["narration"])
 		return
-	var avant := {}
-	for a in etat.get("agents", []):
-		avant[a["id"]] = [a.get("porte", false), a.get("categorie", "")]
 	var run_avant: String = str(etat.get("run", ""))
 	var jour_avant := _jour()
 	if lu.has("etat"):
@@ -284,26 +335,32 @@ func _recevoir(brut: String) -> void:
 	var saut: bool = not lu.has("evenement")   # instantané seul : connexion ou saut de rejeu
 	if str(etat.get("run", "")) != run_avant:
 		selection = ""
+		selection_batiment = ""
 		saut = true
-	if saut or absi(_jour() - jour_avant) > 1:
-		avant.clear()
+	var discontinu: bool = saut or absi(_jour() - jour_avant) > 1
+	if discontinu:
 		vols.clear()
 		ondes.clear()
 		eclats.clear()
 		vue3d.vider_animations()
+		vue3d_secours.vider_animations()
+	rep.construire(etat, discontinu)
 	_placer()
-	vue3d.mettre_a_jour(etat, voisins)
+	vue3d.mettre_a_jour(rep)
+	vue3d_secours.mettre_a_jour(etat, voisins)
+	if discontinu:
+		_reprendre_journal()
+	if lu.has("evenement"):
+		_noter(lu["evenement"])
 	# Un nouveau jour de regards apparaît en fondu.
 	if str(etat.get("regards_t")) != str(regards_t):
 		regards_t = etat.get("regards_t")
 		regards_age = 0.0
 	# Un étudiant qui change de choix ou de sens s'éclaire un instant.
-	for a in etat.get("agents", []):
-		if avant.has(a["id"]):
-			var p: Array = avant[a["id"]]
-			if p[0] != a.get("porte", false) or p[1] != a.get("categorie", ""):
-				eclats[a["id"]] = DUREE_ECLAT
-				vue3d.eclater(a["id"])
+	for id in rep.changements:
+		eclats[id] = DUREE_ECLAT
+		vue3d.eclater(id)
+		vue3d_secours.eclater(id)
 	# Une contre-tendance nouvelle allume le bandeau ; après un saut, on
 	# reprend le compte sans rien allumer.
 	var n: int = etat.get("contre_tendances", []).size()
@@ -368,23 +425,24 @@ func _capturer(chemin: String) -> void:
 
 
 func _animer(evt: Dictionary) -> void:
-	var schema: String = evt.get("schema", "")
-	if schema == "publication.v1" or schema == "publication.v2" or schema == "replique.v1":
-		var de: String = evt.get("agent", "")
-		if not positions.has(de):
-			return
-		var couleur: Color = COULEURS.get(str(evt.get("categorie", "")), DOUX)
-		var vers := _id_de(str(evt.get("destinataire", "")))
-		var prive: bool = schema == "replique.v1" or evt.get("portee", "campus") == "personne"
-		if prive and vers != "":
-			vols.append({"de": de, "vers": vers, "couleur": couleur, "reste": DUREE_VOL})
-			vue3d.animer_message(de, vers, couleur)
-		else:
-			ondes.append({"centre": positions[de], "couleur": couleur, "reste": DUREE_ONDE})
-			vue3d.animer_message(de, "", couleur)
-	elif schema == "injection.v1":
-		bandeau = {"texte": "injection : %s" % str(evt.get("nature", "")).replace("_", " "),
-			"couleur": ENCRE, "reste": 3.0}
+	## Un événement réel, une fois traduit par la représentation commune, anime
+	## les deux rendus. Aucun effet sans événement.
+	var ev: Dictionary = rep.evenement_visuel(evt)
+	match ev.get("type", ""):
+		"prive", "public":
+			var de: String = ev["de"]
+			if not positions.has(de):
+				return
+			var couleur: Color = COULEURS.get(ev["categorie"], DOUX)
+			if ev["type"] == "prive":
+				vols.append({"de": de, "vers": ev["vers"], "couleur": couleur, "reste": DUREE_VOL})
+			else:
+				ondes.append({"centre": positions[de], "couleur": couleur, "reste": DUREE_ONDE})
+			vue3d.animer(ev, couleur)
+			vue3d_secours.animer_message(de, ev["vers"], couleur)
+		"injection":
+			bandeau = {"texte": "injection : %s" % str(ev["nature"]).replace("_", " "),
+				"couleur": ENCRE, "reste": 3.0}
 
 
 func _annoncer(accuse: Dictionary) -> void:
@@ -396,9 +454,7 @@ func _annoncer(accuse: Dictionary) -> void:
 
 func _id_de(cle: String) -> String:
 	## v2 nomme le destinataire par son id, v1 par son nom.
-	if positions.has(cle):
-		return cle
-	return par_nom.get(cle.to_lower(), "")
+	return rep.id_de(cle)
 
 
 func _jour() -> int:
@@ -419,32 +475,15 @@ func _jours() -> int:
 func _placer() -> void:
 	## Un bâtiment par groupe, les étudiants rangés en grille à l'intérieur.
 	## La grille et la taille des ronds suivent l'effectif : 20, 50 ou 100.
-	var par_groupe := {}
-	par_nom.clear()
-	for a in etat.get("agents", []):
-		var g: String = a.get("groupe", "?")
-		if not par_groupe.has(g):
-			par_groupe[g] = []
-		par_groupe[g].append(a)
-		par_nom[str(a.get("nom", "")).to_lower()] = a["id"]
-	var noms := par_groupe.keys()
-	noms.sort()
+	## Groupes, cases et voisins viennent de la représentation commune ; seule
+	## la mise en page en pixels est propre au plan 2D.
+	var par_groupe: Dictionary = rep.par_groupe
+	par_nom = rep.par_nom
+	var noms: Array = rep.groupes
 	zones.clear()
-	cases.clear()
 	positions.clear()
 	rayons.clear()
-	var prises := {}
-	for nom in noms:
-		if PLAN.has(nom):
-			cases[nom] = PLAN[nom]
-			prises[PLAN[nom]] = true
-	for nom in noms:
-		if not cases.has(nom):
-			var k := 0
-			while prises.has(Vector2i(k % 3, k / 3)):
-				k += 1
-			cases[nom] = Vector2i(k % 3, k / 3)
-			prises[cases[nom]] = true
+	cases = rep.cases
 	ordre_groupes = noms.duplicate()
 	ordre_groupes.sort_custom(_avant_sur_plan)
 	var colonnes := 3
@@ -474,12 +513,7 @@ func _placer() -> void:
 			positions[liste[j]["id"]] = interieur.position + c * pas - Vector2(0, pas.y * 0.1)
 			rayons[liste[j]["id"]] = r
 	_etiqueter()
-	voisins.clear()
-	for l in etat.get("liens", []):
-		for paire in [[l["a"], l["b"]], [l["b"], l["a"]]]:
-			if not voisins.has(paire[0]):
-				voisins[paire[0]] = {}
-			voisins[paire[0]][paire[1]] = l["type"]
+	voisins = rep.voisins
 
 
 func _avant_sur_plan(a, b) -> bool:
@@ -524,18 +558,27 @@ func _agent_sous(p: Vector2) -> String:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed:
+		if en_3d and not secours and vue3d.touche(event):
+			return   # touche de caméra (campus3d_stylise.gd)
 		if event.keycode == KEY_L:
 			voir_reseau = not voir_reseau
 		elif event.keycode == KEY_ESCAPE:
 			selection = ""
+			selection_batiment = ""
+		elif event.keycode == KEY_V and event.shift_pressed:
+			_basculer_secours()
 		elif event.keycode == KEY_V:
 			_basculer_vue()
+		elif event.keycode == KEY_P:
+			_basculer_panneaux()
 		elif event.keycode == KEY_G:
-			vue3d.regler_qualite(not vue3d.haute_qualite)
-			bandeau = {"texte": "rendu 3D " + ("haute qualité" if vue3d.haute_qualite else "léger"),
+			var haute: bool = not vue3d.haute_qualite
+			vue3d.regler_qualite(haute)
+			vue3d_secours.regler_qualite(haute)
+			bandeau = {"texte": "rendu 3D " + ("haute qualité" if haute else "léger"),
 				"couleur": ENCRE, "reste": 2.0}
 		elif event.keycode == KEY_N:
-			vue_recit = not vue_recit
+			_choisir_onglet(ONGLETS[(ONGLETS.find(onglet) + 1) % ONGLETS.size()])
 		elif event.keycode == KEY_H:
 			voir_hypotheses = not voir_hypotheses
 			bandeau = {"texte": "hypothèses " + ("affichées, à part" if voir_hypotheses else "masquées"),
@@ -547,6 +590,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif event.keycode == KEY_RIGHT:
 			_aller_a(_jour() + 1)
 		return
+	if event is InputEventMouseButton and event.pressed and onglet == "journal" \
+			and _rect_panneau().has_point(event.position) and not _panneau_occupe() \
+			and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+		journal_decalage = maxi(0, journal_decalage
+			+ (3 if event.button_index == MOUSE_BUTTON_WHEEL_UP else -3))
+		return
 	if not (event is InputEventMouseButton and event.pressed
 			and event.button_index == MOUSE_BUTTON_LEFT):
 		return
@@ -554,6 +603,20 @@ func _unhandled_input(event: InputEvent) -> void:
 	if BOUTON_VUE.has_point(p):
 		_basculer_vue()
 		return
+	if BOUTON_PANNEAUX.has_point(p) and en_3d:
+		_basculer_panneaux()
+		return
+	if not panneaux_replies and not _panneau_occupe():
+		for o in rects_onglets:
+			if (rects_onglets[o] as Rect2).has_point(p):
+				_choisir_onglet(o)
+				return
+		if onglet == "journal" and rect_filtre.has_point(p):
+			journal_perceptions = not journal_perceptions
+			journal_decalage = 0
+			return
+	if panneaux_replies and en_3d:
+		return   # le campus 3D occupe la fenêtre : ses clics passent par campus3d_stylise.gd
 	for b in boutons:
 		if (b["rect"] as Rect2).has_point(p):
 			_injecter(b["nature"])
@@ -570,13 +633,72 @@ func _unhandled_input(event: InputEvent) -> void:
 			var r: Rect2 = tableau["rect"]
 			_aller_a(int((p.x - r.position.x) / float(tableau["colonne"])))
 			return
-	# En 3D, les clics sur le campus passent par campus3d.gd (signal agent_clique).
-	selection = "" if en_3d else _agent_sous(p)
+	# En 3D, les clics sur le campus passent par la vue 3D (signaux agent_clique et
+	# batiment_clique). En 2D : un étudiant, sinon le bâtiment sous le pointeur.
+	if en_3d:
+		selection = ""
+		return
+	var id := _agent_sous(p)
+	if id != "":
+		_choisir(id)
+		return
+	selection = ""
+	selection_batiment = ""
+	for nom in zones:
+		if (zones[nom] as Rect2).has_point(p):
+			_choisir_batiment(nom)
+			return
 
 
 func _basculer_vue() -> void:
+	## Change de représentation, rien d'autre : l'état, la sélection, le Journal,
+	## La Criée et le récit sont dans cette scène et restent tels quels.
 	en_3d = not en_3d
-	vue3d.visible = en_3d
+	_montrer_vues()
+
+
+func _basculer_secours() -> void:
+	secours = not secours
+	en_3d = true
+	_montrer_vues()
+	bandeau = {"texte": "3D d'origine (secours)" if secours else "campus 3D stylisé",
+		"couleur": ENCRE, "reste": 2.5}
+
+
+func _basculer_panneaux() -> void:
+	if not en_3d or secours:
+		bandeau = {"texte": "P replie les panneaux dans le campus 3D stylisé seulement",
+			"couleur": DOUX, "reste": 2.5}
+		return
+	panneaux_replies = not panneaux_replies
+	_montrer_vues()
+
+
+func _montrer_vues() -> void:
+	## La 3D d'origine garde sa taille (elle gère seule ses pixels réels) ;
+	## le campus stylisé prend toute la fenêtre quand les panneaux sont repliés.
+	if secours:
+		panneaux_replies = false
+	var r := RECT_3D_PLEIN if panneaux_replies and en_3d else RECT_3D
+	vue3d.position = r.position
+	vue3d.redimensionner(r.size)
+	vue3d.visible = en_3d and not secours
+	vue3d_secours.visible = en_3d and secours
+
+
+func _choisir_onglet(o: String) -> void:
+	onglet = o
+	vue_recit = o == "recit"
+	journal_decalage = 0
+
+
+func _rect_panneau() -> Rect2:
+	return Rect2(PANNEAU_X, 104, 372, 600)
+
+
+func _panneau_occupe() -> bool:
+	## Une fiche (étudiant ou bâtiment) remplace les onglets.
+	return not _agent(selection).is_empty() or selection_batiment != ""
 
 
 func _envoyer(message: Dictionary) -> bool:
@@ -659,6 +781,8 @@ func _draw() -> void:
 	_entete()
 	_legende()
 	_bouton_vue()
+	if en_3d and panneaux_replies:
+		return   # le campus 3D occupe la fenêtre ; P rouvre les panneaux
 	if not en_3d:
 		_groupes()
 	_courbe()
@@ -669,13 +793,17 @@ func _draw() -> void:
 		_infobulle()
 
 
+func _bouton(r: Rect2, texte: String) -> void:
+	var dedans := r.has_point(get_global_mouse_position())
+	draw_rect(r, Color(1, 1, 1, 1.0 if dedans else 0.9))
+	draw_rect(r, ENCRE if dedans else TRAIT.darkened(0.15), false, 1.0)
+	_txt(r.position + Vector2((r.size.x - _largeur(texte, 12)) / 2.0, 17), texte, 12, ENCRE)
+
+
 func _bouton_vue() -> void:
-	var dedans := BOUTON_VUE.has_point(get_global_mouse_position())
-	draw_rect(BOUTON_VUE, Color(1, 1, 1, 1.0 if dedans else 0.9))
-	draw_rect(BOUTON_VUE, ENCRE if dedans else TRAIT.darkened(0.15), false, 1.0)
-	var texte := "plan 2D (V)" if en_3d else "vue 3D (V)"
-	_txt(BOUTON_VUE.position + Vector2((BOUTON_VUE.size.x - _largeur(texte, 12)) / 2.0, 17),
-		texte, 12, ENCRE)
+	_bouton(BOUTON_VUE, "plan 2D (V)" if en_3d else "vue 3D (V)")
+	if en_3d and not secours:
+		_bouton(BOUTON_PANNEAUX, "panneaux (P)" if panneaux_replies else "plein écran (P)")
 
 
 func _entete() -> void:
@@ -730,8 +858,14 @@ func _legende() -> void:
 		_txt(Vector2(x + 14, y), LIBELLES[cle], 11, DOUX)
 		x += 22.0 + _largeur(LIBELLES[cle], 11)
 	x += 10.0
-	var porte := "corps franc + anneau : porte" if en_3d else "plein : porte"
-	var porte_pas := "pâle : ne porte pas" if en_3d else "vide : ne porte pas"
+	var porte := "plein : porte"
+	var porte_pas := "vide : ne porte pas"
+	if en_3d and secours:
+		porte = "corps franc + anneau : porte"
+		porte_pas = "pâle : ne porte pas"
+	elif en_3d:
+		porte = "ruban lumineux + losange : porte"
+		porte_pas = "ruban terne : ne porte pas"
 	draw_circle(Vector2(x + 6, y - 4), 6.0, DOUX)
 	_txt(Vector2(x + 16, y), porte, 11, DOUX)
 	x += 30.0 + _largeur(porte, 11)
@@ -1183,13 +1317,24 @@ func _panneau() -> void:
 	draw_rect(Rect2(x, y, l, bas - y), Color(1, 1, 1, 0.88))
 	draw_rect(Rect2(x, y, l, bas - y), TRAIT, false, 1.0)
 	tableau = {}
+	rects_onglets.clear()
+	rect_filtre = Rect2()
 	var agent := _agent(selection)
+	if agent.is_empty() and selection_batiment != "":
+		_fiche_batiment(selection_batiment, x + 16, y + 28, l - 32, bas)
+		return
 	if agent.is_empty():
 		y = _sens_par_groupe(x + 16, y + 24, l - 32)
-		if vue_recit and not narrations.is_empty():
-			_recit(x + 16, y + 22, l - 32, bas)
-		else:
-			_fil(x + 16, y + 22, l - 32, bas)
+		y = _onglets(x + 16, y + 14, l - 32)
+		match onglet:
+			"recit":
+				_recit(x + 16, y + 18, l - 32, bas)
+			"journal":
+				_journal(x + 16, y + 18, l - 32, bas)
+			"criee":
+				_criee(x + 16, y + 18, l - 32, bas)
+			_:
+				_fil(x + 16, y + 18, l - 32, bas)
 		return
 	y += 28
 	var prenom := _prenom(str(agent.get("nom", "")))
@@ -1206,6 +1351,10 @@ func _panneau() -> void:
 				forts += 1
 		details += ", %d proches, %d ponts" % [forts, vs.size() - forts]
 	_txt(Vector2(x + 16, y), details, 12, DOUX)
+	if en_3d and not secours:
+		# Décision du 12/12 : dire que la place 3D n'est pas une position simulée.
+		y = _bloc(x + 16, y + 15, l - 32,
+			"place attribuée devant son bâtiment : le moteur ne simule pas l'espace", 9999.0, 2, DOUX, 10) - 14
 	y += 26
 	var cat: String = agent.get("categorie", "aucun_sens")
 	var porte: bool = agent.get("porte", false)
@@ -1405,9 +1554,12 @@ func _recit(x: float, y: float, l: float, bas: float) -> void:
 	## sauf si H : hypothèses et incertitudes suivent, à part et en gris.
 	_txt(Vector2(x, y), "Récit de l'observatrice : constats vérifiés", 13, ENCRE, true)
 	y += 16
-	_txt(Vector2(x, y), "N : réseau interne   H : hypothèses (%s)"
+	_txt(Vector2(x, y), "un résumé, pas la source : le Journal fait foi.   H : hypothèses (%s)"
 		% ("affichées" if voir_hypotheses else "masquées"), 10, DOUX)
 	y += 18
+	if narrations.is_empty():
+		_txt(Vector2(x, y), "aucune narration reçue pour ce run.", 12, DOUX)
+		return
 	for i in range(narrations.size() - 1, -1, -1):
 		if y > bas - 20:
 			break
@@ -1429,6 +1581,266 @@ func _recit(x: float, y: float, l: float, bas: float) -> void:
 				y = _bloc(x, y, l, "incertitude : " + _lisible(str(h.get("texte", ""))),
 					bas, 3, DOUX, 11)
 		y += 6
+
+
+# ------------------------------------------------------------ onglets
+
+
+func _onglets(x: float, y: float, l: float) -> float:
+	## Récit, Journal, La Criée, Réseau interne : un clic, ou N pour le suivant.
+	var pas := l / ONGLETS.size()
+	for i in ONGLETS.size():
+		var o: String = ONGLETS[i]
+		var r := Rect2(x + i * pas, y, pas - 4, 24)
+		rects_onglets[o] = r
+		var actif := o == onglet
+		draw_rect(r, ENCRE if actif else Color(TRAIT, 0.5))
+		var t: String = TITRES_ONGLETS[o]
+		_txt(r.position + Vector2((r.size.x - _largeur(t, 11, actif)) / 2.0, 16), t, 11,
+			Color.WHITE if actif else ENCRE, actif)
+	return y + 24
+
+
+func _fiche_batiment(g: String, x: float, y: float, l: float, bas: float) -> void:
+	## Ce que l'état dit du groupe : rien d'inventé (representation.batiment).
+	var b: Dictionary = rep.batiment(g)
+	_txt(Vector2(x, y), _groupe(g), 17, ENCRE, true)
+	y += 20
+	_txt(Vector2(x, y), "bâtiment du groupe : le lieu où ses membres se croisent", 11, DOUX)
+	y += 24
+	_txt(Vector2(x, y), "%d membres, %d portent le ruban" % [b["effectif"], b["porteurs"]], 14, ENCRE, true)
+	y += 22
+	var sens: Dictionary = b["sens"]
+	var cles := sens.keys()
+	cles.sort_custom(func(a, c): return int(sens[a]) > int(sens[c]))
+	for c in cles:
+		draw_circle(Vector2(x + 5, y - 4), 5.0, COULEURS.get(c, DOUX))
+		_txt(Vector2(x + 16, y), "%s : %d" % [LIBELLES.get(c, c), int(sens[c])], 12, ENCRE)
+		y += 17
+	y += 8
+	var ponts: Dictionary = b["ponts"]
+	if not ponts.is_empty():
+		_txt(Vector2(x, y), "ponts du réseau vers", 12, DOUX)
+		y += 17
+		for autre in ponts:
+			_txt(Vector2(x + 8, y), "%s : %d" % [_groupe(autre), int(ponts[autre])], 12, ENCRE)
+			y += 16
+		y += 8
+	_txt(Vector2(x, y), "membres (clic pour la fiche en 3D ou sur le plan)", 12, DOUX)
+	y += 18
+	for a in b["membres"]:
+		if y > bas - 12:
+			break
+		var cat: String = a.get("categorie", "aucun_sens")
+		var c: Color = COULEURS.get(cat, DOUX)
+		if a.get("porte", false):
+			draw_circle(Vector2(x + 5, y - 4), 5.0, c)
+		else:
+			draw_arc(Vector2(x + 5, y - 4), 5.0, 0, TAU, 16, c, 1.5)
+		_txt(Vector2(x + 16, y), "%s, %s" % [_prenom(str(a.get("nom", ""))),
+			PROFILS.get(a.get("profil", ""), a.get("profil", ""))], 12, ENCRE)
+		y += 16
+
+
+func _journal(x: float, y: float, l: float, bas: float) -> void:
+	## Les événements reçus, du plus récent au plus ancien, avec run#seq. La
+	## nature dit d'où vient la ligne : observé, publié, calculé.
+	_txt(Vector2(x, y), "Journal : événements reçus", 13, ENCRE, true)
+	var cache := "perceptions : %s" % ("affichées" if journal_perceptions else "masquées")
+	rect_filtre = Rect2(x + l - _largeur(cache, 10) - 12, y - 12, _largeur(cache, 10) + 12, 17)
+	draw_rect(rect_filtre, TRAIT, false, 1.0)
+	_txt(rect_filtre.position + Vector2(6, 12), cache, 10, DOUX)
+	y += 16
+	y = _y_note(x, y, l, journal_depuis) + 2
+	var lignes := []
+	var masquees := 0
+	for e in journal:
+		if not journal_perceptions and e["nature"] == "perception":
+			masquees += 1
+			continue
+		lignes.append(e)
+	if masquees > 0:
+		_txt(Vector2(x, y), "%d perceptions et consultations masquées" % masquees, 10, DOUX)
+		y += 15
+	var debut := lignes.size() - 1 - journal_decalage
+	for i in range(debut, -1, -1):
+		if y > bas - 16:
+			break
+		var e: Dictionary = lignes[i]
+		var ref := "%s#%s" % [e["run"], str(e["seq"]) if e["seq"] != null else "?"]
+		_txt(Vector2(x, y), "%s   %s   %s" % [e["quand"], e["nature"], ref], 10, DOUX)
+		y += 13
+		y = _bloc(x, y, l, e["texte"], bas, 2, ENCRE, 11)
+		y += 3
+	if journal.is_empty():
+		_txt(Vector2(x, y), "aucun événement reçu depuis la connexion.", 12, DOUX)
+
+
+func _criee(x: float, y: float, l: float, bas: float) -> void:
+	## Ce qui a été rendu public : publications des étudiants à tout le campus,
+	## articles injectés. Les messages privés sont dans « Réseau interne ».
+	_txt(Vector2(x, y), "La Criée : publications publiques", 13, ENCRE, true)
+	y += 16
+	y = _y_note(x, y, l, criee_depuis + "  Documents du corpus : non transmis à la scène.") + 4
+	if criee.is_empty():
+		_txt(Vector2(x, y), "aucune publication publique reçue.", 12, DOUX)
+	for i in range(criee.size() - 1, -1, -1):
+		if y > bas - 20:
+			break
+		var m: Dictionary = criee[i]
+		var cat := str(m.get("categorie", ""))
+		if COULEURS.has(cat):
+			draw_rect(Rect2(x - 8, y - 11, 3, 28), COULEURS[cat])
+		var diffusion := str(m.get("diffusion", ""))
+		if int(m.get("n", 1)) > 1:
+			diffusion += ", repris ×%d" % int(m["n"])
+		_txt(Vector2(x, y), "%s   %s   %s" % [m.get("quand", ""), m.get("auteur", ""), diffusion], 10, DOUX)
+		y += 14
+		y = _bloc(x, y, l, _lisible(str(m.get("texte", ""))), bas, 3)
+		y += 6
+
+
+func _y_note(x: float, y: float, l: float, texte: String) -> float:
+	## Note d'en-tête, coupée à la largeur du panneau ; rend le y suivant.
+	return _bloc(x, y, l, texte, 9999.0, 3, DOUX, 10)
+
+
+# ------------------------------------------------------- Journal et Criée
+
+
+func _reprendre_journal() -> void:
+	## Instantané seul (connexion, saut de rejeu, nouveau run) : la scène ne
+	## connaît pas les événements d'avant. On le dit, et La Criée repart de ce
+	## que l'instantané contient (le fil, les injections).
+	journal.clear()
+	journal_decalage = 0
+	var quand := str(etat.get("indicateurs", {}).get("t_sim_lisible", ""))
+	journal_depuis = "depuis %s (instantané) ; le journal complet : runs/%s.jsonl" \
+		% [quand if quand != "" else "la connexion", etat.get("run", "?")]
+	criee.clear()
+	criee_depuis = "Repris de l'instantané à %s." % (quand if quand != "" else "la connexion")
+	for m in etat.get("fil", []):
+		if m.get("portee", "campus") != "personne":
+			var auteurs: Array = m.get("auteurs", [m.get("auteur", "")])
+			criee.append({"quand": str(m.get("t_sim_lisible", "")).substr(0, 9),
+				"auteur": ", ".join(PackedStringArray(auteurs.map(func(a): return _prenom(str(a))))),
+				"texte": m.get("texte", ""), "categorie": m.get("categorie", ""),
+				"diffusion": _diffusion(str(m.get("portee", "campus"))), "n": int(m.get("n", 1))})
+	for inj in etat.get("injections", []):
+		criee.append({"quand": str(inj.get("t_sim_lisible", "")).substr(0, 9),
+			"auteur": "injection de la scène", "texte": "(%s : texte non transmis dans l'instantané)"
+			% str(inj.get("nature", "")).replace("_", " "), "categorie": "", "diffusion": "campus", "n": 1})
+
+
+func _diffusion(portee: String) -> String:
+	match portee:
+		"campus":
+			return "à tout le campus"
+		"groupe":
+			return "à son groupe"
+		_:
+			return portee
+
+
+func _noter(e: Dictionary) -> void:
+	var schema: String = e.get("schema", "")
+	var nature := "événement"
+	if schema.begins_with("perception") or schema.begins_with("recuperation"):
+		nature = "perception"
+	elif schema.begins_with("decision"):
+		nature = "décision"
+	elif schema.begins_with("publication"):
+		nature = "message privé" if e.get("portee", "campus") == "personne" else "publication"
+	elif schema == "replique.v1":
+		nature = "message privé"
+	elif schema == "indicateurs.v1":
+		nature = "relevé calculé"
+	elif schema in ["injection.v1", "incident.v1"]:
+		nature = schema.split(".")[0]
+	journal.append({"run": str(e.get("run", etat.get("run", ""))), "seq": e.get("seq"), "schema": schema,
+		"quand": str(e.get("t_sim_lisible", "")).substr(0, 9), "nature": nature,
+		"texte": _resume(e)})
+	if journal.size() > JOURNAL_MAX:
+		journal = journal.slice(journal.size() - JOURNAL_MAX)
+	if nature == "publication" or schema == "injection.v1":
+		var auteur := _nom_de(str(e.get("agent", "")))
+		var texte := str(e.get("texte", ""))
+		var diffusion := _diffusion(str(e.get("portee", "campus")))
+		if schema == "injection.v1":
+			auteur = "injection (%s)" % str(e.get("source", "?"))
+			texte = str(e.get("details", {}).get("texte", "")) if e.get("details") is Dictionary else ""
+			if texte == "":
+				texte = "(%s : sans texte dans l'événement)" % str(e.get("nature", "")).replace("_", " ")
+			diffusion = "à tout le campus"
+		for m in criee:
+			if m["texte"] == texte and texte != "" and schema != "injection.v1":
+				m["n"] = int(m["n"]) + 1
+				if not str(m["auteur"]).contains(auteur):
+					m["auteur"] = "%s, %s" % [m["auteur"], auteur]
+				criee.erase(m)
+				criee.append(m)
+				return
+		criee.append({"quand": str(e.get("t_sim_lisible", "")).substr(0, 9), "auteur": auteur,
+			"texte": texte, "categorie": str(e.get("categorie", "")), "diffusion": diffusion, "n": 1})
+		if criee.size() > CRIEE_MAX:
+			criee = criee.slice(criee.size() - CRIEE_MAX)
+
+
+func _nom_de(id: String) -> String:
+	var a: Dictionary = rep.par_id.get(id, {})
+	return _prenom(str(a.get("nom", id))) if not a.is_empty() else id
+
+
+func _resume(e: Dictionary) -> String:
+	## Une ligne lisible, tirée des champs de l'événement, sans rien y ajouter.
+	var qui := _nom_de(str(e.get("agent", "")))
+	match str(e.get("schema", "")):
+		"decision.v1", "decision.v2":
+			var cat := str(e.get("categorie", ""))
+			var s := "%s %s, pour lui : %s" % [qui, "porte le ruban" if e.get("porte", false)
+				else "ne le porte pas", LIBELLES.get(cat, cat)]
+			if not e.get("valide", true):
+				s += " (réponse inexploitable)"
+			return s
+		"perception.v1", "perception.v2":
+			var n_obs: int = (e.get("observations", []) as Array).size() if e.get("observations") is Array else 0
+			return "%s perçoit : %d messages, %d documents%s" % [qui,
+				(e.get("messages", []) as Array).size() if e.get("messages") is Array else 0,
+				(e.get("documents", []) as Array).size() if e.get("documents") is Array else 0,
+				", %d personnes observées" % n_obs if n_obs > 0 else ""]
+		"recuperation.v1":
+			return "%s consulte sa mémoire : %d résultats" % [qui, int(e.get("nb_resultats", 0))]
+		"publication.v1", "publication.v2":
+			if e.get("portee", "campus") == "personne":
+				return "%s écrit à %s : « %s »" % [qui, _nom_de(_id_de(str(e.get("destinataire", "")))),
+					_lisible(str(e.get("texte", "")))]
+			return "%s publie : « %s »" % [qui, _lisible(str(e.get("texte", "")))]
+		"replique.v1":
+			return "%s répond à %s : « %s »" % [qui, _nom_de(_id_de(str(e.get("destinataire", "")))),
+				_lisible(str(e.get("texte", "")))]
+		"indicateurs.v1":
+			var dom := str(e.get("sens_dominant", ""))
+			return "adoption %d %%, sens dominant %s à %d %%" % [roundi(float(e.get("taux_adoption", 0)) * 100),
+				LIBELLES.get(dom, dom), roundi(float(e.get("part_sens_dominant", 0)) * 100)]
+		"injection.v1":
+			return "injection %s, source %s" % [str(e.get("nature", "")).replace("_", " "), e.get("source", "?")]
+		"incident.v1":
+			return "incident %s : %s" % [e.get("nature", "?"), qui]
+		"run.v2":
+			return "début du run %s (modèle %s, %s jours)" % [e.get("run", ""), e.get("modele_social", "v1"),
+				str(e.get("jours", "?"))]
+		"population.v1", "population.v2":
+			return "population : %d étudiants" % (e.get("agents", []) as Array).size()
+		"reseau.v1":
+			return "réseau : %d liens" % (e.get("liens", []) as Array).size()
+		"coherence.v1":
+			var v = e.get("violations")
+			return "contrôle de cohérence : %d violation(s)" % ((v as Array).size() if v is Array else int(v if v != null else 0))
+		"bilan.v1":
+			return "fin du run : %s appels au modèle" % str(e.get("appels", 0))
+		"energie.v1":
+			return "énergie estimée : %s kWh" % str(e.get("kwh", "?"))
+	return str(e.get("schema", "?"))
 
 
 func _bloc(x: float, y: float, largeur: float, texte: String, bas := 9999.0,

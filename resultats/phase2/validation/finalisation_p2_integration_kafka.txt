@@ -1,0 +1,42 @@
+  ok   temoin v2_regles_g3 sans Kafka = reference 2.0
+  ok   temoin v1_regles_g42 sans Kafka = reference 2.0
+A. run v2 publie dans Kafka
+  ok   v2 : 666/666 dans le topic, complet, 0 doublon, 0 etranger
+  ok   v2 : ordre des offsets = ordre des seq
+  ok   v2 : kafka.json sans perte (666 confirmes)
+  ok   v2 : journal avec Kafka = temoin sans Kafka (hors nom du run)
+B. run v1 publie dans Kafka
+  ok   v1 : 493/493 dans le topic, complet, 0 doublon, 0 etranger
+  ok   v1 : ordre des offsets = ordre des seq
+  ok   v1 : kafka.json sans perte (493 confirmes)
+  ok   v1 : journal avec Kafka = temoin sans Kafka (hors nom du run)
+C. topics a retention infinie
+  ok   topics crees par le run (retention 7 j) : signales, pas modifies sans --corriger
+  ok   --corriger aligne les deux topics ; tout est conforme ensuite
+  ok   topic absent : cree directement avec la retention infinie
+D. perte partielle et republication
+  ok   trous detectes : 68 manquants
+  ok   republication : 68 publies, topic complet, 0 doublon
+  ok   seconde republication : 0 publie, toujours complet sans doublon
+  ok   limite documentee : apres republication, offsets != ordre des seq
+  ok   journal inchange par la republication
+E. message divergent
+  ok   divergent signale, jamais ecrase ; le trou voisin est comble ; run incomplet
+F. coupure de 12 s pendant le run (docker pause)
+  ok   pause du broker
+  ok   coupure 12 s : 666/666 dans le topic, complet, 0 doublon, 0 etranger
+  ok   coupure 12 s : ordre des offsets = ordre des seq
+  ok   coupure 12 s : kafka.json sans perte (666 confirmes)
+  ok   coupure : journal = temoin (hors nom du run)
+G. broker arrete jusqu'apres la fin du run
+  ok   broker relance
+  ok   run termine malgre la panne ; journal = temoin (666 evenements)
+  ok   pertes comptees : 156 confirmes + 510 non confirmes = 666 ; 510 manquants dans le topic
+  ok   republication : 510 publies, complet, 0 doublon
+  ok   seconde republication : 0 publie
+  ok   journal inchange par la republication
+  ok   CLI etat : code 0 sur le run complet
+
+mesures : {"A_v2": 666, "B_v1": 493, "C_topics": {"ephemere.evenements": ["non_conforme", "corrige", "conforme"], "ephemere.commandes": ["non_conforme", "corrige", "conforme"]}, "D_perte": {"manquants": 68, "republies": 68, "seconde": 0}, "F_coupure": 666, "G_panne": {"journal": 666, "dans_topic_avant": 156, "confirmes": 156, "perdus": 0, "sans_reponse": 510, "republies": 510, "seconde": 0}}
+
+Toutes les verifications passent.
