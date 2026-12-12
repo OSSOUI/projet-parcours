@@ -136,4 +136,4 @@ L'association du ruban et la part attribuée de « ringard » sont écartées : 
 - `experiences_phase4.py` : le plan en constantes, la simulation, les contrôles de manipulation lus dans chaque journal, et une analyse qui refuse de tourner si un contrôle échoue ;
 - correction de `reseaux.signification_modularite` avec 0 tirage : erreur de division, maintenant z et p non définis.
 
-**A/A final** sur 43 mesures : 0 après Holm ; faux positifs 3,6 % en moyenne ; les 39 mesures communes sont identiques, run par run, à la première sortie.
+**A/A final** sur 43 mesures : 0 après Holm ; faux positifs 4,37 % en moyenne sur les 35 mesures informatives (de 1,5 % à 6,5 %). Le chiffre de 3,6 % écrit ailleurs moyenne aussi les 8 mesures constantes ou rarement définies (voir `VERIFICATION_P4.md`, anomalie A2) ; les 39 mesures communes sont identiques, run par run, à la première sortie.
