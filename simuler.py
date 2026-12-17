@@ -672,6 +672,9 @@ def analyser(argv=None):
                    metavar="SERVEUR",
                    help="publie aussi les evenements dans Kafka (defaut localhost:9092)")
     p.add_argument("--nom", default=None)
+    p.add_argument("--dossier", default=None,
+                   help="dossier ou ecrire le run (defaut : runs/) ; lot 9 : un dossier par "
+                        "campagne, un autre pour le run de validation")
     return p.parse_args(argv)
 
 
@@ -679,7 +682,7 @@ def main(argv=None):
     args = analyser(argv)
     if args.modele_social == "v2":
         return executer_v2(args)
-    return executer_v1(args)
+    return executer_v1(args, dossier=getattr(args, "dossier", None))
 
 
 def parametres_du_run(args):

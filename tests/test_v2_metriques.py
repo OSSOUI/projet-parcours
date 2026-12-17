@@ -150,14 +150,24 @@ claires = [l for l in r["lignes"] if l["mesure"] == "attente_claire" and l["mote
 verifier("refractaire variante 0 (LLM) : attente claire mesuree, pas jugee",
          all(l["profil"] == "refractaire" and l["variante"] == 0 for l in claires))
 
-print("5. Predictions : hypotheses, champs vides")
+print("5. Predictions : question, protocole, champs et hypotheses")
+from ephemere import predictions_v2                          # noqa: E402
 texte = open(os.path.join(RACINE, "PREDICTIONS_V2.md"), encoding="utf-8").read()
-hyps = re.findall(r"^## (H\d+)", texte, re.M)
-verifier("hypotheses H1..Hn", hyps == [f"H{i}" for i in range(1, len(hyps) + 1)] and len(hyps) >= 5)
-champs = re.findall(r"^- (Prediction|Resultat) :(.*)$", texte, re.M)
-verifier("chaque hypothese a ses champs Prediction et Resultat",
-         len(champs) == 2 * len(hyps))
-verifier("aucune prediction ni aucun resultat ecrits", all(not v.strip() for _, v in champs))
+verifier("question de recherche en tete", texte.index("## Question de recherche") < 100
+         and "Comment les personnalités, la perception et la mémoire influencent-elles "
+             "l'émergence et la disparition d'une pratique et de son sens ?" in texte)
+p = predictions_v2.lire(os.path.join(RACINE, "PREDICTIONS_V2.md"))
+verifier("A, B, C : les cinq champs de prediction presents", sorted(p) == ["A", "B", "C"]
+         and all(list(v) == list(predictions_v2.CHAMPS) for v in p.values()))
+verifier("deux hypotheses (lassitude A/B, memoire A/C)",
+         "### Hypothese 1 : effet de la lassitude (A contre B)" in texte
+         and "### Hypothese 2 : effet de la memoire (A contre C)" in texte)
+verifier("note sur l'interaction", "Il ne mesure pas l'interaction entre ces deux "
+                                   "mécanismes." in texte)
+hyps = re.findall(r"^### (H\d+)", texte, re.M)
+verifier("annexe : hypotheses H1..H8 du lot 5", hyps == [f"H{i}" for i in range(1, 9)])
+champs = re.findall(r"^- Resultat :(.*)$", texte, re.M)
+verifier("annexe : aucun resultat ecrit", len(champs) == 8 and all(not v.strip() for v in champs))
 
 shutil.rmtree(DOSSIER)
 print()

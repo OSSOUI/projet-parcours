@@ -1,0 +1,28 @@
+{
+  "commentaire": "Protocole experimental V2 (lot 9). Trois configurations qui ne different que par la variable etudiee. Toutes utilisent le MEME fichier de configuration (tessaline_ephemere_v2.json : population, personnalites, tirage sans remise, perception, RAG, LLM en 7B) et les memes options communes ; la variable etudiee est une option de simuler.py. Le lanceur (lancer_campagne_v2.py) verifie avant chaque run que les conditions ne different que par cette option.",
+  "question": "Comment les personnalites, la perception et la memoire influencent-elles l'emergence et la disparition d'une pratique et de son sens ?",
+  "config": "config/tessaline_ephemere_v2.json",
+  "dossier": "runs/campagne_v2",
+  "nom_run": "v2{configuration}_sync_{jours}j_g{graine}",
+  "graines": [1, 2, 3],
+  "ordre": "par graine : A1, B1, C1, puis A2, B2, C2, puis A3, B3, C3, pour qu'un triplet termine reste comparable si la campagne s'arrete",
+  "commun": {
+    "agents": 20,
+    "jours": 25,
+    "mode": "synchrone",
+    "fournisseur": "ollama",
+    "options": []
+  },
+  "configurations": {
+    "A": {"nom": "V2 complete", "options": ["--lassitude-proba"], "variable": null},
+    "B": {"nom": "Sans lassitude", "options": [], "variable": "lassitude_proba",
+          "reference": "A", "commentaire": "A sans --lassitude-proba : effet de la lassitude (A contre B)"},
+    "C": {"nom": "Sans memoire", "options": ["--lassitude-proba", "--sans-memoire"],
+          "variable": "sans_memoire", "reference": "A",
+          "commentaire": "A avec --sans-memoire : effet de la memoire (A contre C)"}
+  },
+  "validite": {
+    "commentaire": "Un run est valide seulement si toutes ces conditions tiennent (lancer_campagne_v2.valider_run). part_invalides_max : part maximale de decisions LLM inexploitables (au-dela, les mesures du sens perdent trop de cases).",
+    "part_invalides_max": 0.10
+  }
+}

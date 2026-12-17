@@ -171,7 +171,7 @@ def sha256_fichier(chemin):
         return "sha256:" + hashlib.sha256(f.read()).hexdigest()
 
 
-OPTIONS_HORS_CONDITION = ("graine", "nom", "kafka", "energie", "pause", "attente_max")
+OPTIONS_HORS_CONDITION = ("graine", "nom", "kafka", "energie", "pause", "attente_max", "dossier")
 
 
 def options_de(args):
@@ -182,6 +182,14 @@ def options_de(args):
                 isinstance(v, list) and all(isinstance(x, (str, int, float)) for x in v)):
             garder[k] = v
     return garder
+
+
+def condition_de(options):
+    """La condition d'un run : ses options, hors graine, nom, sorties et config (dont
+    l'empreinte est comparee a part). Le corpus par son nom de dossier : un chemin
+    absolu separerait deux machines."""
+    return {k: (os.path.basename(os.path.normpath(v)) if k == "corpus" and v else v)
+            for k, v in options.items() if k not in OPTIONS_HORS_CONDITION and k != "config"}
 
 
 def manifeste(args, entete, chemin_config):
@@ -205,10 +213,7 @@ def manifeste(args, entete, chemin_config):
                                     "bruit:<graine>:<agent>:<t_sim>",
                                     "lassitude:<graine>:<agent>:<t_sim>"]},
         "options": options,
-        # Le corpus par son nom de dossier : un chemin absolu separerait deux machines.
-        "condition": {k: (os.path.basename(os.path.normpath(v)) if k == "corpus" and v else v)
-                      for k, v in options.items() if k not in OPTIONS_HORS_CONDITION
-                      and k != "config"},
+        "condition": condition_de(options),
         "modeles": entete.get("modeles"),
         "temperature": entete.get("temperature"),
         "version_contrat": entete.get("version_contrat"),
