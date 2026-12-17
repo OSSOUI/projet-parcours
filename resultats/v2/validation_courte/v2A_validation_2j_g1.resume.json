@@ -1,0 +1,72 @@
+{
+  "run": "v2A_validation_2j_g1",
+  "graine": 1,
+  "mode": "synchrone",
+  "pic": 0.15,
+  "jour_pic": 0,
+  "jour_declin": null,
+  "niveau_final": 0.15,
+  "regle_declin": {
+    "points": 0.2,
+    "jours": 3
+  },
+  "releves": 3,
+  "influence": {
+    "suivi_jours": 2,
+    "definition": "taux d'adoption hors de l'agent suivi, releves quotidiens ; initial = jour du changement, final = jour + suivi",
+    "tirage_temoin": "random.Random('temoin:1'), parmi les profils hors pionnier et figure_populaire",
+    "figures": [
+      {
+        "agent": "ines",
+        "nom": "Ines",
+        "profil": "figure_populaire",
+        "moteur": "llm_grand",
+        "groupe": "residence_a",
+        "taille_groupe_hors_agent": 1,
+        "campus_hors_agent": 19,
+        "jours_porte": [],
+        "evenements": []
+      }
+    ],
+    "temoin": {
+      "agent": "sofia",
+      "nom": "Sofia",
+      "profil": "ironique",
+      "moteur": "llm_grand",
+      "groupe": "asso_sportive",
+      "taille_groupe_hors_agent": 4,
+      "campus_hors_agent": 19,
+      "jours_porte": [],
+      "evenements": []
+    }
+  },
+  "condition": {
+    "agents": 20,
+    "canal_public_coupe": false,
+    "cloisonne": false,
+    "conversation": 0,
+    "corpus": "corpus",
+    "definitions": "courtes",
+    "fournisseur": "ollama",
+    "jours": 2,
+    "lassitude_proba": true,
+    "lassitude_suiveurs": false,
+    "memoire_sens": false,
+    "meneurs_llm": false,
+    "minutes_par_seconde": 5.0,
+    "mode": "synchrone",
+    "modele_social": "v1",
+    "ombres": [],
+    "pas_min": 1440,
+    "passages": 3,
+    "pionnieres_simultanees": false,
+    "reglage": [],
+    "releve_min": 1440,
+    "repliques": 3,
+    "sans_memoire": false,
+    "sortie_structuree": false,
+    "tout_grand": false,
+    "tout_regles": false
+  },
+  "config_sha256": "sha256:6cf7c3f58a133a22ef6ab067a2edb490c968718c1a076c05f07690ea84d71892"
+}

@@ -189,6 +189,12 @@ def normaliser(evt):
     e = {k: v for k, v in evt.items() if k not in INSTABLES}
     if e.get("schema") in ("run.v1", "run.v2"):
         e.pop("archive", None)
+    if e.get("schema") == "population.v1" and isinstance(e.get("agents"), list):
+        # Lot 1 (D2) : le seuil des agents a regles est publie pour l'inspection.
+        # Ajout pur, absent de la reference 2.0 : retire ici, et seulement lui ;
+        # tout autre ecart de population.v1 reste une regression.
+        e["agents"] = [{k: v for k, v in a.items() if k != "seuil"} if isinstance(a, dict) else a
+                       for a in e["agents"]]
     return e
 
 

@@ -1,0 +1,10 @@
+llm_grand campus  3/20 : abandons 7/20 = 35% IC95 Wilson [18% ; 57%]  invalides 0/20
+llm_grand campus 10/20 : abandons 7/20 = 35% IC95 Wilson [18% ; 57%]  invalides 0/20
+llm_grand campus 17/20 : abandons 7/20 = 35% IC95 Wilson [18% ; 57%]  invalides 0/20
+   Fisher exact 3/20 vs 17/20 : p = 1
+   tirages apparies ou la decision change entre 3 et 17 : 0/20
+llm_petit campus  3/20 : abandons 0/19 = 0% IC95 Wilson [0% ; 17%]  invalides 1/20
+llm_petit campus 10/20 : abandons 0/19 = 0% IC95 Wilson [0% ; 17%]  invalides 1/20
+llm_petit campus 17/20 : abandons 0/20 = 0% IC95 Wilson [0% ; 16%]  invalides 0/20
+   Fisher exact 3/20 vs 17/20 : p = 1
+   tirages apparies ou la decision change entre 3 et 17 : 0/19

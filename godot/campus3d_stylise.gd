@@ -30,38 +30,58 @@ extends SubViewportContainer
 ##   Page préc. / Page suiv. : incliner      + / - : zoomer
 ##   C : vue d'ensemble (recentrer et cadrer le campus)
 ##   F : suivre l'étudiant sélectionné (F de nouveau : arrêter)
+##   O : caméra orthographique (isométrique, par défaut) ou en perspective
+##   I : prénoms de tous les étudiants affichés ou non
+##
+## Refonte visuelle du 17/12 (documentation/godot/REFONTE_VISUELLE_GODOT.md) :
+## caméra orthographique cadrée sur l'emprise utile du campus, étudiants ×1,45,
+## disque au sol de la couleur du sens pour les porteurs, anneau pour un retrait,
+## sol beige clair, végétation réduite. Rien de tout cela n'est une donnée de plus :
+## seule la lecture de l'état reçu change.
 
 signal agent_clique(id: String)
 signal batiment_clique(groupe: String)
 
 const Personnage := preload("res://personnage3d.gd")
+const Charte := preload("res://theme_ephemere.gd")
+const Representation := preload("res://representation.gd")
 
-const COLONNE := 15.0        # écart entre centres de bâtiments, en mètres
-const RANG := 20.0
+const COLONNE := 13.0        # écart entre centres de bâtiments, en mètres (15 avant le 17/12)
+const RANG := 17.0           # 20 avant le 17/12 : un campus plus resserré, mieux cadré
+const LARGEUR_PLACE := 12.0  # la place du campus, à l'ouest (démo du 17/12 soir)
 const PROFONDEUR := 5.5      # profondeur commune : les façades sont alignées
 const PARVIS := 6.0
 const LARGEUR_RUE := 2.6
 const LARGEUR_ALLEE := 2.2
-const PAS_AGENT := 0.95
+const PAS_AGENT := 1.55       # étudiants agrandis : un écart à leur mesure
+const RANG_AGENT := 1.7
 const VITESSE_MARCHE := 5.0
 const DUREE_ECHANGE := 2.2
+const ACCELERATION := 1.2       # mètres de mise en marche et d'arrêt (interpolation)
 const DUREE_VOL := 0.9
 const DUREE_ONDE := 1.2
 const DUREE_SAUT := 0.6
-const HAUTEUR_TRAIT := 1.9
+const HAUTEUR_TRAIT := 3.0     # à hauteur des têtes (étudiants agrandis)
+# Étiquettes à taille fixe : en orthographique, Godot les dimensionne d'après la
+# hauteur du champ comme pour un champ de 90° ; notre champ fait 34°. Ce facteur
+# leur rend la taille qu'elles ont en perspective.
+const FACTEUR_ORTHO := 3.27
+# Caméra de la refonte : orthographique, plongée de 40°, orientée à 18° ; le
+# campus 3×2 occupe ainsi la largeur d'une vue 16/9 (mesures dans le rapport).
+const LACET := 18.0
+const TANGAGE := 40.0
 
-# Couleur des vêtements de chaque groupe : des tons sourds, qu'on ne peut pas
-# confondre avec les couleurs franches des sens du ruban.
-const HABITS := {
-	"atelier_design": Color("#4a4258"), "cafeteria": Color("#d3c4a2"),
-	"asso_sportive": Color("#56784a"), "residence_a": Color("#8a6a4f"),
-	"club_humour": Color("#b07c96"), "residence_b": Color("#68707e"),
-}
-const HABITS_AUTRES := [Color("#7d6b5a"), Color("#5e6f6a"), Color("#8b7d9c")]
-const HERBE := Color("#5f8a3c")
-const PAVE := Color("#cfc5ad")
-const RUE := Color("#8e8a82")
-const ENCRE := Color("#24212e")
+# Couleurs : thème unique (theme_ephemere.gd). Vêtements par groupe en tons
+# sourds, impossibles à confondre avec les couleurs franches des sens du ruban ;
+# sol en pelouse, circulation en bitume, chemins en dalles (démo du 17/12 soir).
+const HABITS := Charte.HABITS
+const HABITS_AUTRES := Charte.HABITS_AUTRES
+const SOL := Charte.PELOUSE
+const HORS_CAMPUS := Charte.PRAIRIE
+const PELOUSE := Charte.PELOUSE_CLAIRE
+const PAVE := Charte.DALLE
+const RUE := Charte.BITUME
+const ENCRE := Charte.ENCRE
 
 var couleurs := {}
 var police: Font
@@ -89,6 +109,14 @@ var voir_reseau := false:
 			_reveiller()
 var survol := ""
 var haute_qualite := true
+var orthographique := true
+var tous_les_noms := false   # tous les prénoms affichés (I) ; sinon au survol et à la sélection
+## Clic sur l'interface posée par-dessus la vue (plein écran) : main.gd le traite
+## et rend vrai ; la vue ne sélectionne alors rien. Callable(event, position) -> bool.
+var interface := Callable()
+## Part de la vue que l'interface ne couvre pas (coordonnées locales, pixels
+## logiques) ; vide : toute la vue. Le cadrage y loge le campus et ses étiquettes.
+var zone_utile := Rect2()
 
 var _rep = null
 var _vp: SubViewport
@@ -96,7 +124,8 @@ var _monde: Node3D
 var _env: Environment
 var _soleil: DirectionalLight3D
 var _camera: Camera3D
-var _decor: Node3D
+var _decor: Node3D       # le sol : terrain, rues, allées, pelouses (structure, sans donnée)
+var _ornements: Node3D   # nœud « Decor » : végétation, mobilier, identité des lieux, cœur du campus
 var _batiments: Node3D
 var _chemins: Node3D
 var _agents: Node3D
@@ -115,6 +144,7 @@ var _comptes := {}        # groupe -> Label3D
 var _rues := {}           # rangée -> z de la rue devant elle
 var _allees: Array = []   # x des allées entre colonnes
 var _campus := AABB()
+var _place := Rect2()     # emprise au sol (x, z) de la place du campus
 var _hors_champ := {}
 var _vu := {}             # id -> dernier aspect appliqué
 var _sig_agents := ""
@@ -131,8 +161,8 @@ var _sauts := {}
 
 # Caméra : valeurs visées et valeurs affichées (lissées, jamais de saut brusque).
 var _cible := Vector3.ZERO
-var _lacet := deg_to_rad(32.0)
-var _tangage := deg_to_rad(48.0)
+var _lacet := deg_to_rad(LACET)
+var _tangage := deg_to_rad(TANGAGE)
 var _distance := 40.0
 var _c_cible := Vector3.ZERO
 var _c_lacet := 0.0
@@ -145,8 +175,29 @@ var _echelle := 1.0
 var _taille_affichee := Vector2.ZERO
 var _a_cadrer := true      # cadrer dès que la vue a sa taille définitive
 var _premier_cadrage := true
+var _appui_interface := false   # bouton enfoncé sur l'interface : ni glisser ni cliquer
+var _decalage := Vector2.ZERO    # décalage du cadre (fraction de la hauteur vue), zone utile
+var _c_decalage := Vector2.ZERO
+var _noms := []                  # ids dont le prénom est affiché (dessiné par main.gd)
+const HAUT_ETIQUETTE := 48.0     # place réservée au-dessus des toits (étiquette 2D)
 # Ce que la vue a montré, pour les tests : chaque effet vient d'un événement.
-var compteurs := {"marches": 0, "billes": 0, "ondes": 0, "prolongees": 0, "hors_champ": 0, "sauts": 0}
+var compteurs := {"marches": 0, "billes": 0, "ondes": 0, "prolongees": 0, "hors_champ": 0, "sauts": 0,
+	"traits": 0}
+## Décor (touche X) : le nœud « Decor » se masque sans rien changer aux données,
+## aux étudiants ni aux animations d'événements. Micro-animations du décor
+## (drapeau, fontaine), décoratives et déclarées comme telles : Maj+X.
+var decor_visible := true:
+	set(v):
+		decor_visible = v
+		if _ornements:
+			_ornements.visible = v
+		_reveiller()
+var animations_decor := true
+var _animes := []        # [{noeud, type, base}] : éléments du décor animés (sans donnée)
+var _liens := []         # traits d'échange des messages privés réels : {de, vers, couleur, reste, duree, bulle}
+var _liens_mesh: ImmediateMesh
+var _liens_mat: StandardMaterial3D
+const DUREE_TRAIT := 3.2
 
 
 func _ready() -> void:
@@ -168,27 +219,46 @@ func _ready() -> void:
 	we.environment = _env
 	_monde.add_child(we)
 	_soleil = DirectionalLight3D.new()
-	_soleil.rotation_degrees = Vector3(-50, -40, 0)
-	_soleil.light_energy = 1.3
-	_soleil.light_color = Color("#fff0d8")
+	_soleil.rotation_degrees = Vector3(Charte.SOLEIL_ELEVATION, Charte.SOLEIL_AZIMUT, 0)
+	_soleil.light_energy = Charte.SOLEIL_ENERGIE
+	_soleil.light_color = Charte.SOLEIL
 	_soleil.shadow_enabled = true
-	_soleil.light_angular_distance = 1.0
-	_soleil.shadow_blur = 1.4
+	_soleil.shadow_opacity = 0.92
+	_soleil.light_angular_distance = 0.6
+	_soleil.shadow_blur = 1.0
 	_soleil.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	_soleil.directional_shadow_max_distance = 120.0
 	_soleil.directional_shadow_blend_splits = true
 	_monde.add_child(_soleil)
 	_camera = Camera3D.new()
 	_camera.fov = 34.0
-	_camera.far = 400.0
+	_camera.far = 600.0
+	_camera.projection = Camera3D.PROJECTION_ORTHOGONAL if orthographique \
+		else Camera3D.PROJECTION_PERSPECTIVE
 	_monde.add_child(_camera)
 	_decor = Node3D.new()
+	_decor.name = "Sol"
+	_ornements = Node3D.new()
+	_ornements.name = "Decor"
 	_batiments = Node3D.new()
 	_chemins = Node3D.new()
 	_agents = Node3D.new()
 	_effets = Node3D.new()
-	for n in [_decor, _batiments, _chemins, _agents, _effets]:
+	for n in [_decor, _ornements, _batiments, _chemins, _agents, _effets]:
 		_monde.add_child(n)
+	# Traits d'échange (messages privés réels) : un ruban en arc, sans lumière.
+	_liens_mesh = ImmediateMesh.new()
+	var liens := MeshInstance3D.new()
+	liens.mesh = _liens_mesh
+	liens.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_liens_mat = StandardMaterial3D.new()
+	_liens_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_liens_mat.vertex_color_use_as_albedo = true
+	_liens_mat.vertex_color_is_srgb = true
+	_liens_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_liens_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_liens_mat.no_depth_test = true
+	_monde.add_child(liens)
 	_chemins.visible = voir_reseau
 	_trait_mesh = ImmediateMesh.new()
 	_traits = MeshInstance3D.new()
@@ -203,8 +273,8 @@ func _ready() -> void:
 	_monde.add_child(_traits)
 	_anneau_selection = MeshInstance3D.new()
 	var t := TorusMesh.new()
-	t.inner_radius = 0.42
-	t.outer_radius = 0.52
+	t.inner_radius = 0.8
+	t.outer_radius = 0.96
 	_anneau_selection.mesh = t
 	_anneau_selection.material_override = Personnage.matiere(ENCRE, 0.0, 1.0, true)
 	_anneau_selection.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -227,57 +297,54 @@ func _ready() -> void:
 
 
 func _environnement() -> Environment:
-	## Même environnement que la 3D d'origine : ciel procédural, ACES, SDFGI,
-	## brouillard léger, SSAO, SSIL, glow sur les seules surfaces lumineuses.
+	## Ambiance de fin d'après-midi (démo du 17/12) : ciel en dégradé, lumière
+	## ambiante réduite pour que les ombres portent, ACES, SSAO, glow limité aux
+	## seules surfaces lumineuses (seuil > 1). Plus de SDFGI ni de brouillard
+	## volumétrique : coûteux, et ils blanchissaient la scène. SSIL en haute qualité.
 	var env := Environment.new()
 	var ciel := ProceduralSkyMaterial.new()
-	ciel.sky_top_color = Color("#3a78bd")
-	ciel.sky_horizon_color = Color("#b4d0ea")
-	ciel.ground_bottom_color = Color("#3d4a32")
-	ciel.ground_horizon_color = Color("#b4d0ea")
+	ciel.sky_top_color = Charte.CIEL_HAUT
+	ciel.sky_horizon_color = Charte.CIEL_HORIZON
+	ciel.sky_curve = 0.12
+	ciel.ground_bottom_color = Charte.CIEL_SOL
+	ciel.ground_horizon_color = Charte.CIEL_HORIZON
+	ciel.sun_angle_max = 20.0
 	var sky := Sky.new()
 	sky.sky_material = ciel
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_energy = 0.5
+	env.ambient_light_energy = Charte.AMBIANCE
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
-	env.tonemap_exposure = 0.92
+	env.tonemap_exposure = 1.0
+	env.tonemap_white = 6.0
 	env.adjustment_enabled = true
-	env.adjustment_contrast = 1.06
-	env.adjustment_saturation = 1.1
-	env.sdfgi_use_occlusion = true
-	env.sdfgi_read_sky_light = true
-	env.sdfgi_bounce_feedback = 0.3
-	env.sdfgi_cascades = 4
-	env.sdfgi_min_cell_size = 0.25
-	env.sdfgi_y_scale = Environment.SDFGI_Y_SCALE_50_PERCENT
-	env.volumetric_fog_density = 0.002
-	env.volumetric_fog_albedo = Color("#c3d2e2")
-	env.volumetric_fog_length = 120.0
-	env.volumetric_fog_sky_affect = 0.0
+	env.adjustment_contrast = 1.08
+	env.adjustment_saturation = 1.12
+	env.sdfgi_enabled = false
+	env.volumetric_fog_enabled = false
+	# Pas de brouillard : la caméra orthographique est à 150 m, il voilait tout.
+	env.fog_enabled = false
 	env.ssao_enabled = true
-	env.ssao_radius = 0.8
-	env.ssao_intensity = 2.2
+	env.ssao_radius = 0.9
+	env.ssao_intensity = 2.0
 	env.ssil_radius = 4.0
-	env.ssil_intensity = 0.6
+	env.ssil_intensity = 0.5
 	env.glow_enabled = true
-	env.glow_intensity = 0.3
+	env.glow_intensity = 0.25
 	env.glow_bloom = 0.0
-	env.glow_hdr_threshold = 1.0
+	env.glow_hdr_threshold = 1.2
 	return env
 
 
 func regler_qualite(haute: bool) -> void:
-	## Haute : SDFGI, SSIL, brouillard volumétrique, MSAA 4x, pixels réels.
+	## Haute : SSIL, MSAA 4x, pixels réels (SDFGI retiré le 17/12 au soir).
 	## Légère : SSAO et glow seulement, pixels d'interface (touche G).
 	haute_qualite = haute
 	if _env == null:
 		return
-	_env.sdfgi_enabled = haute
 	_env.ssil_enabled = haute
-	_env.volumetric_fog_enabled = haute
 	_vp.msaa_3d = Viewport.MSAA_4X if haute else Viewport.MSAA_2X
 	_ajuster_resolution()
 
@@ -371,16 +438,16 @@ func _construire_agents() -> void:
 	for g in _rep.groupes:
 		var membres: Array = _rep.par_groupe[g]
 		var n := membres.size()
-		var cols := mini(n, 6 if n <= 30 else 8)
+		var cols := mini(n, 6)
 		var habit: Color = HABITS.get(g, HABITS_AUTRES[_rep.groupes.find(g) % HABITS_AUTRES.size()])
 		for j in n:
 			var a: Dictionary = membres[j]
 			var id: String = a["id"]
 			var rang := j / cols
 			var col := j % cols
-			var decal := 0.45 if rang % 2 == 1 and cols > 1 else 0.0
+			var decal := PAS_AGENT / 2.0 if rang % 2 == 1 and cols > 1 else 0.0
 			var x := (col - (cols - 1) / 2.0) * PAS_AGENT + decal
-			_places[id] = _centre(g) + Vector3(x, 0, PROFONDEUR / 2.0 + 1.3 + rang * 1.05)
+			_places[id] = _centre(g) + Vector3(x, 0, PROFONDEUR / 2.0 + 1.4 + rang * RANG_AGENT)
 			var app: Dictionary = _rep.apparence(id)
 			var p = Personnage.new()
 			var prenom := str(a.get("nom", id))
@@ -389,6 +456,7 @@ func _construire_agents() -> void:
 			p.construire(app, habit.lightened(app["nuance"]) if app["nuance"] > 0
 				else habit.darkened(-app["nuance"]), prenom, police)
 			p.position = _places[id]
+			p.rotation.y = _regard(id)
 			_agents.add_child(p)
 			var champ := VisibleOnScreenNotifier3D.new()
 			champ.aabb = AABB(Vector3(-0.5, 0.0, -0.5), Vector3(1.0, 2.3, 1.0))
@@ -396,6 +464,7 @@ func _construire_agents() -> void:
 			champ.screen_entered.connect(_entrer.bind(id, p))
 			p.add_child(champ)
 			_perso[id] = p
+	_ajuster_etiquettes()
 
 
 func _sortir(id: String, p) -> void:
@@ -457,7 +526,7 @@ func _cylindre(parent: Node3D, haut: float, bas: float, h: float, pos: Vector3, 
 	return m
 
 
-func _multi(maillage: Mesh, mat: Material, poses: Array, ombre := true) -> void:
+func _multi(maillage: Mesh, mat: Material, poses: Array, ombre := true, parent: Node3D = null) -> void:
 	## Un seul appel de dessin pour tous les exemplaires d'un élément de décor.
 	if poses.is_empty():
 		return
@@ -472,13 +541,14 @@ func _multi(maillage: Mesh, mat: Material, poses: Array, ombre := true) -> void:
 	inst.material_override = mat
 	if not ombre:
 		inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	_decor.add_child(inst)
+	(parent if parent else _ornements).add_child(inst)
 
 
 func _construire_decor() -> void:
-	for n in [_decor, _batiments]:
+	for n in [_decor, _ornements, _batiments]:
 		for c in n.get_children():
 			c.queue_free()
+	_animes.clear()
 	_centres.clear()
 	_boites.clear()
 	_comptes.clear()
@@ -494,37 +564,326 @@ func _construire_decor() -> void:
 	var zmax: float = _rues[lignes - 1] + LARGEUR_RUE
 	for k in cols + 1:
 		_allees.append(xmin + k * COLONNE)
-	_campus = AABB(Vector3(xmin - 2, 0, zmin - 2), Vector3(xmax - xmin + 4, 7.5, zmax - zmin + 4))
+	# Emprise utile pour le cadrage (17/12) : des façades arrière à la dernière rue,
+	# à hauteur d'étudiant ; les toits les plus hauts peuvent toucher le bord.
+	# La dernière rue (vide) n'entre pas dans le cadre : elle reste visible au bord.
+	# 17/12 soir : le cadre s'arrête au bord avant du dernier parvis (la rue vide
+	# du bas n'est plus une surface morte au centre de l'image).
+	var zcadre: float = _centre_rangee(lignes - 1) + PROFONDEUR / 2.0 + PARVIS + 0.8
+	# La place du campus, à l'ouest des bâtiments : visible en entier (rien ne la
+	# masque à cet angle de caméra, à la différence d'une cour entre les rangées) et
+	# logée dans la largeur que le cadre, limité par la hauteur, laissait vide.
+	var z_place := _centre_rangee(0) - PROFONDEUR / 2.0 - 0.5
+	_place = Rect2(xmin - LARGEUR_ALLEE / 2.0 - 0.2 - LARGEUR_PLACE, z_place, LARGEUR_PLACE,
+		float(_rues[lignes - 1]) + LARGEUR_RUE / 2.0 + 0.3 - z_place)
+	_campus = AABB(Vector3(_place.position.x + 0.5, 0, zmin + 3.0),
+		Vector3(xmax - 1.0 - _place.position.x - 0.5, 4.0, zcadre - zmin - 3.0))
 	# Le terrain : une dalle épaisse (le SDFGI voit mieux un volume qu'un plan).
 	var sol := _boite(_decor, Vector3(xmax - xmin + 40, 0.2, zmax - zmin + 34),
-		Vector3((xmin + xmax) / 2.0, -0.1, (zmin + zmax) / 2.0), _mat(HERBE, 1.0))
+		Vector3((xmin + xmax) / 2.0, -0.1, (zmin + zmax) / 2.0), _mat(SOL, 1.0))
 	sol.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	# Au-delà du campus, la prairie jusqu'à l'horizon : jamais de bord du monde.
+	# Au-delà du campus, un sol neutre jusqu'à l'horizon : jamais de bord du monde.
 	var prairie := MeshInstance3D.new()
 	var plan_prairie := PlaneMesh.new()
 	plan_prairie.size = Vector2(900, 900)
 	prairie.mesh = plan_prairie
 	prairie.position = Vector3((xmin + xmax) / 2.0, -0.21, (zmin + zmax) / 2.0)
-	prairie.material_override = _mat(HERBE.darkened(0.12), 1.0)
+	prairie.material_override = _mat(HORS_CAMPUS, 1.0)
 	prairie.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_decor.add_child(prairie)
 	# Rues devant chaque rangée et allées entre les colonnes : les étudiants
 	# n'y marchent que pour aller voir quelqu'un (message privé réel).
 	var bitume := _mat(RUE, 0.95)
-	var bordure := _mat(Color("#bdb6a6"), 0.9)
+	var bordure := _mat(Charte.BORDURE, 0.9)
+	var marquage := []
 	for r in _rues:
 		var z: float = _rues[r]
-		_boite(_decor, Vector3(xmax - xmin + 12, 0.04, LARGEUR_RUE), Vector3((xmin + xmax) / 2.0, 0.02, z), bitume)
+		# La rue part de la place (à l'ouest) et sort du campus à l'est.
+		var x0 := _place.end.x
+		var x1 := xmax + 6.0
+		_boite(_decor, Vector3(x1 - x0, 0.04, LARGEUR_RUE), Vector3((x0 + x1) / 2.0, 0.02, z), bitume)
 		for cote in [-1.0, 1.0]:
-			_boite(_decor, Vector3(xmax - xmin + 12, 0.07, 0.18),
-				Vector3((xmin + xmax) / 2.0, 0.035, z + cote * (LARGEUR_RUE / 2.0 + 0.09)), bordure)
+			_boite(_decor, Vector3(x1 - x0, 0.07, 0.18),
+				Vector3((x0 + x1) / 2.0, 0.035, z + cote * (LARGEUR_RUE / 2.0 + 0.09)), bordure)
+		var xm := x0 + 1.0
+		while xm < xmax + 5.0:
+			marquage.append(Transform3D(Basis(), Vector3(xm, 0.045, z)))
+			xm += 2.4
 	for x in _allees:
 		_boite(_decor, Vector3(LARGEUR_ALLEE, 0.035, zmax - zmin + 2), Vector3(x, 0.018, (zmin + zmax) / 2.0),
 			_mat(PAVE, 0.92))
+	var tiret := BoxMesh.new()
+	tiret.size = Vector3(1.1, 0.01, 0.12)
+	_multi(tiret, _mat(Charte.MARQUAGE, 0.9), marquage, false, _decor)
 	for g in _rep.groupes:
 		_centres[g] = _centre(g)
 		_batiment(g, _centres[g])
+		# Espace vert derrière le bâtiment (la première rangée : les suivantes
+		# donnent sur le cœur du campus).
+		if (_rep.cases[g] as Vector2i).y == 0 or lignes == 1:
+			var pelouse := _boite(_decor, Vector3(COLONNE - LARGEUR_ALLEE - 1.0, 0.03, 3.4),
+				_centres[g] + Vector3(0, 0.015, -PROFONDEUR / 2.0 - 2.2), _mat(PELOUSE, 1.0))
+			pelouse.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_coeur_du_campus(xmin, xmax)
+	for g in _rep.groupes:
+		_identite(g, _centres[g])
 	_vegetation_et_mobilier(xmin, xmax, zmin, zmax)
+	_ajuster_etiquettes.call_deferred()   # étiquettes posées par _batiment
+
+
+func _centre_rangee(r: int) -> float:
+	return (r - (_rep.lignes() - 1) / 2.0) * RANG
+
+
+func _coeur_du_campus(_xmin: float, _xmax: float) -> void:
+	## La place du campus (décor, aucune donnée) : une pelouse bordée de dalles,
+	## traversée par deux chemins en croix qui rejoignent les rues, une fontaine
+	## au centre, le mât et son drapeau, un panneau d'affichage, des bancs. Le sol
+	## (dalles, pelouse, chemins) est de la structure ; le reste dans « Decor ».
+	if _place.size == Vector2.ZERO:
+		return
+	var cx := _place.get_center().x
+	var cz := _place.get_center().y
+	var dalle := _mat(Charte.DALLE, 0.92)
+	var bord := _boite(_decor, Vector3(_place.size.x, 0.03, _place.size.y), Vector3(cx, 0.012, cz), dalle)
+	bord.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var pelouse := _boite(_decor, Vector3(_place.size.x - 2.0, 0.04, _place.size.y - 2.0), Vector3(cx, 0.02, cz),
+		_mat(Charte.PELOUSE_CLAIRE, 1.0))
+	pelouse.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# Chemins en croix : vers chaque rue (est), et d'un bout à l'autre de la place.
+	for r in _rues:
+		var zr: float = float(_rues[r])
+		var c := _boite(_decor, Vector3(_place.end.x - cx, 0.05, 1.4), Vector3((cx + _place.end.x) / 2.0, 0.025, zr), dalle)
+		c.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var axe := _boite(_decor, Vector3(1.4, 0.05, _place.size.y - 1.0), Vector3(cx, 0.025, cz), dalle)
+	axe.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var rond := _cylindre(_decor, 3.2, 3.2, 0.05, Vector3(cx, 0.027, cz), dalle, Vector3.ZERO, 36)
+	rond.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# Fontaine : vasque de pierre, eau, colonne, jet (animé : décoratif).
+	var pierre := _mat(Color("#bdb4a3"), 0.85)
+	_cylindre(_ornements, 1.8, 1.9, 0.55, Vector3(cx, 0.28, cz), pierre, Vector3.ZERO, 28)
+	var eau := Personnage.matiere(Charte.EAU, 0.15, 0.1)
+	_cylindre(_ornements, 1.58, 1.58, 0.06, Vector3(cx, 0.52, cz), eau, Vector3.ZERO, 28)
+	_cylindre(_ornements, 0.22, 0.3, 1.4, Vector3(cx, 0.95, cz), pierre, Vector3.ZERO, 12)
+	_cylindre(_ornements, 0.65, 0.25, 0.22, Vector3(cx, 1.7, cz), pierre, Vector3.ZERO, 16)
+	var jet_mat := StandardMaterial3D.new()
+	jet_mat.albedo_color = Color(Charte.EAU.lightened(0.45), 0.6)
+	jet_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	jet_mat.roughness = 0.1
+	var jet := _cylindre(_ornements, 0.05, 0.13, 1.0, Vector3(cx, 2.3, cz), jet_mat, Vector3.ZERO, 8)
+	jet.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_animes.append({"noeud": jet, "type": "jet", "base": jet.position})
+	# Mât et drapeau (aux couleurs du campus, aucune couleur de sens).
+	var mat_pos := Vector3(cx - 3.2, 0, cz - _place.size.y * 0.28)
+	_cylindre(_ornements, 0.07, 0.09, 7.5, mat_pos + Vector3(0, 3.75, 0), _mat(Color("#d7d9dc"), 0.4), Vector3.ZERO, 8)
+	_cylindre(_ornements, 0.32, 0.38, 0.28, mat_pos + Vector3(0, 0.14, 0), pierre, Vector3.ZERO, 10)
+	var drapeau := Node3D.new()
+	drapeau.position = mat_pos + Vector3(0.07, 6.85, 0)
+	_ornements.add_child(drapeau)
+	_boite(drapeau, Vector3(2.0, 1.2, 0.03), Vector3(1.0, 0, 0), _mat(Color("#27344d"), 0.8))
+	_boite(drapeau, Vector3(2.0, 0.24, 0.035), Vector3(1.0, 0, 0), _mat(Color("#f1ead8"), 0.8))
+	_animes.append({"noeud": drapeau, "type": "drapeau", "base": drapeau.rotation})
+	# Panneau d'affichage, tourné vers les rues : liège et feuilles claires.
+	var tableau := Vector3(cx + 2.4, 0, cz + _place.size.y * 0.3)
+	var support := Node3D.new()
+	support.position = tableau
+	support.rotation.y = deg_to_rad(20)
+	_ornements.add_child(support)
+	for cote in [-1.0, 1.0]:
+		_cylindre(support, 0.05, 0.05, 2.0, Vector3(cote * 1.0, 1.0, 0), _mat(Charte.METAL, 0.5), Vector3.ZERO, 6)
+	_boite(support, Vector3(2.2, 1.2, 0.08), Vector3(0, 1.5, 0), _mat(Color("#a0714c"), 0.9))
+	var feuilles := [Color("#f4f1e8"), Color("#efe4c8"), Color("#e9edf1"), Color("#f4f1e8")]
+	for i in 4:
+		_boite(support, Vector3(0.38, 0.46, 0.01), Vector3(-0.72 + i * 0.48, 1.5 + (0.14 if i % 2 else -0.1), 0.05),
+			_mat(feuilles[i], 0.9), Vector3(0, 0, deg_to_rad(-4 + 3 * i)))
+	# Bancs autour de la fontaine, tournés vers elle.
+	for k in 4:
+		var angle := PI / 4.0 + k * PI / 2.0
+		_banc(Vector3(cx + cos(angle) * 4.1, 0, cz + sin(angle) * 4.1), -angle - PI / 2.0)
+
+
+func _banc(p: Vector3, angle: float) -> void:
+	var bois := _mat(Charte.BOIS, 0.8)
+	var b := Node3D.new()
+	b.position = p
+	b.rotation.y = angle
+	_ornements.add_child(b)
+	_boite(b, Vector3(1.5, 0.08, 0.42), Vector3(0, 0.44, 0), bois)
+	_boite(b, Vector3(1.5, 0.38, 0.06), Vector3(0, 0.7, -0.2), bois)
+	for cote in [-1.0, 1.0]:
+		_boite(b, Vector3(0.06, 0.44, 0.38), Vector3(cote * 0.65, 0.22, 0), _mat(Charte.METAL, 0.5))
+
+
+func _identite(g: String, c: Vector3) -> void:
+	## Ce qui fait reconnaître chaque lieu, dans le nœud « Decor » (aucune donnée) :
+	## posé au bord du parvis ou sur la façade, hors des places des étudiants.
+	var avant := c.z + PROFONDEUR / 2.0
+	var bois := _mat(Charte.BOIS, 0.8)
+	var metal := _mat(Charte.METAL, 0.5)
+	match g:
+		"atelier_design":
+			for k in [[-4.75, 0.9, 25.0], [4.75, 1.2, -30.0]]:
+				_chevalet(Vector3(c.x + k[0], 0, avant + k[1]), deg_to_rad(k[2]))
+		"asso_sportive":
+			var sphere := MeshInstance3D.new()
+			var sm := SphereMesh.new()
+			sm.radius = 0.24
+			sm.height = 0.48
+			sphere.mesh = sm
+			sphere.material_override = _mat(Color("#f4f4f2"), 0.6)
+			sphere.position = Vector3(c.x - 4.3, 0.24, avant + 5.0)
+			_ornements.add_child(sphere)
+			for i in 3:
+				var tache := MeshInstance3D.new()
+				var ts := SphereMesh.new()
+				ts.radius = 0.08
+				ts.height = 0.16
+				tache.mesh = ts
+				tache.material_override = _mat(Color("#2b2730"), 0.6)
+				tache.position = sphere.position + Vector3(0.2 * cos(i * 2.1), 0.12 + 0.06 * i, 0.2 * sin(i * 2.1))
+				_ornements.add_child(tache)
+			# Petit but : deux poteaux, une barre, un filet sombre.
+			var but := Node3D.new()
+			but.position = Vector3(c.x - 5.0, 0, avant + 3.6)
+			but.rotation.y = PI / 2.0
+			_ornements.add_child(but)
+			var blanc := _mat(Color("#f4f4f2"), 0.5)
+			for cote in [-1.0, 1.0]:
+				_cylindre(but, 0.05, 0.05, 1.1, Vector3(cote * 0.8, 0.55, 0), blanc, Vector3.ZERO, 6)
+			_cylindre(but, 0.05, 0.05, 1.7, Vector3(0, 1.1, 0), blanc, Vector3(0, 0, PI / 2.0), 6)
+			var filet := StandardMaterial3D.new()
+			filet.albedo_color = Color(0.15, 0.15, 0.18, 0.35)
+			filet.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			_boite(but, Vector3(1.6, 1.05, 0.02), Vector3(0, 0.55, -0.45), filet)
+		"club_humour":
+			# Deux masques de théâtre sur la façade, de part et d'autre de l'oculus.
+			for k in [[-1.7, 1.0, Color("#f2ead6")], [1.7, -1.0, Color("#d8c27a")]]:
+				_masque(Vector3(c.x + k[0], 3.55, avant + 0.08), float(k[1]), k[2])
+		"cafeteria":
+			for cote in [-1.0, 1.0]:
+				var t := Vector3(c.x + cote * 4.9, 0, avant + 2.2)
+				for d in [-1.0, 1.0]:
+					var chaise := Node3D.new()
+					chaise.position = t + Vector3(d * 0.75, 0, 0)
+					chaise.rotation.y = d * PI / 2.0
+					_ornements.add_child(chaise)
+					_boite(chaise, Vector3(0.42, 0.05, 0.42), Vector3(0, 0.45, 0), metal)
+					_boite(chaise, Vector3(0.42, 0.45, 0.04), Vector3(0, 0.7, -0.2), metal)
+					_cylindre(chaise, 0.03, 0.03, 0.45, Vector3(0, 0.22, 0), metal, Vector3.ZERO, 6)
+			# Ardoise du menu, sur pied, au bord du parvis.
+			var ardoise := Node3D.new()
+			ardoise.position = Vector3(c.x + 4.3, 0, avant + 5.3)
+			ardoise.rotation.y = deg_to_rad(-20)
+			_ornements.add_child(ardoise)
+			for sens in [-1.0, 1.0]:
+				_boite(ardoise, Vector3(0.6, 0.9, 0.04), Vector3(0, 0.45, sens * 0.12), _mat(Color("#2c3030"), 0.9),
+					Vector3(sens * deg_to_rad(12), 0, 0))
+		"residence_a", "residence_b":
+			# Plaque au-dessus de l'entrée, jardinières aux balcons, vélos garés.
+			var plaque := _boite(_ornements, Vector3(2.6, 0.42, 0.06), Vector3(c.x, 2.45, avant + 0.07), _mat(Color("#2f3542"), 0.6))
+			plaque.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			var texte := Label3D.new()
+			texte.text = "RÉSIDENCE " + ("A" if g == "residence_a" else "B")
+			if police:
+				texte.font = police
+			texte.font_size = 40
+			texte.pixel_size = 0.0045
+			texte.modulate = Color("#f1ead8")
+			texte.outline_size = 0
+			texte.position = Vector3(c.x, 2.45, avant + 0.11)
+			texte.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			_ornements.add_child(texte)
+			for etage in [1, 2]:
+				for i in 3:
+					var y: float = 0.75 + etage * 2.1 + 0.18
+					_boite(_ornements, Vector3(0.8, 0.22, 0.25), Vector3(c.x - 2.4 + i * 2.4, y, avant + 0.85), _mat(Color("#6a4a36"), 0.9))
+					var fl := MeshInstance3D.new()
+					var fm := SphereMesh.new()
+					fm.radius = 0.22
+					fm.height = 0.3
+					fl.mesh = fm
+					fl.material_override = _mat(Color("#e8a7b6") if (i + etage) % 2 == 0 else Color("#f3efe6"), 0.9)
+					fl.position = Vector3(c.x - 2.4 + i * 2.4, y + 0.2, avant + 0.85)
+					_ornements.add_child(fl)
+			for k in 2:
+				_velo(Vector3(c.x + 4.0 + k * 0.55, 0, avant + 4.9), deg_to_rad(90.0), Color("#3f5a4a") if k == 0 else Color("#55565d"))
+
+
+func _panneau_fleche(p: Vector3) -> void:
+	## Panneau fléché de carrefour, sans texte : un repère du décor.
+	var bois := _mat(Charte.BOIS.lightened(0.1), 0.8)
+	_cylindre(_ornements, 0.06, 0.07, 2.4, p + Vector3(0, 1.2, 0), _mat(Charte.METAL, 0.5), Vector3.ZERO, 6)
+	for k in [[2.1, 0.6], [1.75, -0.9], [1.4, 2.2]]:
+		var f := Node3D.new()
+		f.position = p + Vector3(0, k[0], 0)
+		f.rotation.y = k[1]
+		_ornements.add_child(f)
+		_boite(f, Vector3(0.9, 0.22, 0.05), Vector3(0.45, 0, 0), bois)
+		_prisme(f, Vector3(0.24, 0.22, 0.05), Vector3(0.99, 0, 0), bois, Vector3(0, 0, -PI / 2.0))
+
+
+func _chevalet(p: Vector3, angle: float) -> void:
+	var ch := Node3D.new()
+	ch.position = p
+	ch.rotation.y = angle
+	_ornements.add_child(ch)
+	var bois := _mat(Charte.BOIS.lightened(0.15), 0.8)
+	for k in [[-0.3, 0.12], [0.3, 0.12], [0.0, -0.35]]:
+		_cylindre(ch, 0.03, 0.035, 1.75, Vector3(k[0], 0.85, k[1]), bois,
+			Vector3(deg_to_rad(-8 if k[1] > 0 else 14), 0, deg_to_rad(-6 * signf(k[0]))), 6)
+	_boite(ch, Vector3(0.82, 0.66, 0.04), Vector3(0, 1.25, 0.16), _mat(Color("#f2ece0"), 0.9), Vector3(deg_to_rad(-8), 0, 0))
+	# Une esquisse en tons de crayon : aucune couleur de sens.
+	_boite(ch, Vector3(0.36, 0.22, 0.01), Vector3(-0.12, 1.32, 0.185), _mat(Color("#6d655c"), 0.9), Vector3(deg_to_rad(-8), 0, 0.3))
+	_boite(ch, Vector3(0.2, 0.2, 0.01), Vector3(0.18, 1.14, 0.18), _mat(Color("#a39888"), 0.9), Vector3(deg_to_rad(-8), 0, -0.2))
+	_boite(ch, Vector3(0.7, 0.04, 0.08), Vector3(0, 0.9, 0.2), bois)
+
+
+func _masque(p: Vector3, humeur: float, couleur: Color) -> void:
+	## Un masque de théâtre (comédie : humeur 1, tragédie : -1), plaqué en façade.
+	var m := Node3D.new()
+	m.position = p
+	m.rotation.z = 0.18 * humeur
+	_ornements.add_child(m)
+	var visage := MeshInstance3D.new()
+	var vm := SphereMesh.new()
+	vm.radius = 0.4
+	vm.height = 0.9
+	visage.mesh = vm
+	visage.scale = Vector3(1.0, 1.0, 0.25)
+	visage.material_override = _mat(couleur, 0.5)
+	m.add_child(visage)
+	var noir := _mat(Color("#2b2730"), 0.6)
+	for cote in [-1.0, 1.0]:
+		_boite(m, Vector3(0.18, 0.08, 0.04), Vector3(cote * 0.15, 0.12, 0.1), noir, Vector3(0, 0, cote * 0.3 * humeur))
+	for k in 3:
+		var dx := (k - 1) * 0.11
+		var dy := -0.2 + (0.04 if k != 1 else -0.03) * humeur
+		_boite(m, Vector3(0.12, 0.05, 0.04), Vector3(dx, dy, 0.1), noir, Vector3(0, 0, (k - 1) * 0.45 * humeur))
+
+
+func _velo(p: Vector3, angle: float, couleur: Color) -> void:
+	var v := Node3D.new()
+	v.position = p
+	v.rotation.y = angle
+	_ornements.add_child(v)
+	var noir := _mat(Color("#232327"), 0.7)
+	for cote in [-1.0, 1.0]:
+		var roue := MeshInstance3D.new()
+		var t := TorusMesh.new()
+		t.inner_radius = 0.26
+		t.outer_radius = 0.31
+		t.rings = 16
+		t.ring_segments = 4
+		roue.mesh = t
+		roue.material_override = noir
+		roue.rotation = Vector3(0, 0, PI / 2.0)
+		roue.position = Vector3(0, 0.31, cote * 0.5)
+		v.add_child(roue)
+	var cadre := _mat(couleur, 0.5)
+	_boite(v, Vector3(0.05, 0.05, 0.85), Vector3(0, 0.55, 0), cadre, Vector3(deg_to_rad(-10), 0, 0))
+	_boite(v, Vector3(0.05, 0.4, 0.05), Vector3(0, 0.52, -0.2), cadre)
+	_boite(v, Vector3(0.45, 0.04, 0.04), Vector3(0, 0.82, 0.38), noir)
+	_boite(v, Vector3(0.16, 0.05, 0.24), Vector3(0, 0.75, -0.22), noir)
 
 
 func _libre(p: Vector3, marge := 0.6) -> bool:
@@ -535,6 +894,8 @@ func _libre(p: Vector3, marge := 0.6) -> bool:
 		if absf(p.x - c.x) < 5.2 + marge and p.z > c.z - PROFONDEUR / 2.0 - marge \
 				and p.z < c.z + PROFONDEUR / 2.0 + PARVIS + marge:
 			return false
+	if _place.grow(marge).has_point(Vector2(p.x, p.z)):
+		return false
 	for r in _rues:
 		if absf(p.z - float(_rues[r])) < LARGEUR_RUE / 2.0 + marge:
 			return false
@@ -563,19 +924,19 @@ func _vegetation_et_mobilier(xmin: float, xmax: float, zmin: float, zmax: float)
 		for dx in [-4.0, 0.0, 4.0]:
 			candidats.append(c + Vector3(dx + hasard.randf_range(-0.6, 0.6), 0,
 				-PROFONDEUR / 2.0 - 2.6 + hasard.randf_range(-0.5, 0.5)))
-	var x := xmin - 6.0
+	var x := _place.position.x - 4.0
 	while x <= xmax + 6.0:
 		candidats.append(Vector3(x, 0, zmin - 4.0 + hasard.randf_range(-1, 1)))
 		candidats.append(Vector3(x, 0, zmax + 4.0 + hasard.randf_range(-1, 1)))
 		x += 5.5
 	var z := zmin - 2.0
 	while z <= zmax + 2.0:
-		candidats.append(Vector3(xmin - 6.0 + hasard.randf_range(-1, 1), 0, z))
+		candidats.append(Vector3(_place.position.x - 3.0 + hasard.randf_range(-1, 1), 0, z))
 		candidats.append(Vector3(xmax + 6.0 + hasard.randf_range(-1, 1), 0, z))
 		z += 5.5
 	for p in candidats:
-		if not _libre(p, 1.2):
-			continue
+		if not _libre(p, 1.2) or hasard.randf() < 0.45:
+			continue   # 17/12 : moins d'arbres, la végétation ne domine plus
 		var e := hasard.randf_range(0.85, 1.25)
 		if hasard.randf() < 0.4:
 			sapins.append(Transform3D(Basis().scaled(Vector3(e, e * 1.1, e)), p + Vector3(0, 1.7 * e, 0)))
@@ -594,7 +955,7 @@ func _vegetation_et_mobilier(xmin: float, xmax: float, zmin: float, zmax: float)
 	# Lampadaires et bancs le long des rues, côté opposé aux bâtiments.
 	for r in _rues:
 		var zr: float = float(_rues[r]) + LARGEUR_RUE / 2.0 + 1.0
-		var xl := xmin - 3.0
+		var xl := _place.end.x + 1.5
 		var i := 0
 		while xl <= xmax + 3.0:
 			var p := Vector3(xl, 0, zr)
@@ -629,15 +990,35 @@ func _vegetation_et_mobilier(xmin: float, xmax: float, zmin: float, zmax: float)
 	dossier.size = Vector3(1.6, 0.45, 0.08)
 	var massif := CylinderMesh.new()
 	massif.top_radius = 0.9; massif.bottom_radius = 0.95; massif.height = 0.08; massif.radial_segments = 12
-	_multi(tronc, _mat(Color("#5d4130"), 0.9), troncs)
-	_multi(houppier, _mat(Color("#3f6e2c"), 0.95), houppiers)
-	_multi(sapin, _mat(Color("#2f5a33"), 0.95), sapins)
-	_multi(buisson, _mat(Color("#4c7d36"), 0.95), buissons)
-	_multi(mat_lampadaire, _mat(Color("#3a3d44"), 0.5), lampadaires)
+	_multi(tronc, _mat(Charte.TRONC, 0.9), troncs)
+	_multi(houppier, _mat(Charte.FEUILLAGE, 0.95), houppiers)
+	_multi(sapin, _mat(Charte.FEUILLAGE_SOMBRE, 0.95), sapins)
+	_multi(buisson, _mat(Charte.FEUILLAGE.lightened(0.1), 0.95), buissons)
+	_multi(mat_lampadaire, _mat(Charte.METAL, 0.5), lampadaires)
 	_multi(lanterne, _mat(Color("#ffe1a8"), 0.3, 0.8), lanternes, false)
-	_multi(assise, _mat(Color("#8a5f3c"), 0.8), bancs)
-	_multi(dossier, _mat(Color("#8a5f3c"), 0.8), dossiers)
-	_multi(massif, _mat(Color("#c97b8e"), 0.9), fleurs, false)
+	_multi(assise, _mat(Charte.BOIS, 0.8), bancs)
+	_multi(dossier, _mat(Charte.BOIS, 0.8), dossiers)
+	_multi(massif, _mat(PELOUSE.darkened(0.08), 0.9), fleurs, false)
+	# Mobilier étudiant (P3) : râteliers à vélos aux angles des rues, panneaux
+	# fléchés aux carrefours des allées. Décor fixe, sans donnée.
+	var poses_arceaux := []
+	for r in _rues:
+		var zr: float = float(_rues[r]) - LARGEUR_RUE / 2.0 - 0.7
+		for k in range(1, _allees.size() - 1):
+			var xa: float = float(_allees[k]) + LARGEUR_ALLEE / 2.0 + 0.5
+			for i in 3:
+				poses_arceaux.append(Transform3D(Basis(Vector3.RIGHT, PI / 2.0).rotated(Vector3.UP, PI / 2.0),
+					Vector3(xa + i * 0.45, 0.35, zr)))
+	var arceau := TorusMesh.new()
+	arceau.inner_radius = 0.3
+	arceau.outer_radius = 0.35
+	arceau.rings = 12
+	arceau.ring_segments = 4
+	_multi(arceau, _mat(Color("#9aa0a8"), 0.4), poses_arceaux)
+	for r in _rues:
+		for k in range(1, _allees.size() - 1, 2):
+			_panneau_fleche(Vector3(float(_allees[k]) - LARGEUR_ALLEE / 2.0 - 0.5, 0,
+				float(_rues[r]) + LARGEUR_RUE / 2.0 + 0.6))
 
 
 func _batiment(g: String, c: Vector3) -> void:
@@ -668,7 +1049,7 @@ func _batiment(g: String, c: Vector3) -> void:
 			_boite(_batiments, Vector3(largeur - 1.6, 1.4, 0.06), c + Vector3(0, 1.5, avant + 0.03), vitrage_chaud)
 			# Store rayé au-dessus de la vitrine.
 			for i in 8:
-				var bande := Color("#b8574a") if i % 2 == 0 else Color("#f3ece0")
+				var bande := Color("#5f7282") if i % 2 == 0 else Color("#f3ece0")   # aucune couleur de sens
 				_boite(_batiments, Vector3(largeur / 8.0, 0.05, 1.3),
 					c + Vector3(-largeur / 2.0 + largeur / 16.0 + i * largeur / 8.0, 2.55, avant + 0.6),
 					_mat(bande, 0.8), Vector3(deg_to_rad(18), 0, 0))
@@ -677,7 +1058,7 @@ func _batiment(g: String, c: Vector3) -> void:
 				var t := c + Vector3(cote * 4.9, 0, avant + 2.2)
 				_cylindre(_batiments, 0.45, 0.45, 0.05, t + Vector3(0, 0.75, 0), _mat(Color("#f3ece0")))
 				_cylindre(_batiments, 0.04, 0.04, 2.2, t + Vector3(0, 1.1, 0), _mat(Color("#3a3d44"), 0.5), Vector3.ZERO, 6)
-				_cylindre(_batiments, 0.02, 1.2, 0.45, t + Vector3(0, 2.25, 0), _mat(Color("#b8574a")), Vector3.ZERO, 8)
+				_cylindre(_batiments, 0.02, 1.2, 0.45, t + Vector3(0, 2.25, 0), _mat(Color("#f1ead8")), Vector3.ZERO, 8)
 		"asso_sportive":
 			largeur = 9.5
 			hauteur = 3.6
@@ -697,7 +1078,7 @@ func _batiment(g: String, c: Vector3) -> void:
 			tore.inner_radius = 0.2; tore.outer_radius = 0.24
 			cercle.mesh = tore
 			cercle.position = panier + Vector3(0, 2.75, 0.45)
-			cercle.material_override = _mat(Color("#d9622b"), 0.6)
+			cercle.material_override = _mat(Color("#7a3b2e"), 0.6)
 			_batiments.add_child(cercle)
 		"residence_a", "residence_b":
 			hauteur = 6.6 if g == "residence_a" else 7.2
@@ -742,14 +1123,8 @@ func _batiment(g: String, c: Vector3) -> void:
 	var parvis := _boite(_batiments, Vector3(9.4, 0.05, PARVIS), c + Vector3(0, 0.025, avant + PARVIS / 2.0), _mat(PAVE, 0.9))
 	parvis.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_boites[g] = AABB(c + Vector3(-largeur / 2.0, 0, -PROFONDEUR / 2.0), Vector3(largeur, hauteur + 1.5, PROFONDEUR))
-	var nom := _etiquette(groupes_lisibles.get(g, g.replace("_", " ")), 64, ENCRE)
-	nom.position = c + Vector3(0, hauteur + 2.0, 0)
-	nom.offset = Vector2(0, 50)      # en pixels de police : au-dessus du compte
-	_batiments.add_child(nom)
-	var compte := _etiquette("", 44, Color("#64607a"))
-	compte.position = c + Vector3(0, hauteur + 2.0, 0)
-	_batiments.add_child(compte)
-	_comptes[g] = compte
+	# Nom, effectif et sens du groupe : étiquette 2D dessinée par main.gd au-dessus
+	# du toit (etiquettes_ecran), sur fond sombre, jamais coupée par le bandeau.
 
 
 func _etiquette(texte: String, taille: int, couleur: Color) -> Label3D:
@@ -761,6 +1136,7 @@ func _etiquette(texte: String, taille: int, couleur: Color) -> Label3D:
 	# Taille fixe à l'écran : lisible en vue d'ensemble comme de près.
 	l.fixed_size = true
 	l.pixel_size = 0.0003
+	l.set_meta("pixel_base", 0.0003)
 	l.modulate = Color("#fbfaf7")
 	l.outline_size = 14
 	l.outline_modulate = Color(couleur, 0.95)
@@ -795,39 +1171,106 @@ func _construire_chemins() -> void:
 
 
 func _placer_camera() -> void:
-	var dir := Vector3(sin(_c_lacet) * cos(_c_tangage), sin(_c_tangage), cos(_c_lacet) * cos(_c_tangage))
-	_camera.look_at_from_position(_c_cible + dir * _c_distance, _c_cible, Vector3.UP)
+	_poser(_c_cible, _c_lacet, _c_tangage, _c_distance)
+	var h := 2.0 * _c_distance * tan(deg_to_rad(_camera.fov / 2.0))
+	_camera.h_offset = _c_decalage.x * h
+	_camera.v_offset = _c_decalage.y * h
+
+
+func _poser(cible: Vector3, lacet: float, tangage: float, distance: float) -> void:
+	## Orthographique : la « distance » règle la hauteur du champ (même cadre
+	## qu'en perspective à cette distance) ; la caméra recule assez pour ne rien
+	## couper. Perspective : la caméra est à cette distance de sa cible.
+	var dir := Vector3(sin(lacet) * cos(tangage), sin(tangage), cos(lacet) * cos(tangage))
+	if orthographique:
+		_camera.size = 2.0 * distance * tan(deg_to_rad(_camera.fov / 2.0))
+		_camera.look_at_from_position(cible + dir * maxf(distance, 150.0), cible, Vector3.UP)
+	else:
+		_camera.look_at_from_position(cible + dir * distance, cible, Vector3.UP)
+
+
+func basculer_projection() -> void:
+	orthographique = not orthographique
+	_camera.projection = Camera3D.PROJECTION_ORTHOGONAL if orthographique \
+		else Camera3D.PROJECTION_PERSPECTIVE
+	_ajuster_etiquettes()
+	_placer_camera()
+	_reveiller()
+
+
+func _ajuster_etiquettes() -> void:
+	## Même taille à l'écran pour les noms de bâtiments et les prénoms, quelle que
+	## soit la projection (voir FACTEUR_ORTHO).
+	var f := FACTEUR_ORTHO if orthographique else 1.0
+	var liste: Array = []
+	if _batiments:
+		liste.append_array(_batiments.get_children())
+	for id in _perso:
+		liste.append(_perso[id].nom)
+	for n in liste:
+		if n is Label3D and n.has_meta("pixel_base"):
+			(n as Label3D).pixel_size = float(n.get_meta("pixel_base")) * f
+
+
+func _zone_vp() -> Rect2:
+	## La zone utile en pixels du viewport (toute la vue si zone_utile est vide).
+	var taille := Vector2(_vp.size)
+	if zone_utile.size == Vector2.ZERO:
+		return Rect2(Vector2.ZERO, taille)
+	return Rect2(zone_utile.position * _echelle, zone_utile.size * _echelle).intersection(
+		Rect2(Vector2.ZERO, taille))
+
+
+func _emprise_ecran() -> Rect2:
+	## Ce qu'il faut voir, projeté : l'emprise utile du campus, plus la place des
+	## étiquettes 2D au-dessus des toits (HAUT_ETIQUETTE pixels logiques).
+	var boite := Rect2(_camera.unproject_position(_campus.get_endpoint(0)), Vector2.ZERO)
+	for i in 8:
+		boite = boite.expand(_camera.unproject_position(_campus.get_endpoint(i)))
+	for g in _boites:
+		var b: AABB = _boites[g]
+		var p := _camera.unproject_position(Vector3(b.get_center().x, b.end.y + 0.4, b.get_center().z))
+		boite = boite.expand(p - Vector2(0, HAUT_ETIQUETTE * _echelle))
+	return boite
 
 
 func _cadrer() -> void:
-	## Vue d'ensemble : plongée à 48°, orientée à 32°, et la distance la plus
-	## courte qui fait tenir tout le campus dans la vue, avec une marge.
+	## Vue d'ensemble : plongée à 40°, orientée à 18°, et le cadre le plus serré
+	## qui fait tenir l'emprise utile du campus ET ses étiquettes dans la zone
+	## utile, avec une marge ; puis le cadre est recentré sur cette zone par un
+	## décalage d'objectif (h_offset, v_offset), sans tourner la caméra.
 	if _camera == null or not _camera.is_inside_tree() or _campus.size == Vector3.ZERO:
 		return
 	_suivi = false
 	_cible = _campus.get_center() * Vector3(1, 0, 1)
-	_lacet = deg_to_rad(32.0)
-	_tangage = deg_to_rad(48.0)
-	var taille := Vector2(_vp.size)
+	_lacet = deg_to_rad(LACET)
+	_tangage = deg_to_rad(TANGAGE)
+	var zone := _zone_vp()
 	var garde := _camera.global_transform
-	var dir := Vector3(sin(_lacet) * cos(_tangage), sin(_tangage), cos(_lacet) * cos(_tangage))
+	var garde_taille := _camera.size
+	var garde_h := _camera.h_offset
+	var garde_v := _camera.v_offset
+	_camera.h_offset = 0.0
+	_camera.v_offset = 0.0
 	var d := 12.0
+	var emprise := Rect2()
 	while d < 260.0:
-		_camera.look_at_from_position(_cible + dir * d, _cible, Vector3.UP)
-		var dedans := true
+		_poser(_cible, _lacet, _tangage, d)
+		var derriere := false
 		for i in 8:
-			var coin := _campus.get_endpoint(i)
-			if _camera.is_position_behind(coin):
-				dedans = false
+			if _camera.is_position_behind(_campus.get_endpoint(i)):
+				derriere = true
+		if not derriere:
+			emprise = _emprise_ecran()
+			if emprise.size.x <= zone.size.x * 0.96 and emprise.size.y <= zone.size.y * 0.95:
 				break
-			var p := _camera.unproject_position(coin)
-			if p.x < taille.x * 0.03 or p.x > taille.x * 0.97 or p.y < taille.y * 0.04 or p.y > taille.y * 0.96:
-				dedans = false
-				break
-		if dedans:
-			break
-		d += 1.5
+		d += 0.5
+	var ecart := zone.get_center() - emprise.get_center()
+	_decalage = Vector2(-ecart.x, ecart.y) / maxf(1.0, float(_vp.size.y))
 	_camera.global_transform = garde
+	_camera.size = garde_taille
+	_camera.h_offset = garde_h
+	_camera.v_offset = garde_v
 	_distance = d
 	if _premier_cadrage:
 		_premier_cadrage = false
@@ -835,6 +1278,7 @@ func _cadrer() -> void:
 		_c_lacet = _lacet
 		_c_tangage = _tangage
 		_c_distance = _distance
+		_c_decalage = _decalage
 		_placer_camera()
 	_reveiller()
 
@@ -870,6 +1314,11 @@ func touche(event: InputEventKey) -> bool:
 					_distance = clampf(_distance * 1.15, 5.0, 220.0)
 				KEY_C:
 					_cadrer()
+				KEY_O:
+					basculer_projection()
+				KEY_I:
+					tous_les_noms = not tous_les_noms
+					_vu.clear()
 				KEY_F:
 					suivre(not _suivi)
 				_:
@@ -890,10 +1339,25 @@ func suivre(oui: bool) -> void:
 
 func etat_camera() -> Dictionary:
 	return {"cible": _cible, "lacet": rad_to_deg(_lacet), "tangage": rad_to_deg(_tangage),
-		"distance": _distance, "suivi": _suivi}
+		"distance": _distance, "suivi": _suivi, "orthographique": orthographique}
 
 
 func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and interface.is_valid():
+		var bi := event as InputEventMouseButton
+		if bi.pressed and bi.button_index == MOUSE_BUTTON_LEFT:
+			_appui_interface = false
+		# Position de l'événement (pas celle du curseur) dans le repère de la scène.
+		var ou: Vector2 = get_global_transform() * bi.position
+		if (bi.pressed or _appui_interface) and interface.call(bi, ou):
+			_appui_interface = bi.pressed and bi.button_index == MOUSE_BUTTON_LEFT
+			accept_event()
+			return
+		if not bi.pressed and bi.button_index == MOUSE_BUTTON_LEFT:
+			_appui_interface = false
+	if event is InputEventMouseMotion and _appui_interface:
+		accept_event()
+		return
 	if event is InputEventMouseButton:
 		var b := event as InputEventMouseButton
 		if b.button_index == MOUSE_BUTTON_WHEEL_UP and b.pressed:
@@ -994,6 +1458,7 @@ func animer(ev: Dictionary, couleur: Color) -> void:
 	var de: String = ev["de"]
 	var vers: String = ev.get("vers", "")
 	if ev["type"] == "prive" and _places.has(vers):
+		_tracer_lien(de, vers, couleur)
 		# Une conversation en cours se prolonge sur place.
 		for qui in [de, vers]:
 			if _marches.has(qui) and _marches[qui]["vers"] in [de, vers] and not _marches[qui]["retour"]:
@@ -1006,6 +1471,9 @@ func animer(ev: Dictionary, couleur: Color) -> void:
 			var chemin := _trajet(de, vers)
 			_marches[de] = {"chemin": chemin, "vers": vers, "t": 0.0,
 				"longueur": _longueur(chemin), "pause": DUREE_ECHANGE, "retour": false}
+			# Le trait dure le temps de l'aller et de l'échange.
+			_liens[-1]["reste"] = _longueur(chemin) / VITESSE_MARCHE * 1.35 + DUREE_ECHANGE
+			_liens[-1]["duree"] = _liens[-1]["reste"]
 			compteurs["marches"] += 1
 			_reveiller()
 			return
@@ -1045,6 +1513,79 @@ func animer(ev: Dictionary, couleur: Color) -> void:
 	_reveiller()
 
 
+func _tracer_lien(de: String, vers: String, couleur: Color) -> void:
+	## Message privé RÉEL : un arc entre les deux têtes, de la couleur du sens
+	## transmis par le message (gris neutre s'il n'en transmet pas : choisi par
+	## main.gd), et une bulle « … » au sommet. Disparaît en fondu.
+	var bulle := Label3D.new()
+	bulle.text = "…"
+	if police:
+		bulle.font = police
+	bulle.font_size = 64
+	bulle.fixed_size = true
+	bulle.pixel_size = 0.0004 * (FACTEUR_ORTHO if orthographique else 1.0)
+	bulle.modulate = Color.WHITE
+	bulle.outline_size = 22
+	bulle.outline_modulate = couleur.darkened(0.15)
+	bulle.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	bulle.no_depth_test = true
+	bulle.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_effets.add_child(bulle)
+	_liens.append({"de": de, "vers": vers, "couleur": couleur, "reste": DUREE_TRAIT,
+		"duree": DUREE_TRAIT, "bulle": bulle})
+	compteurs["traits"] += 1
+
+
+func _dessiner_liens(delta: float) -> void:
+	_liens_mesh.clear_surfaces()
+	for l in _liens:
+		l["reste"] -= delta
+	for l in _liens.filter(func(x): return x["reste"] <= 0.0):
+		(l["bulle"] as Node).queue_free()
+	_liens = _liens.filter(func(x): return x["reste"] > 0.0)
+	if _liens.is_empty():
+		return
+	_liens_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES, _liens_mat)
+	var h := Vector3(0, HAUTEUR_TRAIT, 0)
+	for l in _liens:
+		var a := _position(l["de"]) + h
+		var b := _position(l["vers"]) + h
+		var d := a.distance_to(b)
+		var haut := 0.8 + d * 0.12
+		var alpha := clampf(float(l["reste"]) / 0.6, 0.0, 1.0) * clampf((float(l["duree"]) - float(l["reste"])) / 0.25, 0.0, 1.0)
+		var c := Color(l["couleur"], 0.9 * alpha)
+		var cote := (b - a).cross(Vector3.UP)
+		cote = cote.normalized() * 0.09 if cote.length() > 0.01 else Vector3(0.09, 0, 0)
+		var n := 16
+		var avant := a
+		for i in range(1, n + 1):
+			var t := float(i) / n
+			var p := a.lerp(b, t) + Vector3(0, sin(t * PI) * haut, 0)
+			for v in [avant + cote, avant - cote, p + cote, avant - cote, p - cote, p + cote]:
+				_liens_mesh.surface_set_color(c)
+				_liens_mesh.surface_add_vertex(v)
+			avant = p
+		var bulle: Label3D = l["bulle"]
+		bulle.position = a.lerp(b, 0.5) + Vector3(0, haut + 0.5, 0)
+		bulle.modulate.a = alpha
+		bulle.outline_modulate.a = alpha
+	_liens_mesh.surface_end()
+
+
+func _animer_decor() -> void:
+	## Micro-animations du décor (drapeau, jet de la fontaine) : DÉCORATIVES,
+	## sans rapport avec les données ; coupées avec le décor (X) ou seules (Maj+X).
+	if not (decor_visible and animations_decor):
+		return
+	for a in _animes:
+		var n: Node3D = a["noeud"]
+		match str(a["type"]):
+			"drapeau":
+				n.rotation = (a["base"] as Vector3) + Vector3(0, sin(_t * 1.6) * 0.16, sin(_t * 2.3) * 0.03)
+			"jet":
+				n.scale = Vector3(1.0, 1.0 + sin(_t * 5.0) * 0.12, 1.0)
+
+
 func eclater(id: String) -> void:
 	if _perso.has(id) and not _hors_champ.has(id) and is_visible_in_tree():
 		_sauts[id] = DUREE_SAUT
@@ -1059,13 +1600,24 @@ func vider_animations() -> void:
 		(o["noeud"] as Node).queue_free()
 	_vols.clear()
 	_ondes.clear()
+	for l in _liens:
+		(l["bulle"] as Node).queue_free()
+	_liens.clear()
+	if _liens_mesh:
+		_liens_mesh.clear_surfaces()
 	for id in _marches.keys() + _sauts.keys() + _echanges.keys():
 		if _perso.has(id):
 			(_perso[id] as Node3D).position = _places[id]
-			(_perso[id] as Node3D).rotation.y = 0.0
+			(_perso[id] as Node3D).rotation.y = _regard(id)
 	_marches.clear()
 	_sauts.clear()
 	_echanges.clear()
+
+
+func _regard(id: String) -> float:
+	## Orientation de repos : face à la caméra, à ±16° près, fixe et tirée de
+	## l'identifiant (aucune donnée) : la foule paraît moins alignée au cordeau.
+	return deg_to_rad(float(Representation.empreinte(id + ":regard") % 33 - 16))
 
 
 func _position(id: String) -> Vector3:
@@ -1073,6 +1625,40 @@ func _position(id: String) -> Vector3:
 		var n: Node3D = _perso[id]
 		return Vector3(n.position.x, 0, n.position.z)
 	return _places.get(id, Vector3.ZERO)
+
+
+func _ecran(v: Vector3) -> Vector2:
+	## Un point du monde en coordonnées de la scène principale (pixels logiques).
+	return position + _camera.unproject_position(v) / _echelle
+
+
+func etiquettes_ecran() -> Array:
+	## Ancre à l'écran de l'étiquette de chaque bâtiment (au-dessus du toit).
+	## Le texte est composé par main.gd depuis l'état ; ici, la seule géométrie.
+	var r := []
+	if _camera == null or not is_visible_in_tree():
+		return r
+	for g in _boites:
+		var b: AABB = _boites[g]
+		var haut := Vector3(b.get_center().x, b.end.y + 0.4, b.get_center().z)
+		if not _camera.is_position_behind(haut):
+			r.append({"groupe": g, "pos": _ecran(haut)})
+	return r
+
+
+func noms_ecran() -> Array:
+	## Prénoms affichés (survol, sélection, ou tous avec I), à suivre la tête.
+	var r := []
+	if _camera == null or not is_visible_in_tree():
+		return r
+	for id in _noms:
+		if not _perso.has(id) or _hors_champ.has(id):
+			continue
+		var p: Node3D = _perso[id]
+		var tete := p.position + Vector3(0, 2.45 * p.scale.y, 0)
+		if not _camera.is_position_behind(tete):
+			r.append({"id": id, "nom": p.nom.text, "pos": _ecran(tete)})
+	return r
 
 
 func place_de(id: String) -> Vector3:
@@ -1143,8 +1729,11 @@ func _process(delta: float) -> void:
 	_c_lacet = lerpf(_c_lacet, _lacet, k)
 	_c_tangage = lerpf(_c_tangage, _tangage, k)
 	_c_distance = lerpf(_c_distance, _distance, k)
+	_c_decalage = _c_decalage.lerp(_decalage, k)
 	_placer_camera()
 	_animer(delta)
+	_dessiner_liens(delta)
+	_animer_decor()
 	if _sale:
 		_sale = false
 		_colorer()
@@ -1193,7 +1782,7 @@ func _animer(delta: float) -> void:
 				if not _hors_champ.has(id):
 					p.echanger(_t)
 			elif not _hors_champ.has(id):
-				p.rotation.y = lerp_angle(p.rotation.y, 0.0, 1.0 - exp(-4.0 * delta))
+				p.rotation.y = lerp_angle(p.rotation.y, _regard(id), 1.0 - exp(-4.0 * delta))
 				p.attendre(_t)
 		var hauteur := 0.0
 		if _sauts.has(id):
@@ -1202,6 +1791,7 @@ func _animer(delta: float) -> void:
 				_sauts.erase(id)
 			else:
 				hauteur = sin((1.0 - float(_sauts[id]) / DUREE_SAUT) * PI) * 0.45
+		p.pulser(sin((1.0 - float(_sauts[id]) / DUREE_SAUT) * PI) if _sauts.has(id) else 0.0)
 		p.position = base + Vector3(0, hauteur, 0)
 
 
@@ -1211,7 +1801,11 @@ func _marcher(id: String, delta: float) -> Vector3:
 	var p = _perso[id]
 	var longueur: float = m["longueur"]
 	if m["t"] < longueur:
-		m["t"] = minf(longueur, m["t"] + VITESSE_MARCHE * delta)
+		# Interpolation : départ et arrivée en douceur sur ACCELERATION mètres,
+		# allure constante entre les deux. Le trajet reste celui des rues.
+		var bord := minf(m["t"], longueur - m["t"])
+		var allure := clampf(0.3 + 0.7 * bord / ACCELERATION, 0.3, 1.0)
+		m["t"] = minf(longueur, m["t"] + VITESSE_MARCHE * allure * delta)
 	elif m["pause"] > 0.0 and not m["retour"]:
 		m["pause"] -= delta
 		_echanges[m["vers"]] = {"avec": id, "reste": 0.2}
@@ -1227,12 +1821,13 @@ func _marcher(id: String, delta: float) -> Vector3:
 		return _places[id]
 	var ici: Array = _le_long(m["chemin"], m["t"])
 	var dir: Vector3 = ici[1]
+	var tourner := 1.0 - exp(-12.0 * delta)   # tourne aux angles, sans pivot sec
 	if m["t"] < longueur:
-		p.rotation.y = atan2(dir.x, dir.z)
+		p.rotation.y = lerp_angle(p.rotation.y, atan2(dir.x, dir.z), tourner)
 		p.marcher(m["t"])
 	else:
 		var vers := _position(m["vers"]) - (ici[0] as Vector3)
-		p.rotation.y = atan2(vers.x, vers.z)
+		p.rotation.y = lerp_angle(p.rotation.y, atan2(vers.x, vers.z), tourner)
 		p.echanger(_t)
 	return ici[0]
 
@@ -1252,17 +1847,26 @@ func _colorer() -> void:
 		var c: Color = couleurs.get(a.get("categorie", "aucun_sens"), Color.GRAY)
 		var estompe: bool = selection != "" and id != selection \
 			and not _rep.voisins.get(selection, {}).has(id)
-		var nom_visible: bool = id == survol or id == selection
-		var aspect := [c, a.get("porte", false), a.get("valide", true), estompe, nom_visible]
+		var nom_visible: bool = id == survol or id == selection or (tous_les_noms and not estompe)
+		var abandon: bool = a.get("abandon") != null and not a.get("porte", false)
+		var aspect := [c, a.get("porte", false), a.get("valide", true), estompe, nom_visible, abandon,
+			a.get("categorie", "aucun_sens")]
 		if _vu.get(id) == aspect or _hors_champ.has(id):
 			continue
 		_vu[id] = aspect
 		var p = _perso[id]
-		p.montrer(c, a.get("porte", false), a.get("valide", true), estompe)
-		p.nom.visible = nom_visible
-	for g in totaux:
-		if _comptes.has(g):
-			(_comptes[g] as Label3D).text = "%d/%d portent" % [int(porteurs.get(g, 0)), int(totaux[g])]
+		p.montrer(c, a.get("porte", false), a.get("valide", true), estompe, abandon,
+			str(Charte.FORMES.get(a.get("categorie", "aucun_sens"), "losange")))
+		p.nom.visible = false      # prénom : étiquette 2D sur fond sombre (noms_ecran)
+	_noms = []
+	for a in etat.get("agents", []):
+		var id: String = a["id"]
+		if not _perso.has(id):
+			continue
+		var estompe: bool = selection != "" and id != selection \
+			and not _rep.voisins.get(selection, {}).has(id)
+		if id == survol or id == selection or (tous_les_noms and not estompe):
+			_noms.append(id)
 	_anneau_selection.visible = selection != "" and _perso.has(selection)
 	if selection_batiment != "" and _boites.has(selection_batiment):
 		var b: AABB = _boites[selection_batiment]

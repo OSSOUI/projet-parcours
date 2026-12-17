@@ -191,6 +191,17 @@ def comparable(e):
     return {k: v for k, v in e.items() if k not in VOLATILS}
 
 
+def sans_seuil_ajoute(evs, rejoue):
+    """population.v1 rejoue sans le seuil des agents a regles si l'original ne
+    l'a pas : le producteur le publie depuis le lot 1 (D2), les runs archives
+    avant non. C'est le seul champ retire ; il ne change rien au monde."""
+    original = next((e for e in evs if e["schema"] == "population.v1"), None)
+    if original is None or any("seuil" in a for a in original.get("agents", [])):
+        return rejoue
+    return [{**e, "agents": [{k: v for k, v in a.items() if k != "seuil"} for a in e["agents"]]}
+            if e["schema"] == "population.v1" else e for e in rejoue]
+
+
 def rejets_du_simulateur(chemin):
     """Raisons des rejets du journal, hors commandes de la scene (non rejouees)."""
     if not os.path.exists(chemin):
@@ -233,6 +244,7 @@ def rejouer(chemin):
             args = argparse.Namespace(**contenu["arguments"])
             args.config, args.corpus, args.nom = chemin_config, chemin_corpus, nom
             args.kafka, args.energie = None, "non"
+            args.sorties_v2 = False   # V2 : ni manifeste ni resume pour un rejeu
             sortie = os.path.join(d, "rejeu")
             with contextlib.redirect_stdout(io.StringIO()):
                 chemin_r = simuler.executer_v1(args, dossier=sortie, client=client,
@@ -244,6 +256,7 @@ def rejouer(chemin):
     if simuler.parametres_du_run(args) != tete.get("parametres"):
         return {**r, "statut": "non_rejouable",
                 "cause": "les arguments archives ne redonnent pas les parametres de l'en-tete"}
+    rejoue = sans_seuil_ajoute(evs, rejoue)
     ecart = detail_ecart([comparable(e) for e in evs], [comparable(e) for e in rejoue])
     rejets = rejets_du_simulateur(chemin[:-len(".jsonl")] + ".rejets.jsonl")
     reste = client.non_rendues()

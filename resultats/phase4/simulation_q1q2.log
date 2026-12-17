@@ -1,0 +1,2977 @@
+debut 2026-12-17T11:46:18Z
+Tessaline v2, 50 agents, repetition r = 300
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 111, 'forts': 57, 'faibles': 54, 'degre_fort_moyen': 2.28, 'degre_faible_moyen': 2.16, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   36%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   60%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   76%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   80%   sens dominant aucun_sens        86%
+J06 00:00  >> adoption   80%   sens dominant aucun_sens        82%
+J07 00:00  >> adoption   82%   sens dominant aucun_sens        82%
+J08 00:00  >> adoption   82%   sens dominant aucun_sens        82%
+J09 00:00  >> adoption   82%   sens dominant aucun_sens        80%
+J10 00:00  >> adoption   76%   sens dominant aucun_sens        78%
+J11 00:00  >> adoption   78%   sens dominant aucun_sens        76%
+J12 00:00  >> adoption   80%   sens dominant aucun_sens        76%
+J13 00:00  >> adoption   82%   sens dominant aucun_sens        72%
+J14 00:00  >> adoption   80%   sens dominant aucun_sens        72%
+J15 00:00  >> adoption   78%   sens dominant aucun_sens        72%
+J16 00:00  >> adoption   78%   sens dominant aucun_sens        72%
+J17 00:00  >> adoption   80%   sens dominant aucun_sens        70%
+J18 00:00  >> adoption   80%   sens dominant aucun_sens        70%
+J19 00:00  >> adoption   80%   sens dominant aucun_sens        70%
+J20 00:00  >> adoption   78%   sens dominant aucun_sens        70%
+J21 00:00  >> adoption   78%   sens dominant aucun_sens        70%
+J22 00:00  >> adoption   62%   sens dominant aucun_sens        62%
+J23 00:00  >> adoption   52%   sens dominant aucun_sens        54%
+J24 00:00  >> adoption   50%   sens dominant aucun_sens        52%
+J25 00:00  >> adoption   50%   sens dominant aucun_sens        48%
+J26 00:00  >> adoption   52%   sens dominant ringard           50%
+
+2617 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g300.jsonl
+Tessaline v2, 50 agents, repetition r = 301
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 98, 'forts': 51, 'faibles': 47, 'degre_fort_moyen': 2.04, 'degre_faible_moyen': 1.88, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   28%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   60%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   76%   sens dominant aucun_sens        84%
+J05 00:00  >> adoption   82%   sens dominant aucun_sens        80%
+J06 00:00  >> adoption   84%   sens dominant aucun_sens        80%
+J07 00:00  >> adoption   82%   sens dominant aucun_sens        78%
+J08 00:00  >> adoption   82%   sens dominant aucun_sens        78%
+J09 00:00  >> adoption   82%   sens dominant aucun_sens        78%
+J10 00:00  >> adoption   56%   sens dominant aucun_sens        62%
+J11 00:00  >> adoption   44%   sens dominant aucun_sens        52%
+J12 00:00  >> adoption   42%   sens dominant ringard           48%
+J13 00:00  >> adoption   42%   sens dominant ringard           48%
+J14 00:00  >> adoption   64%   sens dominant ringard           48%
+J15 00:00  >> adoption   48%   sens dominant ringard           48%
+J16 00:00  >> adoption   48%   sens dominant ringard           52%
+J17 00:00  >> adoption   42%   sens dominant ringard           54%
+J18 00:00  >> adoption   46%   sens dominant ringard           52%
+J19 00:00  >> adoption   44%   sens dominant ringard           56%
+J20 00:00  >> adoption   42%   sens dominant ringard           56%
+J21 00:00  >> adoption   42%   sens dominant ringard           56%
+J22 00:00  >> adoption   46%   sens dominant ringard           58%
+J23 00:00  >> adoption   44%   sens dominant ringard           58%
+J24 00:00  >> adoption   46%   sens dominant ringard           58%
+J25 00:00  >> adoption   40%   sens dominant ringard           58%
+J26 00:00  >> adoption   44%   sens dominant ringard           60%
+
+2703 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g301.jsonl
+Tessaline v2, 50 agents, repetition r = 302
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 108, 'forts': 51, 'faibles': 57, 'degre_fort_moyen': 2.04, 'degre_faible_moyen': 2.28, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   32%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   62%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   80%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   84%   sens dominant aucun_sens        86%
+J06 00:00  >> adoption   86%   sens dominant aucun_sens        86%
+J07 00:00  >> adoption   82%   sens dominant aucun_sens        82%
+J08 00:00  >> adoption   86%   sens dominant aucun_sens        82%
+J09 00:00  >> adoption   84%   sens dominant aucun_sens        78%
+J10 00:00  >> adoption   86%   sens dominant aucun_sens        76%
+J11 00:00  >> adoption   78%   sens dominant aucun_sens        70%
+J12 00:00  >> adoption   86%   sens dominant aucun_sens        66%
+J13 00:00  >> adoption   86%   sens dominant aucun_sens        66%
+J14 00:00  >> adoption   86%   sens dominant aucun_sens        64%
+J15 00:00  >> adoption   86%   sens dominant aucun_sens        62%
+J16 00:00  >> adoption   84%   sens dominant aucun_sens        60%
+J17 00:00  >> adoption   86%   sens dominant aucun_sens        58%
+J18 00:00  >> adoption   84%   sens dominant aucun_sens        56%
+J19 00:00  >> adoption   88%   sens dominant aucun_sens        56%
+J20 00:00  >> adoption   88%   sens dominant aucun_sens        56%
+J21 00:00  >> adoption   86%   sens dominant aucun_sens        52%
+J22 00:00  >> adoption   84%   sens dominant aucun_sens        52%
+J23 00:00  >> adoption   84%   sens dominant aucun_sens        50%
+J24 00:00  >> adoption   82%   sens dominant aucun_sens        50%
+J25 00:00  >> adoption   84%   sens dominant aucun_sens        48%
+J26 00:00  >> adoption   86%   sens dominant aucun_sens        48%
+
+2654 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g302.jsonl
+Tessaline v2, 50 agents, repetition r = 303
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 113, 'forts': 58, 'faibles': 55, 'degre_fort_moyen': 2.32, 'degre_faible_moyen': 2.2, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   26%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   46%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   70%   sens dominant aucun_sens        88%
+J05 00:00  >> adoption   76%   sens dominant aucun_sens        88%
+J06 00:00  >> adoption   78%   sens dominant aucun_sens        88%
+J07 00:00  >> adoption   78%   sens dominant aucun_sens        88%
+J08 00:00  >> adoption   60%   sens dominant aucun_sens        70%
+J09 00:00  >> adoption   50%   sens dominant aucun_sens        58%
+J10 00:00  >> adoption   74%   sens dominant aucun_sens        56%
+J11 00:00  >> adoption   50%   sens dominant aucun_sens        56%
+J12 00:00  >> adoption   40%   sens dominant aucun_sens        56%
+J13 00:00  >> adoption   36%   sens dominant aucun_sens        52%
+J14 00:00  >> adoption   38%   sens dominant aucun_sens        52%
+J15 00:00  >> adoption   36%   sens dominant ringard           52%
+J16 00:00  >> adoption   34%   sens dominant ringard           58%
+J17 00:00  >> adoption   28%   sens dominant ringard           62%
+J18 00:00  >> adoption   34%   sens dominant ringard           64%
+J19 00:00  >> adoption   30%   sens dominant ringard           66%
+J20 00:00  >> adoption   30%   sens dominant ringard           66%
+J21 00:00  >> adoption   26%   sens dominant ringard           68%
+J22 00:00  >> adoption   34%   sens dominant ringard           70%
+J23 00:00  >> adoption   30%   sens dominant ringard           76%
+J24 00:00  >> adoption   32%   sens dominant ringard           76%
+J25 00:00  >> adoption   32%   sens dominant ringard           76%
+J26 00:00  >> adoption   34%   sens dominant ringard           76%
+
+2714 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g303.jsonl
+Tessaline v2, 50 agents, repetition r = 304
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 103, 'forts': 52, 'faibles': 51, 'degre_fort_moyen': 2.08, 'degre_faible_moyen': 2.04, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   32%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   54%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   68%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   78%   sens dominant aucun_sens        86%
+J06 00:00  >> adoption   78%   sens dominant aucun_sens        86%
+J07 00:00  >> adoption   80%   sens dominant aucun_sens        82%
+J08 00:00  >> adoption   78%   sens dominant aucun_sens        82%
+J09 00:00  >> adoption   80%   sens dominant aucun_sens        82%
+J10 00:00  >> adoption   82%   sens dominant aucun_sens        82%
+J11 00:00  >> adoption   80%   sens dominant aucun_sens        82%
+J12 00:00  >> adoption   78%   sens dominant aucun_sens        80%
+J13 00:00  >> adoption   60%   sens dominant aucun_sens        68%
+J14 00:00  >> adoption   74%   sens dominant aucun_sens        68%
+J15 00:00  >> adoption   72%   sens dominant aucun_sens        68%
+J16 00:00  >> adoption   56%   sens dominant aucun_sens        64%
+J17 00:00  >> adoption   46%   sens dominant aucun_sens        58%
+J18 00:00  >> adoption   42%   sens dominant aucun_sens        52%
+J19 00:00  >> adoption   44%   sens dominant ringard           52%
+J20 00:00  >> adoption   44%   sens dominant ringard           52%
+J21 00:00  >> adoption   42%   sens dominant ringard           54%
+J22 00:00  >> adoption   44%   sens dominant ringard           56%
+J23 00:00  >> adoption   44%   sens dominant ringard           58%
+J24 00:00  >> adoption   42%   sens dominant ringard           58%
+J25 00:00  >> adoption   40%   sens dominant ringard           58%
+J26 00:00  >> adoption   46%   sens dominant ringard           58%
+
+2656 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g304.jsonl
+Tessaline v2, 50 agents, repetition r = 305
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 108, 'forts': 55, 'faibles': 53, 'degre_fort_moyen': 2.2, 'degre_faible_moyen': 2.12, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   44%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   76%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   80%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   80%   sens dominant aucun_sens        86%
+J06 00:00  >> adoption   80%   sens dominant aucun_sens        84%
+J07 00:00  >> adoption   80%   sens dominant aucun_sens        78%
+J08 00:00  >> adoption   78%   sens dominant aucun_sens        78%
+J09 00:00  >> adoption   78%   sens dominant aucun_sens        78%
+J10 00:00  >> adoption   80%   sens dominant aucun_sens        76%
+J11 00:00  >> adoption   82%   sens dominant aucun_sens        76%
+J12 00:00  >> adoption   80%   sens dominant aucun_sens        76%
+J13 00:00  >> adoption   78%   sens dominant aucun_sens        76%
+J14 00:00  >> adoption   80%   sens dominant aucun_sens        76%
+J15 00:00  >> adoption   78%   sens dominant aucun_sens        76%
+J16 00:00  >> adoption   80%   sens dominant aucun_sens        76%
+J17 00:00  >> adoption   80%   sens dominant aucun_sens        76%
+J18 00:00  >> adoption   80%   sens dominant aucun_sens        76%
+J19 00:00  >> adoption   80%   sens dominant aucun_sens        76%
+J20 00:00  >> adoption   74%   sens dominant aucun_sens        76%
+J21 00:00  >> adoption   80%   sens dominant aucun_sens        76%
+J22 00:00  >> adoption   62%   sens dominant aucun_sens        66%
+J23 00:00  >> adoption   52%   sens dominant aucun_sens        62%
+J24 00:00  >> adoption   76%   sens dominant aucun_sens        62%
+J25 00:00  >> adoption   82%   sens dominant aucun_sens        62%
+J26 00:00  >> adoption   58%   sens dominant aucun_sens        60%
+
+2622 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g305.jsonl
+Tessaline v2, 50 agents, repetition r = 306
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 103, 'forts': 52, 'faibles': 51, 'degre_fort_moyen': 2.08, 'degre_faible_moyen': 2.04, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   34%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   56%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   74%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   82%   sens dominant aucun_sens        86%
+J06 00:00  >> adoption   82%   sens dominant aucun_sens        86%
+J07 00:00  >> adoption   80%   sens dominant aucun_sens        84%
+J08 00:00  >> adoption   80%   sens dominant aucun_sens        82%
+J09 00:00  >> adoption   68%   sens dominant aucun_sens        68%
+J10 00:00  >> adoption   80%   sens dominant aucun_sens        64%
+J11 00:00  >> adoption   82%   sens dominant aucun_sens        60%
+J12 00:00  >> adoption   56%   sens dominant aucun_sens        52%
+J13 00:00  >> adoption   46%   sens dominant aucun_sens        46%
+J14 00:00  >> adoption   44%   sens dominant ringard           58%
+J15 00:00  >> adoption   46%   sens dominant ringard           62%
+J16 00:00  >> adoption   42%   sens dominant ringard           66%
+J17 00:00  >> adoption   42%   sens dominant ringard           68%
+J18 00:00  >> adoption   44%   sens dominant ringard           70%
+J19 00:00  >> adoption   46%   sens dominant ringard           72%
+J20 00:00  >> adoption   42%   sens dominant ringard           74%
+J21 00:00  >> adoption   42%   sens dominant ringard           76%
+J22 00:00  >> adoption   46%   sens dominant ringard           78%
+J23 00:00  >> adoption   42%   sens dominant ringard           80%
+J24 00:00  >> adoption   44%   sens dominant ringard           80%
+J25 00:00  >> adoption   42%   sens dominant ringard           80%
+J26 00:00  >> adoption   44%   sens dominant ringard           80%
+
+2740 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g306.jsonl
+Tessaline v2, 50 agents, repetition r = 307
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 99, 'forts': 50, 'faibles': 49, 'degre_fort_moyen': 2.0, 'degre_faible_moyen': 1.96, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   46%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   80%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   80%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   80%   sens dominant aucun_sens        82%
+J06 00:00  >> adoption   80%   sens dominant aucun_sens        82%
+J07 00:00  >> adoption   84%   sens dominant aucun_sens        82%
+J08 00:00  >> adoption   84%   sens dominant aucun_sens        82%
+J09 00:00  >> adoption   86%   sens dominant aucun_sens        82%
+J10 00:00  >> adoption   86%   sens dominant aucun_sens        82%
+J11 00:00  >> adoption   86%   sens dominant aucun_sens        80%
+J12 00:00  >> adoption   86%   sens dominant aucun_sens        80%
+J13 00:00  >> adoption   84%   sens dominant aucun_sens        76%
+J14 00:00  >> adoption   82%   sens dominant aucun_sens        74%
+J15 00:00  >> adoption   74%   sens dominant aucun_sens        62%
+J16 00:00  >> adoption   80%   sens dominant aucun_sens        62%
+J17 00:00  >> adoption   86%   sens dominant aucun_sens        60%
+J18 00:00  >> adoption   82%   sens dominant aucun_sens        60%
+J19 00:00  >> adoption   76%   sens dominant aucun_sens        58%
+J20 00:00  >> adoption   68%   sens dominant aucun_sens        58%
+J21 00:00  >> adoption   60%   sens dominant aucun_sens        54%
+J22 00:00  >> adoption   62%   sens dominant aucun_sens        52%
+J23 00:00  >> adoption   58%   sens dominant aucun_sens        48%
+J24 00:00  >> adoption   76%   sens dominant aucun_sens        46%
+J25 00:00  >> adoption   62%   sens dominant aucun_sens        46%
+J26 00:00  >> adoption   58%   sens dominant aucun_sens        46%
+
+2638 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g307.jsonl
+Tessaline v2, 50 agents, repetition r = 308
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 103, 'forts': 56, 'faibles': 47, 'degre_fort_moyen': 2.24, 'degre_faible_moyen': 1.88, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   32%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   62%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   80%   sens dominant aucun_sens        84%
+J05 00:00  >> adoption   82%   sens dominant aucun_sens        82%
+J06 00:00  >> adoption   78%   sens dominant aucun_sens        80%
+J07 00:00  >> adoption   80%   sens dominant aucun_sens        80%
+J08 00:00  >> adoption   82%   sens dominant aucun_sens        80%
+J09 00:00  >> adoption   82%   sens dominant aucun_sens        78%
+J10 00:00  >> adoption   82%   sens dominant aucun_sens        76%
+J11 00:00  >> adoption   82%   sens dominant aucun_sens        76%
+J12 00:00  >> adoption   68%   sens dominant aucun_sens        70%
+J13 00:00  >> adoption   68%   sens dominant aucun_sens        68%
+J14 00:00  >> adoption   68%   sens dominant aucun_sens        66%
+J15 00:00  >> adoption   60%   sens dominant aucun_sens        64%
+J16 00:00  >> adoption   60%   sens dominant aucun_sens        62%
+J17 00:00  >> adoption   62%   sens dominant aucun_sens        60%
+J18 00:00  >> adoption   60%   sens dominant aucun_sens        58%
+J19 00:00  >> adoption   62%   sens dominant aucun_sens        56%
+J20 00:00  >> adoption   62%   sens dominant aucun_sens        56%
+J21 00:00  >> adoption   62%   sens dominant aucun_sens        56%
+J22 00:00  >> adoption   60%   sens dominant aucun_sens        54%
+J23 00:00  >> adoption   60%   sens dominant aucun_sens        54%
+J24 00:00  >> adoption   58%   sens dominant aucun_sens        52%
+J25 00:00  >> adoption   62%   sens dominant aucun_sens        48%
+J26 00:00  >> adoption   60%   sens dominant aucun_sens        48%
+
+2650 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g308.jsonl
+Tessaline v2, 50 agents, repetition r = 309
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 111, 'forts': 56, 'faibles': 55, 'degre_fort_moyen': 2.24, 'degre_faible_moyen': 2.2, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   40%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   66%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   76%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   78%   sens dominant aucun_sens        86%
+J06 00:00  >> adoption   82%   sens dominant aucun_sens        86%
+J07 00:00  >> adoption   78%   sens dominant aucun_sens        82%
+J08 00:00  >> adoption   80%   sens dominant aucun_sens        82%
+J09 00:00  >> adoption   76%   sens dominant aucun_sens        82%
+J10 00:00  >> adoption   80%   sens dominant aucun_sens        80%
+J11 00:00  >> adoption   78%   sens dominant aucun_sens        80%
+J12 00:00  >> adoption   82%   sens dominant aucun_sens        80%
+J13 00:00  >> adoption   80%   sens dominant aucun_sens        80%
+J14 00:00  >> adoption   78%   sens dominant aucun_sens        80%
+J15 00:00  >> adoption   78%   sens dominant aucun_sens        80%
+J16 00:00  >> adoption   78%   sens dominant aucun_sens        80%
+J17 00:00  >> adoption   78%   sens dominant aucun_sens        80%
+J18 00:00  >> adoption   82%   sens dominant aucun_sens        76%
+J19 00:00  >> adoption   84%   sens dominant aucun_sens        76%
+J20 00:00  >> adoption   78%   sens dominant aucun_sens        74%
+J21 00:00  >> adoption   78%   sens dominant aucun_sens        74%
+J22 00:00  >> adoption   70%   sens dominant aucun_sens        66%
+J23 00:00  >> adoption   76%   sens dominant aucun_sens        66%
+J24 00:00  >> adoption   78%   sens dominant aucun_sens        66%
+J25 00:00  >> adoption   62%   sens dominant aucun_sens        60%
+J26 00:00  >> adoption   58%   sens dominant aucun_sens        56%
+
+2603 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g309.jsonl
+Tessaline v2, 50 agents, repetition r = 310
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 100, 'forts': 51, 'faibles': 49, 'degre_fort_moyen': 2.04, 'degre_faible_moyen': 1.96, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   28%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   50%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   58%   sens dominant aucun_sens        82%
+J05 00:00  >> adoption   68%   sens dominant aucun_sens        82%
+J06 00:00  >> adoption   70%   sens dominant aucun_sens        82%
+J07 00:00  >> adoption   52%   sens dominant aucun_sens        72%
+J08 00:00  >> adoption   50%   sens dominant aucun_sens        70%
+J09 00:00  >> adoption   48%   sens dominant aucun_sens        68%
+J10 00:00  >> adoption   46%   sens dominant aucun_sens        66%
+J11 00:00  >> adoption   44%   sens dominant aucun_sens        58%
+J12 00:00  >> adoption   40%   sens dominant aucun_sens        50%
+J13 00:00  >> adoption   42%   sens dominant ringard           52%
+J14 00:00  >> adoption   40%   sens dominant ringard           58%
+J15 00:00  >> adoption   40%   sens dominant ringard           58%
+J16 00:00  >> adoption   42%   sens dominant ringard           58%
+J17 00:00  >> adoption   42%   sens dominant ringard           58%
+J18 00:00  >> adoption   42%   sens dominant ringard           62%
+J19 00:00  >> adoption   40%   sens dominant ringard           62%
+J20 00:00  >> adoption   42%   sens dominant ringard           62%
+J21 00:00  >> adoption   40%   sens dominant ringard           62%
+J22 00:00  >> adoption   44%   sens dominant ringard           62%
+J23 00:00  >> adoption   42%   sens dominant ringard           62%
+J24 00:00  >> adoption   40%   sens dominant ringard           64%
+J25 00:00  >> adoption   44%   sens dominant ringard           64%
+J26 00:00  >> adoption   40%   sens dominant ringard           66%
+
+2710 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g310.jsonl
+Tessaline v2, 50 agents, repetition r = 311
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 107, 'forts': 52, 'faibles': 55, 'degre_fort_moyen': 2.08, 'degre_faible_moyen': 2.2, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   30%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   52%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   62%   sens dominant aucun_sens        84%
+J05 00:00  >> adoption   48%   sens dominant aucun_sens        68%
+J06 00:00  >> adoption   44%   sens dominant aucun_sens        64%
+J07 00:00  >> adoption   44%   sens dominant aucun_sens        60%
+J08 00:00  >> adoption   44%   sens dominant aucun_sens        60%
+J09 00:00  >> adoption   44%   sens dominant aucun_sens        58%
+J10 00:00  >> adoption   42%   sens dominant aucun_sens        56%
+J11 00:00  >> adoption   44%   sens dominant aucun_sens        52%
+J12 00:00  >> adoption   42%   sens dominant aucun_sens        50%
+J13 00:00  >> adoption   46%   sens dominant aucun_sens        50%
+J14 00:00  >> adoption   46%   sens dominant ringard           52%
+J15 00:00  >> adoption   46%   sens dominant ringard           54%
+J16 00:00  >> adoption   44%   sens dominant ringard           56%
+J17 00:00  >> adoption   46%   sens dominant ringard           58%
+J18 00:00  >> adoption   46%   sens dominant ringard           58%
+J19 00:00  >> adoption   46%   sens dominant ringard           60%
+J20 00:00  >> adoption   46%   sens dominant ringard           60%
+J21 00:00  >> adoption   44%   sens dominant ringard           60%
+J22 00:00  >> adoption   46%   sens dominant ringard           62%
+J23 00:00  >> adoption   42%   sens dominant ringard           62%
+J24 00:00  >> adoption   40%   sens dominant ringard           62%
+J25 00:00  >> adoption   44%   sens dominant ringard           62%
+J26 00:00  >> adoption   42%   sens dominant ringard           64%
+
+2708 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g311.jsonl
+Tessaline v2, 50 agents, repetition r = 312
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 103, 'forts': 50, 'faibles': 53, 'degre_fort_moyen': 2.0, 'degre_faible_moyen': 2.12, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   32%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   58%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   76%   sens dominant aucun_sens        84%
+J05 00:00  >> adoption   80%   sens dominant aucun_sens        82%
+J06 00:00  >> adoption   82%   sens dominant aucun_sens        80%
+J07 00:00  >> adoption   82%   sens dominant aucun_sens        80%
+J08 00:00  >> adoption   84%   sens dominant aucun_sens        80%
+J09 00:00  >> adoption   82%   sens dominant aucun_sens        80%
+J10 00:00  >> adoption   82%   sens dominant aucun_sens        78%
+J11 00:00  >> adoption   80%   sens dominant aucun_sens        78%
+J12 00:00  >> adoption   80%   sens dominant aucun_sens        78%
+J13 00:00  >> adoption   80%   sens dominant aucun_sens        78%
+J14 00:00  >> adoption   80%   sens dominant aucun_sens        78%
+J15 00:00  >> adoption   80%   sens dominant aucun_sens        74%
+J16 00:00  >> adoption   80%   sens dominant aucun_sens        70%
+J17 00:00  >> adoption   82%   sens dominant aucun_sens        70%
+J18 00:00  >> adoption   80%   sens dominant aucun_sens        70%
+J19 00:00  >> adoption   82%   sens dominant aucun_sens        70%
+J20 00:00  >> adoption   82%   sens dominant aucun_sens        68%
+J21 00:00  >> adoption   82%   sens dominant aucun_sens        68%
+J22 00:00  >> adoption   80%   sens dominant aucun_sens        68%
+J23 00:00  >> adoption   80%   sens dominant aucun_sens        68%
+J24 00:00  >> adoption   80%   sens dominant aucun_sens        66%
+J25 00:00  >> adoption   80%   sens dominant aucun_sens        66%
+J26 00:00  >> adoption   80%   sens dominant aucun_sens        66%
+
+2625 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g312.jsonl
+Tessaline v2, 50 agents, repetition r = 313
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 99, 'forts': 51, 'faibles': 48, 'degre_fort_moyen': 2.04, 'degre_faible_moyen': 1.92, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   28%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   56%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   62%   sens dominant aucun_sens        78%
+J05 00:00  >> adoption   72%   sens dominant aucun_sens        76%
+J06 00:00  >> adoption   82%   sens dominant aucun_sens        76%
+J07 00:00  >> adoption   84%   sens dominant aucun_sens        76%
+J08 00:00  >> adoption   86%   sens dominant aucun_sens        76%
+J09 00:00  >> adoption   82%   sens dominant aucun_sens        76%
+J10 00:00  >> adoption   82%   sens dominant aucun_sens        76%
+J11 00:00  >> adoption   76%   sens dominant aucun_sens        76%
+J12 00:00  >> adoption   82%   sens dominant aucun_sens        74%
+J13 00:00  >> adoption   58%   sens dominant aucun_sens        62%
+J14 00:00  >> adoption   48%   sens dominant ringard           52%
+J15 00:00  >> adoption   48%   sens dominant ringard           54%
+J16 00:00  >> adoption   48%   sens dominant ringard           54%
+J17 00:00  >> adoption   44%   sens dominant ringard           58%
+J18 00:00  >> adoption   46%   sens dominant ringard           62%
+J19 00:00  >> adoption   46%   sens dominant ringard           64%
+J20 00:00  >> adoption   48%   sens dominant ringard           66%
+J21 00:00  >> adoption   48%   sens dominant ringard           66%
+J22 00:00  >> adoption   48%   sens dominant ringard           66%
+J23 00:00  >> adoption   46%   sens dominant ringard           66%
+J24 00:00  >> adoption   48%   sens dominant ringard           68%
+J25 00:00  >> adoption   44%   sens dominant ringard           70%
+J26 00:00  >> adoption   44%   sens dominant ringard           72%
+
+2689 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g313.jsonl
+Tessaline v2, 50 agents, repetition r = 314
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 105, 'forts': 50, 'faibles': 55, 'degre_fort_moyen': 2.0, 'degre_faible_moyen': 2.2, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   32%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   64%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   76%   sens dominant aucun_sens        88%
+J05 00:00  >> adoption   78%   sens dominant aucun_sens        88%
+J06 00:00  >> adoption   78%   sens dominant aucun_sens        88%
+J07 00:00  >> adoption   66%   sens dominant aucun_sens        76%
+J08 00:00  >> adoption   78%   sens dominant aucun_sens        76%
+J09 00:00  >> adoption   72%   sens dominant aucun_sens        74%
+J10 00:00  >> adoption   62%   sens dominant aucun_sens        70%
+J11 00:00  >> adoption   50%   sens dominant aucun_sens        64%
+J12 00:00  >> adoption   48%   sens dominant aucun_sens        56%
+J13 00:00  >> adoption   46%   sens dominant aucun_sens        54%
+J14 00:00  >> adoption   44%   sens dominant aucun_sens        50%
+J15 00:00  >> adoption   44%   sens dominant ringard           52%
+J16 00:00  >> adoption   42%   sens dominant ringard           52%
+J17 00:00  >> adoption   38%   sens dominant ringard           56%
+J18 00:00  >> adoption   38%   sens dominant ringard           60%
+J19 00:00  >> adoption   38%   sens dominant ringard           60%
+J20 00:00  >> adoption   40%   sens dominant ringard           60%
+J21 00:00  >> adoption   38%   sens dominant ringard           60%
+J22 00:00  >> adoption   36%   sens dominant ringard           62%
+J23 00:00  >> adoption   34%   sens dominant ringard           62%
+J24 00:00  >> adoption   34%   sens dominant ringard           66%
+J25 00:00  >> adoption   34%   sens dominant ringard           68%
+J26 00:00  >> adoption   36%   sens dominant ringard           68%
+
+2685 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g314.jsonl
+Tessaline v2, 50 agents, repetition r = 315
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 104, 'forts': 54, 'faibles': 50, 'degre_fort_moyen': 2.16, 'degre_faible_moyen': 2.0, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   38%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   76%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   78%   sens dominant aucun_sens        84%
+J05 00:00  >> adoption   80%   sens dominant aucun_sens        84%
+J06 00:00  >> adoption   80%   sens dominant aucun_sens        84%
+J07 00:00  >> adoption   64%   sens dominant aucun_sens        78%
+J08 00:00  >> adoption   80%   sens dominant aucun_sens        78%
+J09 00:00  >> adoption   80%   sens dominant aucun_sens        78%
+J10 00:00  >> adoption   80%   sens dominant aucun_sens        76%
+J11 00:00  >> adoption   66%   sens dominant aucun_sens        76%
+J12 00:00  >> adoption   54%   sens dominant aucun_sens        70%
+J13 00:00  >> adoption   58%   sens dominant aucun_sens        66%
+J14 00:00  >> adoption   54%   sens dominant aucun_sens        66%
+J15 00:00  >> adoption   50%   sens dominant aucun_sens        66%
+J16 00:00  >> adoption   50%   sens dominant aucun_sens        62%
+J17 00:00  >> adoption   52%   sens dominant aucun_sens        60%
+J18 00:00  >> adoption   50%   sens dominant aucun_sens        58%
+J19 00:00  >> adoption   50%   sens dominant aucun_sens        58%
+J20 00:00  >> adoption   50%   sens dominant aucun_sens        58%
+J21 00:00  >> adoption   50%   sens dominant aucun_sens        58%
+J22 00:00  >> adoption   50%   sens dominant aucun_sens        56%
+J23 00:00  >> adoption   48%   sens dominant aucun_sens        56%
+J24 00:00  >> adoption   52%   sens dominant aucun_sens        56%
+J25 00:00  >> adoption   48%   sens dominant aucun_sens        54%
+J26 00:00  >> adoption   54%   sens dominant aucun_sens        54%
+
+2651 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g315.jsonl
+Tessaline v2, 50 agents, repetition r = 316
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 119, 'forts': 72, 'faibles': 47, 'degre_fort_moyen': 2.88, 'degre_faible_moyen': 1.88, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   36%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   70%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   72%   sens dominant aucun_sens        82%
+J05 00:00  >> adoption   84%   sens dominant aucun_sens        82%
+J06 00:00  >> adoption   82%   sens dominant aucun_sens        80%
+J07 00:00  >> adoption   84%   sens dominant aucun_sens        80%
+J08 00:00  >> adoption   86%   sens dominant aucun_sens        76%
+J09 00:00  >> adoption   86%   sens dominant aucun_sens        76%
+J10 00:00  >> adoption   86%   sens dominant aucun_sens        76%
+J11 00:00  >> adoption   58%   sens dominant aucun_sens        68%
+J12 00:00  >> adoption   50%   sens dominant aucun_sens        62%
+J13 00:00  >> adoption   48%   sens dominant aucun_sens        58%
+J14 00:00  >> adoption   44%   sens dominant aucun_sens        50%
+J15 00:00  >> adoption   42%   sens dominant ringard           52%
+J16 00:00  >> adoption   42%   sens dominant ringard           54%
+J17 00:00  >> adoption   40%   sens dominant ringard           56%
+J18 00:00  >> adoption   42%   sens dominant ringard           60%
+J19 00:00  >> adoption   40%   sens dominant ringard           60%
+J20 00:00  >> adoption   42%   sens dominant ringard           62%
+J21 00:00  >> adoption   42%   sens dominant ringard           62%
+J22 00:00  >> adoption   44%   sens dominant ringard           66%
+J23 00:00  >> adoption   46%   sens dominant ringard           66%
+J24 00:00  >> adoption   46%   sens dominant ringard           68%
+J25 00:00  >> adoption   44%   sens dominant ringard           74%
+J26 00:00  >> adoption   42%   sens dominant ringard           78%
+
+2682 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g316.jsonl
+Tessaline v2, 50 agents, repetition r = 317
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 97, 'forts': 47, 'faibles': 50, 'degre_fort_moyen': 1.88, 'degre_faible_moyen': 2.0, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   34%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   62%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   76%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   84%   sens dominant aucun_sens        86%
+J06 00:00  >> adoption   84%   sens dominant aucun_sens        84%
+J07 00:00  >> adoption   84%   sens dominant aucun_sens        82%
+J08 00:00  >> adoption   84%   sens dominant aucun_sens        82%
+J09 00:00  >> adoption   86%   sens dominant aucun_sens        82%
+J10 00:00  >> adoption   86%   sens dominant aucun_sens        80%
+J11 00:00  >> adoption   84%   sens dominant aucun_sens        80%
+J12 00:00  >> adoption   86%   sens dominant aucun_sens        78%
+J13 00:00  >> adoption   86%   sens dominant aucun_sens        78%
+J14 00:00  >> adoption   86%   sens dominant aucun_sens        78%
+J15 00:00  >> adoption   54%   sens dominant aucun_sens        60%
+J16 00:00  >> adoption   48%   sens dominant aucun_sens        52%
+J17 00:00  >> adoption   40%   sens dominant ringard           50%
+J18 00:00  >> adoption   44%   sens dominant ringard           50%
+J19 00:00  >> adoption   40%   sens dominant ringard           50%
+J20 00:00  >> adoption   42%   sens dominant ringard           52%
+J21 00:00  >> adoption   42%   sens dominant ringard           52%
+J22 00:00  >> adoption   42%   sens dominant ringard           54%
+J23 00:00  >> adoption   40%   sens dominant ringard           54%
+J24 00:00  >> adoption   42%   sens dominant ringard           54%
+J25 00:00  >> adoption   40%   sens dominant ringard           56%
+J26 00:00  >> adoption   40%   sens dominant ringard           56%
+
+2662 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g317.jsonl
+Tessaline v2, 50 agents, repetition r = 318
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 94, 'forts': 46, 'faibles': 48, 'degre_fort_moyen': 1.84, 'degre_faible_moyen': 1.92, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   26%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   36%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   42%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   54%   sens dominant aucun_sens        84%
+J06 00:00  >> adoption   66%   sens dominant aucun_sens        80%
+J07 00:00  >> adoption   76%   sens dominant aucun_sens        80%
+J08 00:00  >> adoption   80%   sens dominant aucun_sens        76%
+J09 00:00  >> adoption   80%   sens dominant aucun_sens        74%
+J10 00:00  >> adoption   80%   sens dominant aucun_sens        74%
+J11 00:00  >> adoption   80%   sens dominant aucun_sens        72%
+J12 00:00  >> adoption   82%   sens dominant aucun_sens        72%
+J13 00:00  >> adoption   84%   sens dominant aucun_sens        72%
+J14 00:00  >> adoption   82%   sens dominant aucun_sens        70%
+J15 00:00  >> adoption   52%   sens dominant aucun_sens        52%
+J16 00:00  >> adoption   32%   sens dominant ringard           56%
+J17 00:00  >> adoption   22%   sens dominant ringard           64%
+J18 00:00  >> adoption   24%   sens dominant ringard           68%
+J19 00:00  >> adoption   28%   sens dominant ringard           70%
+J20 00:00  >> adoption   28%   sens dominant ringard           72%
+J21 00:00  >> adoption   28%   sens dominant ringard           74%
+J22 00:00  >> adoption   28%   sens dominant ringard           76%
+J23 00:00  >> adoption   26%   sens dominant ringard           80%
+J24 00:00  >> adoption   26%   sens dominant ringard           82%
+J25 00:00  >> adoption   24%   sens dominant ringard           84%
+J26 00:00  >> adoption   20%   sens dominant ringard           86%
+
+2703 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g318.jsonl
+Tessaline v2, 50 agents, repetition r = 319
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 101, 'forts': 46, 'faibles': 55, 'degre_fort_moyen': 1.84, 'degre_faible_moyen': 2.2, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   32%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   60%   sens dominant aucun_sens        84%
+J04 00:00  >> adoption   72%   sens dominant aucun_sens        80%
+J05 00:00  >> adoption   76%   sens dominant aucun_sens        80%
+J06 00:00  >> adoption   78%   sens dominant aucun_sens        80%
+J07 00:00  >> adoption   76%   sens dominant aucun_sens        78%
+J08 00:00  >> adoption   76%   sens dominant aucun_sens        76%
+J09 00:00  >> adoption   76%   sens dominant aucun_sens        76%
+J10 00:00  >> adoption   80%   sens dominant aucun_sens        76%
+J11 00:00  >> adoption   76%   sens dominant aucun_sens        74%
+J12 00:00  >> adoption   78%   sens dominant aucun_sens        74%
+J13 00:00  >> adoption   74%   sens dominant aucun_sens        72%
+J14 00:00  >> adoption   78%   sens dominant aucun_sens        72%
+J15 00:00  >> adoption   58%   sens dominant aucun_sens        58%
+J16 00:00  >> adoption   70%   sens dominant aucun_sens        58%
+J17 00:00  >> adoption   74%   sens dominant aucun_sens        56%
+J18 00:00  >> adoption   74%   sens dominant aucun_sens        56%
+J19 00:00  >> adoption   78%   sens dominant aucun_sens        56%
+J20 00:00  >> adoption   50%   sens dominant aucun_sens        50%
+J21 00:00  >> adoption   44%   sens dominant ringard           52%
+J22 00:00  >> adoption   44%   sens dominant ringard           52%
+J23 00:00  >> adoption   44%   sens dominant ringard           58%
+J24 00:00  >> adoption   44%   sens dominant ringard           60%
+J25 00:00  >> adoption   42%   sens dominant ringard           64%
+J26 00:00  >> adoption   46%   sens dominant ringard           64%
+
+2668 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g319.jsonl
+Tessaline v2, 50 agents, repetition r = 320
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 115, 'forts': 66, 'faibles': 49, 'degre_fort_moyen': 2.64, 'degre_faible_moyen': 1.96, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   30%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   66%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   84%   sens dominant aucun_sens        88%
+J05 00:00  >> adoption   82%   sens dominant aucun_sens        86%
+J06 00:00  >> adoption   84%   sens dominant aucun_sens        86%
+J07 00:00  >> adoption   82%   sens dominant aucun_sens        86%
+J08 00:00  >> adoption   84%   sens dominant aucun_sens        86%
+J09 00:00  >> adoption   82%   sens dominant aucun_sens        86%
+J10 00:00  >> adoption   82%   sens dominant aucun_sens        86%
+J11 00:00  >> adoption   82%   sens dominant aucun_sens        86%
+J12 00:00  >> adoption   84%   sens dominant aucun_sens        86%
+J13 00:00  >> adoption   82%   sens dominant aucun_sens        86%
+J14 00:00  >> adoption   82%   sens dominant aucun_sens        86%
+J15 00:00  >> adoption   82%   sens dominant aucun_sens        86%
+J16 00:00  >> adoption   82%   sens dominant aucun_sens        84%
+J17 00:00  >> adoption   82%   sens dominant aucun_sens        84%
+J18 00:00  >> adoption   74%   sens dominant aucun_sens        74%
+J19 00:00  >> adoption   82%   sens dominant aucun_sens        74%
+J20 00:00  >> adoption   80%   sens dominant aucun_sens        68%
+J21 00:00  >> adoption   84%   sens dominant aucun_sens        60%
+J22 00:00  >> adoption   82%   sens dominant aucun_sens        54%
+J23 00:00  >> adoption   60%   sens dominant aucun_sens        46%
+J24 00:00  >> adoption   50%   sens dominant ringard           54%
+J25 00:00  >> adoption   44%   sens dominant ringard           58%
+J26 00:00  >> adoption   46%   sens dominant ringard           64%
+
+2643 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g320.jsonl
+Tessaline v2, 50 agents, repetition r = 321
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 98, 'forts': 46, 'faibles': 52, 'degre_fort_moyen': 1.84, 'degre_faible_moyen': 2.08, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   38%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   64%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   76%   sens dominant aucun_sens        82%
+J05 00:00  >> adoption   84%   sens dominant aucun_sens        82%
+J06 00:00  >> adoption   80%   sens dominant aucun_sens        74%
+J07 00:00  >> adoption   82%   sens dominant aucun_sens        74%
+J08 00:00  >> adoption   80%   sens dominant aucun_sens        74%
+J09 00:00  >> adoption   78%   sens dominant aucun_sens        74%
+J10 00:00  >> adoption   82%   sens dominant aucun_sens        70%
+J11 00:00  >> adoption   80%   sens dominant aucun_sens        70%
+J12 00:00  >> adoption   80%   sens dominant aucun_sens        70%
+J13 00:00  >> adoption   82%   sens dominant aucun_sens        68%
+J14 00:00  >> adoption   80%   sens dominant aucun_sens        68%
+J15 00:00  >> adoption   80%   sens dominant aucun_sens        68%
+J16 00:00  >> adoption   80%   sens dominant aucun_sens        64%
+J17 00:00  >> adoption   56%   sens dominant aucun_sens        56%
+J18 00:00  >> adoption   46%   sens dominant aucun_sens        52%
+J19 00:00  >> adoption   40%   sens dominant aucun_sens        46%
+J20 00:00  >> adoption   40%   sens dominant ringard           46%
+J21 00:00  >> adoption   74%   sens dominant ringard           48%
+J22 00:00  >> adoption   62%   sens dominant ringard           44%
+J23 00:00  >> adoption   50%   sens dominant ringard           50%
+J24 00:00  >> adoption   46%   sens dominant ringard           50%
+J25 00:00  >> adoption   40%   sens dominant ringard           54%
+J26 00:00  >> adoption   44%   sens dominant ringard           56%
+
+2680 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g321.jsonl
+Tessaline v2, 50 agents, repetition r = 322
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 99, 'forts': 45, 'faibles': 54, 'degre_fort_moyen': 1.8, 'degre_faible_moyen': 2.16, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   36%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   62%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   72%   sens dominant aucun_sens        88%
+J05 00:00  >> adoption   76%   sens dominant aucun_sens        88%
+J06 00:00  >> adoption   76%   sens dominant aucun_sens        88%
+J07 00:00  >> adoption   76%   sens dominant aucun_sens        88%
+J08 00:00  >> adoption   76%   sens dominant aucun_sens        86%
+J09 00:00  >> adoption   70%   sens dominant aucun_sens        86%
+J10 00:00  >> adoption   70%   sens dominant aucun_sens        86%
+J11 00:00  >> adoption   76%   sens dominant aucun_sens        84%
+J12 00:00  >> adoption   56%   sens dominant aucun_sens        74%
+J13 00:00  >> adoption   50%   sens dominant aucun_sens        70%
+J14 00:00  >> adoption   52%   sens dominant aucun_sens        66%
+J15 00:00  >> adoption   44%   sens dominant aucun_sens        64%
+J16 00:00  >> adoption   48%   sens dominant aucun_sens        62%
+J17 00:00  >> adoption   46%   sens dominant aucun_sens        60%
+J18 00:00  >> adoption   46%   sens dominant aucun_sens        60%
+J19 00:00  >> adoption   44%   sens dominant aucun_sens        58%
+J20 00:00  >> adoption   44%   sens dominant aucun_sens        58%
+J21 00:00  >> adoption   46%   sens dominant aucun_sens        56%
+J22 00:00  >> adoption   46%   sens dominant aucun_sens        54%
+J23 00:00  >> adoption   46%   sens dominant aucun_sens        54%
+J24 00:00  >> adoption   46%   sens dominant aucun_sens        54%
+J25 00:00  >> adoption   44%   sens dominant aucun_sens        52%
+J26 00:00  >> adoption   48%   sens dominant aucun_sens        52%
+
+2638 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g322.jsonl
+Tessaline v2, 50 agents, repetition r = 323
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 108, 'forts': 51, 'faibles': 57, 'degre_fort_moyen': 2.04, 'degre_faible_moyen': 2.28, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   30%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   60%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   76%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   78%   sens dominant aucun_sens        84%
+J06 00:00  >> adoption   82%   sens dominant aucun_sens        84%
+J07 00:00  >> adoption   78%   sens dominant aucun_sens        82%
+J08 00:00  >> adoption   64%   sens dominant aucun_sens        68%
+J09 00:00  >> adoption   80%   sens dominant aucun_sens        68%
+J10 00:00  >> adoption   64%   sens dominant aucun_sens        68%
+J11 00:00  >> adoption   52%   sens dominant aucun_sens        60%
+J12 00:00  >> adoption   48%   sens dominant aucun_sens        54%
+J13 00:00  >> adoption   46%   sens dominant aucun_sens        50%
+J14 00:00  >> adoption   40%   sens dominant aucun_sens        50%
+J15 00:00  >> adoption   36%   sens dominant ringard           54%
+J16 00:00  >> adoption   40%   sens dominant ringard           56%
+J17 00:00  >> adoption   38%   sens dominant ringard           56%
+J18 00:00  >> adoption   34%   sens dominant ringard           58%
+J19 00:00  >> adoption   34%   sens dominant ringard           58%
+J20 00:00  >> adoption   34%   sens dominant ringard           60%
+J21 00:00  >> adoption   36%   sens dominant ringard           62%
+J22 00:00  >> adoption   34%   sens dominant ringard           64%
+J23 00:00  >> adoption   32%   sens dominant ringard           64%
+J24 00:00  >> adoption   34%   sens dominant ringard           66%
+J25 00:00  >> adoption   30%   sens dominant ringard           66%
+J26 00:00  >> adoption   30%   sens dominant ringard           68%
+
+2709 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g323.jsonl
+Tessaline v2, 50 agents, repetition r = 324
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 98, 'forts': 48, 'faibles': 50, 'degre_fort_moyen': 1.92, 'degre_faible_moyen': 2.0, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   30%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   60%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   76%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   78%   sens dominant aucun_sens        86%
+J06 00:00  >> adoption   84%   sens dominant aucun_sens        86%
+J07 00:00  >> adoption   84%   sens dominant aucun_sens        86%
+J08 00:00  >> adoption   84%   sens dominant aucun_sens        86%
+J09 00:00  >> adoption   80%   sens dominant aucun_sens        82%
+J10 00:00  >> adoption   84%   sens dominant aucun_sens        82%
+J11 00:00  >> adoption   84%   sens dominant aucun_sens        82%
+J12 00:00  >> adoption   82%   sens dominant aucun_sens        82%
+J13 00:00  >> adoption   82%   sens dominant aucun_sens        82%
+J14 00:00  >> adoption   82%   sens dominant aucun_sens        82%
+J15 00:00  >> adoption   84%   sens dominant aucun_sens        82%
+J16 00:00  >> adoption   82%   sens dominant aucun_sens        82%
+J17 00:00  >> adoption   80%   sens dominant aucun_sens        82%
+J18 00:00  >> adoption   82%   sens dominant aucun_sens        82%
+J19 00:00  >> adoption   82%   sens dominant aucun_sens        80%
+J20 00:00  >> adoption   84%   sens dominant aucun_sens        80%
+J21 00:00  >> adoption   82%   sens dominant aucun_sens        80%
+J22 00:00  >> adoption   84%   sens dominant aucun_sens        80%
+J23 00:00  >> adoption   84%   sens dominant aucun_sens        80%
+J24 00:00  >> adoption   84%   sens dominant aucun_sens        80%
+J25 00:00  >> adoption   62%   sens dominant aucun_sens        58%
+J26 00:00  >> adoption   76%   sens dominant aucun_sens        56%
+
+2601 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g324.jsonl
+Tessaline v2, 50 agents, repetition r = 325
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 105, 'forts': 51, 'faibles': 54, 'degre_fort_moyen': 2.04, 'degre_faible_moyen': 2.16, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   32%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   60%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   80%   sens dominant aucun_sens        88%
+J05 00:00  >> adoption   84%   sens dominant aucun_sens        88%
+J06 00:00  >> adoption   84%   sens dominant aucun_sens        88%
+J07 00:00  >> adoption   84%   sens dominant aucun_sens        88%
+J08 00:00  >> adoption   84%   sens dominant aucun_sens        86%
+J09 00:00  >> adoption   82%   sens dominant aucun_sens        84%
+J10 00:00  >> adoption   82%   sens dominant aucun_sens        84%
+J11 00:00  >> adoption   82%   sens dominant aucun_sens        84%
+J12 00:00  >> adoption   82%   sens dominant aucun_sens        84%
+J13 00:00  >> adoption   82%   sens dominant aucun_sens        84%
+J14 00:00  >> adoption   82%   sens dominant aucun_sens        84%
+J15 00:00  >> adoption   82%   sens dominant aucun_sens        84%
+J16 00:00  >> adoption   82%   sens dominant aucun_sens        82%
+J17 00:00  >> adoption   84%   sens dominant aucun_sens        82%
+J18 00:00  >> adoption   82%   sens dominant aucun_sens        82%
+J19 00:00  >> adoption   84%   sens dominant aucun_sens        82%
+J20 00:00  >> adoption   84%   sens dominant aucun_sens        82%
+J21 00:00  >> adoption   82%   sens dominant aucun_sens        82%
+J22 00:00  >> adoption   82%   sens dominant aucun_sens        82%
+J23 00:00  >> adoption   80%   sens dominant aucun_sens        80%
+J24 00:00  >> adoption   84%   sens dominant aucun_sens        80%
+J25 00:00  >> adoption   84%   sens dominant aucun_sens        80%
+J26 00:00  >> adoption   84%   sens dominant aucun_sens        78%
+
+2596 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g325.jsonl
+Tessaline v2, 50 agents, repetition r = 326
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 99, 'forts': 46, 'faibles': 53, 'degre_fort_moyen': 1.84, 'degre_faible_moyen': 2.12, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   28%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   62%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   68%   sens dominant aucun_sens        88%
+J05 00:00  >> adoption   74%   sens dominant aucun_sens        84%
+J06 00:00  >> adoption   80%   sens dominant aucun_sens        84%
+J07 00:00  >> adoption   78%   sens dominant aucun_sens        84%
+J08 00:00  >> adoption   78%   sens dominant aucun_sens        82%
+J09 00:00  >> adoption   78%   sens dominant aucun_sens        80%
+J10 00:00  >> adoption   80%   sens dominant aucun_sens        80%
+J11 00:00  >> adoption   82%   sens dominant aucun_sens        80%
+J12 00:00  >> adoption   82%   sens dominant aucun_sens        80%
+J13 00:00  >> adoption   80%   sens dominant aucun_sens        78%
+J14 00:00  >> adoption   82%   sens dominant aucun_sens        78%
+J15 00:00  >> adoption   78%   sens dominant aucun_sens        78%
+J16 00:00  >> adoption   56%   sens dominant aucun_sens        66%
+J17 00:00  >> adoption   76%   sens dominant aucun_sens        66%
+J18 00:00  >> adoption   80%   sens dominant aucun_sens        62%
+J19 00:00  >> adoption   80%   sens dominant aucun_sens        62%
+J20 00:00  >> adoption   52%   sens dominant aucun_sens        58%
+J21 00:00  >> adoption   50%   sens dominant aucun_sens        54%
+J22 00:00  >> adoption   46%   sens dominant aucun_sens        50%
+J23 00:00  >> adoption   40%   sens dominant ringard           48%
+J24 00:00  >> adoption   38%   sens dominant ringard           56%
+J25 00:00  >> adoption   38%   sens dominant ringard           56%
+J26 00:00  >> adoption   42%   sens dominant ringard           56%
+
+2637 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g326.jsonl
+Tessaline v2, 50 agents, repetition r = 327
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 101, 'forts': 49, 'faibles': 52, 'degre_fort_moyen': 1.96, 'degre_faible_moyen': 2.08, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   38%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   66%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   72%   sens dominant aucun_sens        84%
+J05 00:00  >> adoption   82%   sens dominant aucun_sens        82%
+J06 00:00  >> adoption   82%   sens dominant aucun_sens        78%
+J07 00:00  >> adoption   82%   sens dominant aucun_sens        76%
+J08 00:00  >> adoption   84%   sens dominant aucun_sens        76%
+J09 00:00  >> adoption   80%   sens dominant aucun_sens        72%
+J10 00:00  >> adoption   80%   sens dominant aucun_sens        70%
+J11 00:00  >> adoption   84%   sens dominant aucun_sens        70%
+J12 00:00  >> adoption   84%   sens dominant aucun_sens        66%
+J13 00:00  >> adoption   82%   sens dominant aucun_sens        66%
+J14 00:00  >> adoption   56%   sens dominant aucun_sens        58%
+J15 00:00  >> adoption   50%   sens dominant aucun_sens        56%
+J16 00:00  >> adoption   46%   sens dominant aucun_sens        56%
+J17 00:00  >> adoption   42%   sens dominant aucun_sens        54%
+J18 00:00  >> adoption   48%   sens dominant aucun_sens        52%
+J19 00:00  >> adoption   42%   sens dominant ringard           52%
+J20 00:00  >> adoption   44%   sens dominant ringard           58%
+J21 00:00  >> adoption   46%   sens dominant ringard           58%
+J22 00:00  >> adoption   42%   sens dominant ringard           60%
+J23 00:00  >> adoption   40%   sens dominant ringard           64%
+J24 00:00  >> adoption   42%   sens dominant ringard           64%
+J25 00:00  >> adoption   46%   sens dominant ringard           64%
+J26 00:00  >> adoption   42%   sens dominant ringard           64%
+
+2679 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g327.jsonl
+Tessaline v2, 50 agents, repetition r = 328
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 104, 'forts': 48, 'faibles': 56, 'degre_fort_moyen': 1.92, 'degre_faible_moyen': 2.24, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   32%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   62%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   82%   sens dominant aucun_sens        88%
+J05 00:00  >> adoption   78%   sens dominant aucun_sens        84%
+J06 00:00  >> adoption   80%   sens dominant aucun_sens        82%
+J07 00:00  >> adoption   76%   sens dominant aucun_sens        82%
+J08 00:00  >> adoption   78%   sens dominant aucun_sens        82%
+J09 00:00  >> adoption   78%   sens dominant aucun_sens        80%
+J10 00:00  >> adoption   80%   sens dominant aucun_sens        80%
+J11 00:00  >> adoption   54%   sens dominant aucun_sens        60%
+J12 00:00  >> adoption   46%   sens dominant aucun_sens        54%
+J13 00:00  >> adoption   46%   sens dominant aucun_sens        50%
+J14 00:00  >> adoption   44%   sens dominant aucun_sens        48%
+J15 00:00  >> adoption   46%   sens dominant ringard           56%
+J16 00:00  >> adoption   42%   sens dominant ringard           64%
+J17 00:00  >> adoption   44%   sens dominant ringard           64%
+J18 00:00  >> adoption   42%   sens dominant ringard           66%
+J19 00:00  >> adoption   44%   sens dominant ringard           66%
+J20 00:00  >> adoption   42%   sens dominant ringard           66%
+J21 00:00  >> adoption   46%   sens dominant ringard           68%
+J22 00:00  >> adoption   44%   sens dominant ringard           68%
+J23 00:00  >> adoption   42%   sens dominant ringard           68%
+J24 00:00  >> adoption   46%   sens dominant ringard           68%
+J25 00:00  >> adoption   44%   sens dominant ringard           68%
+J26 00:00  >> adoption   42%   sens dominant ringard           68%
+
+2714 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g328.jsonl
+Tessaline v2, 50 agents, repetition r = 329
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 104, 'forts': 51, 'faibles': 53, 'degre_fort_moyen': 2.04, 'degre_faible_moyen': 2.12, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   38%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   66%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   72%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   72%   sens dominant aucun_sens        84%
+J06 00:00  >> adoption   78%   sens dominant aucun_sens        82%
+J07 00:00  >> adoption   78%   sens dominant aucun_sens        80%
+J08 00:00  >> adoption   78%   sens dominant aucun_sens        80%
+J09 00:00  >> adoption   78%   sens dominant aucun_sens        78%
+J10 00:00  >> adoption   80%   sens dominant aucun_sens        74%
+J11 00:00  >> adoption   56%   sens dominant aucun_sens        60%
+J12 00:00  >> adoption   48%   sens dominant aucun_sens        52%
+J13 00:00  >> adoption   44%   sens dominant aucun_sens        50%
+J14 00:00  >> adoption   40%   sens dominant aucun_sens        48%
+J15 00:00  >> adoption   38%   sens dominant aucun_sens        46%
+J16 00:00  >> adoption   42%   sens dominant aucun_sens        44%
+J17 00:00  >> adoption   40%   sens dominant ringard           44%
+J18 00:00  >> adoption   44%   sens dominant ringard           46%
+J19 00:00  >> adoption   46%   sens dominant ringard           48%
+J20 00:00  >> adoption   42%   sens dominant ringard           54%
+J21 00:00  >> adoption   42%   sens dominant ringard           56%
+J22 00:00  >> adoption   40%   sens dominant ringard           58%
+J23 00:00  >> adoption   40%   sens dominant ringard           60%
+J24 00:00  >> adoption   38%   sens dominant ringard           60%
+J25 00:00  >> adoption   42%   sens dominant ringard           64%
+J26 00:00  >> adoption   40%   sens dominant ringard           64%
+
+2720 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_temoin_n50_g329.jsonl
+Tessaline v2, 50 agents, repetition r = 300
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 57, 'forts': 57, 'faibles': 0, 'degre_fort_moyen': 2.28, 'degre_faible_moyen': 0.0, 'isoles': 4, 'composantes': 11}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   26%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   28%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   28%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   26%   sens dominant aucun_sens        82%
+J06 00:00  >> adoption   26%   sens dominant aucun_sens        80%
+J07 00:00  >> adoption   28%   sens dominant aucun_sens        80%
+J08 00:00  >> adoption   26%   sens dominant aucun_sens        76%
+J09 00:00  >> adoption   26%   sens dominant aucun_sens        74%
+J10 00:00  >> adoption   28%   sens dominant aucun_sens        68%
+J11 00:00  >> adoption   30%   sens dominant aucun_sens        68%
+J12 00:00  >> adoption   30%   sens dominant aucun_sens        68%
+J13 00:00  >> adoption   30%   sens dominant aucun_sens        68%
+J14 00:00  >> adoption   28%   sens dominant aucun_sens        66%
+J15 00:00  >> adoption   28%   sens dominant aucun_sens        66%
+J16 00:00  >> adoption   28%   sens dominant aucun_sens        66%
+J17 00:00  >> adoption   28%   sens dominant aucun_sens        64%
+J18 00:00  >> adoption   28%   sens dominant aucun_sens        64%
+J19 00:00  >> adoption   28%   sens dominant aucun_sens        64%
+J20 00:00  >> adoption   30%   sens dominant aucun_sens        64%
+J21 00:00  >> adoption   30%   sens dominant aucun_sens        64%
+J22 00:00  >> adoption   30%   sens dominant aucun_sens        64%
+J23 00:00  >> adoption   28%   sens dominant aucun_sens        64%
+J24 00:00  >> adoption   30%   sens dominant aucun_sens        64%
+J25 00:00  >> adoption   30%   sens dominant aucun_sens        64%
+J26 00:00  >> adoption   30%   sens dominant aucun_sens        64%
+
+2644 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g300.jsonl
+Tessaline v2, 50 agents, repetition r = 301
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 51, 'forts': 51, 'faibles': 0, 'degre_fort_moyen': 2.04, 'degre_faible_moyen': 0.0, 'isoles': 3, 'composantes': 9}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   16%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   18%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   20%   sens dominant aucun_sens        84%
+J05 00:00  >> adoption   18%   sens dominant aucun_sens        80%
+J06 00:00  >> adoption   18%   sens dominant aucun_sens        80%
+J07 00:00  >> adoption   22%   sens dominant aucun_sens        80%
+J08 00:00  >> adoption   26%   sens dominant aucun_sens        80%
+J09 00:00  >> adoption   22%   sens dominant aucun_sens        76%
+J10 00:00  >> adoption   26%   sens dominant aucun_sens        76%
+J11 00:00  >> adoption   26%   sens dominant aucun_sens        70%
+J12 00:00  >> adoption   30%   sens dominant aucun_sens        68%
+J13 00:00  >> adoption   36%   sens dominant aucun_sens        64%
+J14 00:00  >> adoption   40%   sens dominant aucun_sens        58%
+J15 00:00  >> adoption   40%   sens dominant aucun_sens        54%
+J16 00:00  >> adoption   40%   sens dominant aucun_sens        52%
+J17 00:00  >> adoption   40%   sens dominant aucun_sens        52%
+J18 00:00  >> adoption   46%   sens dominant aucun_sens        50%
+J19 00:00  >> adoption   46%   sens dominant aucun_sens        48%
+J20 00:00  >> adoption   40%   sens dominant aucun_sens        48%
+J21 00:00  >> adoption   46%   sens dominant aucun_sens        46%
+J22 00:00  >> adoption   42%   sens dominant aucun_sens        44%
+J23 00:00  >> adoption   44%   sens dominant aucun_sens        42%
+J24 00:00  >> adoption   42%   sens dominant aucun_sens        42%
+J25 00:00  >> adoption   42%   sens dominant aucun_sens        42%
+J26 00:00  >> adoption   44%   sens dominant aucun_sens        40%
+
+2664 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g301.jsonl
+Tessaline v2, 50 agents, repetition r = 302
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 51, 'forts': 51, 'faibles': 0, 'degre_fort_moyen': 2.04, 'degre_faible_moyen': 0.0, 'isoles': 5, 'composantes': 12}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   24%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   32%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   40%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   40%   sens dominant aucun_sens        86%
+J06 00:00  >> adoption   42%   sens dominant aucun_sens        86%
+J07 00:00  >> adoption   42%   sens dominant aucun_sens        86%
+J08 00:00  >> adoption   42%   sens dominant aucun_sens        86%
+J09 00:00  >> adoption   42%   sens dominant aucun_sens        86%
+J10 00:00  >> adoption   42%   sens dominant aucun_sens        84%
+J11 00:00  >> adoption   42%   sens dominant aucun_sens        80%
+J12 00:00  >> adoption   40%   sens dominant aucun_sens        78%
+J13 00:00  >> adoption   40%   sens dominant aucun_sens        78%
+J14 00:00  >> adoption   42%   sens dominant aucun_sens        78%
+J15 00:00  >> adoption   40%   sens dominant aucun_sens        78%
+J16 00:00  >> adoption   42%   sens dominant aucun_sens        78%
+J17 00:00  >> adoption   42%   sens dominant aucun_sens        78%
+J18 00:00  >> adoption   42%   sens dominant aucun_sens        78%
+J19 00:00  >> adoption   44%   sens dominant aucun_sens        76%
+J20 00:00  >> adoption   48%   sens dominant aucun_sens        76%
+J21 00:00  >> adoption   50%   sens dominant aucun_sens        76%
+J22 00:00  >> adoption   52%   sens dominant aucun_sens        76%
+J23 00:00  >> adoption   54%   sens dominant aucun_sens        76%
+J24 00:00  >> adoption   52%   sens dominant aucun_sens        76%
+J25 00:00  >> adoption   62%   sens dominant aucun_sens        76%
+J26 00:00  >> adoption   62%   sens dominant aucun_sens        74%
+
+2606 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g302.jsonl
+Tessaline v2, 50 agents, repetition r = 303
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 58, 'forts': 58, 'faibles': 0, 'degre_fort_moyen': 2.32, 'degre_faible_moyen': 0.0, 'isoles': 2, 'composantes': 8}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   20%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   30%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   32%   sens dominant aucun_sens        78%
+J05 00:00  >> adoption   36%   sens dominant aucun_sens        72%
+J06 00:00  >> adoption   42%   sens dominant aucun_sens        72%
+J07 00:00  >> adoption   42%   sens dominant aucun_sens        72%
+J08 00:00  >> adoption   42%   sens dominant aucun_sens        72%
+J09 00:00  >> adoption   40%   sens dominant aucun_sens        72%
+J10 00:00  >> adoption   42%   sens dominant aucun_sens        72%
+J11 00:00  >> adoption   40%   sens dominant aucun_sens        70%
+J12 00:00  >> adoption   40%   sens dominant aucun_sens        70%
+J13 00:00  >> adoption   40%   sens dominant aucun_sens        68%
+J14 00:00  >> adoption   40%   sens dominant aucun_sens        66%
+J15 00:00  >> adoption   40%   sens dominant aucun_sens        62%
+J16 00:00  >> adoption   40%   sens dominant aucun_sens        60%
+J17 00:00  >> adoption   40%   sens dominant aucun_sens        60%
+J18 00:00  >> adoption   40%   sens dominant aucun_sens        60%
+J19 00:00  >> adoption   40%   sens dominant aucun_sens        60%
+J20 00:00  >> adoption   38%   sens dominant aucun_sens        60%
+J21 00:00  >> adoption   42%   sens dominant aucun_sens        58%
+J22 00:00  >> adoption   40%   sens dominant aucun_sens        52%
+J23 00:00  >> adoption   42%   sens dominant aucun_sens        52%
+J24 00:00  >> adoption   40%   sens dominant aucun_sens        50%
+J25 00:00  >> adoption   42%   sens dominant aucun_sens        50%
+J26 00:00  >> adoption   40%   sens dominant aucun_sens        50%
+
+2650 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g303.jsonl
+Tessaline v2, 50 agents, repetition r = 304
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 52, 'forts': 52, 'faibles': 0, 'degre_fort_moyen': 2.08, 'degre_faible_moyen': 0.0, 'isoles': 4, 'composantes': 11}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   24%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   24%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   26%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   32%   sens dominant aucun_sens        86%
+J06 00:00  >> adoption   38%   sens dominant aucun_sens        86%
+J07 00:00  >> adoption   38%   sens dominant aucun_sens        82%
+J08 00:00  >> adoption   40%   sens dominant aucun_sens        80%
+J09 00:00  >> adoption   42%   sens dominant aucun_sens        78%
+J10 00:00  >> adoption   44%   sens dominant aucun_sens        76%
+J11 00:00  >> adoption   46%   sens dominant aucun_sens        74%
+J12 00:00  >> adoption   48%   sens dominant aucun_sens        70%
+J13 00:00  >> adoption   50%   sens dominant aucun_sens        70%
+J14 00:00  >> adoption   52%   sens dominant aucun_sens        70%
+J15 00:00  >> adoption   52%   sens dominant aucun_sens        68%
+J16 00:00  >> adoption   50%   sens dominant aucun_sens        68%
+J17 00:00  >> adoption   52%   sens dominant aucun_sens        68%
+J18 00:00  >> adoption   52%   sens dominant aucun_sens        68%
+J19 00:00  >> adoption   50%   sens dominant aucun_sens        68%
+J20 00:00  >> adoption   50%   sens dominant aucun_sens        68%
+J21 00:00  >> adoption   52%   sens dominant aucun_sens        68%
+J22 00:00  >> adoption   52%   sens dominant aucun_sens        68%
+J23 00:00  >> adoption   50%   sens dominant aucun_sens        68%
+J24 00:00  >> adoption   52%   sens dominant aucun_sens        66%
+J25 00:00  >> adoption   52%   sens dominant aucun_sens        66%
+J26 00:00  >> adoption   52%   sens dominant aucun_sens        66%
+
+2639 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g304.jsonl
+Tessaline v2, 50 agents, repetition r = 305
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 55, 'forts': 55, 'faibles': 0, 'degre_fort_moyen': 2.2, 'degre_faible_moyen': 0.0, 'isoles': 4, 'composantes': 12}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   24%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   24%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   24%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   24%   sens dominant aucun_sens        86%
+J06 00:00  >> adoption   26%   sens dominant aucun_sens        84%
+J07 00:00  >> adoption   32%   sens dominant aucun_sens        78%
+J08 00:00  >> adoption   34%   sens dominant aucun_sens        78%
+J09 00:00  >> adoption   34%   sens dominant aucun_sens        78%
+J10 00:00  >> adoption   36%   sens dominant aucun_sens        76%
+J11 00:00  >> adoption   42%   sens dominant aucun_sens        76%
+J12 00:00  >> adoption   50%   sens dominant aucun_sens        76%
+J13 00:00  >> adoption   58%   sens dominant aucun_sens        72%
+J14 00:00  >> adoption   58%   sens dominant aucun_sens        70%
+J15 00:00  >> adoption   58%   sens dominant aucun_sens        70%
+J16 00:00  >> adoption   58%   sens dominant aucun_sens        70%
+J17 00:00  >> adoption   58%   sens dominant aucun_sens        70%
+J18 00:00  >> adoption   58%   sens dominant aucun_sens        70%
+J19 00:00  >> adoption   58%   sens dominant aucun_sens        68%
+J20 00:00  >> adoption   58%   sens dominant aucun_sens        68%
+J21 00:00  >> adoption   58%   sens dominant aucun_sens        68%
+J22 00:00  >> adoption   58%   sens dominant aucun_sens        68%
+J23 00:00  >> adoption   60%   sens dominant aucun_sens        68%
+J24 00:00  >> adoption   66%   sens dominant aucun_sens        68%
+J25 00:00  >> adoption   68%   sens dominant aucun_sens        66%
+J26 00:00  >> adoption   68%   sens dominant aucun_sens        64%
+
+2642 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g305.jsonl
+Tessaline v2, 50 agents, repetition r = 306
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 52, 'forts': 52, 'faibles': 0, 'degre_fort_moyen': 2.08, 'degre_faible_moyen': 0.0, 'isoles': 2, 'composantes': 9}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   24%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   24%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   26%   sens dominant aucun_sens        88%
+J05 00:00  >> adoption   28%   sens dominant aucun_sens        86%
+J06 00:00  >> adoption   38%   sens dominant aucun_sens        84%
+J07 00:00  >> adoption   40%   sens dominant aucun_sens        80%
+J08 00:00  >> adoption   40%   sens dominant aucun_sens        80%
+J09 00:00  >> adoption   40%   sens dominant aucun_sens        80%
+J10 00:00  >> adoption   40%   sens dominant aucun_sens        80%
+J11 00:00  >> adoption   40%   sens dominant aucun_sens        80%
+J12 00:00  >> adoption   40%   sens dominant aucun_sens        80%
+J13 00:00  >> adoption   42%   sens dominant aucun_sens        80%
+J14 00:00  >> adoption   48%   sens dominant aucun_sens        80%
+J15 00:00  >> adoption   48%   sens dominant aucun_sens        76%
+J16 00:00  >> adoption   50%   sens dominant aucun_sens        74%
+J17 00:00  >> adoption   50%   sens dominant aucun_sens        70%
+J18 00:00  >> adoption   50%   sens dominant aucun_sens        70%
+J19 00:00  >> adoption   50%   sens dominant aucun_sens        70%
+J20 00:00  >> adoption   52%   sens dominant aucun_sens        66%
+J21 00:00  >> adoption   52%   sens dominant aucun_sens        66%
+J22 00:00  >> adoption   52%   sens dominant aucun_sens        66%
+J23 00:00  >> adoption   52%   sens dominant aucun_sens        64%
+J24 00:00  >> adoption   52%   sens dominant aucun_sens        64%
+J25 00:00  >> adoption   52%   sens dominant aucun_sens        64%
+J26 00:00  >> adoption   52%   sens dominant aucun_sens        62%
+
+2623 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g306.jsonl
+Tessaline v2, 50 agents, repetition r = 307
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 50, 'forts': 50, 'faibles': 0, 'degre_fort_moyen': 2.0, 'degre_faible_moyen': 0.0, 'isoles': 2, 'composantes': 11}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   28%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   34%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   40%   sens dominant aucun_sens        88%
+J05 00:00  >> adoption   44%   sens dominant aucun_sens        82%
+J06 00:00  >> adoption   44%   sens dominant aucun_sens        78%
+J07 00:00  >> adoption   48%   sens dominant aucun_sens        76%
+J08 00:00  >> adoption   52%   sens dominant aucun_sens        76%
+J09 00:00  >> adoption   56%   sens dominant aucun_sens        76%
+J10 00:00  >> adoption   56%   sens dominant aucun_sens        74%
+J11 00:00  >> adoption   56%   sens dominant aucun_sens        72%
+J12 00:00  >> adoption   54%   sens dominant aucun_sens        68%
+J13 00:00  >> adoption   52%   sens dominant aucun_sens        68%
+J14 00:00  >> adoption   52%   sens dominant aucun_sens        66%
+J15 00:00  >> adoption   52%   sens dominant aucun_sens        66%
+J16 00:00  >> adoption   54%   sens dominant aucun_sens        66%
+J17 00:00  >> adoption   54%   sens dominant aucun_sens        66%
+J18 00:00  >> adoption   54%   sens dominant aucun_sens        66%
+J19 00:00  >> adoption   54%   sens dominant aucun_sens        64%
+J20 00:00  >> adoption   54%   sens dominant aucun_sens        64%
+J21 00:00  >> adoption   56%   sens dominant aucun_sens        64%
+J22 00:00  >> adoption   56%   sens dominant aucun_sens        60%
+J23 00:00  >> adoption   52%   sens dominant aucun_sens        60%
+J24 00:00  >> adoption   52%   sens dominant aucun_sens        60%
+J25 00:00  >> adoption   52%   sens dominant aucun_sens        60%
+J26 00:00  >> adoption   54%   sens dominant aucun_sens        60%
+
+2623 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g307.jsonl
+Tessaline v2, 50 agents, repetition r = 308
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 56, 'forts': 56, 'faibles': 0, 'degre_fort_moyen': 2.24, 'degre_faible_moyen': 0.0, 'isoles': 2, 'composantes': 8}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   24%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   26%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   28%   sens dominant aucun_sens        88%
+J05 00:00  >> adoption   34%   sens dominant aucun_sens        88%
+J06 00:00  >> adoption   46%   sens dominant aucun_sens        86%
+J07 00:00  >> adoption   52%   sens dominant aucun_sens        84%
+J08 00:00  >> adoption   52%   sens dominant aucun_sens        84%
+J09 00:00  >> adoption   54%   sens dominant aucun_sens        84%
+J10 00:00  >> adoption   54%   sens dominant aucun_sens        82%
+J11 00:00  >> adoption   56%   sens dominant aucun_sens        82%
+J12 00:00  >> adoption   56%   sens dominant aucun_sens        82%
+J13 00:00  >> adoption   56%   sens dominant aucun_sens        82%
+J14 00:00  >> adoption   56%   sens dominant aucun_sens        82%
+J15 00:00  >> adoption   56%   sens dominant aucun_sens        82%
+J16 00:00  >> adoption   56%   sens dominant aucun_sens        80%
+J17 00:00  >> adoption   54%   sens dominant aucun_sens        76%
+J18 00:00  >> adoption   56%   sens dominant aucun_sens        76%
+J19 00:00  >> adoption   56%   sens dominant aucun_sens        74%
+J20 00:00  >> adoption   56%   sens dominant aucun_sens        72%
+J21 00:00  >> adoption   56%   sens dominant aucun_sens        70%
+J22 00:00  >> adoption   56%   sens dominant aucun_sens        68%
+J23 00:00  >> adoption   56%   sens dominant aucun_sens        68%
+J24 00:00  >> adoption   56%   sens dominant aucun_sens        68%
+J25 00:00  >> adoption   56%   sens dominant aucun_sens        68%
+J26 00:00  >> adoption   56%   sens dominant aucun_sens        68%
+
+2599 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g308.jsonl
+Tessaline v2, 50 agents, repetition r = 309
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 56, 'forts': 56, 'faibles': 0, 'degre_fort_moyen': 2.24, 'degre_faible_moyen': 0.0, 'isoles': 4, 'composantes': 10}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   26%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   26%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   26%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   26%   sens dominant aucun_sens        86%
+J06 00:00  >> adoption   30%   sens dominant aucun_sens        86%
+J07 00:00  >> adoption   32%   sens dominant aucun_sens        82%
+J08 00:00  >> adoption   40%   sens dominant aucun_sens        82%
+J09 00:00  >> adoption   36%   sens dominant aucun_sens        82%
+J10 00:00  >> adoption   42%   sens dominant aucun_sens        80%
+J11 00:00  >> adoption   48%   sens dominant aucun_sens        80%
+J12 00:00  >> adoption   48%   sens dominant aucun_sens        76%
+J13 00:00  >> adoption   54%   sens dominant aucun_sens        72%
+J14 00:00  >> adoption   54%   sens dominant aucun_sens        66%
+J15 00:00  >> adoption   50%   sens dominant aucun_sens        62%
+J16 00:00  >> adoption   50%   sens dominant aucun_sens        58%
+J17 00:00  >> adoption   52%   sens dominant aucun_sens        54%
+J18 00:00  >> adoption   52%   sens dominant aucun_sens        54%
+J19 00:00  >> adoption   52%   sens dominant aucun_sens        52%
+J20 00:00  >> adoption   54%   sens dominant aucun_sens        52%
+J21 00:00  >> adoption   52%   sens dominant aucun_sens        52%
+J22 00:00  >> adoption   52%   sens dominant aucun_sens        50%
+J23 00:00  >> adoption   54%   sens dominant aucun_sens        48%
+J24 00:00  >> adoption   54%   sens dominant aucun_sens        48%
+J25 00:00  >> adoption   50%   sens dominant aucun_sens        48%
+J26 00:00  >> adoption   44%   sens dominant aucun_sens        46%
+
+2655 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g309.jsonl
+Tessaline v2, 50 agents, repetition r = 310
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 51, 'forts': 51, 'faibles': 0, 'degre_fort_moyen': 2.04, 'degre_faible_moyen': 0.0, 'isoles': 5, 'composantes': 12}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   14%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   16%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   24%   sens dominant aucun_sens        82%
+J06 00:00  >> adoption   36%   sens dominant aucun_sens        78%
+J07 00:00  >> adoption   44%   sens dominant aucun_sens        76%
+J08 00:00  >> adoption   44%   sens dominant aucun_sens        74%
+J09 00:00  >> adoption   40%   sens dominant aucun_sens        74%
+J10 00:00  >> adoption   46%   sens dominant aucun_sens        74%
+J11 00:00  >> adoption   44%   sens dominant aucun_sens        72%
+J12 00:00  >> adoption   32%   sens dominant aucun_sens        70%
+J13 00:00  >> adoption   34%   sens dominant aucun_sens        70%
+J14 00:00  >> adoption   34%   sens dominant aucun_sens        70%
+J15 00:00  >> adoption   36%   sens dominant aucun_sens        70%
+J16 00:00  >> adoption   38%   sens dominant aucun_sens        68%
+J17 00:00  >> adoption   44%   sens dominant aucun_sens        68%
+J18 00:00  >> adoption   34%   sens dominant aucun_sens        68%
+J19 00:00  >> adoption   34%   sens dominant aucun_sens        68%
+J20 00:00  >> adoption   32%   sens dominant aucun_sens        68%
+J21 00:00  >> adoption   34%   sens dominant aucun_sens        68%
+J22 00:00  >> adoption   38%   sens dominant aucun_sens        68%
+J23 00:00  >> adoption   42%   sens dominant aucun_sens        68%
+J24 00:00  >> adoption   48%   sens dominant aucun_sens        68%
+J25 00:00  >> adoption   46%   sens dominant aucun_sens        68%
+J26 00:00  >> adoption   48%   sens dominant aucun_sens        68%
+
+2644 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g310.jsonl
+Tessaline v2, 50 agents, repetition r = 311
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 52, 'forts': 52, 'faibles': 0, 'degre_fort_moyen': 2.08, 'degre_faible_moyen': 0.0, 'isoles': 4, 'composantes': 11}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   26%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   28%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   26%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   22%   sens dominant aucun_sens        80%
+J06 00:00  >> adoption   24%   sens dominant aucun_sens        80%
+J07 00:00  >> adoption   28%   sens dominant aucun_sens        80%
+J08 00:00  >> adoption   32%   sens dominant aucun_sens        76%
+J09 00:00  >> adoption   26%   sens dominant aucun_sens        76%
+J10 00:00  >> adoption   28%   sens dominant aucun_sens        76%
+J11 00:00  >> adoption   30%   sens dominant aucun_sens        76%
+J12 00:00  >> adoption   28%   sens dominant aucun_sens        70%
+J13 00:00  >> adoption   30%   sens dominant aucun_sens        70%
+J14 00:00  >> adoption   30%   sens dominant aucun_sens        68%
+J15 00:00  >> adoption   32%   sens dominant aucun_sens        66%
+J16 00:00  >> adoption   28%   sens dominant aucun_sens        64%
+J17 00:00  >> adoption   26%   sens dominant aucun_sens        64%
+J18 00:00  >> adoption   26%   sens dominant aucun_sens        64%
+J19 00:00  >> adoption   26%   sens dominant aucun_sens        62%
+J20 00:00  >> adoption   30%   sens dominant aucun_sens        60%
+J21 00:00  >> adoption   32%   sens dominant aucun_sens        60%
+J22 00:00  >> adoption   30%   sens dominant aucun_sens        60%
+J23 00:00  >> adoption   28%   sens dominant aucun_sens        60%
+J24 00:00  >> adoption   28%   sens dominant aucun_sens        58%
+J25 00:00  >> adoption   32%   sens dominant aucun_sens        58%
+J26 00:00  >> adoption   34%   sens dominant aucun_sens        58%
+
+2645 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g311.jsonl
+Tessaline v2, 50 agents, repetition r = 312
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 50, 'forts': 50, 'faibles': 0, 'degre_fort_moyen': 2.0, 'degre_faible_moyen': 0.0, 'isoles': 5, 'composantes': 12}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   26%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   32%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   32%   sens dominant aucun_sens        84%
+J05 00:00  >> adoption   32%   sens dominant aucun_sens        82%
+J06 00:00  >> adoption   34%   sens dominant aucun_sens        80%
+J07 00:00  >> adoption   40%   sens dominant aucun_sens        80%
+J08 00:00  >> adoption   44%   sens dominant aucun_sens        80%
+J09 00:00  >> adoption   42%   sens dominant aucun_sens        78%
+J10 00:00  >> adoption   42%   sens dominant aucun_sens        78%
+J11 00:00  >> adoption   42%   sens dominant aucun_sens        78%
+J12 00:00  >> adoption   42%   sens dominant aucun_sens        78%
+J13 00:00  >> adoption   42%   sens dominant aucun_sens        78%
+J14 00:00  >> adoption   42%   sens dominant aucun_sens        78%
+J15 00:00  >> adoption   44%   sens dominant aucun_sens        78%
+J16 00:00  >> adoption   46%   sens dominant aucun_sens        78%
+J17 00:00  >> adoption   48%   sens dominant aucun_sens        78%
+J18 00:00  >> adoption   48%   sens dominant aucun_sens        78%
+J19 00:00  >> adoption   48%   sens dominant aucun_sens        74%
+J20 00:00  >> adoption   48%   sens dominant aucun_sens        72%
+J21 00:00  >> adoption   48%   sens dominant aucun_sens        70%
+J22 00:00  >> adoption   48%   sens dominant aucun_sens        68%
+J23 00:00  >> adoption   48%   sens dominant aucun_sens        68%
+J24 00:00  >> adoption   50%   sens dominant aucun_sens        68%
+J25 00:00  >> adoption   52%   sens dominant aucun_sens        66%
+J26 00:00  >> adoption   56%   sens dominant aucun_sens        60%
+
+2615 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g312.jsonl
+Tessaline v2, 50 agents, repetition r = 313
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 51, 'forts': 51, 'faibles': 0, 'degre_fort_moyen': 2.04, 'degre_faible_moyen': 0.0, 'isoles': 3, 'composantes': 12}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   18%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   18%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   20%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   22%   sens dominant aucun_sens        86%
+J06 00:00  >> adoption   28%   sens dominant aucun_sens        86%
+J07 00:00  >> adoption   40%   sens dominant aucun_sens        86%
+J08 00:00  >> adoption   40%   sens dominant aucun_sens        80%
+J09 00:00  >> adoption   48%   sens dominant aucun_sens        78%
+J10 00:00  >> adoption   44%   sens dominant aucun_sens        68%
+J11 00:00  >> adoption   46%   sens dominant aucun_sens        66%
+J12 00:00  >> adoption   46%   sens dominant aucun_sens        64%
+J13 00:00  >> adoption   42%   sens dominant aucun_sens        62%
+J14 00:00  >> adoption   42%   sens dominant aucun_sens        56%
+J15 00:00  >> adoption   44%   sens dominant aucun_sens        56%
+J16 00:00  >> adoption   38%   sens dominant aucun_sens        54%
+J17 00:00  >> adoption   42%   sens dominant aucun_sens        54%
+J18 00:00  >> adoption   40%   sens dominant aucun_sens        52%
+J19 00:00  >> adoption   42%   sens dominant aucun_sens        50%
+J20 00:00  >> adoption   44%   sens dominant aucun_sens        48%
+J21 00:00  >> adoption   42%   sens dominant aucun_sens        48%
+J22 00:00  >> adoption   40%   sens dominant aucun_sens        46%
+J23 00:00  >> adoption   42%   sens dominant aucun_sens        46%
+J24 00:00  >> adoption   42%   sens dominant aucun_sens        44%
+J25 00:00  >> adoption   44%   sens dominant aucun_sens        42%
+J26 00:00  >> adoption   44%   sens dominant aucun_sens        40%
+
+2660 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g313.jsonl
+Tessaline v2, 50 agents, repetition r = 314
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 50, 'forts': 50, 'faibles': 0, 'degre_fort_moyen': 2.0, 'degre_faible_moyen': 0.0, 'isoles': 6, 'composantes': 12}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   16%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   20%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   20%   sens dominant aucun_sens        88%
+J05 00:00  >> adoption   26%   sens dominant aucun_sens        88%
+J06 00:00  >> adoption   26%   sens dominant aucun_sens        84%
+J07 00:00  >> adoption   28%   sens dominant aucun_sens        82%
+J08 00:00  >> adoption   42%   sens dominant aucun_sens        80%
+J09 00:00  >> adoption   44%   sens dominant aucun_sens        76%
+J10 00:00  >> adoption   42%   sens dominant aucun_sens        74%
+J11 00:00  >> adoption   42%   sens dominant aucun_sens        74%
+J12 00:00  >> adoption   38%   sens dominant aucun_sens        72%
+J13 00:00  >> adoption   38%   sens dominant aucun_sens        70%
+J14 00:00  >> adoption   38%   sens dominant aucun_sens        70%
+J15 00:00  >> adoption   40%   sens dominant aucun_sens        66%
+J16 00:00  >> adoption   44%   sens dominant aucun_sens        66%
+J17 00:00  >> adoption   42%   sens dominant aucun_sens        66%
+J18 00:00  >> adoption   40%   sens dominant aucun_sens        66%
+J19 00:00  >> adoption   44%   sens dominant aucun_sens        66%
+J20 00:00  >> adoption   44%   sens dominant aucun_sens        64%
+J21 00:00  >> adoption   42%   sens dominant aucun_sens        64%
+J22 00:00  >> adoption   44%   sens dominant aucun_sens        62%
+J23 00:00  >> adoption   40%   sens dominant aucun_sens        62%
+J24 00:00  >> adoption   42%   sens dominant aucun_sens        62%
+J25 00:00  >> adoption   42%   sens dominant aucun_sens        62%
+J26 00:00  >> adoption   42%   sens dominant aucun_sens        62%
+
+2639 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g314.jsonl
+Tessaline v2, 50 agents, repetition r = 315
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 54, 'forts': 54, 'faibles': 0, 'degre_fort_moyen': 2.16, 'degre_faible_moyen': 0.0, 'isoles': 3, 'composantes': 10}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   20%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   28%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   34%   sens dominant aucun_sens        84%
+J05 00:00  >> adoption   38%   sens dominant aucun_sens        82%
+J06 00:00  >> adoption   34%   sens dominant aucun_sens        82%
+J07 00:00  >> adoption   36%   sens dominant aucun_sens        82%
+J08 00:00  >> adoption   36%   sens dominant aucun_sens        80%
+J09 00:00  >> adoption   36%   sens dominant aucun_sens        78%
+J10 00:00  >> adoption   36%   sens dominant aucun_sens        76%
+J11 00:00  >> adoption   36%   sens dominant aucun_sens        76%
+J12 00:00  >> adoption   34%   sens dominant aucun_sens        76%
+J13 00:00  >> adoption   34%   sens dominant aucun_sens        72%
+J14 00:00  >> adoption   34%   sens dominant aucun_sens        72%
+J15 00:00  >> adoption   36%   sens dominant aucun_sens        72%
+J16 00:00  >> adoption   44%   sens dominant aucun_sens        70%
+J17 00:00  >> adoption   48%   sens dominant aucun_sens        68%
+J18 00:00  >> adoption   52%   sens dominant aucun_sens        66%
+J19 00:00  >> adoption   52%   sens dominant aucun_sens        66%
+J20 00:00  >> adoption   50%   sens dominant aucun_sens        64%
+J21 00:00  >> adoption   54%   sens dominant aucun_sens        64%
+J22 00:00  >> adoption   54%   sens dominant aucun_sens        64%
+J23 00:00  >> adoption   52%   sens dominant aucun_sens        64%
+J24 00:00  >> adoption   52%   sens dominant aucun_sens        62%
+J25 00:00  >> adoption   54%   sens dominant aucun_sens        62%
+J26 00:00  >> adoption   54%   sens dominant aucun_sens        62%
+
+2625 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g315.jsonl
+Tessaline v2, 50 agents, repetition r = 316
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 72, 'forts': 72, 'faibles': 0, 'degre_fort_moyen': 2.88, 'degre_faible_moyen': 0.0, 'isoles': 4, 'composantes': 10}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   26%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   30%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   36%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   38%   sens dominant aucun_sens        86%
+J06 00:00  >> adoption   38%   sens dominant aucun_sens        84%
+J07 00:00  >> adoption   38%   sens dominant aucun_sens        82%
+J08 00:00  >> adoption   36%   sens dominant aucun_sens        82%
+J09 00:00  >> adoption   38%   sens dominant aucun_sens        82%
+J10 00:00  >> adoption   36%   sens dominant aucun_sens        78%
+J11 00:00  >> adoption   36%   sens dominant aucun_sens        78%
+J12 00:00  >> adoption   38%   sens dominant aucun_sens        78%
+J13 00:00  >> adoption   38%   sens dominant aucun_sens        78%
+J14 00:00  >> adoption   40%   sens dominant aucun_sens        76%
+J15 00:00  >> adoption   46%   sens dominant aucun_sens        76%
+J16 00:00  >> adoption   50%   sens dominant aucun_sens        74%
+J17 00:00  >> adoption   52%   sens dominant aucun_sens        74%
+J18 00:00  >> adoption   56%   sens dominant aucun_sens        74%
+J19 00:00  >> adoption   58%   sens dominant aucun_sens        68%
+J20 00:00  >> adoption   62%   sens dominant aucun_sens        66%
+J21 00:00  >> adoption   62%   sens dominant aucun_sens        66%
+J22 00:00  >> adoption   62%   sens dominant aucun_sens        64%
+J23 00:00  >> adoption   60%   sens dominant aucun_sens        64%
+J24 00:00  >> adoption   60%   sens dominant aucun_sens        64%
+J25 00:00  >> adoption   60%   sens dominant aucun_sens        62%
+J26 00:00  >> adoption   62%   sens dominant aucun_sens        62%
+
+2618 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g316.jsonl
+Tessaline v2, 50 agents, repetition r = 317
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 47, 'forts': 47, 'faibles': 0, 'degre_fort_moyen': 1.88, 'degre_faible_moyen': 0.0, 'isoles': 4, 'composantes': 13}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   24%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   26%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   26%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   26%   sens dominant aucun_sens        86%
+J06 00:00  >> adoption   26%   sens dominant aucun_sens        86%
+J07 00:00  >> adoption   26%   sens dominant aucun_sens        86%
+J08 00:00  >> adoption   26%   sens dominant aucun_sens        84%
+J09 00:00  >> adoption   26%   sens dominant aucun_sens        84%
+J10 00:00  >> adoption   26%   sens dominant aucun_sens        84%
+J11 00:00  >> adoption   26%   sens dominant aucun_sens        84%
+J12 00:00  >> adoption   26%   sens dominant aucun_sens        84%
+J13 00:00  >> adoption   26%   sens dominant aucun_sens        84%
+J14 00:00  >> adoption   28%   sens dominant aucun_sens        82%
+J15 00:00  >> adoption   30%   sens dominant aucun_sens        82%
+J16 00:00  >> adoption   36%   sens dominant aucun_sens        82%
+J17 00:00  >> adoption   40%   sens dominant aucun_sens        82%
+J18 00:00  >> adoption   40%   sens dominant aucun_sens        82%
+J19 00:00  >> adoption   42%   sens dominant aucun_sens        80%
+J20 00:00  >> adoption   40%   sens dominant aucun_sens        78%
+J21 00:00  >> adoption   38%   sens dominant aucun_sens        76%
+J22 00:00  >> adoption   38%   sens dominant aucun_sens        74%
+J23 00:00  >> adoption   38%   sens dominant aucun_sens        74%
+J24 00:00  >> adoption   40%   sens dominant aucun_sens        74%
+J25 00:00  >> adoption   36%   sens dominant aucun_sens        74%
+J26 00:00  >> adoption   38%   sens dominant aucun_sens        74%
+
+2610 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g317.jsonl
+Tessaline v2, 50 agents, repetition r = 318
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 46, 'forts': 46, 'faibles': 0, 'degre_fort_moyen': 1.84, 'degre_faible_moyen': 0.0, 'isoles': 5, 'composantes': 14}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   20%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   22%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   24%   sens dominant aucun_sens        88%
+J05 00:00  >> adoption   28%   sens dominant aucun_sens        86%
+J06 00:00  >> adoption   24%   sens dominant aucun_sens        82%
+J07 00:00  >> adoption   24%   sens dominant aucun_sens        80%
+J08 00:00  >> adoption   24%   sens dominant aucun_sens        78%
+J09 00:00  >> adoption   28%   sens dominant aucun_sens        78%
+J10 00:00  >> adoption   30%   sens dominant aucun_sens        74%
+J11 00:00  >> adoption   30%   sens dominant aucun_sens        72%
+J12 00:00  >> adoption   32%   sens dominant aucun_sens        72%
+J13 00:00  >> adoption   30%   sens dominant aucun_sens        72%
+J14 00:00  >> adoption   30%   sens dominant aucun_sens        72%
+J15 00:00  >> adoption   30%   sens dominant aucun_sens        70%
+J16 00:00  >> adoption   28%   sens dominant aucun_sens        68%
+J17 00:00  >> adoption   32%   sens dominant aucun_sens        68%
+J18 00:00  >> adoption   40%   sens dominant aucun_sens        68%
+J19 00:00  >> adoption   42%   sens dominant aucun_sens        62%
+J20 00:00  >> adoption   44%   sens dominant aucun_sens        56%
+J21 00:00  >> adoption   38%   sens dominant aucun_sens        54%
+J22 00:00  >> adoption   44%   sens dominant aucun_sens        52%
+J23 00:00  >> adoption   44%   sens dominant aucun_sens        52%
+J24 00:00  >> adoption   42%   sens dominant aucun_sens        48%
+J25 00:00  >> adoption   42%   sens dominant aucun_sens        46%
+J26 00:00  >> adoption   38%   sens dominant aucun_sens        46%
+
+2647 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g318.jsonl
+Tessaline v2, 50 agents, repetition r = 319
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 46, 'forts': 46, 'faibles': 0, 'degre_fort_moyen': 1.84, 'degre_faible_moyen': 0.0, 'isoles': 4, 'composantes': 12}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   24%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   26%   sens dominant aucun_sens        84%
+J04 00:00  >> adoption   26%   sens dominant aucun_sens        84%
+J05 00:00  >> adoption   26%   sens dominant aucun_sens        82%
+J06 00:00  >> adoption   26%   sens dominant aucun_sens        82%
+J07 00:00  >> adoption   26%   sens dominant aucun_sens        82%
+J08 00:00  >> adoption   26%   sens dominant aucun_sens        80%
+J09 00:00  >> adoption   26%   sens dominant aucun_sens        80%
+J10 00:00  >> adoption   26%   sens dominant aucun_sens        80%
+J11 00:00  >> adoption   26%   sens dominant aucun_sens        78%
+J12 00:00  >> adoption   26%   sens dominant aucun_sens        78%
+J13 00:00  >> adoption   28%   sens dominant aucun_sens        78%
+J14 00:00  >> adoption   26%   sens dominant aucun_sens        78%
+J15 00:00  >> adoption   26%   sens dominant aucun_sens        78%
+J16 00:00  >> adoption   26%   sens dominant aucun_sens        76%
+J17 00:00  >> adoption   26%   sens dominant aucun_sens        76%
+J18 00:00  >> adoption   26%   sens dominant aucun_sens        76%
+J19 00:00  >> adoption   26%   sens dominant aucun_sens        76%
+J20 00:00  >> adoption   28%   sens dominant aucun_sens        76%
+J21 00:00  >> adoption   30%   sens dominant aucun_sens        76%
+J22 00:00  >> adoption   32%   sens dominant aucun_sens        74%
+J23 00:00  >> adoption   34%   sens dominant aucun_sens        70%
+J24 00:00  >> adoption   32%   sens dominant aucun_sens        62%
+J25 00:00  >> adoption   34%   sens dominant aucun_sens        62%
+J26 00:00  >> adoption   34%   sens dominant aucun_sens        62%
+
+2626 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g319.jsonl
+Tessaline v2, 50 agents, repetition r = 320
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 66, 'forts': 66, 'faibles': 0, 'degre_fort_moyen': 2.64, 'degre_faible_moyen': 0.0, 'isoles': 2, 'composantes': 9}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   26%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   32%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   40%   sens dominant aucun_sens        88%
+J05 00:00  >> adoption   40%   sens dominant aucun_sens        82%
+J06 00:00  >> adoption   38%   sens dominant aucun_sens        80%
+J07 00:00  >> adoption   42%   sens dominant aucun_sens        80%
+J08 00:00  >> adoption   40%   sens dominant aucun_sens        78%
+J09 00:00  >> adoption   40%   sens dominant aucun_sens        76%
+J10 00:00  >> adoption   40%   sens dominant aucun_sens        76%
+J11 00:00  >> adoption   40%   sens dominant aucun_sens        76%
+J12 00:00  >> adoption   40%   sens dominant aucun_sens        76%
+J13 00:00  >> adoption   42%   sens dominant aucun_sens        76%
+J14 00:00  >> adoption   40%   sens dominant aucun_sens        74%
+J15 00:00  >> adoption   40%   sens dominant aucun_sens        74%
+J16 00:00  >> adoption   38%   sens dominant aucun_sens        74%
+J17 00:00  >> adoption   40%   sens dominant aucun_sens        72%
+J18 00:00  >> adoption   40%   sens dominant aucun_sens        72%
+J19 00:00  >> adoption   40%   sens dominant aucun_sens        66%
+J20 00:00  >> adoption   40%   sens dominant aucun_sens        62%
+J21 00:00  >> adoption   44%   sens dominant aucun_sens        62%
+J22 00:00  >> adoption   42%   sens dominant aucun_sens        62%
+J23 00:00  >> adoption   42%   sens dominant aucun_sens        60%
+J24 00:00  >> adoption   42%   sens dominant aucun_sens        58%
+J25 00:00  >> adoption   48%   sens dominant aucun_sens        58%
+J26 00:00  >> adoption   50%   sens dominant aucun_sens        56%
+
+2634 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g320.jsonl
+Tessaline v2, 50 agents, repetition r = 321
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 46, 'forts': 46, 'faibles': 0, 'degre_fort_moyen': 1.84, 'degre_faible_moyen': 0.0, 'isoles': 5, 'composantes': 14}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   26%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   28%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   32%   sens dominant aucun_sens        88%
+J05 00:00  >> adoption   30%   sens dominant aucun_sens        82%
+J06 00:00  >> adoption   32%   sens dominant aucun_sens        82%
+J07 00:00  >> adoption   34%   sens dominant aucun_sens        80%
+J08 00:00  >> adoption   32%   sens dominant aucun_sens        74%
+J09 00:00  >> adoption   32%   sens dominant aucun_sens        74%
+J10 00:00  >> adoption   32%   sens dominant aucun_sens        72%
+J11 00:00  >> adoption   32%   sens dominant aucun_sens        70%
+J12 00:00  >> adoption   32%   sens dominant aucun_sens        70%
+J13 00:00  >> adoption   30%   sens dominant aucun_sens        68%
+J14 00:00  >> adoption   32%   sens dominant aucun_sens        66%
+J15 00:00  >> adoption   34%   sens dominant aucun_sens        66%
+J16 00:00  >> adoption   32%   sens dominant aucun_sens        62%
+J17 00:00  >> adoption   30%   sens dominant aucun_sens        62%
+J18 00:00  >> adoption   32%   sens dominant aucun_sens        60%
+J19 00:00  >> adoption   34%   sens dominant aucun_sens        60%
+J20 00:00  >> adoption   36%   sens dominant aucun_sens        60%
+J21 00:00  >> adoption   34%   sens dominant aucun_sens        60%
+J22 00:00  >> adoption   34%   sens dominant aucun_sens        60%
+J23 00:00  >> adoption   32%   sens dominant aucun_sens        60%
+J24 00:00  >> adoption   30%   sens dominant aucun_sens        58%
+J25 00:00  >> adoption   32%   sens dominant aucun_sens        58%
+J26 00:00  >> adoption   34%   sens dominant aucun_sens        58%
+
+2653 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g321.jsonl
+Tessaline v2, 50 agents, repetition r = 322
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 45, 'forts': 45, 'faibles': 0, 'degre_fort_moyen': 1.8, 'degre_faible_moyen': 0.0, 'isoles': 4, 'composantes': 14}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   28%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   30%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   30%   sens dominant aucun_sens        88%
+J05 00:00  >> adoption   30%   sens dominant aucun_sens        88%
+J06 00:00  >> adoption   32%   sens dominant aucun_sens        88%
+J07 00:00  >> adoption   34%   sens dominant aucun_sens        88%
+J08 00:00  >> adoption   36%   sens dominant aucun_sens        86%
+J09 00:00  >> adoption   38%   sens dominant aucun_sens        86%
+J10 00:00  >> adoption   42%   sens dominant aucun_sens        86%
+J11 00:00  >> adoption   44%   sens dominant aucun_sens        80%
+J12 00:00  >> adoption   40%   sens dominant aucun_sens        76%
+J13 00:00  >> adoption   38%   sens dominant aucun_sens        74%
+J14 00:00  >> adoption   40%   sens dominant aucun_sens        74%
+J15 00:00  >> adoption   42%   sens dominant aucun_sens        74%
+J16 00:00  >> adoption   56%   sens dominant aucun_sens        74%
+J17 00:00  >> adoption   54%   sens dominant aucun_sens        72%
+J18 00:00  >> adoption   52%   sens dominant aucun_sens        68%
+J19 00:00  >> adoption   54%   sens dominant aucun_sens        68%
+J20 00:00  >> adoption   54%   sens dominant aucun_sens        68%
+J21 00:00  >> adoption   54%   sens dominant aucun_sens        68%
+J22 00:00  >> adoption   54%   sens dominant aucun_sens        68%
+J23 00:00  >> adoption   56%   sens dominant aucun_sens        68%
+J24 00:00  >> adoption   56%   sens dominant aucun_sens        68%
+J25 00:00  >> adoption   54%   sens dominant aucun_sens        68%
+J26 00:00  >> adoption   56%   sens dominant aucun_sens        68%
+
+2606 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g322.jsonl
+Tessaline v2, 50 agents, repetition r = 323
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 51, 'forts': 51, 'faibles': 0, 'degre_fort_moyen': 2.04, 'degre_faible_moyen': 0.0, 'isoles': 4, 'composantes': 11}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   20%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   32%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   32%   sens dominant aucun_sens        80%
+J05 00:00  >> adoption   38%   sens dominant aucun_sens        74%
+J06 00:00  >> adoption   36%   sens dominant aucun_sens        70%
+J07 00:00  >> adoption   38%   sens dominant aucun_sens        68%
+J08 00:00  >> adoption   40%   sens dominant aucun_sens        64%
+J09 00:00  >> adoption   40%   sens dominant aucun_sens        64%
+J10 00:00  >> adoption   40%   sens dominant aucun_sens        62%
+J11 00:00  >> adoption   38%   sens dominant aucun_sens        58%
+J12 00:00  >> adoption   42%   sens dominant aucun_sens        54%
+J13 00:00  >> adoption   38%   sens dominant aucun_sens        52%
+J14 00:00  >> adoption   40%   sens dominant aucun_sens        50%
+J15 00:00  >> adoption   40%   sens dominant aucun_sens        46%
+J16 00:00  >> adoption   36%   sens dominant ringard           46%
+J17 00:00  >> adoption   36%   sens dominant ringard           50%
+J18 00:00  >> adoption   34%   sens dominant ringard           50%
+J19 00:00  >> adoption   34%   sens dominant ringard           52%
+J20 00:00  >> adoption   38%   sens dominant ringard           52%
+J21 00:00  >> adoption   40%   sens dominant ringard           52%
+J22 00:00  >> adoption   38%   sens dominant ringard           52%
+J23 00:00  >> adoption   36%   sens dominant ringard           56%
+J24 00:00  >> adoption   32%   sens dominant ringard           58%
+J25 00:00  >> adoption   26%   sens dominant ringard           60%
+J26 00:00  >> adoption   30%   sens dominant ringard           62%
+
+2710 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g323.jsonl
+Tessaline v2, 50 agents, repetition r = 324
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 48, 'forts': 48, 'faibles': 0, 'degre_fort_moyen': 1.92, 'degre_faible_moyen': 0.0, 'isoles': 8, 'composantes': 17}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   20%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   32%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   48%   sens dominant aucun_sens        84%
+J05 00:00  >> adoption   52%   sens dominant aucun_sens        78%
+J06 00:00  >> adoption   50%   sens dominant aucun_sens        72%
+J07 00:00  >> adoption   48%   sens dominant aucun_sens        68%
+J08 00:00  >> adoption   46%   sens dominant aucun_sens        64%
+J09 00:00  >> adoption   48%   sens dominant aucun_sens        64%
+J10 00:00  >> adoption   46%   sens dominant aucun_sens        64%
+J11 00:00  >> adoption   50%   sens dominant aucun_sens        62%
+J12 00:00  >> adoption   54%   sens dominant aucun_sens        62%
+J13 00:00  >> adoption   50%   sens dominant aucun_sens        60%
+J14 00:00  >> adoption   52%   sens dominant aucun_sens        58%
+J15 00:00  >> adoption   50%   sens dominant aucun_sens        58%
+J16 00:00  >> adoption   44%   sens dominant aucun_sens        56%
+J17 00:00  >> adoption   48%   sens dominant aucun_sens        56%
+J18 00:00  >> adoption   50%   sens dominant aucun_sens        56%
+J19 00:00  >> adoption   50%   sens dominant aucun_sens        56%
+J20 00:00  >> adoption   44%   sens dominant aucun_sens        54%
+J21 00:00  >> adoption   44%   sens dominant aucun_sens        50%
+J22 00:00  >> adoption   46%   sens dominant aucun_sens        48%
+J23 00:00  >> adoption   50%   sens dominant aucun_sens        44%
+J24 00:00  >> adoption   48%   sens dominant aucun_sens        44%
+J25 00:00  >> adoption   50%   sens dominant aucun_sens        44%
+J26 00:00  >> adoption   46%   sens dominant aucun_sens        44%
+
+2667 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g324.jsonl
+Tessaline v2, 50 agents, repetition r = 325
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 51, 'forts': 51, 'faibles': 0, 'degre_fort_moyen': 2.04, 'degre_faible_moyen': 0.0, 'isoles': 6, 'composantes': 12}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   22%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   22%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   22%   sens dominant aucun_sens        88%
+J05 00:00  >> adoption   22%   sens dominant aucun_sens        88%
+J06 00:00  >> adoption   22%   sens dominant aucun_sens        88%
+J07 00:00  >> adoption   24%   sens dominant aucun_sens        88%
+J08 00:00  >> adoption   30%   sens dominant aucun_sens        86%
+J09 00:00  >> adoption   32%   sens dominant aucun_sens        86%
+J10 00:00  >> adoption   38%   sens dominant aucun_sens        86%
+J11 00:00  >> adoption   38%   sens dominant aucun_sens        84%
+J12 00:00  >> adoption   36%   sens dominant aucun_sens        84%
+J13 00:00  >> adoption   36%   sens dominant aucun_sens        82%
+J14 00:00  >> adoption   38%   sens dominant aucun_sens        82%
+J15 00:00  >> adoption   38%   sens dominant aucun_sens        82%
+J16 00:00  >> adoption   38%   sens dominant aucun_sens        80%
+J17 00:00  >> adoption   38%   sens dominant aucun_sens        80%
+J18 00:00  >> adoption   38%   sens dominant aucun_sens        80%
+J19 00:00  >> adoption   38%   sens dominant aucun_sens        80%
+J20 00:00  >> adoption   38%   sens dominant aucun_sens        80%
+J21 00:00  >> adoption   36%   sens dominant aucun_sens        80%
+J22 00:00  >> adoption   38%   sens dominant aucun_sens        80%
+J23 00:00  >> adoption   38%   sens dominant aucun_sens        80%
+J24 00:00  >> adoption   38%   sens dominant aucun_sens        78%
+J25 00:00  >> adoption   38%   sens dominant aucun_sens        76%
+J26 00:00  >> adoption   38%   sens dominant aucun_sens        74%
+
+2599 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g325.jsonl
+Tessaline v2, 50 agents, repetition r = 326
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 46, 'forts': 46, 'faibles': 0, 'degre_fort_moyen': 1.84, 'degre_faible_moyen': 0.0, 'isoles': 5, 'composantes': 12}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   20%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   22%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   26%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   36%   sens dominant aucun_sens        80%
+J06 00:00  >> adoption   42%   sens dominant aucun_sens        76%
+J07 00:00  >> adoption   44%   sens dominant aucun_sens        72%
+J08 00:00  >> adoption   46%   sens dominant aucun_sens        70%
+J09 00:00  >> adoption   48%   sens dominant aucun_sens        68%
+J10 00:00  >> adoption   48%   sens dominant aucun_sens        66%
+J11 00:00  >> adoption   46%   sens dominant aucun_sens        64%
+J12 00:00  >> adoption   46%   sens dominant aucun_sens        62%
+J13 00:00  >> adoption   48%   sens dominant aucun_sens        62%
+J14 00:00  >> adoption   48%   sens dominant aucun_sens        62%
+J15 00:00  >> adoption   46%   sens dominant aucun_sens        60%
+J16 00:00  >> adoption   46%   sens dominant aucun_sens        60%
+J17 00:00  >> adoption   50%   sens dominant aucun_sens        60%
+J18 00:00  >> adoption   54%   sens dominant aucun_sens        58%
+J19 00:00  >> adoption   52%   sens dominant aucun_sens        54%
+J20 00:00  >> adoption   48%   sens dominant aucun_sens        50%
+J21 00:00  >> adoption   50%   sens dominant aucun_sens        50%
+J22 00:00  >> adoption   50%   sens dominant aucun_sens        46%
+J23 00:00  >> adoption   50%   sens dominant aucun_sens        46%
+J24 00:00  >> adoption   52%   sens dominant aucun_sens        46%
+J25 00:00  >> adoption   48%   sens dominant aucun_sens        44%
+J26 00:00  >> adoption   52%   sens dominant aucun_sens        44%
+
+2676 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g326.jsonl
+Tessaline v2, 50 agents, repetition r = 327
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 49, 'forts': 49, 'faibles': 0, 'degre_fort_moyen': 1.96, 'degre_faible_moyen': 0.0, 'isoles': 6, 'composantes': 14}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   24%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   32%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   36%   sens dominant aucun_sens        88%
+J05 00:00  >> adoption   40%   sens dominant aucun_sens        86%
+J06 00:00  >> adoption   52%   sens dominant aucun_sens        84%
+J07 00:00  >> adoption   58%   sens dominant aucun_sens        82%
+J08 00:00  >> adoption   54%   sens dominant aucun_sens        74%
+J09 00:00  >> adoption   54%   sens dominant aucun_sens        72%
+J10 00:00  >> adoption   58%   sens dominant aucun_sens        68%
+J11 00:00  >> adoption   56%   sens dominant aucun_sens        62%
+J12 00:00  >> adoption   60%   sens dominant aucun_sens        58%
+J13 00:00  >> adoption   60%   sens dominant aucun_sens        58%
+J14 00:00  >> adoption   58%   sens dominant aucun_sens        54%
+J15 00:00  >> adoption   64%   sens dominant aucun_sens        52%
+J16 00:00  >> adoption   64%   sens dominant aucun_sens        52%
+J17 00:00  >> adoption   64%   sens dominant aucun_sens        50%
+J18 00:00  >> adoption   60%   sens dominant aucun_sens        50%
+J19 00:00  >> adoption   60%   sens dominant aucun_sens        50%
+J20 00:00  >> adoption   66%   sens dominant aucun_sens        50%
+J21 00:00  >> adoption   62%   sens dominant aucun_sens        50%
+J22 00:00  >> adoption   62%   sens dominant aucun_sens        50%
+J23 00:00  >> adoption   62%   sens dominant aucun_sens        50%
+J24 00:00  >> adoption   62%   sens dominant aucun_sens        50%
+J25 00:00  >> adoption   60%   sens dominant aucun_sens        50%
+J26 00:00  >> adoption   66%   sens dominant aucun_sens        48%
+
+2687 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g327.jsonl
+Tessaline v2, 50 agents, repetition r = 328
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 48, 'forts': 48, 'faibles': 0, 'degre_fort_moyen': 1.92, 'degre_faible_moyen': 0.0, 'isoles': 4, 'composantes': 12}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   20%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   24%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   28%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   28%   sens dominant aucun_sens        84%
+J06 00:00  >> adoption   30%   sens dominant aucun_sens        84%
+J07 00:00  >> adoption   30%   sens dominant aucun_sens        84%
+J08 00:00  >> adoption   30%   sens dominant aucun_sens        84%
+J09 00:00  >> adoption   30%   sens dominant aucun_sens        84%
+J10 00:00  >> adoption   30%   sens dominant aucun_sens        82%
+J11 00:00  >> adoption   30%   sens dominant aucun_sens        82%
+J12 00:00  >> adoption   30%   sens dominant aucun_sens        82%
+J13 00:00  >> adoption   30%   sens dominant aucun_sens        82%
+J14 00:00  >> adoption   30%   sens dominant aucun_sens        82%
+J15 00:00  >> adoption   30%   sens dominant aucun_sens        82%
+J16 00:00  >> adoption   30%   sens dominant aucun_sens        82%
+J17 00:00  >> adoption   30%   sens dominant aucun_sens        82%
+J18 00:00  >> adoption   30%   sens dominant aucun_sens        80%
+J19 00:00  >> adoption   30%   sens dominant aucun_sens        80%
+J20 00:00  >> adoption   30%   sens dominant aucun_sens        78%
+J21 00:00  >> adoption   30%   sens dominant aucun_sens        78%
+J22 00:00  >> adoption   30%   sens dominant aucun_sens        78%
+J23 00:00  >> adoption   30%   sens dominant aucun_sens        78%
+J24 00:00  >> adoption   30%   sens dominant aucun_sens        78%
+J25 00:00  >> adoption   30%   sens dominant aucun_sens        78%
+J26 00:00  >> adoption   30%   sens dominant aucun_sens        78%
+
+2600 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g328.jsonl
+Tessaline v2, 50 agents, repetition r = 329
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 51, 'forts': 51, 'faibles': 0, 'degre_fort_moyen': 2.04, 'degre_faible_moyen': 0.0, 'isoles': 4, 'composantes': 10}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   22%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   24%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   26%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   24%   sens dominant aucun_sens        86%
+J06 00:00  >> adoption   26%   sens dominant aucun_sens        84%
+J07 00:00  >> adoption   24%   sens dominant aucun_sens        84%
+J08 00:00  >> adoption   26%   sens dominant aucun_sens        84%
+J09 00:00  >> adoption   28%   sens dominant aucun_sens        84%
+J10 00:00  >> adoption   26%   sens dominant aucun_sens        82%
+J11 00:00  >> adoption   24%   sens dominant aucun_sens        80%
+J12 00:00  >> adoption   24%   sens dominant aucun_sens        80%
+J13 00:00  >> adoption   26%   sens dominant aucun_sens        78%
+J14 00:00  >> adoption   26%   sens dominant aucun_sens        78%
+J15 00:00  >> adoption   26%   sens dominant aucun_sens        78%
+J16 00:00  >> adoption   26%   sens dominant aucun_sens        74%
+J17 00:00  >> adoption   26%   sens dominant aucun_sens        74%
+J18 00:00  >> adoption   26%   sens dominant aucun_sens        74%
+J19 00:00  >> adoption   26%   sens dominant aucun_sens        72%
+J20 00:00  >> adoption   26%   sens dominant aucun_sens        70%
+J21 00:00  >> adoption   28%   sens dominant aucun_sens        70%
+J22 00:00  >> adoption   30%   sens dominant aucun_sens        70%
+J23 00:00  >> adoption   30%   sens dominant aucun_sens        66%
+J24 00:00  >> adoption   32%   sens dominant aucun_sens        66%
+J25 00:00  >> adoption   34%   sens dominant aucun_sens        66%
+J26 00:00  >> adoption   34%   sens dominant aucun_sens        66%
+
+2624 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_cloisonne_n50_g329.jsonl
+Tessaline v2, 50 agents, repetition r = 300
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 111, 'forts': 57, 'faibles': 54, 'degre_fort_moyen': 2.28, 'degre_faible_moyen': 2.16, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   36%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   60%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   68%   sens dominant aucun_sens        80%
+J05 00:00  >> adoption   70%   sens dominant aucun_sens        78%
+J06 00:00  >> adoption   72%   sens dominant aucun_sens        76%
+J07 00:00  >> adoption   74%   sens dominant aucun_sens        74%
+J08 00:00  >> adoption   74%   sens dominant aucun_sens        68%
+J09 00:00  >> adoption   74%   sens dominant aucun_sens        60%
+J10 00:00  >> adoption   74%   sens dominant aucun_sens        60%
+J11 00:00  >> adoption   74%   sens dominant aucun_sens        58%
+J12 00:00  >> adoption   70%   sens dominant aucun_sens        58%
+J13 00:00  >> adoption   76%   sens dominant aucun_sens        56%
+J14 00:00  >> adoption   74%   sens dominant aucun_sens        54%
+J15 00:00  >> adoption   74%   sens dominant aucun_sens        52%
+J16 00:00  >> adoption   72%   sens dominant aucun_sens        52%
+J17 00:00  >> adoption   74%   sens dominant aucun_sens        52%
+J18 00:00  >> adoption   74%   sens dominant aucun_sens        52%
+J19 00:00  >> adoption   72%   sens dominant aucun_sens        48%
+J20 00:00  >> adoption   74%   sens dominant aucun_sens        46%
+J21 00:00  >> adoption   74%   sens dominant aucun_sens        42%
+J22 00:00  >> adoption   74%   sens dominant aucun_sens        42%
+J23 00:00  >> adoption   72%   sens dominant aucun_sens        40%
+J24 00:00  >> adoption   74%   sens dominant aucun_sens        40%
+J25 00:00  >> adoption   70%   sens dominant aucun_sens        38%
+J26 00:00  >> adoption   74%   sens dominant aucun_sens        38%
+
+2613 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g300.jsonl
+Tessaline v2, 50 agents, repetition r = 301
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 98, 'forts': 51, 'faibles': 47, 'degre_fort_moyen': 2.04, 'degre_faible_moyen': 1.88, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   28%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   60%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   70%   sens dominant aucun_sens        80%
+J05 00:00  >> adoption   64%   sens dominant aucun_sens        66%
+J06 00:00  >> adoption   58%   sens dominant aucun_sens        62%
+J07 00:00  >> adoption   62%   sens dominant aucun_sens        58%
+J08 00:00  >> adoption   62%   sens dominant aucun_sens        52%
+J09 00:00  >> adoption   60%   sens dominant aucun_sens        52%
+J10 00:00  >> adoption   64%   sens dominant aucun_sens        50%
+J11 00:00  >> adoption   56%   sens dominant aucun_sens        48%
+J12 00:00  >> adoption   60%   sens dominant aucun_sens        46%
+J13 00:00  >> adoption   58%   sens dominant aucun_sens        44%
+J14 00:00  >> adoption   64%   sens dominant aucun_sens        42%
+J15 00:00  >> adoption   62%   sens dominant aucun_sens        42%
+J16 00:00  >> adoption   60%   sens dominant ringard           42%
+J17 00:00  >> adoption   54%   sens dominant ringard           42%
+J18 00:00  >> adoption   58%   sens dominant ringard           46%
+J19 00:00  >> adoption   54%   sens dominant ringard           50%
+J20 00:00  >> adoption   54%   sens dominant ringard           50%
+J21 00:00  >> adoption   56%   sens dominant ringard           50%
+J22 00:00  >> adoption   58%   sens dominant ringard           52%
+J23 00:00  >> adoption   58%   sens dominant ringard           52%
+J24 00:00  >> adoption   54%   sens dominant ringard           56%
+J25 00:00  >> adoption   56%   sens dominant ringard           60%
+J26 00:00  >> adoption   56%   sens dominant ringard           62%
+
+2652 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g301.jsonl
+Tessaline v2, 50 agents, repetition r = 302
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 108, 'forts': 51, 'faibles': 57, 'degre_fort_moyen': 2.04, 'degre_faible_moyen': 2.28, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   32%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   62%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   80%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   82%   sens dominant aucun_sens        84%
+J06 00:00  >> adoption   74%   sens dominant aucun_sens        74%
+J07 00:00  >> adoption   74%   sens dominant aucun_sens        72%
+J08 00:00  >> adoption   76%   sens dominant aucun_sens        66%
+J09 00:00  >> adoption   70%   sens dominant aucun_sens        64%
+J10 00:00  >> adoption   78%   sens dominant aucun_sens        60%
+J11 00:00  >> adoption   72%   sens dominant aucun_sens        58%
+J12 00:00  >> adoption   74%   sens dominant aucun_sens        54%
+J13 00:00  >> adoption   72%   sens dominant aucun_sens        52%
+J14 00:00  >> adoption   72%   sens dominant aucun_sens        48%
+J15 00:00  >> adoption   72%   sens dominant aucun_sens        46%
+J16 00:00  >> adoption   74%   sens dominant aucun_sens        44%
+J17 00:00  >> adoption   74%   sens dominant ringard           40%
+J18 00:00  >> adoption   74%   sens dominant ringard           40%
+J19 00:00  >> adoption   70%   sens dominant ringard           40%
+J20 00:00  >> adoption   72%   sens dominant ringard           38%
+J21 00:00  >> adoption   72%   sens dominant ringard           38%
+J22 00:00  >> adoption   68%   sens dominant ringard           40%
+J23 00:00  >> adoption   70%   sens dominant ringard           40%
+J24 00:00  >> adoption   74%   sens dominant ringard           40%
+J25 00:00  >> adoption   74%   sens dominant ringard           44%
+J26 00:00  >> adoption   72%   sens dominant ringard           44%
+
+2631 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g302.jsonl
+Tessaline v2, 50 agents, repetition r = 303
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 113, 'forts': 58, 'faibles': 55, 'degre_fort_moyen': 2.32, 'degre_faible_moyen': 2.2, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   26%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   46%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   56%   sens dominant aucun_sens        78%
+J05 00:00  >> adoption   58%   sens dominant aucun_sens        72%
+J06 00:00  >> adoption   52%   sens dominant aucun_sens        66%
+J07 00:00  >> adoption   52%   sens dominant aucun_sens        62%
+J08 00:00  >> adoption   52%   sens dominant aucun_sens        56%
+J09 00:00  >> adoption   52%   sens dominant aucun_sens        52%
+J10 00:00  >> adoption   50%   sens dominant aucun_sens        52%
+J11 00:00  >> adoption   50%   sens dominant aucun_sens        50%
+J12 00:00  >> adoption   42%   sens dominant aucun_sens        48%
+J13 00:00  >> adoption   42%   sens dominant aucun_sens        46%
+J14 00:00  >> adoption   46%   sens dominant aucun_sens        44%
+J15 00:00  >> adoption   46%   sens dominant aucun_sens        44%
+J16 00:00  >> adoption   46%   sens dominant ringard           48%
+J17 00:00  >> adoption   48%   sens dominant ringard           50%
+J18 00:00  >> adoption   46%   sens dominant ringard           52%
+J19 00:00  >> adoption   46%   sens dominant ringard           54%
+J20 00:00  >> adoption   46%   sens dominant ringard           54%
+J21 00:00  >> adoption   50%   sens dominant ringard           54%
+J22 00:00  >> adoption   50%   sens dominant ringard           54%
+J23 00:00  >> adoption   54%   sens dominant ringard           54%
+J24 00:00  >> adoption   52%   sens dominant ringard           56%
+J25 00:00  >> adoption   48%   sens dominant ringard           58%
+J26 00:00  >> adoption   48%   sens dominant ringard           60%
+
+2614 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g303.jsonl
+Tessaline v2, 50 agents, repetition r = 304
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 103, 'forts': 52, 'faibles': 51, 'degre_fort_moyen': 2.08, 'degre_faible_moyen': 2.04, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   32%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   54%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   68%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   68%   sens dominant aucun_sens        84%
+J06 00:00  >> adoption   62%   sens dominant aucun_sens        76%
+J07 00:00  >> adoption   60%   sens dominant aucun_sens        72%
+J08 00:00  >> adoption   58%   sens dominant aucun_sens        68%
+J09 00:00  >> adoption   58%   sens dominant aucun_sens        64%
+J10 00:00  >> adoption   56%   sens dominant aucun_sens        62%
+J11 00:00  >> adoption   56%   sens dominant aucun_sens        56%
+J12 00:00  >> adoption   56%   sens dominant aucun_sens        52%
+J13 00:00  >> adoption   56%   sens dominant aucun_sens        48%
+J14 00:00  >> adoption   54%   sens dominant aucun_sens        48%
+J15 00:00  >> adoption   58%   sens dominant aucun_sens        48%
+J16 00:00  >> adoption   58%   sens dominant aucun_sens        48%
+J17 00:00  >> adoption   58%   sens dominant aucun_sens        44%
+J18 00:00  >> adoption   60%   sens dominant aucun_sens        44%
+J19 00:00  >> adoption   58%   sens dominant aucun_sens        40%
+J20 00:00  >> adoption   58%   sens dominant aucun_sens        40%
+J21 00:00  >> adoption   58%   sens dominant aucun_sens        40%
+J22 00:00  >> adoption   58%   sens dominant aucun_sens        40%
+J23 00:00  >> adoption   58%   sens dominant aucun_sens        40%
+J24 00:00  >> adoption   58%   sens dominant aucun_sens        40%
+J25 00:00  >> adoption   54%   sens dominant aucun_sens        40%
+J26 00:00  >> adoption   58%   sens dominant ringard           42%
+
+2619 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g304.jsonl
+Tessaline v2, 50 agents, repetition r = 305
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 108, 'forts': 55, 'faibles': 53, 'degre_fort_moyen': 2.2, 'degre_faible_moyen': 2.12, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   44%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   76%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   70%   sens dominant aucun_sens        80%
+J05 00:00  >> adoption   68%   sens dominant aucun_sens        76%
+J06 00:00  >> adoption   66%   sens dominant aucun_sens        72%
+J07 00:00  >> adoption   64%   sens dominant aucun_sens        70%
+J08 00:00  >> adoption   66%   sens dominant aucun_sens        68%
+J09 00:00  >> adoption   66%   sens dominant aucun_sens        66%
+J10 00:00  >> adoption   64%   sens dominant aucun_sens        66%
+J11 00:00  >> adoption   62%   sens dominant aucun_sens        62%
+J12 00:00  >> adoption   60%   sens dominant aucun_sens        60%
+J13 00:00  >> adoption   58%   sens dominant aucun_sens        58%
+J14 00:00  >> adoption   62%   sens dominant aucun_sens        58%
+J15 00:00  >> adoption   62%   sens dominant aucun_sens        58%
+J16 00:00  >> adoption   60%   sens dominant aucun_sens        58%
+J17 00:00  >> adoption   60%   sens dominant aucun_sens        58%
+J18 00:00  >> adoption   58%   sens dominant aucun_sens        58%
+J19 00:00  >> adoption   60%   sens dominant aucun_sens        58%
+J20 00:00  >> adoption   60%   sens dominant aucun_sens        58%
+J21 00:00  >> adoption   58%   sens dominant aucun_sens        58%
+J22 00:00  >> adoption   56%   sens dominant aucun_sens        58%
+J23 00:00  >> adoption   50%   sens dominant aucun_sens        56%
+J24 00:00  >> adoption   54%   sens dominant aucun_sens        52%
+J25 00:00  >> adoption   54%   sens dominant aucun_sens        52%
+J26 00:00  >> adoption   56%   sens dominant aucun_sens        52%
+
+2591 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g305.jsonl
+Tessaline v2, 50 agents, repetition r = 306
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 103, 'forts': 52, 'faibles': 51, 'degre_fort_moyen': 2.08, 'degre_faible_moyen': 2.04, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   34%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   56%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   70%   sens dominant aucun_sens        82%
+J05 00:00  >> adoption   68%   sens dominant aucun_sens        80%
+J06 00:00  >> adoption   68%   sens dominant aucun_sens        76%
+J07 00:00  >> adoption   66%   sens dominant aucun_sens        72%
+J08 00:00  >> adoption   64%   sens dominant aucun_sens        64%
+J09 00:00  >> adoption   62%   sens dominant aucun_sens        64%
+J10 00:00  >> adoption   60%   sens dominant aucun_sens        62%
+J11 00:00  >> adoption   60%   sens dominant aucun_sens        58%
+J12 00:00  >> adoption   60%   sens dominant aucun_sens        56%
+J13 00:00  >> adoption   62%   sens dominant aucun_sens        56%
+J14 00:00  >> adoption   60%   sens dominant aucun_sens        52%
+J15 00:00  >> adoption   62%   sens dominant aucun_sens        50%
+J16 00:00  >> adoption   64%   sens dominant aucun_sens        44%
+J17 00:00  >> adoption   60%   sens dominant aucun_sens        40%
+J18 00:00  >> adoption   58%   sens dominant aucun_sens        40%
+J19 00:00  >> adoption   60%   sens dominant aucun_sens        40%
+J20 00:00  >> adoption   62%   sens dominant aucun_sens        40%
+J21 00:00  >> adoption   62%   sens dominant ringard           44%
+J22 00:00  >> adoption   64%   sens dominant ringard           46%
+J23 00:00  >> adoption   62%   sens dominant ringard           48%
+J24 00:00  >> adoption   60%   sens dominant ringard           48%
+J25 00:00  >> adoption   60%   sens dominant ringard           48%
+J26 00:00  >> adoption   62%   sens dominant ringard           50%
+
+2611 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g306.jsonl
+Tessaline v2, 50 agents, repetition r = 307
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 99, 'forts': 50, 'faibles': 49, 'degre_fort_moyen': 2.0, 'degre_faible_moyen': 1.96, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   46%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   80%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   80%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   80%   sens dominant aucun_sens        82%
+J06 00:00  >> adoption   80%   sens dominant aucun_sens        82%
+J07 00:00  >> adoption   78%   sens dominant aucun_sens        80%
+J08 00:00  >> adoption   80%   sens dominant aucun_sens        80%
+J09 00:00  >> adoption   78%   sens dominant aucun_sens        76%
+J10 00:00  >> adoption   78%   sens dominant aucun_sens        76%
+J11 00:00  >> adoption   76%   sens dominant aucun_sens        72%
+J12 00:00  >> adoption   80%   sens dominant aucun_sens        70%
+J13 00:00  >> adoption   76%   sens dominant aucun_sens        66%
+J14 00:00  >> adoption   80%   sens dominant aucun_sens        64%
+J15 00:00  >> adoption   80%   sens dominant aucun_sens        60%
+J16 00:00  >> adoption   78%   sens dominant aucun_sens        60%
+J17 00:00  >> adoption   78%   sens dominant aucun_sens        56%
+J18 00:00  >> adoption   78%   sens dominant aucun_sens        52%
+J19 00:00  >> adoption   78%   sens dominant aucun_sens        50%
+J20 00:00  >> adoption   76%   sens dominant aucun_sens        44%
+J21 00:00  >> adoption   78%   sens dominant aucun_sens        42%
+J22 00:00  >> adoption   78%   sens dominant aucun_sens        40%
+J23 00:00  >> adoption   74%   sens dominant ringard           40%
+J24 00:00  >> adoption   74%   sens dominant ringard           42%
+J25 00:00  >> adoption   70%   sens dominant ringard           44%
+J26 00:00  >> adoption   72%   sens dominant ringard           44%
+
+2604 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g307.jsonl
+Tessaline v2, 50 agents, repetition r = 308
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 103, 'forts': 56, 'faibles': 47, 'degre_fort_moyen': 2.24, 'degre_faible_moyen': 1.88, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   32%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   62%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   80%   sens dominant aucun_sens        84%
+J05 00:00  >> adoption   74%   sens dominant aucun_sens        76%
+J06 00:00  >> adoption   74%   sens dominant aucun_sens        74%
+J07 00:00  >> adoption   74%   sens dominant aucun_sens        74%
+J08 00:00  >> adoption   72%   sens dominant aucun_sens        70%
+J09 00:00  >> adoption   74%   sens dominant aucun_sens        64%
+J10 00:00  >> adoption   72%   sens dominant aucun_sens        60%
+J11 00:00  >> adoption   72%   sens dominant aucun_sens        60%
+J12 00:00  >> adoption   74%   sens dominant aucun_sens        58%
+J13 00:00  >> adoption   72%   sens dominant aucun_sens        58%
+J14 00:00  >> adoption   74%   sens dominant aucun_sens        58%
+J15 00:00  >> adoption   74%   sens dominant aucun_sens        56%
+J16 00:00  >> adoption   74%   sens dominant aucun_sens        52%
+J17 00:00  >> adoption   74%   sens dominant aucun_sens        52%
+J18 00:00  >> adoption   74%   sens dominant aucun_sens        50%
+J19 00:00  >> adoption   74%   sens dominant aucun_sens        50%
+J20 00:00  >> adoption   74%   sens dominant aucun_sens        50%
+J21 00:00  >> adoption   68%   sens dominant aucun_sens        48%
+J22 00:00  >> adoption   74%   sens dominant aucun_sens        46%
+J23 00:00  >> adoption   72%   sens dominant aucun_sens        46%
+J24 00:00  >> adoption   70%   sens dominant aucun_sens        42%
+J25 00:00  >> adoption   72%   sens dominant aucun_sens        40%
+J26 00:00  >> adoption   74%   sens dominant ringard           40%
+
+2616 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g308.jsonl
+Tessaline v2, 50 agents, repetition r = 309
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 111, 'forts': 56, 'faibles': 55, 'degre_fort_moyen': 2.24, 'degre_faible_moyen': 2.2, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   40%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   66%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   72%   sens dominant aucun_sens        82%
+J05 00:00  >> adoption   70%   sens dominant aucun_sens        74%
+J06 00:00  >> adoption   68%   sens dominant aucun_sens        68%
+J07 00:00  >> adoption   66%   sens dominant aucun_sens        66%
+J08 00:00  >> adoption   68%   sens dominant aucun_sens        64%
+J09 00:00  >> adoption   66%   sens dominant aucun_sens        64%
+J10 00:00  >> adoption   66%   sens dominant aucun_sens        62%
+J11 00:00  >> adoption   64%   sens dominant aucun_sens        60%
+J12 00:00  >> adoption   64%   sens dominant aucun_sens        58%
+J13 00:00  >> adoption   64%   sens dominant aucun_sens        58%
+J14 00:00  >> adoption   64%   sens dominant aucun_sens        56%
+J15 00:00  >> adoption   66%   sens dominant aucun_sens        56%
+J16 00:00  >> adoption   66%   sens dominant aucun_sens        50%
+J17 00:00  >> adoption   66%   sens dominant aucun_sens        48%
+J18 00:00  >> adoption   66%   sens dominant aucun_sens        48%
+J19 00:00  >> adoption   66%   sens dominant aucun_sens        46%
+J20 00:00  >> adoption   64%   sens dominant aucun_sens        46%
+J21 00:00  >> adoption   66%   sens dominant aucun_sens        46%
+J22 00:00  >> adoption   64%   sens dominant aucun_sens        46%
+J23 00:00  >> adoption   66%   sens dominant aucun_sens        46%
+J24 00:00  >> adoption   66%   sens dominant aucun_sens        46%
+J25 00:00  >> adoption   66%   sens dominant aucun_sens        46%
+J26 00:00  >> adoption   64%   sens dominant aucun_sens        46%
+
+2596 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g309.jsonl
+Tessaline v2, 50 agents, repetition r = 310
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 100, 'forts': 51, 'faibles': 49, 'degre_fort_moyen': 2.04, 'degre_faible_moyen': 1.96, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   28%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   50%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   58%   sens dominant aucun_sens        82%
+J05 00:00  >> adoption   62%   sens dominant aucun_sens        78%
+J06 00:00  >> adoption   56%   sens dominant aucun_sens        70%
+J07 00:00  >> adoption   52%   sens dominant aucun_sens        68%
+J08 00:00  >> adoption   52%   sens dominant aucun_sens        66%
+J09 00:00  >> adoption   44%   sens dominant aucun_sens        64%
+J10 00:00  >> adoption   46%   sens dominant aucun_sens        62%
+J11 00:00  >> adoption   48%   sens dominant aucun_sens        58%
+J12 00:00  >> adoption   44%   sens dominant aucun_sens        56%
+J13 00:00  >> adoption   44%   sens dominant aucun_sens        50%
+J14 00:00  >> adoption   42%   sens dominant ringard           54%
+J15 00:00  >> adoption   42%   sens dominant ringard           56%
+J16 00:00  >> adoption   44%   sens dominant ringard           56%
+J17 00:00  >> adoption   46%   sens dominant ringard           58%
+J18 00:00  >> adoption   50%   sens dominant ringard           58%
+J19 00:00  >> adoption   44%   sens dominant ringard           58%
+J20 00:00  >> adoption   42%   sens dominant ringard           60%
+J21 00:00  >> adoption   38%   sens dominant ringard           60%
+J22 00:00  >> adoption   38%   sens dominant ringard           60%
+J23 00:00  >> adoption   40%   sens dominant ringard           64%
+J24 00:00  >> adoption   42%   sens dominant ringard           64%
+J25 00:00  >> adoption   46%   sens dominant ringard           66%
+J26 00:00  >> adoption   44%   sens dominant ringard           66%
+
+2594 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g310.jsonl
+Tessaline v2, 50 agents, repetition r = 311
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 107, 'forts': 52, 'faibles': 55, 'degre_fort_moyen': 2.08, 'degre_faible_moyen': 2.2, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   30%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   52%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   62%   sens dominant aucun_sens        84%
+J05 00:00  >> adoption   58%   sens dominant aucun_sens        72%
+J06 00:00  >> adoption   52%   sens dominant aucun_sens        68%
+J07 00:00  >> adoption   48%   sens dominant aucun_sens        60%
+J08 00:00  >> adoption   52%   sens dominant aucun_sens        58%
+J09 00:00  >> adoption   48%   sens dominant aucun_sens        54%
+J10 00:00  >> adoption   52%   sens dominant aucun_sens        52%
+J11 00:00  >> adoption   50%   sens dominant aucun_sens        50%
+J12 00:00  >> adoption   48%   sens dominant aucun_sens        50%
+J13 00:00  >> adoption   50%   sens dominant aucun_sens        50%
+J14 00:00  >> adoption   50%   sens dominant aucun_sens        48%
+J15 00:00  >> adoption   52%   sens dominant aucun_sens        48%
+J16 00:00  >> adoption   48%   sens dominant ringard           48%
+J17 00:00  >> adoption   52%   sens dominant ringard           50%
+J18 00:00  >> adoption   50%   sens dominant ringard           52%
+J19 00:00  >> adoption   48%   sens dominant ringard           52%
+J20 00:00  >> adoption   50%   sens dominant ringard           52%
+J21 00:00  >> adoption   52%   sens dominant ringard           54%
+J22 00:00  >> adoption   50%   sens dominant ringard           58%
+J23 00:00  >> adoption   50%   sens dominant ringard           58%
+J24 00:00  >> adoption   44%   sens dominant ringard           60%
+J25 00:00  >> adoption   46%   sens dominant ringard           60%
+J26 00:00  >> adoption   46%   sens dominant ringard           62%
+
+2627 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g311.jsonl
+Tessaline v2, 50 agents, repetition r = 312
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 103, 'forts': 50, 'faibles': 53, 'degre_fort_moyen': 2.0, 'degre_faible_moyen': 2.12, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   32%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   58%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   74%   sens dominant aucun_sens        82%
+J05 00:00  >> adoption   74%   sens dominant aucun_sens        82%
+J06 00:00  >> adoption   72%   sens dominant aucun_sens        78%
+J07 00:00  >> adoption   74%   sens dominant aucun_sens        74%
+J08 00:00  >> adoption   72%   sens dominant aucun_sens        74%
+J09 00:00  >> adoption   68%   sens dominant aucun_sens        68%
+J10 00:00  >> adoption   70%   sens dominant aucun_sens        66%
+J11 00:00  >> adoption   70%   sens dominant aucun_sens        60%
+J12 00:00  >> adoption   70%   sens dominant aucun_sens        58%
+J13 00:00  >> adoption   70%   sens dominant aucun_sens        56%
+J14 00:00  >> adoption   68%   sens dominant aucun_sens        56%
+J15 00:00  >> adoption   68%   sens dominant aucun_sens        56%
+J16 00:00  >> adoption   68%   sens dominant aucun_sens        56%
+J17 00:00  >> adoption   70%   sens dominant aucun_sens        56%
+J18 00:00  >> adoption   68%   sens dominant aucun_sens        54%
+J19 00:00  >> adoption   66%   sens dominant aucun_sens        50%
+J20 00:00  >> adoption   70%   sens dominant aucun_sens        50%
+J21 00:00  >> adoption   70%   sens dominant aucun_sens        50%
+J22 00:00  >> adoption   70%   sens dominant aucun_sens        50%
+J23 00:00  >> adoption   68%   sens dominant aucun_sens        46%
+J24 00:00  >> adoption   64%   sens dominant aucun_sens        46%
+J25 00:00  >> adoption   70%   sens dominant aucun_sens        44%
+J26 00:00  >> adoption   68%   sens dominant aucun_sens        44%
+
+2615 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g312.jsonl
+Tessaline v2, 50 agents, repetition r = 313
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 99, 'forts': 51, 'faibles': 48, 'degre_fort_moyen': 2.04, 'degre_faible_moyen': 1.92, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   28%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   56%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   62%   sens dominant aucun_sens        78%
+J05 00:00  >> adoption   60%   sens dominant aucun_sens        74%
+J06 00:00  >> adoption   62%   sens dominant aucun_sens        70%
+J07 00:00  >> adoption   60%   sens dominant aucun_sens        66%
+J08 00:00  >> adoption   58%   sens dominant aucun_sens        64%
+J09 00:00  >> adoption   54%   sens dominant aucun_sens        62%
+J10 00:00  >> adoption   52%   sens dominant aucun_sens        60%
+J11 00:00  >> adoption   52%   sens dominant aucun_sens        60%
+J12 00:00  >> adoption   54%   sens dominant aucun_sens        58%
+J13 00:00  >> adoption   54%   sens dominant aucun_sens        56%
+J14 00:00  >> adoption   54%   sens dominant aucun_sens        56%
+J15 00:00  >> adoption   56%   sens dominant aucun_sens        56%
+J16 00:00  >> adoption   56%   sens dominant aucun_sens        54%
+J17 00:00  >> adoption   56%   sens dominant aucun_sens        54%
+J18 00:00  >> adoption   56%   sens dominant aucun_sens        54%
+J19 00:00  >> adoption   58%   sens dominant aucun_sens        50%
+J20 00:00  >> adoption   56%   sens dominant aucun_sens        48%
+J21 00:00  >> adoption   56%   sens dominant aucun_sens        48%
+J22 00:00  >> adoption   56%   sens dominant aucun_sens        48%
+J23 00:00  >> adoption   56%   sens dominant aucun_sens        46%
+J24 00:00  >> adoption   54%   sens dominant aucun_sens        46%
+J25 00:00  >> adoption   56%   sens dominant aucun_sens        46%
+J26 00:00  >> adoption   52%   sens dominant aucun_sens        46%
+
+2601 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g313.jsonl
+Tessaline v2, 50 agents, repetition r = 314
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 105, 'forts': 50, 'faibles': 55, 'degre_fort_moyen': 2.0, 'degre_faible_moyen': 2.2, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   32%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   64%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   70%   sens dominant aucun_sens        82%
+J05 00:00  >> adoption   62%   sens dominant aucun_sens        72%
+J06 00:00  >> adoption   56%   sens dominant aucun_sens        68%
+J07 00:00  >> adoption   56%   sens dominant aucun_sens        64%
+J08 00:00  >> adoption   56%   sens dominant aucun_sens        64%
+J09 00:00  >> adoption   56%   sens dominant aucun_sens        62%
+J10 00:00  >> adoption   58%   sens dominant aucun_sens        62%
+J11 00:00  >> adoption   56%   sens dominant aucun_sens        62%
+J12 00:00  >> adoption   56%   sens dominant aucun_sens        60%
+J13 00:00  >> adoption   58%   sens dominant aucun_sens        58%
+J14 00:00  >> adoption   56%   sens dominant aucun_sens        54%
+J15 00:00  >> adoption   56%   sens dominant aucun_sens        54%
+J16 00:00  >> adoption   54%   sens dominant aucun_sens        50%
+J17 00:00  >> adoption   58%   sens dominant aucun_sens        48%
+J18 00:00  >> adoption   60%   sens dominant aucun_sens        48%
+J19 00:00  >> adoption   56%   sens dominant aucun_sens        48%
+J20 00:00  >> adoption   58%   sens dominant aucun_sens        48%
+J21 00:00  >> adoption   56%   sens dominant aucun_sens        48%
+J22 00:00  >> adoption   56%   sens dominant aucun_sens        46%
+J23 00:00  >> adoption   48%   sens dominant aucun_sens        44%
+J24 00:00  >> adoption   56%   sens dominant ringard           44%
+J25 00:00  >> adoption   56%   sens dominant ringard           44%
+J26 00:00  >> adoption   56%   sens dominant ringard           44%
+
+2596 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g314.jsonl
+Tessaline v2, 50 agents, repetition r = 315
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 104, 'forts': 54, 'faibles': 50, 'degre_fort_moyen': 2.16, 'degre_faible_moyen': 2.0, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   38%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   76%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   70%   sens dominant aucun_sens        78%
+J05 00:00  >> adoption   68%   sens dominant aucun_sens        76%
+J06 00:00  >> adoption   68%   sens dominant aucun_sens        72%
+J07 00:00  >> adoption   64%   sens dominant aucun_sens        70%
+J08 00:00  >> adoption   66%   sens dominant aucun_sens        70%
+J09 00:00  >> adoption   66%   sens dominant aucun_sens        70%
+J10 00:00  >> adoption   66%   sens dominant aucun_sens        68%
+J11 00:00  >> adoption   62%   sens dominant aucun_sens        64%
+J12 00:00  >> adoption   66%   sens dominant aucun_sens        64%
+J13 00:00  >> adoption   66%   sens dominant aucun_sens        62%
+J14 00:00  >> adoption   66%   sens dominant aucun_sens        62%
+J15 00:00  >> adoption   66%   sens dominant aucun_sens        62%
+J16 00:00  >> adoption   64%   sens dominant aucun_sens        62%
+J17 00:00  >> adoption   66%   sens dominant aucun_sens        62%
+J18 00:00  >> adoption   66%   sens dominant aucun_sens        60%
+J19 00:00  >> adoption   66%   sens dominant aucun_sens        60%
+J20 00:00  >> adoption   66%   sens dominant aucun_sens        58%
+J21 00:00  >> adoption   66%   sens dominant aucun_sens        56%
+J22 00:00  >> adoption   64%   sens dominant aucun_sens        54%
+J23 00:00  >> adoption   66%   sens dominant aucun_sens        54%
+J24 00:00  >> adoption   66%   sens dominant aucun_sens        52%
+J25 00:00  >> adoption   66%   sens dominant aucun_sens        48%
+J26 00:00  >> adoption   68%   sens dominant aucun_sens        48%
+
+2597 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g315.jsonl
+Tessaline v2, 50 agents, repetition r = 316
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 119, 'forts': 72, 'faibles': 47, 'degre_fort_moyen': 2.88, 'degre_faible_moyen': 1.88, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   36%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   70%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   72%   sens dominant aucun_sens        82%
+J05 00:00  >> adoption   68%   sens dominant aucun_sens        76%
+J06 00:00  >> adoption   68%   sens dominant aucun_sens        74%
+J07 00:00  >> adoption   62%   sens dominant aucun_sens        74%
+J08 00:00  >> adoption   66%   sens dominant aucun_sens        72%
+J09 00:00  >> adoption   64%   sens dominant aucun_sens        70%
+J10 00:00  >> adoption   62%   sens dominant aucun_sens        68%
+J11 00:00  >> adoption   62%   sens dominant aucun_sens        66%
+J12 00:00  >> adoption   60%   sens dominant aucun_sens        62%
+J13 00:00  >> adoption   64%   sens dominant aucun_sens        54%
+J14 00:00  >> adoption   62%   sens dominant aucun_sens        50%
+J15 00:00  >> adoption   62%   sens dominant aucun_sens        48%
+J16 00:00  >> adoption   62%   sens dominant aucun_sens        48%
+J17 00:00  >> adoption   62%   sens dominant aucun_sens        48%
+J18 00:00  >> adoption   64%   sens dominant aucun_sens        48%
+J19 00:00  >> adoption   62%   sens dominant aucun_sens        46%
+J20 00:00  >> adoption   62%   sens dominant aucun_sens        44%
+J21 00:00  >> adoption   60%   sens dominant aucun_sens        44%
+J22 00:00  >> adoption   60%   sens dominant aucun_sens        44%
+J23 00:00  >> adoption   60%   sens dominant aucun_sens        44%
+J24 00:00  >> adoption   56%   sens dominant aucun_sens        42%
+J25 00:00  >> adoption   58%   sens dominant ringard           44%
+J26 00:00  >> adoption   58%   sens dominant ringard           44%
+
+2608 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g316.jsonl
+Tessaline v2, 50 agents, repetition r = 317
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 97, 'forts': 47, 'faibles': 50, 'degre_fort_moyen': 1.88, 'degre_faible_moyen': 2.0, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   34%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   62%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   74%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   72%   sens dominant aucun_sens        78%
+J06 00:00  >> adoption   68%   sens dominant aucun_sens        68%
+J07 00:00  >> adoption   68%   sens dominant aucun_sens        62%
+J08 00:00  >> adoption   68%   sens dominant aucun_sens        58%
+J09 00:00  >> adoption   66%   sens dominant aucun_sens        56%
+J10 00:00  >> adoption   68%   sens dominant aucun_sens        48%
+J11 00:00  >> adoption   68%   sens dominant aucun_sens        46%
+J12 00:00  >> adoption   60%   sens dominant aucun_sens        46%
+J13 00:00  >> adoption   64%   sens dominant aucun_sens        44%
+J14 00:00  >> adoption   62%   sens dominant ringard           42%
+J15 00:00  >> adoption   62%   sens dominant ringard           42%
+J16 00:00  >> adoption   62%   sens dominant ringard           46%
+J17 00:00  >> adoption   62%   sens dominant ringard           48%
+J18 00:00  >> adoption   64%   sens dominant ringard           48%
+J19 00:00  >> adoption   64%   sens dominant ringard           48%
+J20 00:00  >> adoption   64%   sens dominant ringard           52%
+J21 00:00  >> adoption   62%   sens dominant ringard           52%
+J22 00:00  >> adoption   62%   sens dominant ringard           52%
+J23 00:00  >> adoption   60%   sens dominant ringard           50%
+J24 00:00  >> adoption   64%   sens dominant ringard           54%
+J25 00:00  >> adoption   62%   sens dominant ringard           54%
+J26 00:00  >> adoption   64%   sens dominant ringard           54%
+
+2628 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g317.jsonl
+Tessaline v2, 50 agents, repetition r = 318
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 94, 'forts': 46, 'faibles': 48, 'degre_fort_moyen': 1.84, 'degre_faible_moyen': 1.92, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   26%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   36%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   42%   sens dominant aucun_sens        86%
+J05 00:00  >> adoption   50%   sens dominant aucun_sens        82%
+J06 00:00  >> adoption   58%   sens dominant aucun_sens        80%
+J07 00:00  >> adoption   54%   sens dominant aucun_sens        70%
+J08 00:00  >> adoption   54%   sens dominant aucun_sens        64%
+J09 00:00  >> adoption   48%   sens dominant aucun_sens        56%
+J10 00:00  >> adoption   48%   sens dominant aucun_sens        54%
+J11 00:00  >> adoption   44%   sens dominant aucun_sens        50%
+J12 00:00  >> adoption   40%   sens dominant aucun_sens        44%
+J13 00:00  >> adoption   48%   sens dominant ringard           44%
+J14 00:00  >> adoption   44%   sens dominant ringard           48%
+J15 00:00  >> adoption   46%   sens dominant ringard           48%
+J16 00:00  >> adoption   46%   sens dominant ringard           50%
+J17 00:00  >> adoption   44%   sens dominant ringard           52%
+J18 00:00  >> adoption   44%   sens dominant ringard           52%
+J19 00:00  >> adoption   48%   sens dominant ringard           52%
+J20 00:00  >> adoption   46%   sens dominant ringard           52%
+J21 00:00  >> adoption   44%   sens dominant ringard           52%
+J22 00:00  >> adoption   44%   sens dominant ringard           54%
+J23 00:00  >> adoption   46%   sens dominant ringard           54%
+J24 00:00  >> adoption   46%   sens dominant ringard           56%
+J25 00:00  >> adoption   44%   sens dominant ringard           56%
+J26 00:00  >> adoption   46%   sens dominant ringard           56%
+
+2606 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g318.jsonl
+Tessaline v2, 50 agents, repetition r = 319
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 101, 'forts': 46, 'faibles': 55, 'degre_fort_moyen': 1.84, 'degre_faible_moyen': 2.2, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   32%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   60%   sens dominant aucun_sens        84%
+J04 00:00  >> adoption   72%   sens dominant aucun_sens        80%
+J05 00:00  >> adoption   76%   sens dominant aucun_sens        80%
+J06 00:00  >> adoption   70%   sens dominant aucun_sens        74%
+J07 00:00  >> adoption   64%   sens dominant aucun_sens        64%
+J08 00:00  >> adoption   66%   sens dominant aucun_sens        62%
+J09 00:00  >> adoption   70%   sens dominant aucun_sens        60%
+J10 00:00  >> adoption   70%   sens dominant aucun_sens        58%
+J11 00:00  >> adoption   70%   sens dominant aucun_sens        56%
+J12 00:00  >> adoption   70%   sens dominant aucun_sens        52%
+J13 00:00  >> adoption   66%   sens dominant aucun_sens        48%
+J14 00:00  >> adoption   66%   sens dominant aucun_sens        48%
+J15 00:00  >> adoption   66%   sens dominant aucun_sens        46%
+J16 00:00  >> adoption   66%   sens dominant aucun_sens        46%
+J17 00:00  >> adoption   68%   sens dominant aucun_sens        46%
+J18 00:00  >> adoption   68%   sens dominant aucun_sens        46%
+J19 00:00  >> adoption   66%   sens dominant aucun_sens        46%
+J20 00:00  >> adoption   66%   sens dominant aucun_sens        44%
+J21 00:00  >> adoption   64%   sens dominant aucun_sens        40%
+J22 00:00  >> adoption   66%   sens dominant aucun_sens        40%
+J23 00:00  >> adoption   66%   sens dominant aucun_sens        40%
+J24 00:00  >> adoption   62%   sens dominant aucun_sens        38%
+J25 00:00  >> adoption   68%   sens dominant ringard           40%
+J26 00:00  >> adoption   66%   sens dominant ringard           42%
+
+2607 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g319.jsonl
+Tessaline v2, 50 agents, repetition r = 320
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 115, 'forts': 66, 'faibles': 49, 'degre_fort_moyen': 2.64, 'degre_faible_moyen': 1.96, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   30%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   66%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   78%   sens dominant aucun_sens        84%
+J05 00:00  >> adoption   78%   sens dominant aucun_sens        84%
+J06 00:00  >> adoption   72%   sens dominant aucun_sens        78%
+J07 00:00  >> adoption   68%   sens dominant aucun_sens        72%
+J08 00:00  >> adoption   70%   sens dominant aucun_sens        66%
+J09 00:00  >> adoption   66%   sens dominant aucun_sens        62%
+J10 00:00  >> adoption   68%   sens dominant aucun_sens        60%
+J11 00:00  >> adoption   70%   sens dominant aucun_sens        56%
+J12 00:00  >> adoption   68%   sens dominant aucun_sens        54%
+J13 00:00  >> adoption   70%   sens dominant aucun_sens        54%
+J14 00:00  >> adoption   70%   sens dominant aucun_sens        50%
+J15 00:00  >> adoption   66%   sens dominant aucun_sens        48%
+J16 00:00  >> adoption   64%   sens dominant aucun_sens        46%
+J17 00:00  >> adoption   68%   sens dominant ringard           38%
+J18 00:00  >> adoption   68%   sens dominant ringard           40%
+J19 00:00  >> adoption   68%   sens dominant ringard           40%
+J20 00:00  >> adoption   66%   sens dominant ringard           40%
+J21 00:00  >> adoption   68%   sens dominant ringard           40%
+J22 00:00  >> adoption   66%   sens dominant ringard           40%
+J23 00:00  >> adoption   66%   sens dominant ringard           42%
+J24 00:00  >> adoption   64%   sens dominant ringard           42%
+J25 00:00  >> adoption   68%   sens dominant ringard           42%
+J26 00:00  >> adoption   64%   sens dominant ringard           42%
+
+2613 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g320.jsonl
+Tessaline v2, 50 agents, repetition r = 321
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 98, 'forts': 46, 'faibles': 52, 'degre_fort_moyen': 1.84, 'degre_faible_moyen': 2.08, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   38%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   64%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   76%   sens dominant aucun_sens        82%
+J05 00:00  >> adoption   74%   sens dominant aucun_sens        80%
+J06 00:00  >> adoption   70%   sens dominant aucun_sens        70%
+J07 00:00  >> adoption   62%   sens dominant aucun_sens        66%
+J08 00:00  >> adoption   60%   sens dominant aucun_sens        62%
+J09 00:00  >> adoption   58%   sens dominant aucun_sens        60%
+J10 00:00  >> adoption   58%   sens dominant aucun_sens        56%
+J11 00:00  >> adoption   60%   sens dominant aucun_sens        54%
+J12 00:00  >> adoption   60%   sens dominant aucun_sens        52%
+J13 00:00  >> adoption   60%   sens dominant aucun_sens        48%
+J14 00:00  >> adoption   58%   sens dominant aucun_sens        48%
+J15 00:00  >> adoption   56%   sens dominant aucun_sens        48%
+J16 00:00  >> adoption   58%   sens dominant aucun_sens        46%
+J17 00:00  >> adoption   56%   sens dominant aucun_sens        46%
+J18 00:00  >> adoption   52%   sens dominant aucun_sens        44%
+J19 00:00  >> adoption   56%   sens dominant ringard           44%
+J20 00:00  >> adoption   54%   sens dominant ringard           46%
+J21 00:00  >> adoption   54%   sens dominant ringard           48%
+J22 00:00  >> adoption   56%   sens dominant ringard           48%
+J23 00:00  >> adoption   52%   sens dominant ringard           52%
+J24 00:00  >> adoption   52%   sens dominant ringard           52%
+J25 00:00  >> adoption   50%   sens dominant ringard           52%
+J26 00:00  >> adoption   54%   sens dominant ringard           54%
+
+2600 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g321.jsonl
+Tessaline v2, 50 agents, repetition r = 322
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 99, 'forts': 45, 'faibles': 54, 'degre_fort_moyen': 1.8, 'degre_faible_moyen': 2.16, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   36%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   62%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   72%   sens dominant aucun_sens        88%
+J05 00:00  >> adoption   68%   sens dominant aucun_sens        82%
+J06 00:00  >> adoption   64%   sens dominant aucun_sens        78%
+J07 00:00  >> adoption   66%   sens dominant aucun_sens        76%
+J08 00:00  >> adoption   66%   sens dominant aucun_sens        72%
+J09 00:00  >> adoption   62%   sens dominant aucun_sens        72%
+J10 00:00  >> adoption   64%   sens dominant aucun_sens        72%
+J11 00:00  >> adoption   64%   sens dominant aucun_sens        72%
+J12 00:00  >> adoption   60%   sens dominant aucun_sens        72%
+J13 00:00  >> adoption   62%   sens dominant aucun_sens        72%
+J14 00:00  >> adoption   60%   sens dominant aucun_sens        72%
+J15 00:00  >> adoption   62%   sens dominant aucun_sens        72%
+J16 00:00  >> adoption   64%   sens dominant aucun_sens        72%
+J17 00:00  >> adoption   62%   sens dominant aucun_sens        70%
+J18 00:00  >> adoption   62%   sens dominant aucun_sens        70%
+J19 00:00  >> adoption   62%   sens dominant aucun_sens        70%
+J20 00:00  >> adoption   60%   sens dominant aucun_sens        66%
+J21 00:00  >> adoption   62%   sens dominant aucun_sens        60%
+J22 00:00  >> adoption   62%   sens dominant aucun_sens        60%
+J23 00:00  >> adoption   64%   sens dominant aucun_sens        56%
+J24 00:00  >> adoption   64%   sens dominant aucun_sens        54%
+J25 00:00  >> adoption   62%   sens dominant aucun_sens        50%
+J26 00:00  >> adoption   64%   sens dominant aucun_sens        50%
+
+2576 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g322.jsonl
+Tessaline v2, 50 agents, repetition r = 323
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 108, 'forts': 51, 'faibles': 57, 'degre_fort_moyen': 2.04, 'degre_faible_moyen': 2.28, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   30%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   60%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   64%   sens dominant aucun_sens        76%
+J05 00:00  >> adoption   62%   sens dominant aucun_sens        68%
+J06 00:00  >> adoption   54%   sens dominant aucun_sens        62%
+J07 00:00  >> adoption   50%   sens dominant aucun_sens        56%
+J08 00:00  >> adoption   46%   sens dominant aucun_sens        54%
+J09 00:00  >> adoption   48%   sens dominant aucun_sens        52%
+J10 00:00  >> adoption   48%   sens dominant aucun_sens        52%
+J11 00:00  >> adoption   52%   sens dominant aucun_sens        52%
+J12 00:00  >> adoption   50%   sens dominant aucun_sens        48%
+J13 00:00  >> adoption   48%   sens dominant aucun_sens        46%
+J14 00:00  >> adoption   44%   sens dominant aucun_sens        44%
+J15 00:00  >> adoption   44%   sens dominant aucun_sens        44%
+J16 00:00  >> adoption   44%   sens dominant aucun_sens        44%
+J17 00:00  >> adoption   48%   sens dominant ringard           44%
+J18 00:00  >> adoption   46%   sens dominant ringard           46%
+J19 00:00  >> adoption   50%   sens dominant ringard           48%
+J20 00:00  >> adoption   46%   sens dominant ringard           50%
+J21 00:00  >> adoption   46%   sens dominant ringard           54%
+J22 00:00  >> adoption   48%   sens dominant ringard           56%
+J23 00:00  >> adoption   44%   sens dominant ringard           58%
+J24 00:00  >> adoption   44%   sens dominant ringard           58%
+J25 00:00  >> adoption   44%   sens dominant ringard           58%
+J26 00:00  >> adoption   42%   sens dominant ringard           58%
+
+2632 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g323.jsonl
+Tessaline v2, 50 agents, repetition r = 324
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 98, 'forts': 48, 'faibles': 50, 'degre_fort_moyen': 1.92, 'degre_faible_moyen': 2.0, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   30%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   60%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   68%   sens dominant aucun_sens        78%
+J05 00:00  >> adoption   62%   sens dominant aucun_sens        66%
+J06 00:00  >> adoption   60%   sens dominant aucun_sens        60%
+J07 00:00  >> adoption   58%   sens dominant aucun_sens        56%
+J08 00:00  >> adoption   60%   sens dominant aucun_sens        56%
+J09 00:00  >> adoption   58%   sens dominant aucun_sens        56%
+J10 00:00  >> adoption   60%   sens dominant aucun_sens        52%
+J11 00:00  >> adoption   60%   sens dominant aucun_sens        50%
+J12 00:00  >> adoption   60%   sens dominant aucun_sens        46%
+J13 00:00  >> adoption   58%   sens dominant aucun_sens        44%
+J14 00:00  >> adoption   60%   sens dominant aucun_sens        44%
+J15 00:00  >> adoption   58%   sens dominant ringard           46%
+J16 00:00  >> adoption   56%   sens dominant ringard           48%
+J17 00:00  >> adoption   60%   sens dominant ringard           48%
+J18 00:00  >> adoption   60%   sens dominant ringard           48%
+J19 00:00  >> adoption   60%   sens dominant ringard           48%
+J20 00:00  >> adoption   60%   sens dominant ringard           48%
+J21 00:00  >> adoption   60%   sens dominant ringard           48%
+J22 00:00  >> adoption   60%   sens dominant ringard           48%
+J23 00:00  >> adoption   62%   sens dominant ringard           48%
+J24 00:00  >> adoption   58%   sens dominant ringard           50%
+J25 00:00  >> adoption   56%   sens dominant ringard           50%
+J26 00:00  >> adoption   60%   sens dominant ringard           52%
+
+2610 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g324.jsonl
+Tessaline v2, 50 agents, repetition r = 325
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 105, 'forts': 51, 'faibles': 54, 'degre_fort_moyen': 2.04, 'degre_faible_moyen': 2.16, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   32%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   60%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   70%   sens dominant aucun_sens        82%
+J05 00:00  >> adoption   68%   sens dominant aucun_sens        76%
+J06 00:00  >> adoption   68%   sens dominant aucun_sens        72%
+J07 00:00  >> adoption   70%   sens dominant aucun_sens        68%
+J08 00:00  >> adoption   72%   sens dominant aucun_sens        68%
+J09 00:00  >> adoption   70%   sens dominant aucun_sens        66%
+J10 00:00  >> adoption   68%   sens dominant aucun_sens        64%
+J11 00:00  >> adoption   68%   sens dominant aucun_sens        62%
+J12 00:00  >> adoption   68%   sens dominant aucun_sens        62%
+J13 00:00  >> adoption   66%   sens dominant aucun_sens        58%
+J14 00:00  >> adoption   66%   sens dominant aucun_sens        58%
+J15 00:00  >> adoption   66%   sens dominant aucun_sens        56%
+J16 00:00  >> adoption   68%   sens dominant aucun_sens        54%
+J17 00:00  >> adoption   68%   sens dominant aucun_sens        50%
+J18 00:00  >> adoption   68%   sens dominant aucun_sens        50%
+J19 00:00  >> adoption   68%   sens dominant aucun_sens        48%
+J20 00:00  >> adoption   68%   sens dominant aucun_sens        46%
+J21 00:00  >> adoption   68%   sens dominant aucun_sens        46%
+J22 00:00  >> adoption   68%   sens dominant aucun_sens        44%
+J23 00:00  >> adoption   68%   sens dominant aucun_sens        42%
+J24 00:00  >> adoption   64%   sens dominant ringard           42%
+J25 00:00  >> adoption   64%   sens dominant ringard           44%
+J26 00:00  >> adoption   66%   sens dominant ringard           44%
+
+2594 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g325.jsonl
+Tessaline v2, 50 agents, repetition r = 326
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 99, 'forts': 46, 'faibles': 53, 'degre_fort_moyen': 1.84, 'degre_faible_moyen': 2.12, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   28%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   62%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   64%   sens dominant aucun_sens        84%
+J05 00:00  >> adoption   60%   sens dominant aucun_sens        76%
+J06 00:00  >> adoption   60%   sens dominant aucun_sens        68%
+J07 00:00  >> adoption   56%   sens dominant aucun_sens        64%
+J08 00:00  >> adoption   58%   sens dominant aucun_sens        62%
+J09 00:00  >> adoption   58%   sens dominant aucun_sens        60%
+J10 00:00  >> adoption   58%   sens dominant aucun_sens        60%
+J11 00:00  >> adoption   58%   sens dominant aucun_sens        60%
+J12 00:00  >> adoption   58%   sens dominant aucun_sens        56%
+J13 00:00  >> adoption   56%   sens dominant aucun_sens        54%
+J14 00:00  >> adoption   60%   sens dominant aucun_sens        52%
+J15 00:00  >> adoption   58%   sens dominant aucun_sens        50%
+J16 00:00  >> adoption   56%   sens dominant aucun_sens        48%
+J17 00:00  >> adoption   56%   sens dominant aucun_sens        48%
+J18 00:00  >> adoption   56%   sens dominant aucun_sens        44%
+J19 00:00  >> adoption   58%   sens dominant ringard           46%
+J20 00:00  >> adoption   56%   sens dominant ringard           46%
+J21 00:00  >> adoption   60%   sens dominant ringard           46%
+J22 00:00  >> adoption   58%   sens dominant ringard           48%
+J23 00:00  >> adoption   56%   sens dominant ringard           50%
+J24 00:00  >> adoption   60%   sens dominant ringard           50%
+J25 00:00  >> adoption   60%   sens dominant ringard           52%
+J26 00:00  >> adoption   56%   sens dominant ringard           56%
+
+2614 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g326.jsonl
+Tessaline v2, 50 agents, repetition r = 327
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 101, 'forts': 49, 'faibles': 52, 'degre_fort_moyen': 1.96, 'degre_faible_moyen': 2.08, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   38%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   66%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   72%   sens dominant aucun_sens        84%
+J05 00:00  >> adoption   74%   sens dominant aucun_sens        78%
+J06 00:00  >> adoption   68%   sens dominant aucun_sens        70%
+J07 00:00  >> adoption   66%   sens dominant aucun_sens        64%
+J08 00:00  >> adoption   60%   sens dominant aucun_sens        58%
+J09 00:00  >> adoption   58%   sens dominant aucun_sens        54%
+J10 00:00  >> adoption   62%   sens dominant aucun_sens        52%
+J11 00:00  >> adoption   58%   sens dominant aucun_sens        52%
+J12 00:00  >> adoption   64%   sens dominant aucun_sens        52%
+J13 00:00  >> adoption   62%   sens dominant aucun_sens        48%
+J14 00:00  >> adoption   64%   sens dominant aucun_sens        48%
+J15 00:00  >> adoption   64%   sens dominant aucun_sens        48%
+J16 00:00  >> adoption   60%   sens dominant aucun_sens        48%
+J17 00:00  >> adoption   62%   sens dominant aucun_sens        46%
+J18 00:00  >> adoption   64%   sens dominant aucun_sens        46%
+J19 00:00  >> adoption   60%   sens dominant ringard           44%
+J20 00:00  >> adoption   62%   sens dominant ringard           46%
+J21 00:00  >> adoption   62%   sens dominant ringard           48%
+J22 00:00  >> adoption   60%   sens dominant ringard           48%
+J23 00:00  >> adoption   62%   sens dominant ringard           48%
+J24 00:00  >> adoption   60%   sens dominant ringard           50%
+J25 00:00  >> adoption   64%   sens dominant ringard           50%
+J26 00:00  >> adoption   58%   sens dominant ringard           48%
+
+2629 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g327.jsonl
+Tessaline v2, 50 agents, repetition r = 328
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 104, 'forts': 48, 'faibles': 56, 'degre_fort_moyen': 1.92, 'degre_faible_moyen': 2.24, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   32%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   62%   sens dominant aucun_sens        88%
+J04 00:00  >> adoption   70%   sens dominant aucun_sens        82%
+J05 00:00  >> adoption   62%   sens dominant aucun_sens        72%
+J06 00:00  >> adoption   56%   sens dominant aucun_sens        66%
+J07 00:00  >> adoption   58%   sens dominant aucun_sens        66%
+J08 00:00  >> adoption   58%   sens dominant aucun_sens        66%
+J09 00:00  >> adoption   60%   sens dominant aucun_sens        66%
+J10 00:00  >> adoption   58%   sens dominant aucun_sens        64%
+J11 00:00  >> adoption   58%   sens dominant aucun_sens        64%
+J12 00:00  >> adoption   56%   sens dominant aucun_sens        64%
+J13 00:00  >> adoption   58%   sens dominant aucun_sens        64%
+J14 00:00  >> adoption   56%   sens dominant aucun_sens        60%
+J15 00:00  >> adoption   62%   sens dominant aucun_sens        60%
+J16 00:00  >> adoption   60%   sens dominant aucun_sens        58%
+J17 00:00  >> adoption   60%   sens dominant aucun_sens        56%
+J18 00:00  >> adoption   58%   sens dominant aucun_sens        54%
+J19 00:00  >> adoption   60%   sens dominant aucun_sens        54%
+J20 00:00  >> adoption   62%   sens dominant aucun_sens        52%
+J21 00:00  >> adoption   60%   sens dominant aucun_sens        50%
+J22 00:00  >> adoption   60%   sens dominant aucun_sens        48%
+J23 00:00  >> adoption   56%   sens dominant aucun_sens        46%
+J24 00:00  >> adoption   58%   sens dominant aucun_sens        46%
+J25 00:00  >> adoption   58%   sens dominant ringard           44%
+J26 00:00  >> adoption   58%   sens dominant ringard           44%
+
+2597 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g328.jsonl
+Tessaline v2, 50 agents, repetition r = 329
+  profils : {'figure_populaire': 3, 'ironique': 7, 'pionnier': 6, 'refractaire': 7, 'suiveur': 27}
+  reseau  : {'liens': 104, 'forts': 51, 'faibles': 53, 'degre_fort_moyen': 2.04, 'degre_faible_moyen': 2.12, 'isoles': 0, 'composantes': 1}
+
+J01 00:00  >> adoption   12%   sens dominant aucun_sens        88%
+J02 00:00  >> adoption   38%   sens dominant aucun_sens        88%
+J03 00:00  >> adoption   66%   sens dominant aucun_sens        86%
+J04 00:00  >> adoption   64%   sens dominant aucun_sens        82%
+J05 00:00  >> adoption   62%   sens dominant aucun_sens        78%
+J06 00:00  >> adoption   60%   sens dominant aucun_sens        70%
+J07 00:00  >> adoption   58%   sens dominant aucun_sens        66%
+J08 00:00  >> adoption   56%   sens dominant aucun_sens        62%
+J09 00:00  >> adoption   56%   sens dominant aucun_sens        58%
+J10 00:00  >> adoption   58%   sens dominant aucun_sens        56%
+J11 00:00  >> adoption   56%   sens dominant aucun_sens        54%
+J12 00:00  >> adoption   56%   sens dominant aucun_sens        54%
+J13 00:00  >> adoption   56%   sens dominant aucun_sens        50%
+J14 00:00  >> adoption   56%   sens dominant aucun_sens        48%
+J15 00:00  >> adoption   60%   sens dominant aucun_sens        48%
+J16 00:00  >> adoption   58%   sens dominant aucun_sens        46%
+J17 00:00  >> adoption   56%   sens dominant aucun_sens        44%
+J18 00:00  >> adoption   58%   sens dominant aucun_sens        40%
+J19 00:00  >> adoption   56%   sens dominant aucun_sens        40%
+J20 00:00  >> adoption   56%   sens dominant aucun_sens        38%
+J21 00:00  >> adoption   54%   sens dominant aucun_sens        38%
+J22 00:00  >> adoption   56%   sens dominant ringard           44%
+J23 00:00  >> adoption   58%   sens dominant ringard           44%
+J24 00:00  >> adoption   60%   sens dominant ringard           44%
+J25 00:00  >> adoption   56%   sens dominant ringard           44%
+J26 00:00  >> adoption   56%   sens dominant ringard           46%
+
+2607 evenements conformes, 0 rejetes
+Run enregistre dans /Users/chiaramegane/projet-parcours/runs/p4_exp/p4_exp_public_coupe_n50_g329.jsonl
+90 run(s) simule(s) dans /Users/chiaramegane/projet-parcours/runs/p4_exp
+real 8.90
+user 7.80
+sys 1.02
+code=0
+fin 2026-12-17T11:46:26Z

@@ -55,8 +55,43 @@ def _effectifs(n, profils):
     return compte
 
 
+class PersonnalitesSansRemise:
+    """Tirage V2 des personnalites : on parcourt toutes les variantes d'un profil,
+    dans un ordre tire au hasard, avant d'en repeter une.
+
+    Flux de hasard DEDIE, derive de la graine ("personnalites:<graine>") : le
+    tirage des personnalites ne consomme rien du flux principal. Ajouter ou
+    retirer une variante ne decale donc ni les groupes, ni les moteurs, ni les
+    seuils, ni les horaires.
+    """
+
+    def __init__(self, personnalites, graine):
+        self.variantes = personnalites
+        self.rng = random.Random(f"personnalites:{graine}")
+        self.restantes = {}
+
+    def tirer(self, profil):
+        variantes = self.variantes.get(profil, [""])
+        if not self.restantes.get(profil):
+            ordre = list(variantes)
+            self.rng.shuffle(ordre)
+            self.restantes[profil] = ordre
+        return self.restantes[profil].pop(0)
+
+
+TIRAGES = ("avec_remise", "sans_remise")
+
+
 def construire(chemin_config="config/tessaline.json", n=12, graine=42):
-    """Renvoie (agents, config). Deux appels avec la meme graine donnent la meme population."""
+    """Renvoie (agents, config). Deux appels avec la meme graine donnent la meme population.
+
+    Tirage des personnalites (cle "tirage_personnalites" de la config) :
+      avec_remise  V1, inchange : rng.choice dans le flux principal ;
+      sans_remise  V2 : PersonnalitesSansRemise, flux dedie. Le flux principal
+                   ne tire alors pas de personnalite : la population differe de
+                   celle de la V1 a graine egale (ce qui est attendu : ce n'est
+                   pas la meme configuration).
+    """
     with open(chemin_config, encoding="utf-8") as f:
         config = json.load(f)
     rng = random.Random(graine)
@@ -64,6 +99,10 @@ def construire(chemin_config="config/tessaline.json", n=12, graine=42):
     groupes = config["groupes"]
     horaires = config["horaires"]
     personnalites = config.get("personnalites", {})
+    tirage = config.get("tirage_personnalites", "avec_remise")
+    if tirage not in TIRAGES:
+        raise SystemExit(f"tirage_personnalites inconnu : {tirage} (attendu : {', '.join(TIRAGES)})")
+    sans_remise = PersonnalitesSansRemise(personnalites, graine) if tirage == "sans_remise" else None
 
     if n > len(PRENOMS):
         raise SystemExit(f"{n} agents demandes mais seulement {len(PRENOMS)} prenoms disponibles.")
@@ -80,7 +119,8 @@ def construire(chemin_config="config/tessaline.json", n=12, graine=42):
                 "id": prenoms[i].lower(),
                 "nom": prenoms[i],
                 "profil": profil,
-                "personnalite": rng.choice(personnalites.get(profil, [""])),
+                "personnalite": (sans_remise.tirer(profil) if sans_remise
+                                 else rng.choice(personnalites.get(profil, [""]))),
                 "groupe": groupe,
                 "moteur": _tirer(rng, spec["moteurs"]),
                 "cadence_min": spec["cadence_min"],

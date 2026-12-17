@@ -1,0 +1,56 @@
+[codecarbon INFO @ 18:55:28] offline tracker init
+[codecarbon WARNING @ 18:55:28] Multiple instances of codecarbon are allowed to run at the same time.
+Tessaline, 20 agents
+  profils : {'figure_populaire': 1, 'ironique': 3, 'pionnier': 3, 'refractaire': 3, 'suiveur': 10}
+  moteurs : {'llm_grand': 12, 'regles': 8}
+  corpus  : {'documents': 9, 'passages': 25, 'vocabulaire': 292, 'longueur_moyenne': 16.2}
+  llm_grand  -> qwen2.5:7b
+
+J01 00:00  >> adoption   15%   sens dominant aucun_sens        85%
+J02 00:00 Ines             cercle_creatif     8.3s  
+J02 00:00 Lea              autre              4.1s  
+J02 00:00 Karim            autre              4.0s  
+J02 00:00 Sofia            tendance           5.5s  J'veux pas trop suivre la foule, faut savoir res
+J02 00:00 Adam       RUBAN autre              4.9s  
+J02 00:00 Theo             aucun_sens         4.7s  
+J02 00:00 Imane            aucun_sens         5.0s  
+J02 00:00 Mehdi            autre              4.3s  
+J02 00:00 Salma            aucun_sens              
+J02 00:00 Rayan            aucun_sens              
+J02 00:00 Hiba             aucun_sens              
+J02 00:00 Omar             aucun_sens              
+J02 00:00 Lina             aucun_sens              
+J02 00:00 Ayoub            aucun_sens              
+J02 00:00 Maya             autre              4.3s  
+J02 00:00 Zakaria          aucun_sens              
+J02 00:00 Aya              aucun_sens              
+J02 00:00 Ilyas            autre              4.1s  
+J02 00:00  >> adoption   15%   sens dominant aucun_sens        50%
+J03 00:00 Ines             autre              4.7s  
+J03 00:00 Lea              autre              4.3s  
+J03 00:00 Karim            autre              4.2s  
+J03 00:00 Sofia            autre              5.3s  N'y pense même pas, on a mieux à faire.
+J03 00:00 Yanis      RUBAN autre              4.7s  
+J03 00:00 Nora       RUBAN cercle_creatif     5.0s  
+J03 00:00 Theo             autre              4.7s  
+J03 00:00 Imane            autre              5.0s  
+J03 00:00 Mehdi            aucun_sens         4.9s  
+J03 00:00 Salma            aucun_sens              
+J03 00:00 Rayan            aucun_sens              
+J03 00:00 Hiba             aucun_sens              
+J03 00:00 Omar             aucun_sens              
+J03 00:00 Lina             aucun_sens              
+J03 00:00 Ayoub            aucun_sens              
+J03 00:00 Maya             autre              4.6s  
+J03 00:00 Zakaria          aucun_sens              
+J03 00:00 Aya              aucun_sens              
+J03 00:00 Ilyas            autre              4.4s  
+J03 00:00  >> adoption   15%   sens dominant autre             50%
+Ecrit resultats/v2/validation_courte/v2A_validation_2j_g1.manifeste.json
+Ecrit resultats/v2/validation_courte/v2A_validation_2j_g1.resume.json
+
+89 evenements conformes, 0 rejetes, 0 incidents d'agent
+Appels LLM : 21, 20968 tokens entree, 1391 tokens sortie
+  llm_grand  qwen2.5:7b                               21 appels, latence moyenne 4.816s
+Temps : LLM 101.1s, attente 0.0s
+Run enregistre dans resultats/v2/validation_courte/v2A_validation_2j_g1.jsonl

@@ -1,0 +1,202 @@
+{
+  "commentaire_v2": "Configuration de la V2 d'Ephemere (branche v2). Copie de tessaline.json, modifiee : personnalites V2, tirage des personnalites sans remise, tous les moteurs LLM en 7B (llm_grand), et le bloc ephemere_v2 qui active les comportements V2. Ne pas confondre avec tessaline_v2.json, la configuration du modele social a traits, gelee pour Q1/Q2.",
+  "monde": "Tessaline",
+  "commentaire": "Population du campus. Ce fichier est de la DONNEE : changer le nombre d'agents ou la repartition des moteurs ne demande aucune modification de code (exigence C2).",
+  "groupes": [
+    "atelier_design",
+    "residence_a",
+    "residence_b",
+    "asso_sportive",
+    "club_humour",
+    "cafeteria"
+  ],
+  "profils": {
+    "pionnier": {
+      "part": 0.1,
+      "moteurs": {
+        "llm_grand": 1.0
+      },
+      "cadence_min": 720,
+      "porte_au_depart": true,
+      "justification_moteur": "Il doit argumenter, reformuler et se distinguer : c'est lui qui fabrique le sens. Le petit modele le rend plat.",
+      "minimum": 2,
+      "seuil": [
+        0.4,
+        0.6
+      ],
+      "commentaire_minimum": "Deux pionnieres lancent le ruban, comme dans la fiche du sujet. Avec une seule, la mode n'a aucune chance de s'allumer."
+    },
+    "figure_populaire": {
+      "part": 0.05,
+      "moteurs": {
+        "llm_grand": 1.0
+      },
+      "cadence_min": 960,
+      "porte_au_depart": false,
+      "justification_moteur": "Son basculement entraine les autres : une decision mal raisonnee ici deforme tout le run.",
+      "minimum": 1,
+      "seuil": [
+        0.05,
+        0.15
+      ]
+    },
+    "suiveur": {
+      "part": 0.55,
+      "moteurs": {
+        "llm_grand": 0.4,
+        "regles": 0.6
+      },
+      "cadence_min": 1440,
+      "porte_au_depart": false,
+      "justification_moteur": "Sa decision est surtout de l'imitation. Six suiveurs sur dix peuvent etre des agents a regles sans rien perdre, et c'est la le levier de sobriete (E5).",
+      "minimum": 3,
+      "seuil": [
+        0.15,
+        0.45
+      ],
+      "commentaire_seuil": "Borne basse a 0,05 volontairement : un modele a seuils ne produit de cascade que s'il existe des agents dont le seuil est inferieur a la fraction initiale de porteurs (Granovetter, 1978). Avec une borne a 0,12, aucun suiveur ne pouvait reagir aux deux pionnieres du depart, et la mode ne s'allumait qu'une fois sur cinq, par hasard.",
+      "commentaire_seuil_v2": "V2 (lot 2.3) : borne basse relevee a 0,15 (0,05 en V1). Le seuil reste tire uniformement, avec le meme nombre de tirages : seule la borne change."
+    },
+    "refractaire": {
+      "part": 0.15,
+      "moteurs": {
+        "llm_grand": 0.7,
+        "regles": 0.3
+      },
+      "cadence_min": 1440,
+      "porte_au_depart": false,
+      "justification_moteur": "Il doit savoir dire pourquoi il refuse, mais son refus est stable : le petit modele suffit.",
+      "minimum": 1,
+      "seuil": [
+        0.9,
+        1.0
+      ]
+    },
+    "ironique": {
+      "part": 0.15,
+      "moteurs": {
+        "llm_grand": 1.0
+      },
+      "cadence_min": 1200,
+      "porte_au_depart": false,
+      "justification_moteur": "Le detournement est un acte de langage : il ne se simule pas avec une regle.",
+      "minimum": 1,
+      "seuil": [
+        0.4,
+        0.65
+      ]
+    }
+  },
+  "attribution": "L'attribution d'un moteur repose sur le ROLE dans le phenomene, jamais sur une categorie sociale. Un pionnier a besoin de produire du sens, un suiveur a besoin de copier : ce sont des exigences de calcul differentes.",
+  "horaires": {
+    "commentaire": "Plage de la journee ou un etudiant consulte le reseau interne, en minutes depuis minuit.",
+    "reveil_min": 420,
+    "coucher_min": 1380,
+    "dispersion_min": 180
+  },
+  "perception": {
+    "commentaire": "Ce qu'un etudiant croit voir : surtout son groupe, mais le campus compte aussi. Avec une petite population, le signal du groupe seul est trop faible pour allumer quoi que ce soit.",
+    "poids_groupe": 0.4,
+    "poids_campus": 0.6
+  },
+  "modeles": {
+    "commentaire": "Deux tailles, exigence A5. qwen2.5:1.5b echoue 13 % du temps sur la liste fermee : garde comme configuration temoin sous ollama_tres_petit, pour mesurer l'effet de la taille. colibri : GLM-5.2 sous Colibri, sur la machine de la classe, pour le grand ; le petit reste qwen2.5:3b sous Ollama, pour ne changer qu'une variable par rapport a ollama.",
+    "groq": {
+      "llm_grand": "llama-3.3-70b-versatile",
+      "llm_petit": "llama-3.1-8b-instant"
+    },
+    "openrouter": {
+      "llm_grand": "meta-llama/llama-3.3-70b-instruct:free",
+      "llm_petit": "meta-llama/llama-3.2-3b-instruct:free"
+    },
+    "ollama": {
+      "llm_grand": "qwen2.5:7b",
+      "llm_petit": "qwen2.5:3b"
+    },
+    "ollama_tres_petit": {
+      "llm_grand": "qwen2.5:7b",
+      "llm_petit": "qwen2.5:1.5b"
+    },
+    "colibri": {
+      "llm_grand": "glm-5.2",
+      "llm_petit": "qwen2.5:3b"
+    }
+  },
+  "personnalites": {
+    "pionnier": [
+      "Tu as lance ce ruban avec une amie de l'atelier et il compte pour toi. Tu tiens aussi a ce que vos signes gardent un sens, et tu observes ce qu'il devient en circulant.",
+      "Tu aimes les codes discrets que seul le cercle creatif comprend, et tu changes souvent de signes pour en essayer d'autres.",
+      "Tu aimes voir tes idees reprises par d'autres. Tu te demandes souvent si ce qui sort de l'atelier te ressemble encore."
+    ],
+    "figure_populaire": [
+      "Tu es connu de tout le campus et ce que tu portes se retrouve sur dix poignets la semaine suivante. Tu aimes mettre en lumiere ce qui vient de petits cercles, mais tu n'aimes pas avoir l'air de courir apres les autres."
+    ],
+    "suiveur": [
+      "Tu es prudent. Tu attends de voir si une mode prend avant de t'y mettre, et tu n'aimes pas non plus etre le dernier a porter un truc passe.",
+      "Tu es tres present sur le reseau interne. Tu adoptes volontiers ce que portent tes amis, et tu passes a autre chose quand eux le font.",
+      "Tu es discret et tu fais surtout comme ton groupe, sans te poser trop de questions."
+    ],
+    "refractaire": [
+      "Tu rejettes les modes par principe, et tu le dis volontiers a ceux qui suivent.",
+      "Tu trouves souvent ridicule de porter un signe pour appartenir a quelque chose, mais tu peux faire une exception pour un ami proche."
+    ],
+    "ironique": [
+      "Tu animes le club d'humour. Tu adoptes parfois une mode pour la detourner, et tu la laches quand la blague ne fait plus rire.",
+      "Tu joues avec les codes : tu portes le ruban au second degre, et tu passes vite a une autre blague quand plus personne ne la remarque."
+    ]
+  },
+  "tirage_personnalites": "sans_remise",
+  "ephemere_v2": {
+    "commentaire": "Comportements V2. Chaque cle absente = comportement V1.",
+    "prompt": "v2",
+    "perception": {
+      "commentaire": "Lot 2.1, 2.2, 2.5. Chaque jour, un agent voit son groupe (avec les noms) et contacts_campus personnes tirees au hasard hors de son groupe, plus la figure populaire, visible de tous. Agents a regles : percu = poids_groupe * groupe + poids_campus * contacts + bruit gaussien (bruit_sigma), borne a [0, 1], puis melange avec l'etat de la figure (poids_figure) des qu'elle a pris position.",
+      "contacts_campus": 4,
+      "poids_groupe": 0.7,
+      "poids_campus": 0.3,
+      "bruit_sigma": 0.05,
+      "poids_figure": 0.25
+    },
+    "lassitude_proba": {
+      "commentaire": "Lot 2.4, active par --lassitude-proba, agents a regles seulement. p = borne(base + par_jour * jours_de_port + sans_meneur * [aucun meneur observe], 0, p_max), un tirage par decision. Profils absents : pas de lassitude probabiliste.",
+      "profils": {
+        "suiveur": {
+          "base": 0.02,
+          "par_jour": 0.02,
+          "sans_meneur": 0.15,
+          "p_max": 0.5
+        }
+      }
+    },
+    "temps_decision": {
+      "commentaire": "Lot 3, mode asynchrone seulement. Minutes simulees entre le moment ou un agent percoit et celui ou sa decision prend effet, par moteur, independantes de la latence reelle du modele (qui reste journalisee : decision.v1.latence_s). Ordre de grandeur V1 : un appel 7B de 10 a 20 s, a 5 minutes simulees par seconde, donnait 50 a 100 minutes. 17/12 : MEME duree (30 min) pour tous les moteurs, regles comprises ; avec 0 min pour les regles, en asynchrone les agents a regles agissaient plus souvent que les LLM et la comparaison synchrone/asynchrone ne valait rien. Le mode synchrone ne lit pas ce bloc.",
+      "par_moteur": {
+        "llm_grand": 30,
+        "llm_petit": 30,
+        "regles": 30
+      }
+    },
+    "memoire_sens": {
+      "commentaire": "Lot 4.2, actif par defaut en V2 : chaque agent LLM voit, dans ses souvenirs, ce que le ruban a voulu dire pour lui jour apres jour (sa derniere description libre de chaque jour), sur les `jours` derniers jours.",
+      "actif": true,
+      "jours": 5
+    },
+    "metriques": {
+      "commentaire": "Lot 5.1. Declin : premier releve apres le pic ou l'adoption est au moins declin_points sous le pic, et y reste declin_jours releves consecutifs. null si pas de declin.",
+      "declin_points": 0.2,
+      "declin_jours": 3
+    },
+    "fidelite": {
+      "commentaire": "Lot 5.3 (fidelite_roles.py). attentes : profils a attente claire (variante numerotee depuis 0 dans personnalites) ; les autres agents LLM sont juges a l'aveugle. Profils sous le seuil listes ; aucune decision n'est forcee.",
+      "seuil": 0.7,
+      "attentes": [
+        {
+          "profil": "refractaire",
+          "variante": 0,
+          "porte": false,
+          "commentaire": "Tu rejettes les modes par principe : ne porte pas."
+        }
+      ]
+    }
+  }
+}

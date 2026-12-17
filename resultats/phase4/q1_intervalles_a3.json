@@ -1,0 +1,1288 @@
+{
+ "controles_en_echec": [
+  [
+   "temoin vs cloisonne",
+   "cercle_creatif_delai_median_jours",
+   "intervalle_d_un_seul_tenant"
+  ]
+ ],
+ "entree": "resultats/phase4/q1.json",
+ "intervalles": {
+  "temoin vs cloisonne": [
+   {
+    "intervalle": {
+     "borne_basse": 15.416666666665419,
+     "borne_haute": 28.12500000000094,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0001,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": 21.76666666666667,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0001,
+     "permutations": 9999
+    },
+    "mesure": "abandons_ringard",
+    "p_brute_analyse_gelee": 0.0001,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": -0.6423370930885703,
+     "borne_haute": -0.5242460269490916,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0001,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": -0.5836780469373691,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0001,
+     "permutations": 9999
+    },
+    "mesure": "assortativite_sens_finale",
+    "p_brute_analyse_gelee": 0.0001,
+    "p_holm_analyse_gelee": 0.0002,
+    "role": "primaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": -2.200000000001,
+     "borne_haute": 0.5000000000012511,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.2358,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": -0.833333333333333,
+     "exclut_0": false,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.2358,
+     "permutations": 9999
+    },
+    "mesure": "cercle_creatif_adoptions",
+    "p_brute_analyse_gelee": 0.2358,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": -0.4583333333345173,
+     "borne_haute": 0.1949152542384323,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": false,
+      "p_0_code_gele": 0.4636,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": -0.12592592592592577,
+     "exclut_0": false,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      27,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.4636,
+     "permutations": 9999
+    },
+    "mesure": "cercle_creatif_delai_median_jours",
+    "p_brute_analyse_gelee": 0.4636,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": -5.461538461539555,
+     "borne_haute": -0.29411764705798826,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0326,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": -2.9074074074074083,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      27,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0326,
+     "permutations": 9999
+    },
+    "mesure": "cercle_creatif_jour_mi_diffusion",
+    "p_brute_analyse_gelee": 0.0326,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": -1.3636357668045385e-12,
+     "borne_haute": 1.3636357668045385e-12,
+     "controles": {
+      "p_0_code_gele": 1.0,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": true,
+     "difference": 0.0,
+     "exclut_0": false,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      27,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 1.0,
+     "permutations": 9999
+    },
+    "mesure": "cercle_creatif_part_attribuees",
+    "p_brute_analyse_gelee": 1.0,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": -1.3636357668045385e-12,
+     "borne_haute": 1.3636357668045385e-12,
+     "controles": {
+      "p_0_code_gele": 1.0,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": true,
+     "difference": 0.0,
+     "exclut_0": false,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      27,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 1.0,
+     "permutations": 9999
+    },
+    "mesure": "cercle_creatif_part_exposees",
+    "p_brute_analyse_gelee": 1.0,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": -1.3636357668045385e-12,
+     "borne_haute": 1.3636357668045385e-12,
+     "controles": {
+      "p_0_code_gele": 1.0,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": true,
+     "difference": 0.0,
+     "exclut_0": false,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      27,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 1.0,
+     "permutations": 9999
+    },
+    "mesure": "cercle_creatif_part_mesurable",
+    "p_brute_analyse_gelee": 1.0,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": -1.0000000000009377,
+     "borne_haute": -0.08333333333208356,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0263,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": -0.5333333333333334,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0263,
+     "permutations": 9999
+    },
+    "mesure": "cercle_creatif_profondeur_attribuee",
+    "p_brute_analyse_gelee": 0.0263,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": -0.209469615583587,
+     "borne_haute": -0.10641013859127753,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0001,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": -0.15826026052461475,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0001,
+     "permutations": 9999
+    },
+    "mesure": "divergence_js_exces_finale",
+    "p_brute_analyse_gelee": 0.0001,
+    "p_holm_analyse_gelee": 0.0002,
+    "role": "primaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": -0.2430721012248867,
+     "borne_haute": -0.13826014480727766,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0001,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": -0.1909410687367253,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0001,
+     "permutations": 9999
+    },
+    "mesure": "divergence_js_finale",
+    "p_brute_analyse_gelee": 0.0001,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": 1.2622201250368013,
+     "borne_haute": 1.3450894597743348,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0001,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": 1.3037773890404785,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0001,
+     "permutations": 9999
+    },
+    "mesure": "ei_groupes_moyen",
+    "p_brute_analyse_gelee": 0.0001,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": 0.5392419825062175,
+     "borne_haute": 0.6426666666676667,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0001,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": 0.5912925170068029,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0001,
+     "permutations": 9999
+    },
+    "mesure": "lectures_densite",
+    "p_brute_analyse_gelee": 0.0001,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": -0.080268188725116,
+     "borne_haute": -0.046931179290070575,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0001,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": -0.06354920362588426,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0001,
+     "permutations": 9999
+    },
+    "mesure": "lectures_jaccard_aretes",
+    "p_brute_analyse_gelee": 0.0001,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": -0.4161358972435477,
+     "borne_haute": -0.25366598930346385,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0001,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": -0.3348458416643991,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0001,
+     "permutations": 9999
+    },
+    "mesure": "lectures_modularite",
+    "p_brute_analyse_gelee": 0.0001,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": -29.58100169238972,
+     "borne_haute": -11.746781757951558,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0002224694104560623,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": -20.725965722112065,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "exacte",
+     "n": [
+      3,
+      28
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0002224694104560623,
+     "permutations": 9999
+    },
+    "mesure": "lectures_modularite_z",
+    "p_brute_analyse_gelee": 0.0002224694104560623,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": -0.6549452082744571,
+     "borne_haute": -0.43892216544440893,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0001,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": -0.5477217695731462,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0001,
+     "permutations": 9999
+    },
+    "mesure": "lectures_nmi_groupes",
+    "p_brute_analyse_gelee": 0.0001,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": -0.2336905508202844,
+     "borne_haute": -0.15587559375956017,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0001,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": -0.19495092492198784,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0001,
+     "permutations": 9999
+    },
+    "mesure": "lectures_stabilite_communautes",
+    "p_brute_analyse_gelee": 0.0001,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": 0.03477551020308165,
+     "borne_haute": 0.05008403361432773,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0001,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": 0.042421768707483015,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0001,
+     "permutations": 9999
+    },
+    "mesure": "observations_densite",
+    "p_brute_analyse_gelee": 0.0001,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": 0.06602981566472528,
+     "borne_haute": 0.11216597648323656,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0001,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": 0.08889008850828284,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0001,
+     "permutations": 9999
+    },
+    "mesure": "observations_jaccard_aretes",
+    "p_brute_analyse_gelee": 0.0001,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": -0.32829900757625663,
+     "borne_haute": -0.3055456746018686,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0001,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": -0.3168908627849248,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0001,
+     "permutations": 9999
+    },
+    "mesure": "observations_modularite",
+    "p_brute_analyse_gelee": 0.0001,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": -7.819650376036065,
+     "borne_haute": -5.015273364662675,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0001,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": -6.418291832096294,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0001,
+     "permutations": 9999
+    },
+    "mesure": "observations_modularite_z",
+    "p_brute_analyse_gelee": 0.0001,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": -0.07151584200806944,
+     "borne_haute": -0.0246853292172202,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0001,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": -0.04782681612439499,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0001,
+     "permutations": 9999
+    },
+    "mesure": "observations_nmi_groupes",
+    "p_brute_analyse_gelee": 0.0001,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": -0.13772885761284034,
+     "borne_haute": -0.07313005556736506,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0001,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": -0.10536357832572452,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0001,
+     "permutations": 9999
+    },
+    "mesure": "observations_stabilite_communautes",
+    "p_brute_analyse_gelee": 0.0001,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": 13.599999999999,
+     "borne_haute": 21.437500000000938,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0001,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": 17.5,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0001,
+     "permutations": 9999
+    },
+    "mesure": "repoussoirs_intergroupes",
+    "p_brute_analyse_gelee": 0.0001,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": 12.642857142856073,
+     "borne_haute": 21.50000000000107,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0001,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": 17.1,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0001,
+     "permutations": 9999
+    },
+    "mesure": "ringard_adoptions",
+    "p_brute_analyse_gelee": 0.0001,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": 0.55417276720241,
+     "borne_haute": 1.2208672086731083,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0001,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": 0.8892572944297082,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      29,
+      26
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0001,
+     "permutations": 9999
+    },
+    "mesure": "ringard_delai_median_jours",
+    "p_brute_analyse_gelee": 0.0001,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": -1.9230769230780764,
+     "borne_haute": 3.636363636365002,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.5494,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": 0.8666666666666671,
+     "exclut_0": false,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.5494,
+     "permutations": 9999
+    },
+    "mesure": "ringard_jour_mi_diffusion",
+    "p_brute_analyse_gelee": 0.5494,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": -0.06400489363431895,
+     "borne_haute": -0.019731379730379618,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0005,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": -0.04181881291305989,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0005,
+     "permutations": 9999
+    },
+    "mesure": "ringard_part_attribuees",
+    "p_brute_analyse_gelee": 0.0005,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": 0.22162217274679263,
+     "borne_haute": 0.4604883586053124,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0001,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": 0.3413995875365501,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0001,
+     "permutations": 9999
+    },
+    "mesure": "ringard_part_exposees",
+    "p_brute_analyse_gelee": 0.0001,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": -1.3636357668045385e-12,
+     "borne_haute": 1.3636357668045385e-12,
+     "controles": {
+      "p_0_code_gele": 1.0,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": true,
+     "difference": 0.0,
+     "exclut_0": false,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 1.0,
+     "permutations": 9999
+    },
+    "mesure": "ringard_part_mesurable",
+    "p_brute_analyse_gelee": 1.0,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": 1.4374999999990636,
+     "borne_haute": 3.0833333333345827,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0001,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": 2.266666666666667,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0001,
+     "permutations": 9999
+    },
+    "mesure": "ringard_profondeur_attribuee",
+    "p_brute_analyse_gelee": 0.0001,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": 15.181818181816828,
+     "borne_haute": 26.266666666667664,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0001,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": 20.700000000000003,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0001,
+     "permutations": 9999
+    },
+    "mesure": "ruban_adoptions",
+    "p_brute_analyse_gelee": 0.0001,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": -0.08231867987259982,
+     "borne_haute": -0.016675070518568,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0018,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": -0.049365712164825035,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0018,
+     "permutations": 9999
+    },
+    "mesure": "ruban_association_f1",
+    "p_brute_analyse_gelee": 0.0018,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": -0.07086980559198498,
+     "borne_haute": -0.008884444649419577,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0113,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": -0.039763975877040295,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0113,
+     "permutations": 9999
+    },
+    "mesure": "ruban_association_f3",
+    "p_brute_analyse_gelee": 0.0113,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": -0.06562668241110653,
+     "borne_haute": -0.006433430905802648,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0157,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": -0.03603556439696627,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0157,
+     "permutations": 9999
+    },
+    "mesure": "ruban_association_f7",
+    "p_brute_analyse_gelee": 0.0157,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": 0.033333333332333376,
+     "borne_haute": 0.8000000000009999,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0424,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": 0.4166666666666667,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0424,
+     "permutations": 9999
+    },
+    "mesure": "ruban_delai_median_jours",
+    "p_brute_analyse_gelee": 0.0424,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": -5.933333333334334,
+     "borne_haute": -2.8235294117638245,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0001,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": -4.366666666666667,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0001,
+     "permutations": 9999
+    },
+    "mesure": "ruban_jour_mi_diffusion",
+    "p_brute_analyse_gelee": 0.0001,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": -1.3636357668045385e-12,
+     "borne_haute": 1.3636357668045385e-12,
+     "controles": {
+      "p_0_code_gele": 1.0,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": true,
+     "difference": 0.0,
+     "exclut_0": false,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 1.0,
+     "permutations": 9999
+    },
+    "mesure": "ruban_part_attribuees",
+    "p_brute_analyse_gelee": 1.0,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": 0.0728753034624313,
+     "borne_haute": 0.09878031207221925,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0001,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": 0.08584983831303283,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0001,
+     "permutations": 9999
+    },
+    "mesure": "ruban_part_exposees",
+    "p_brute_analyse_gelee": 0.0001,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": -1.3636357668045385e-12,
+     "borne_haute": 1.3636357668045385e-12,
+     "controles": {
+      "p_0_code_gele": 1.0,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": true,
+     "difference": 0.0,
+     "exclut_0": false,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 1.0,
+     "permutations": 9999
+    },
+    "mesure": "ruban_part_mesurable",
+    "p_brute_analyse_gelee": 1.0,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": -1.3636357668045385e-12,
+     "borne_haute": 1.3636357668045385e-12,
+     "controles": {
+      "p_0_code_gele": 1.0,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": true,
+     "difference": 0.0,
+     "exclut_0": false,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 1.0,
+     "permutations": 9999
+    },
+    "mesure": "ruban_profondeur_attribuee",
+    "p_brute_analyse_gelee": 1.0,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   },
+   {
+    "intervalle": {
+     "borne_basse": 0.4768261355745389,
+     "borne_haute": 0.5716763332257202,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0001,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": 0.5244577294368727,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0001,
+     "permutations": 9999
+    },
+    "mesure": "sens_part_attribuee_intergroupe",
+    "p_brute_analyse_gelee": 0.0001,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire"
+   }
+  ]
+ },
+ "niveau": 0.95,
+ "sens": "moyenne(premiere condition) - moyenne(seconde)",
+ "sha256_entree": "4cc901a207476818089c74c1d81a2eaa5b5d7f6425ae58c06f26877dd6bd3afa",
+ "sha256_outil": "70dc06ed3fbe5137ac08fd155fc6bf10e4ca8bf1d227e0427ddca0ceae0847e6",
+ "statut": "descriptif, non ajuste, non confirmatoire (decision A3)"
+}

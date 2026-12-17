@@ -1,0 +1,48 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M3 Pro (Apple9)
+SCÉNARIO CONTRÔLÉ (état réel à J10 + événements fabriqués) : /private/tmp/claude-501/s/266957560061/scratchpad/refonte/scenario
+  ok    faux pont à l'écoute sur 8765
+WARNING: res://main.tscn:3 - ext_resource, invalid UID: uid://b06objdkgrumr - using text path instead: res://main.gd
+     at: load (scene/resources/resource_format_text.cpp:501)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://verifier_refonte.gd:194)
+  ok    la scène se connecte et reçoit l'état
+  ok    campus 3D construit (20 personnages)
+  ok    scène centrale entre 65 et 70 % de la largeur (67.6 %)
+  ok    la vue 3D occupe le centre
+  ok    caméra orthographique par défaut
+MESURE {"campus_occupe_hauteur":0.85,"campus_occupe_largeur":0.74,"pieds_tete_mediane_px":29.5,"pieds_tete_min_px":28.6}
+  ok    étudiants lisibles : pieds-tête médiane >= 20 px logiques  [29.5]
+  ok    le campus remplit la vue (>= 85 % en largeur ou en hauteur)  [{ "pieds_tete_min_px": 28.6, "pieds_tete_mediane_px": 29.5, "campus_occupe_largeur": 0.74, "campus_occupe_hauteur": 0.85 }]
+  ok    personnages conformes à l'état (halo, retrait, couleur du sens)  [[]]
+  état : 20 agents, 13 porteurs
+  image  refonte_3d_centre.png
+[scene] clic simule : relais_massif (ref scene-2875-1, envoyée au pont)
+  ok    le clic part vers le pont
+  ok    message envoyé identique à l'ancien contrat  [{"details":{},"nature":"relais_massif","type":"injection"}]
+  ok    clic fabriqué noté « clic_simule », pas « clic_humain »  [clic_simule]
+  ok    accusé relié à la demande par commande_id
+  ok    injection.v1 reçue
+  ok    trace : demande -> accusé -> injection.v1, même ref  [{ "demande": { "affichage": "macOS", "appareil": 32.0, "envoyee": true, "heure": "2026-12-17 10:19:52", "input_bouton_enfonce": false, "ms": 2875.0, "nature": "relais_massif", "origine": "clic_souris", "position": [688.5, 645.0], "ref": "scene-2875-1", "run": "exp_reference_llm_reference_01", "t_sim_affiche": 14400.0, "t_sim_lisible": "J11 00:00", "type": "clic_simule" }, "accuse": { "commande_id": "c0ffee00refonte0000000000000001", "ms": 2876.0, "nature": "relais_massif", "ok": true, "origine": "clic_souris", "ref": "scene-2875-1", "run": "exp_reference_llm_reference_01", "texte": "relais massif demande", "type": "accuse" }, "injection": { "commande_id": "c0ffee00refonte0000000000000001", "ms": 2887.0, "narrations": 0.0, "nature": "relais_massif", "origine": "clic_souris", "ref": "scene-2875-1", "run": "exp_reference_llm_reference_01", "schema": "injection.v1", "seq": 579.0, "source": "scene_godot", "type": "evenement", "vus": 579.0 } }]
+  ok    bandeau : texte de l'article et provenance  [injection : relais massif — « Le ruban au poignet, nouveau signe de ralliement du campus ? »  (source scene_godot, commande c0ffee00 : clic simulé (test) à 10:19:52)]
+  ok    article injecté dans le fil, non fusionné, avec sa provenance
+  ok    article injecté dans la Criée
+  ok    injection dans le Journal avec son texte
+  image  refonte_injection_bandeau.png
+  image  refonte_fil_article_injecte.png
+[scene] demande programme : tendance_rivale (ref scene-3912-2, envoyée au pont)
+  ok    demande du programme notée « demande_programme »
+  ok    injection d'un autre client : « demandée hors de cette scène »  [injection : message — « il parait que le ruban ne veut plus rien dire »  (source client_test, commande 0ther00c : demandée hors de cette scène)]
+  ok    l'étudiant qui retire le ruban perd le halo et prend l'anneau
+  ok    personnages conformes à l'état après les événements  [[]]
+  ok    narration de l'injection reçue
+  image  refonte_recit_injection.png
+  ok    T : panneau replié, la vue 3D s'élargit à toute la largeur utile
+  image  refonte_panneau_replie.png
+  ok    P : le campus occupe toute la fenêtre
+MESURE plein écran {"campus_occupe_hauteur":0.85,"campus_occupe_largeur":0.75,"pieds_tete_mediane_px":44.5,"pieds_tete_min_px":43.1}
+  image  refonte_demonstration.png
+  image  refonte_2d.png
+  ok    T, P, 2D/3D ne changent ni l'état ni le Journal ni la Criée
+  image  refonte_3d_perspective.png
+refonte : TOUTES LES VÉRIFICATIONS PASSENT

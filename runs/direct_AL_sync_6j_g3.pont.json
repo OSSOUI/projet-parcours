@@ -1,0 +1,29 @@
+{
+ "run": "direct_AL_sync_6j_g3",
+ "evenements_appliques": 251,
+ "dernier_seq": 250,
+ "messages_kafka": 251,
+ "doublons_ecartes": 0,
+ "rattrapes_du_journal": 0,
+ "manquants_non_rattrapes": 0,
+ "evenements_rejetes": 0,
+ "rejets_toutes_sources": 0,
+ "dont_json_illisible": 0,
+ "rejets_par_raison": {},
+ "dernier_rejet": null,
+ "narrations_lues": 0,
+ "constats_lus": 0,
+ "envois_a_la_scene": {
+  "evenement": 251,
+  "narration": 0
+ },
+ "scenes_connectees": 0,
+ "delai_emission_traitement_ms": {
+  "n": 251,
+  "moyen": 29.7,
+  "median": 27.0,
+  "p95": 46.8,
+  "max": 49.2
+ },
+ "t_sim_lisible": "J07 00:00"
+}

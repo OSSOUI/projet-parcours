@@ -1,0 +1,46 @@
+temoin vs cloisonne    abandons_ringard                     diff=21.77 [15.42 ; 28.13] p=0.0001 controles=ok
+temoin vs cloisonne    assortativite_sens_finale            diff=-0.5837 [-0.6423 ; -0.5242] p=0.0001 controles=ok
+temoin vs cloisonne    cercle_creatif_adoptions             diff=-0.8333 [-2.2 ; 0.5] p=0.2358 controles=ok
+temoin vs cloisonne    cercle_creatif_delai_median_jours    diff=-0.1259 [-0.4583 ; 0.1949] p=0.4636 controles=ECHEC
+temoin vs cloisonne    cercle_creatif_jour_mi_diffusion     diff=-2.907 [-5.462 ; -0.2941] p=0.0326 controles=ok
+temoin vs cloisonne    cercle_creatif_part_attribuees       diff=0 [-1.364e-12 ; 1.364e-12] p=1.0000 DEGENERE controles=ok
+temoin vs cloisonne    cercle_creatif_part_exposees         diff=0 [-1.364e-12 ; 1.364e-12] p=1.0000 DEGENERE controles=ok
+temoin vs cloisonne    cercle_creatif_part_mesurable        diff=0 [-1.364e-12 ; 1.364e-12] p=1.0000 DEGENERE controles=ok
+temoin vs cloisonne    cercle_creatif_profondeur_attribuee  diff=-0.5333 [-1 ; -0.08333] p=0.0263 controles=ok
+temoin vs cloisonne    divergence_js_exces_finale           diff=-0.1583 [-0.2095 ; -0.1064] p=0.0001 controles=ok
+temoin vs cloisonne    divergence_js_finale                 diff=-0.1909 [-0.2431 ; -0.1383] p=0.0001 controles=ok
+temoin vs cloisonne    ei_groupes_moyen                     diff=1.304 [1.262 ; 1.345] p=0.0001 controles=ok
+temoin vs cloisonne    lectures_densite                     diff=0.5913 [0.5392 ; 0.6427] p=0.0001 controles=ok
+temoin vs cloisonne    lectures_jaccard_aretes              diff=-0.06355 [-0.08027 ; -0.04693] p=0.0001 controles=ok
+temoin vs cloisonne    lectures_modularite                  diff=-0.3348 [-0.4161 ; -0.2537] p=0.0001 controles=ok
+temoin vs cloisonne    lectures_modularite_z                diff=-20.73 [-29.58 ; -11.75] p=0.0002 controles=ok
+temoin vs cloisonne    lectures_nmi_groupes                 diff=-0.5477 [-0.6549 ; -0.4389] p=0.0001 controles=ok
+temoin vs cloisonne    lectures_stabilite_communautes       diff=-0.195 [-0.2337 ; -0.1559] p=0.0001 controles=ok
+temoin vs cloisonne    observations_densite                 diff=0.04242 [0.03478 ; 0.05008] p=0.0001 controles=ok
+temoin vs cloisonne    observations_jaccard_aretes          diff=0.08889 [0.06603 ; 0.1122] p=0.0001 controles=ok
+temoin vs cloisonne    observations_modularite              diff=-0.3169 [-0.3283 ; -0.3055] p=0.0001 controles=ok
+temoin vs cloisonne    observations_modularite_z            diff=-6.418 [-7.82 ; -5.015] p=0.0001 controles=ok
+temoin vs cloisonne    observations_nmi_groupes             diff=-0.04783 [-0.07152 ; -0.02469] p=0.0001 controles=ok
+temoin vs cloisonne    observations_stabilite_communautes   diff=-0.1054 [-0.1377 ; -0.07313] p=0.0001 controles=ok
+temoin vs cloisonne    repoussoirs_intergroupes             diff=17.5 [13.6 ; 21.44] p=0.0001 controles=ok
+temoin vs cloisonne    ringard_adoptions                    diff=17.1 [12.64 ; 21.5] p=0.0001 controles=ok
+temoin vs cloisonne    ringard_delai_median_jours           diff=0.8893 [0.5542 ; 1.221] p=0.0001 controles=ok
+temoin vs cloisonne    ringard_jour_mi_diffusion            diff=0.8667 [-1.923 ; 3.636] p=0.5494 controles=ok
+temoin vs cloisonne    ringard_part_attribuees              diff=-0.04182 [-0.064 ; -0.01973] p=0.0005 controles=ok
+temoin vs cloisonne    ringard_part_exposees                diff=0.3414 [0.2216 ; 0.4605] p=0.0001 controles=ok
+temoin vs cloisonne    ringard_part_mesurable               diff=0 [-1.364e-12 ; 1.364e-12] p=1.0000 DEGENERE controles=ok
+temoin vs cloisonne    ringard_profondeur_attribuee         diff=2.267 [1.437 ; 3.083] p=0.0001 controles=ok
+temoin vs cloisonne    ruban_adoptions                      diff=20.7 [15.18 ; 26.27] p=0.0001 controles=ok
+temoin vs cloisonne    ruban_association_f1                 diff=-0.04937 [-0.08232 ; -0.01668] p=0.0018 controles=ok
+temoin vs cloisonne    ruban_association_f3                 diff=-0.03976 [-0.07087 ; -0.008884] p=0.0113 controles=ok
+temoin vs cloisonne    ruban_association_f7                 diff=-0.03604 [-0.06563 ; -0.006433] p=0.0157 controles=ok
+temoin vs cloisonne    ruban_delai_median_jours             diff=0.4167 [0.03333 ; 0.8] p=0.0424 controles=ok
+temoin vs cloisonne    ruban_jour_mi_diffusion              diff=-4.367 [-5.933 ; -2.824] p=0.0001 controles=ok
+temoin vs cloisonne    ruban_part_attribuees                diff=0 [-1.364e-12 ; 1.364e-12] p=1.0000 DEGENERE controles=ok
+temoin vs cloisonne    ruban_part_exposees                  diff=0.08585 [0.07288 ; 0.09878] p=0.0001 controles=ok
+temoin vs cloisonne    ruban_part_mesurable                 diff=0 [-1.364e-12 ; 1.364e-12] p=1.0000 DEGENERE controles=ok
+temoin vs cloisonne    ruban_profondeur_attribuee           diff=0 [-1.364e-12 ; 1.364e-12] p=1.0000 DEGENERE controles=ok
+temoin vs cloisonne    sens_part_attribuee_intergroupe      diff=0.5245 [0.4768 ; 0.5717] p=0.0001 controles=ok
+
+controles en echec : 1 [('temoin vs cloisonne', 'cercle_creatif_delai_median_jours', 'intervalle_d_un_seul_tenant')]
+ecrit : /Users/chiaramegane/projet-parcours/resultats/phase4/q1_intervalles_a3.json

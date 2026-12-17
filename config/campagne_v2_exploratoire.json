@@ -1,0 +1,29 @@
+{
+  "commentaire": "Campagne EXPLORATOIRE du 17/12 (lancer_campagne_v2.py --exploratoire) : aucune prediction enregistree avant les runs, 1 graine. Meme fichier de configuration et memes options communes que campagne_v2.json. A et B : protocole V2 (effet de la lassitude). A_rivale : A avec une tendance rivale programmee au debut du jour 12 (--injection tendance_rivale@12), meme graine. Le run asynchrone prevu au depart (A_async) a ete annule le 17/12 a 20:57, avant son demarrage, a la demande de l'etudiante.",
+  "question": "Exploration : effet de la lassitude probabiliste (A contre B) et effet d'une tendance rivale au jour 12 (A contre A_rivale), une graine.",
+  "config": "config/tessaline_ephemere_v2.json",
+  "dossier": "runs/campagne_v2_exploratoire",
+  "nom_run": "v2{configuration}_{jours}j_g{graine}",
+  "graines": [1],
+  "ordre": "A, B, puis A_rivale",
+  "commun": {
+    "agents": 20,
+    "jours": 25,
+    "mode": "synchrone",
+    "fournisseur": "ollama",
+    "options": []
+  },
+  "configurations": {
+    "A": {"nom": "V2 complete, synchrone", "options": ["--lassitude-proba"], "variable": null},
+    "B": {"nom": "Sans lassitude, synchrone", "options": [], "variable": "lassitude_proba",
+          "reference": "A", "commentaire": "effet de la lassitude (A contre B)"},
+    "A_rivale": {"nom": "V2 complete, synchrone, tendance rivale au jour 12",
+                 "options": ["--lassitude-proba", "--injection", "tendance_rivale@12"],
+                 "variable": "injection", "reference": "A",
+                 "commentaire": "effet d'une tendance rivale programmee au debut du jour 12 (A contre A_rivale) ; levier de la fiche, reproductible (pas de clic)"}
+  },
+  "validite": {
+    "commentaire": "Memes criteres que campagne_v2.json.",
+    "part_invalides_max": 0.10
+  }
+}

@@ -1,0 +1,43 @@
+{
+ "controles_en_echec": [],
+ "entree": "resultats/phase4/q2_additif_a1.json",
+ "intervalles": {
+  "temoin vs public_coupe": [
+   {
+    "intervalle": {
+     "borne_basse": 0.9999999999988457,
+     "borne_haute": 2.4666666666676655,
+     "controles": {
+      "bornes_code_gele": true,
+      "coherent_avec_p_brute": true,
+      "intervalle_d_un_seul_tenant": true,
+      "p_0_code_gele": 0.0001,
+      "p_0_identique_analyse_gelee": true,
+      "p_0_identique_code_gele": true
+     },
+     "degenere": false,
+     "difference": 1.733333333333333,
+     "exclut_0": true,
+     "graine": 0,
+     "methode_test": "tiree",
+     "n": [
+      30,
+      30
+     ],
+     "niveau": 0.95,
+     "p_0": 0.0001,
+     "permutations": 9999
+    },
+    "mesure": "ringard_profondeur_contenus",
+    "p_brute_analyse_gelee": 0.0001,
+    "p_holm_analyse_gelee": null,
+    "role": "secondaire (additif A1)"
+   }
+  ]
+ },
+ "niveau": 0.95,
+ "sens": "moyenne(premiere condition) - moyenne(seconde)",
+ "sha256_entree": "1bb7c9b00a1d8fac4d02360f7fe899c1ae5728c81a8b7348e398d5cad5eaca7a",
+ "sha256_outil": "70dc06ed3fbe5137ac08fd155fc6bf10e4ca8bf1d227e0427ddca0ceae0847e6",
+ "statut": "descriptif, non ajuste, non confirmatoire (decision A3)"
+}

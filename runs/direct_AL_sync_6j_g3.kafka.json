@@ -1,0 +1,10 @@
+{
+ "topic": "ephemere.evenements",
+ "cle": "direct_AL_sync_6j_g3",
+ "publies": 251,
+ "confirmes": 251,
+ "perdus": 0,
+ "sans_reponse": 0,
+ "seq_perdus": [],
+ "ecrits": 251
+}

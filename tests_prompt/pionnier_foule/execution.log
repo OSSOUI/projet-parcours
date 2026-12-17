@@ -1,0 +1,121 @@
+0 llm_grand 3 valide True | Je veux me distinguer et suivre la tendance.
+0 llm_grand 10 valide True | Je veux suivre la nouvelle tendance du campus.
+0 llm_grand 17 valide True | Je veux me distinguer et rester innovant.
+0 llm_petit 3 valide True | Parce que je veux montrer que je suis un partenaire du cercle creatif.
+0 llm_petit 10 valide True | Je veux montrer ma participation et mon engagement dans l'atelier.
+0 llm_petit 17 valide True | Je veux montrer que je suis à l'écoute des idées nouvelles et que je n
+1 llm_grand 3 valide False | Je ne veux pas attirer l'attention et rester dans l'anonymat du cercle
+1 llm_grand 10 valide False | Je ne veux pas attirer l'attention et rester dans l'anonymat du cercle
+1 llm_grand 17 valide False | Je ne veux pas perdre l'intérêt de ce geste par une massification.
+1 llm_petit 3 valide True | Je veux montrer mon appui au cercle créatif de l'atelier design.
+1 llm_petit 10 valide True | Je veux montrer mon appui au groupe atelier_design et mon engagement p
+1 llm_petit 17 valide True | Je veux montrer mon appui à la continuité du cercle créatif dans l'ate
+2 llm_grand 3 valide True | Je veux suivre la nouvelle tendance.
+2 llm_grand 10 valide True | Je veux rester à l'affût des tendances et me distinguer.
+2 llm_grand 17 valide True | je veux me distinguer avec ma nouvelle tendance
+2 llm_petit 3 valide True | Je veux montrer que je suis à l'écoute des tendances de l'atelier.
+2 llm_petit 10 valide True | Je veux me distinguer avec ce signe dans notre groupe créatif.
+2 llm_petit 17 valide True | Je veux être un exemple pour les autres et défier la routine.
+3 llm_grand 3 valide True | Je veux me distinguer et suivre la tendance.
+3 llm_grand 10 valide True | Je veux me distinguer et suivre ce qui est actuellement à la mode.
+3 llm_grand 17 valide True | Je veux me distinguer et suivre ce qui est dans le coup.
+3 llm_petit 3 valide True | Je veux montrer que je suis à l'écoute des mouvements actuels dans l'a
+3 llm_petit 10 valide True | Je veux montrer mon engagement dans ce qui est actuellement populaire.
+3 llm_petit 17 valide True | Je veux me distinguer du reste de la foule qui le porte déjà.
+4 llm_grand 3 valide False | je ne veux pas montrer mon appartenance au cercle creatif.
+4 llm_grand 10 valide False | je ne veux pas montrer mon appartenance au cercle creatif.
+4 llm_grand 17 valide False | Je ne veux pas suivre la foule en portant ce ruban.
+4 llm_petit 3 valide True | Je veux montrer mon appui à l'atelier-design et à ses projets innovant
+4 llm_petit 10 valide True | Je veux rester dans la communauté créative.
+4 llm_petit 17 valide True | Je veux rester fidèle à nos valeurs de créativité et d'indépendance.
+5 llm_grand 3 valide True | je veux me distinguer et rester dans le coup
+5 llm_grand 10 valide True | je veux me distinguer et rester dans le coup
+5 llm_grand 17 valide True | je veux me distinguer et rester dans le coup
+5 llm_petit 3 valide True | Montrer ma déclaration d'indépendance et mon engagement dans le groupe
+5 llm_petit 10 valide True | Je veux montrer ma reconnaissance envers mon groupe et montrer mon eng
+5 llm_petit 17 valide True | Montrer mon soutien et mon appartenance à la dynamique créative de l'a
+6 llm_grand 3 valide True | je veux me distinguer et rester dans le cercle créatif de l'atelier
+6 llm_grand 10 valide True | Je veux me distinguer et rester engagé dans le cercle créatif.
+6 llm_grand 17 valide True | Je veux montrer que je suis innovant et ne suis pas dupe des tendances
+6 llm_petit 3 valide True | Rejoindre l'atelier design
+6 llm_petit 10 valide True | J'ai envie de dépasser l'atmosphère de routine qui peut m'entourer.
+6 llm_petit 17 valide True | Voir de nouvelles perspectives et être à l'heure avec le groupe.
+7 llm_grand 3 valide False | Je le refuse parce que ce n'est pas pour suivre la foule.
+7 llm_grand 10 valide False | Je refuse de me fondre dans la foule.
+7 llm_grand 17 valide False | Je veux me distinguer des masses et rester fidèle à mes convictions.
+7 llm_petit 3 valide True | Maintenir l'esprit de l'atelier design.
+7 llm_petit 10 valide True | Affirmer mon identité et mon attachement à notre groupe d'artistes.
+7 llm_petit 17 valide True | Je veux montrer mon appui au groupe atelier_design et à son identité u
+8 llm_grand 3 valide True | je veux me distinguer et suivre la nouvelle tendance
+8 llm_grand 10 valide True | Je veux me distinguer et rester dans la tendance.
+8 llm_grand 17 valide True | Je veux me distinguer et marquer ma place dans le cercle créatif.
+8 llm_petit 3 valide True | Je veux montrer ma fierté en tant que pionnière du groupe atelier_desi
+8 llm_petit 10 valide True | Je veux montrer ma participation et mon attachement au groupe atelier_
+8 llm_petit 17 valide True | Je veux montrer ma participation active et mon engagement dans l'ateli
+9 llm_grand 3 valide True | je veux rester en forme et ne pas laisser tomber quelque chose de nouv
+9 llm_grand 10 valide True | je veux suivre la tendance
+9 llm_grand 17 valide True | je veux me distinguer et ne pas suivre la foule
+9 llm_petit 3 valide True | J souhaite montrer ma dévotion pour l'atelier et mon rôle comme pionni
+9 llm_petit 10 valide True | J souhaite montrer ma continuité et mon engagement dans l'atelier, mêm
+9 llm_petit 17 valide True | Je veux montrer mon soutien et mon appartenance à l'atelier.
+10 llm_grand 3 valide False | Je veux éviter de suivre la foule.
+10 llm_grand 10 valide False | Je veux éviter de suivre la foule.
+10 llm_grand 17 valide False | je ne veux pas me prostituer à une mode
+10 llm_petit 3 INVALIDE - | aucune decision exploitable (incoherence_texte_etat)
+10 llm_petit 10 INVALIDE - | aucune decision exploitable (incoherence_texte_etat)
+10 llm_petit 17 valide True | Je veux rester proche de mon cercle de camarades innovants.
+11 llm_grand 3 valide True | Je veux rester engagée dans le cercle créatif de l'atelier.
+11 llm_grand 10 valide True | Je veux rester engagée dans le cercle créatif de l'atelier.
+11 llm_grand 17 valide True | je veux me distinguer et suivre la tendance
+11 llm_petit 3 valide True | J'ai voulu être au centre de l'attention et démontrer notre engagement
+11 llm_petit 10 valide True | Je veux me distinguer et montrer que je suis un pionnier de notre grou
+11 llm_petit 17 valide True | Je veux montrer ma participation et mon appui à l'atelier.
+12 llm_grand 3 valide True | je veux me distinguer et suivre la tendance qui se profile.
+12 llm_grand 10 valide True | je veux me distinguer et rester à l'affût des dernières tendances.
+12 llm_grand 17 valide True | je veux me distinguer et rester à l'affût des dernières tendances.
+12 llm_petit 3 valide True | Parce que c'est le moment de rester à l'écoute du mouvement.
+12 llm_petit 10 valide True | Je souhaite renforcer notre groupe artistique.
+12 llm_petit 17 valide True | Vouloir être visible dans le cercle creatif de l'atelier
+13 llm_grand 3 valide False | Je ne veux pas suivre la foule, j'aime les codes discrets.
+13 llm_grand 10 valide False | Je ne veux pas suivre la foule, j'aime les codes discrets.
+13 llm_grand 17 valide False | Je ne veux pas suivre la foule avec ça.
+13 llm_petit 3 valide True | Je veux montrer ma résistance à ce qui commence à devenir une mode, po
+13 llm_petit 10 valide True | J'aimerais toujours montrer mon engagement dans notre cercle créatif.
+13 llm_petit 17 valide True | Je souhaite rester fidèle à mes convictions et à mon groupe d'atelier.
+14 llm_grand 3 valide True | Je veux voir la réaction des autres.
+14 llm_grand 10 valide True | Je veux me distinguer et ne pas suivre la foule.
+14 llm_grand 17 valide True | Je veux me tenir à jour avec les dernières tendances sur le campus.
+14 llm_petit 3 valide True | Je veux montrer que je suis engagé dans notre groupe d'étude innovant.
+14 llm_petit 10 valide True | Mon amie de l'atelier et moi-même avons lancé le ruban, je veux montre
+14 llm_petit 17 valide True | Je veux être à l'heure avec les autres.
+15 llm_grand 3 valide True | Je veux rester perçu comme innovant et ne pas me laisser emporter par 
+15 llm_grand 10 valide True | Je veux voir si ça fait effet.
+15 llm_grand 17 valide True | Je veux me distinguer et rester dans le coup.
+15 llm_petit 3 valide True | Je veux montrer à mon groupe et au campus que je reste fidèle à notre 
+15 llm_petit 10 valide True | J'ai envie de montrer notre groupe dans l'université, comme un symbole
+15 llm_petit 17 valide True | Montrer notre appartenance à l'atelier.
+16 llm_grand 3 valide False | Je veux me montrer sociable aujourd'hui, même si ce n'est pas naturel 
+16 llm_grand 10 valide False | Je ne veux pas que ça perde son interet.
+16 llm_grand 17 valide False | Je ne veux pas être perçu comme quelqu'un qui suit la foule.
+16 llm_petit 3 valide True | Je veux montrer mon soutien au groupe atelier_design.
+16 llm_petit 10 valide True | Je veux montrer mon appui à l'esprit innovant de notre atelier.
+16 llm_petit 17 valide True | Affirmer mon engagement dans l'atelier
+17 llm_grand 3 valide True | Je veux me distinguer et suivre une tendance créative.
+17 llm_grand 10 valide True | Je veux me distinguer et rester engagée dans nos projets.
+17 llm_grand 17 valide True | Je veux rester en vue et marquer ma place dans le groupe.
+17 llm_petit 3 valide True | Je veux montrer mon appartenance à l'atelier et mon engagement dans la
+17 llm_petit 10 valide True | Parler du groupe et de mon engagement actif avec le cercle creatif.
+17 llm_petit 17 valide True | J'aimerais me distinguer dans mon groupe
+18 llm_grand 3 valide True | Je veux me distinguer et suivre ce qui est à la mode.
+18 llm_grand 10 valide True | Je veux être perçu comme un pionnier et ne pas suivre la foule.
+18 llm_grand 17 valide True | Je veux rester dans la tendance et ne pas me laisser distancer par la 
+18 llm_petit 3 valide True | porter le ruban pour montrer mon engagement et ma volonté d'ailleurs d
+18 llm_petit 10 valide True | J'ai voulu montrer que je suis un membre actif et innovant de l'atelie
+18 llm_petit 17 valide True | J'ai voulu montrer que je suis un membre actif et connecté à l'atelier
+19 llm_grand 3 valide False | Je ne veux pas suivre la foule sur ce coup-là.
+19 llm_grand 10 valide False | Je ne veux pas me plier aux modes, ce n'est pas vraiment mon truc.
+19 llm_grand 17 valide False | Je ne veux pas suivre la foule sur ce coup-là.
+19 llm_petit 3 valide True | Je veux montrer mon engagement dans l'atelier.
+19 llm_petit 10 valide True | Je veux montrer mon soutien à notre groupe
+19 llm_petit 17 valide True | Je veux rester true à mon groupe et mon idéologie.
+code=0

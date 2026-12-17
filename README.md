@@ -1,11 +1,134 @@
 # Éphémère · naissance, gloire et mort d'une mode à Tessaline
 
+## Vidéos du scénario
+- Partie 1 — [run réel en direct, 6 jours, injection cliquée depuis Godot, inspection d'un agent] :
+  https://myeigsi-my.sharepoint.com/:v:/r/personal/cm_bedoume_27_edu_eigsi_org/_layouts/15/stream.aspx?id=%2Fpersonal%2Fcm_bedoume_27_edu_eigsi_org%2FDocuments%2FEPHEMERE_6J.mov&share=cQrpE43rhJPTSJn1Whwp1Z-kEgUDJeh4A2A3Mk2PEenogPQjcw
+- Partie 2 — [rejeu du run configAL_sync_25j_g3, cycle complet sur 25 jours, sans appel au LLM] :
+  https://myeigsi-my.sharepoint.com/:v:/r/personal/cm_bedoume_27_edu_eigsi_org/_layouts/15/stream.aspx?id=%2Fpersonal%2Fcm_bedoume_27_edu_eigsi_org%2FDocuments%2FRUN_EPHEMERE_1.mov&share=cQpRfLKHvzD6Tbcxd65Lrn79EgUD_G47zE7he4MJPDmbitifCQ
+
+**Rendu final** : tag `rendu-final`. La **V1 est la version de référence** (résultats, démonstration,
+rapport) ; la **V2 est exploratoire** (une graine, aucune prédiction enregistrée avant les runs ; voir
+`BILAN_V2.md`). Documents : [`docs/architecture.png`](docs/architecture.png),
+[`docs/choix_techniques.md`](docs/choix_techniques.md),
+[`docs/contrat_evenements.md`](docs/contrat_evenements.md) (topics et schémas, [`schemas/`](schemas/)),
+[`docs/rapport_technique.pdf`](docs/rapport_technique.pdf) : rapport technique ; corpus fictif dans [`corpus/`](corpus/).
+
+## Démarrage rapide
+
+### Prérequis
+
+- Python 3.10 ou plus (testé en 3.15.0). Le simulateur n'utilise que la bibliothèque standard ;
+  le pont vers Godot et l'analyse demandent `pip install -r requirements.txt`
+  (`kafka-python`, `websockets`, `numpy`, `matplotlib`).
+- Godot 4.7 (testé en 4.7.2 stable), pour la scène (`godot/`).
+- Pour des runs avec LLM : Ollama (testé en 0.40.22) et les modèles
+  `ollama pull qwen2.5:7b && ollama pull qwen2.5:3b`.
+- Pour le suivi en direct seulement : Docker, pour Kafka (`docker compose up -d`).
+  **Le rejeu n'a besoin ni de Kafka, ni d'Ollama.**
+
+### Rejouer un run enregistré (sans LLM ni Kafka)
+
+Deux runs V1 sont livrés dans `runs/` : `configA_sync_25j_g3` (sans lassitude) et
+`configAL_sync_25j_g3` (lassitude des suiveurs), 20 agents, 25 jours, graine 3.
+
+```bash
+pip install -r requirements.txt
+python3 pont.py --rejeu runs/configAL_sync_25j_g3.jsonl
+# second terminal : la scène (ou ouvrir godot/ dans l'éditeur Godot et lancer la scène principale)
+godot --path godot
+```
+
+Vérifié depuis un clone propre de la branche le 17/12 : 1025 événements reçus par la scène, adoption
+finale affichée 30 %, commandes de lecture accusées. Ces deux runs n'ont pas de fichier
+`.narration.jsonl` (la narratrice n'a pas tourné pendant ces runs) : le panneau de récit reste vide,
+le reste de la scène (campus, courbe, fiches des étudiants) est complet.
+
+En rejeu : espace = pause / lecture, flèches = jour précédent / suivant ; V plan 2D ou 3D, P plein
+écran, T panneau, X décor ; clic sur un étudiant = sa fiche (décision et justification reçues).
+
+### Lancer une simulation
+
+```bash
+# baseline sans aucun LLM (instantanée)
+python3 simuler.py --agents 20 --jours 25 --tout-regles --nom baseline
+
+# V1 de référence avec Ollama, suivie dans Godot
+docker compose up -d                        # Kafka
+python3 pont.py                             # terminal 2
+godot --path godot                          # terminal 3
+python3 simuler.py --agents 20 --jours 25 --mode synchrone --graine 3 --fournisseur ollama --kafka
+```
+
+Choix offerts par la ligne de commande :
+
+| Choix | Option | Valeurs |
+|---|---|---|
+| nombre d'agents | `--agents N` | 20 dans les runs de référence (testé jusqu'à 100 en règles, 50 dans la scène) |
+| durée | `--jours N` | 25 dans les runs de référence |
+| mode | `--mode` | `synchrone` (défaut des comparaisons : tous décident au même pas) ou `asynchrone` (chacun à sa cadence ; la latence du modèle devient du temps simulé) |
+| modèles | `--fournisseur` | `ollama` : `qwen2.5:7b` (grand) et `qwen2.5:3b` (petit) ; aussi `groq`, `openrouter`, `colibri` ; les noms sont dans `config/tessaline.json`, clé `modeles` |
+| répartition des moteurs | défaut / `--tout-regles` / `--tout-grand` / `--meneurs-llm` | par profil dans la config (pionniers et figure en 7B, 6 suiveurs sur 10 à règles) |
+| reproductibilité | `--graine N` | graine du monde et des appels au modèle |
+| lassitude (V1) | `--lassitude-suiveurs` | configuration AL |
+
+V2 exploratoire (branche du rendu, même code) : `python3 simuler.py --config config/tessaline_ephemere_v2.json --agents 20 --jours 25 --graine 1 --fournisseur ollama --lassitude-proba` ; campagne et analyse : section « Un run V2 » ci-dessous et `BILAN_V2.md`.
+
+
 Simulation multi-agents LLM du sujet 04 du projet *Mondes Vivants*
 (EIGSI Casablanca, 5A, option IA & Big Data).
 
 Un lundi, deux étudiantes de l'atelier de design nouent un ruban à leur poignet.
 La simulation observe ce que ce ruban finit par **vouloir dire** pour le campus,
 et si ce sens se stabilise, se fragmente ou s'effondre.
+
+## Branches, tag et démonstration (état du 17/12/2026)
+
+| Référence | Rôle |
+|---|---|
+| tag `rendu-final` | **Le rendu évalué** : V1 de référence, démonstration finale, V2 exploratoire, documents. |
+| tag `soutenance-v1` (`352736c`) | État gelé de la V1 pour la soutenance : runs de comparaison V1, sorties Q1/Q2, test pionnier-foule. Point de départ de `v2`. |
+| branche `main` (défaut) | V1 stabilisée (contrat d'événements, pont, Kafka, scène Godot 2D/3D). |
+| branche `demo-v1` | La démonstration Godot finale de la V1 : bande d'état, inspection, injections, plein écran, décor. Modèle des agents inchangé. |
+| branche `v2` | La V2 du modèle (personnalités, perception, lassitude probabiliste, temps de décision, sens libre), son lanceur de campagne et son analyse ; bilan dans `BILAN_V2.md`. |
+
+### Démo en rejeu (sans Kafka, sans LLM)
+
+```bash
+git checkout demo-v1
+python3 pont.py --rejeu runs/exp_reference_llm_reference_01.jsonl
+# dans un second terminal (ou ouvrir godot/ dans l'éditeur et lancer la scène) :
+/chemin/vers/Godot --path godot
+```
+
+En rejeu, la scène pilote la lecture (pause, reprise, saut à un jour). Touches : V plan 2D/3D, T panneau, P plein écran, X décor, Maj+X micro-animations, clic sur un étudiant : sa fiche. Les valeurs absentes du flux (latences en rejeu, appels LLM avant le bilan) s'affichent « N/D ».
+
+### Un run V1
+
+```bash
+git checkout main            # ou soutenance-v1
+python3 simuler.py --agents 20 --jours 25 --mode synchrone --fournisseur ollama --nom mon_run_v1
+python3 simuler.py --agents 20 --jours 25 --tout-regles --nom baseline   # sans LLM
+```
+
+### Un run V2
+
+```bash
+git checkout v2
+# un run isolé (configuration A : V2 complète)
+python3 simuler.py --config config/tessaline_ephemere_v2.json --agents 20 --jours 25 \
+    --mode synchrone --graine 1 --fournisseur ollama --lassitude-proba --nom mon_run_v2
+# la campagne exploratoire du 17/12 (A, B sans lassitude, A + tendance rivale programmée au jour 12 ;
+# synchrone, 1 graine, sans prédictions) ; une injection se programme avec --injection NATURE@JOUR
+python3 lancer_campagne_v2.py --campagne config/campagne_v2_exploratoire.json --exploratoire
+python3 analyser_campagne_v2.py --campagne config/campagne_v2_exploratoire.json --exploratoire
+```
+
+### Versions et modèles
+
+- Python 3 (testé en 3.15.0) ; `pip install -r requirements.txt` pour le pont et l'analyse (numpy, matplotlib).
+- Godot 4.7 (testé en 4.7.2 stable).
+- Ollama 0.40.22 ; modèles : `qwen2.5:7b` (digest `845dbda0ea48`, grand modèle V1 et tous les agents LLM de la V2), `qwen2.5:3b` (petit modèle V1), `bge-m3` (embeddings de l'analyse V2 du sens).
+- Kafka (`docker compose up -d`) seulement pour le suivi en direct ; le rejeu n'en a pas besoin.
 
 ## Lancer
 
