@@ -1,0 +1,28 @@
+{
+  "commentaire": "Campagne EXPLORATOIRE du 17/12 (lancer_campagne_v2.py --exploratoire) : aucune prediction enregistree avant les runs, 1 graine. Meme fichier de configuration et memes options communes que campagne_v2.json. A et B : protocole V2 (effet de la lassitude). A_async : A en mode asynchrone (effet du mode), duree simulee de chaque decision 30 min pour tous les moteurs (ephemere_v2.temps_decision).",
+  "question": "Exploration : effet de la lassitude probabiliste (A contre B) et effet du mode de temps (A synchrone contre A asynchrone), une graine.",
+  "config": "config/tessaline_ephemere_v2.json",
+  "dossier": "runs/campagne_v2_exploratoire",
+  "nom_run": "v2{configuration}_{jours}j_g{graine}",
+  "graines": [1],
+  "ordre": "A, B, puis A_async",
+  "commun": {
+    "agents": 20,
+    "jours": 25,
+    "mode": "synchrone",
+    "fournisseur": "ollama",
+    "options": []
+  },
+  "configurations": {
+    "A": {"nom": "V2 complete, synchrone", "options": ["--lassitude-proba"], "variable": null},
+    "B": {"nom": "Sans lassitude, synchrone", "options": [], "variable": "lassitude_proba",
+          "reference": "A", "commentaire": "effet de la lassitude (A contre B)"},
+    "A_async": {"nom": "V2 complete, asynchrone", "options": ["--lassitude-proba"],
+                "mode": "asynchrone", "variable": "mode", "reference": "A",
+                "commentaire": "effet du mode (A synchrone contre A asynchrone)"}
+  },
+  "validite": {
+    "commentaire": "Memes criteres que campagne_v2.json.",
+    "part_invalides_max": 0.10
+  }
+}

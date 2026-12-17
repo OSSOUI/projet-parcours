@@ -528,9 +528,23 @@ def duree_reflexion(agent, d, args):
     simule (decision.v1.reflexion_min)."""
     durees = getattr(args, "temps_decision_v2", None)
     if durees is not None:
-        return durees[agent["moteur"]]
+        # Le contrat (decision.v1) impose reflexion_min = 0 a un agent a regles :
+        # sa duree est consommee AVANT la decision (attente_avant_decision).
+        return 0 if agent["moteur"] == "regles" else durees[agent["moteur"]]
     latence = (d.get("mesure") or {}).get("latence_s") or 0
     return int(latence * args.minutes_par_seconde)
+
+
+def attente_avant_decision(agent, args):
+    """V2, asynchrone : un agent a regles attend sa duree configuree avant de decider
+    (puis decide avec reflexion_min = 0, comme l'exige le contrat), la ou un agent
+    LLM decide puis voit sa decision prendre effet apres la meme duree. Les deux ont
+    donc la meme cadence ; difference : l'agent a regles percoit le monde a la fin
+    de l'attente, l'agent LLM au debut. V1 et regles a 0 : aucune attente."""
+    durees = getattr(args, "temps_decision_v2", None)
+    if durees is None or agent["moteur"] != "regles":
+        return 0
+    return durees.get("regles", 0)
 
 
 def tourner_asynchrone(monde, decideurs, journal, horloge, args, rng, ecoute=None):
@@ -554,6 +568,7 @@ def tourner_asynchrone(monde, decideurs, journal, horloge, args, rng, ecoute=Non
     # Elles reviennent par l'echeancier a t + reflexion, si bien que l'horloge
     # n'a jamais a reculer quand un autre agent se reveille entre-temps.
     en_reflexion = {}
+    en_attente = set()      # agents a regles qui attendent leur duree avant de decider
     prochaine_releve = 0
     relever(monde, journal, horloge)
 
@@ -572,6 +587,12 @@ def tourner_asynchrone(monde, decideurs, journal, horloge, args, rng, ecoute=Non
         if agent_id in en_reflexion:
             d = en_reflexion.pop(agent_id)
         else:
+            attente = attente_avant_decision(agent, args)
+            if attente and agent_id not in en_attente:
+                en_attente.add(agent_id)
+                echeancier.planifier(t_sim + attente, agent_id)
+                continue
+            en_attente.discard(agent_id)
             d = _decider(decideurs, agent, monde, horloge, t_sim, args)
             monde.marquer_lu(agent, t_sim)
             reflexion = duree_reflexion(agent, d, args)

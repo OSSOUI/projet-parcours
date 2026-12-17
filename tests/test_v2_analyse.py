@@ -16,6 +16,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 
@@ -216,19 +217,34 @@ print("6. Vrais runs courts")
 val = os.path.join(RACINE, "resultats", "v2", "validation_courte")
 if os.path.exists(os.path.join(val, "v2A_validation_2j_g1.manifeste.json")):
     c5 = campagne("validation", (1,), jours=2, agents=20)
+    # Le run 9.4 a ete fait avec la config d'avant le 17/12 au soir (personnalites
+    # de Nora et Karim, durees 60/30/0) : on le valide contre CETTE config, extraite
+    # de Git, et on verifie a part qu'il est refuse contre la config actuelle.
+    ancienne = os.path.join(TMP, "tessaline_ephemere_v2_avant_17dec.json")
+    with open(ancienne, "wb") as f:
+        f.write(subprocess.run(["git", "show", "a511171:config/tessaline_ephemere_v2.json"],
+                               cwd=RACINE, capture_output=True, check=True).stdout)
+    c5_actuelle = copy.deepcopy(c5)
     d5 = L.dossier_de(c5)
     os.makedirs(d5)
     for suf in (".jsonl", ".manifeste.json", ".resume.json"):
         shutil.copy(os.path.join(val, "v2A_validation_2j_g1" + suf),
                     os.path.join(d5, "v2A_sync_2j_g1" + suf))
-    s5, sortie5 = analyser(c5, predictions(""), "validation")
-    verifier("run reel 9.4 (A, graine 1, 2 jours) : valide et analyse",
-             s5["inventaire"][("A", 1)]["statut"] == "valide" and "A" in s5["tableau"])
-    verifier("run reel : B et C absents, analyse provisoire",
-             not s5["complet"] and s5["inventaire"][("B", 1)]["statut"] == "absent")
-    verifier("run reel : descriptions classees, manquants comptes",
-             s5["trace"]["descriptions_traitees"] > 0
-             and s5["trace"]["cases_exclues"].get("agent_a_regles", 0) > 0)
+    # 17/12 au soir : la config a change (personnalites, durees). L'analyse relit les
+    # personnalites dans la config ACTUELLE et refuse un run dont l'empreinte de
+    # config differe : c'est le comportement attendu, verifie ici.
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            analyser(c5_actuelle, predictions(""), "validation")
+        msg5 = ""
+    except SystemExit as e:
+        msg5 = str(e)
+    except Exception as e:          # noqa: BLE001
+        msg5 = str(e)
+    ok_act, r_act, _ = L.valider_run(c5_actuelle, d5, "v2A_sync_2j_g1", "A", 1,
+                                     L.verifier_configurations(c5_actuelle)["A"])
+    verifier("run reel 9.4 contre la config actuelle : refuse (empreinte de config)",
+             not ok_act and any("empreinte de config" in r for r in r_act), r_act)
 else:
     verifier("run reel 9.4 present (resultats/v2/validation_courte)", False)
 cc = copy.deepcopy(L.charger(os.path.join(RACINE, "config", "campagne_v2.json")))

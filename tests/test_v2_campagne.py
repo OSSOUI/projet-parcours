@@ -237,6 +237,41 @@ verifier("arbre Git modifie sans autorisation : refus",
          "arbre Git" in (refuse(L.lancer, campagne("sale"), pred, executer=executer_simule) or ""))
 L.etat_git = garde
 
+print("9. --exploratoire : predictions vides admises, jamais ecrites, mention au manifeste")
+ce = L.charger(os.path.join(RACINE, "config", "campagne_v2_exploratoire.json"))
+ce = copy.deepcopy(ce)
+ce["dossier"] = os.path.join(TMP, "explo")
+ce["commun"]["agents"], ce["commun"]["jours"] = 8, 3
+vide = predictions(remplies=False)
+avant = empreinte(vide)
+verifier("sans --exploratoire : predictions vides refusees", refuse(
+    L.lancer, ce, vide, autoriser_arbre_modifie=True, executer=executer_simule) is not None)
+re_ = lancer(ce, vide, exploratoire=True)
+verifier("3 runs lances dans l'ordre A, B, A_async",
+         [e["configuration"] for e in evenements(ce) if e["evenement"] == "debut_run"]
+         == ["A", "B", "A_async"], evenements(ce))
+verifier("les 3 runs sont valides", all(re_.values()),
+         [e.get("raisons") for e in evenements(ce) if e["evenement"] == "fin_run"])
+verifier("PREDICTIONS (copie vide) inchange", empreinte(vide) == avant)
+mention = "campagne exploratoire : aucune prediction enregistree avant les runs, 1 graine"
+verifier("mention exacte (1 graine)", L.mention_exploratoire([1]) == mention)
+for n in re_.values():
+    m = json.load(open(os.path.join(L.dossier_de(ce), n + ".manifeste.json"), encoding="utf-8"))
+    verifier(f"{n} : mention au manifeste", m.get("campagne_exploratoire") == mention)
+ma = json.load(open(os.path.join(L.dossier_de(ce), re_[("A_async", 1)] + ".manifeste.json"),
+                    encoding="utf-8"))
+verifier("A_async : mode asynchrone au manifeste", "asynchrone" in json.dumps(ma), ma.get("condition"))
+verifier("debut de campagne : mention au journal",
+         evenements(ce)[0].get("exploratoire") == mention)
+print("10. --pas-apres : un run qui n'a pas demarre a l'heure n'est pas lance")
+from datetime import datetime as _dt, time as _t
+cp = copy.deepcopy(ce)
+cp["dossier"] = os.path.join(TMP, "heure")
+rp = lancer(cp, vide, exploratoire=True, pas_apres=_t(21, 45),
+            maintenant=lambda: _dt(2026, 12, 17, 21, 50))
+verifier("aucun run lance apres l'heure", not any(rp.values())
+         and [e["evenement"] for e in evenements(cp)].count("non_lance") == 3)
+
 shutil.rmtree(TMP)
 print(f"\n{'OK' if not echecs else 'ECHEC'} ({len(echecs)} echec(s))")
 sys.exit(1 if echecs else 0)

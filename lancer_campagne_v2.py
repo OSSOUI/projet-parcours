@@ -86,7 +86,8 @@ def nom_de(c, cfg, graine, reprise=1):
 def argv_de(c, cfg, graine, nom, kafka=None):
     co = c["commun"]
     argv = ["--config", chemin_absolu(c, c["config"]), "--agents", str(co["agents"]),
-            "--jours", str(co["jours"]), "--mode", co["mode"], "--graine", str(graine),
+            "--jours", str(co["jours"]), "--mode", c["configurations"][cfg].get("mode", co["mode"]),
+            "--graine", str(graine),
             "--fournisseur", co.get("fournisseur", "ollama"), *co.get("options", []),
             *c["configurations"][cfg]["options"], "--nom", nom, "--dossier", dossier_de(c)]
     if kafka:
@@ -112,6 +113,30 @@ def verifier_configurations(c):
             raise Refus(f"configurations {ref} et {cfg} : elles different par {ecarts}, "
                         f"et non par la seule variable etudiee ({d['variable']}).")
     return conds
+
+
+MENTION_EXPLORATOIRE = ("campagne exploratoire : aucune prediction enregistree avant les runs, "
+                        "1 graine")
+
+
+def mention_exploratoire(graines):
+    """La mention ecrite au manifeste, dans l'analyse et sur les figures."""
+    n = len(graines)
+    return MENTION_EXPLORATOIRE.replace("1 graine", f"{n} graine" + ("s" if n > 1 else ""))
+
+
+def marquer_manifeste(dossier, nom, mention):
+    """--exploratoire : ajoute la mention au manifeste du run (cle campagne_exploratoire),
+    apres le run ; le reste du manifeste est inchange."""
+    chemin = os.path.join(dossier, nom + ".manifeste.json")
+    if not os.path.exists(chemin):
+        return False
+    with open(chemin, encoding="utf-8") as f:
+        m = json.load(f)
+    m["campagne_exploratoire"] = mention
+    with open(chemin, "w", encoding="utf-8") as f:
+        json.dump(m, f, ensure_ascii=False, indent=2)
+    return True
 
 
 def verifier_predictions(chemin):
@@ -267,17 +292,26 @@ def plan(c, graines=None):
 
 
 def lancer(c, chemin_predictions, kafka=None, graines=None, autoriser_arbre_modifie=False,
-           verifier_seulement=False, executer=executer_processus):
-    """La campagne. Renvoie {(cfg, graine): nom du run valide ou None}."""
+           verifier_seulement=False, executer=executer_processus, exploratoire=False,
+           pas_apres=None, maintenant=datetime.now):
+    """La campagne. Renvoie {(cfg, graine): nom du run valide ou None}.
+
+    exploratoire : PREDICTIONS_V2.md peut etre vide (il n'est ni lu pour refuser ni
+    rempli) ; la mention exploratoire va au journal de campagne et au manifeste de
+    chaque run. pas_apres (datetime.time) : un run qui n'a pas demarre a cette heure
+    n'est pas lance (journalise « non_lance »)."""
     dossier = dossier_de(c)
-    verifier_predictions(chemin_predictions)
+    mention = mention_exploratoire(graines or c["graines"]) if exploratoire else None
+    if not exploratoire:
+        verifier_predictions(chemin_predictions)
     conds = verifier_configurations(c)
     git = etat_git()
     if not git["propre"] and not autoriser_arbre_modifie:
         raise Refus("arbre Git modifie (fichiers suivis) : le commit du manifeste ne "
                     "decrirait pas le code. Commitez, ou --autoriser-arbre-modifie.")
     if verifier_seulement:
-        print("Verifications passees : predictions remplies, configurations comparables.")
+        print("Verifications passees : " + ("campagne exploratoire, predictions non exigees"
+              if exploratoire else "predictions remplies") + ", configurations comparables.")
         for cfg, g in plan(c, graines):
             noms = runs_existants(c, dossier, cfg, g)
             etats = [(n, valider_run(c, dossier, n, cfg, g, conds[cfg])[0]) for n in noms]
@@ -287,7 +321,8 @@ def lancer(c, chemin_predictions, kafka=None, graines=None, autoriser_arbre_modi
     journaliser(dossier, evenement="debut_campagne", campagne=c["_chemin"],
                 commit=git["commit"], arbre_propre=git["propre"],
                 autoriser_arbre_modifie=autoriser_arbre_modifie, kafka=kafka,
-                graines=graines or c["graines"])
+                graines=graines or c["graines"], exploratoire=mention,
+                pas_apres=pas_apres.strftime("%H:%M") if pas_apres else None)
     resultat = {}
     for cfg, g in plan(c, graines):
         noms = runs_existants(c, dossier, cfg, g)
@@ -311,6 +346,11 @@ def lancer(c, chemin_predictions, kafka=None, graines=None, autoriser_arbre_modi
                         "de campagne", raisons=ecarts)
             raise Refus("Le code ou la config a change depuis les runs valides de la campagne : "
                         + "; ".join(ecarts) + ". Nouvelle campagne dans un nouveau dossier.")
+        if pas_apres and maintenant().time() > pas_apres:
+            journaliser(dossier, evenement="non_lance", configuration=cfg, graine=g,
+                        cause=f"pas demarre a {pas_apres.strftime('%H:%M')}")
+            resultat[(cfg, g)] = None
+            continue
         nom = nom_de(c, cfg, g, len(noms) + 1)
         argv = argv_de(c, cfg, g, nom, kafka)
         journaliser(dossier, evenement="debut_run", configuration=cfg, graine=g, run=nom,
@@ -326,6 +366,8 @@ def lancer(c, chemin_predictions, kafka=None, graines=None, autoriser_arbre_modi
         except Exception as e:          # noqa: BLE001 : un echec ne doit pas arreter la campagne
             code, erreur = None, f"{type(e).__name__}: {e}"
         duree = round(time.time() - t0, 1)
+        if mention:
+            marquer_manifeste(dossier, nom, mention)
         ok, raisons, infos = valider_run(c, dossier, nom, cfg, g, conds[cfg])
         if code not in (0, None) and erreur is None:
             erreur = f"code de sortie {code} (voir {nom}.console.log)"
@@ -350,11 +392,19 @@ def main(argv=None):
     p.add_argument("--verifier", action="store_true",
                    help="verifie predictions, configurations et runs existants, sans rien lancer")
     p.add_argument("--autoriser-arbre-modifie", action="store_true")
+    p.add_argument("--exploratoire", action="store_true",
+                   help="campagne exploratoire : demarre avec PREDICTIONS_V2.md vide (sans le "
+                        "remplir) ; la mention va au manifeste, a l'analyse et aux figures")
+    p.add_argument("--pas-apres", default=None, metavar="HH:MM",
+                   help="ne demarre aucun run apres cette heure (les suivants sont journalises "
+                        "non_lance)")
     a = p.parse_args(argv)
     c = charger(a.campagne)
     if a.graines and not set(a.graines) <= set(c["graines"]):
         raise Refus(f"graines {a.graines} hors de la campagne {c['graines']}")
-    r = lancer(c, a.predictions, a.kafka, a.graines, a.autoriser_arbre_modifie, a.verifier)
+    pas_apres = datetime.strptime(a.pas_apres, "%H:%M").time() if a.pas_apres else None
+    r = lancer(c, a.predictions, a.kafka, a.graines, a.autoriser_arbre_modifie, a.verifier,
+               exploratoire=a.exploratoire, pas_apres=pas_apres)
     if r:
         print("\nRuns valides : " + ", ".join(f"{cfg}{g}={n}" for (cfg, g), n in r.items() if n))
         manquants = [f"{cfg}{g}" for (cfg, g), n in r.items() if not n]

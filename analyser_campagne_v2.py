@@ -65,8 +65,8 @@ INDICATEURS = ("pic", "jour_pic", "jour_declin", "niveau_final", "indice_sens_jo
 # Couleurs : palette categorielle de reference (dataviz), ordre fixe A, B, C ;
 # validee (CVD, vision normale) ; contraste < 3:1 pour B et C, d'ou un style de
 # trait different par configuration et une table pour chaque figure.
-COULEURS = {"A": "#257de0", "B": "#f47230", "C": "#00b894"}
-TRAITS = {"A": "-", "B": "--", "C": ":"}
+COULEURS = {"A": "#257de0", "B": "#f47230", "C": "#00b894", "A_async": "#8e5bd6"}
+TRAITS = {"A": "-", "B": "--", "C": ":", "A_async": "-."}
 PROVISOIRE = "ANALYSE PROVISOIRE (campagne incomplete)"
 
 
@@ -270,6 +270,8 @@ def figures(s, c, dossier):
     cfgs = list(c["configurations"])
     noms = {k: f"{k} — {v['nom']}" for k, v in c["configurations"].items()}
     suffixe = "" if s["complet"] else f"\n{PROVISOIRE}"
+    if c.get("_exploratoire"):
+        suffixe += "\n" + c["_exploratoire"].upper()
     par_run = s["par_run"]
     jours = list(range(0, s["jours"] + 1))
     plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False,
@@ -501,6 +503,11 @@ def ecrire(s, c, sortie, modele):
 def rapport(s, c, sortie, statut):
     L_ = [f"# Analyse de la campagne V2 : {statut}", "",
           f"Ecrit le {datetime.now():%d/%m/%Y a %H:%M}. Campagne : `{os.path.relpath(c['_chemin'], RACINE)}`.", ""]
+    if c.get("_exploratoire"):
+        L_ += [f"**{c['_exploratoire'].upper()}.** Rien ici ne teste une hypothese : aucune "
+               "prediction n'a ete enregistree avant les runs, et une seule graine ne donne "
+               "aucune variabilite entre runs. Les ecarts entre configurations sont des "
+               "observations, a confirmer par une campagne avec predictions et plusieurs graines.", ""]
     if not s["complet"]:
         L_ += [f"**{PROVISOIRE}.** Les statistiques portent sur les runs valides disponibles ; "
                "le classement des sens changera quand des runs s'ajouteront. Aucun de ces "
@@ -566,7 +573,9 @@ def rapport(s, c, sortie, statut):
                           f"{l.get('autre_grappe', 0)} | {l.get('manquant', 0)} | "
                           f"{_fmt(l['part_meme_grappe'])} | {_fmt(l['similarite_moyenne'])} |")
     L_ += ["", "## Predictions (PREDICTIONS_V2.md, lu sans modification)", ""]
-    if s.get("predictions_erreur"):
+    if c.get("_exploratoire"):
+        L_.append("Aucune : " + c["_exploratoire"] + ". PREDICTIONS_V2.md n'est ni lu ni rempli.")
+    elif s.get("predictions_erreur"):
         L_.append(f"Predictions illisibles : {s['predictions_erreur']}")
     elif s.get("predictions"):
         L_ += ["| Configuration | Champ | Prediction | Mesure (moyenne [min ; max]) | Ecart |",
@@ -604,8 +613,14 @@ def main(argv=None):
     p.add_argument("--kmax", type=int, default=8)
     p.add_argument("--seuil-silhouette", type=float, default=0.25)
     p.add_argument("--sortie", default=None)
+    p.add_argument("--exploratoire", action="store_true",
+                   help="campagne lancee avec --exploratoire : mention au rapport et sur les "
+                        "figures ; les predictions ne sont ni lues ni comparees")
     a = p.parse_args(argv)
     c = L.charger(a.campagne)
+    if a.exploratoire:
+        c["_exploratoire"] = L.mention_exploratoire(c["graines"])
+        a.predictions = None
     sortie = a.sortie or os.path.join(RACINE, "resultats", "v2",
                                       f"analyse_{datetime.now():%Y%m%d_%H%M%S}")
     if os.path.exists(sortie):
