@@ -256,7 +256,8 @@ def classement_commun(runs, plonger, modele, kmax=8, seuil=0.25, annotateur=None
                     if c["statut"] == "valide"]
     trace = {"modele_embeddings": modele, "algorithme": ALGORITHME,
              "parametres": {"kmax": kmax, "seuil_silhouette": seuil, "graine_annotateur": graine,
-                            "unite": "texte distinct, non pondere par sa frequence"},
+                            "unite": "texte distinct, non pondere par sa frequence",
+                            "lot_embeddings": classer_sens.LOT_EMBEDDINGS},
              "critere_nombre_de_groupes": CRITERE_K,
              "silhouettes": {str(c): round(v, 4) for c, v in scores.items()},
              "structure_retenue": retenu, "nombre_de_groupes": k,

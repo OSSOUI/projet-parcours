@@ -108,13 +108,24 @@ def verifier_modele(nom):
             f"Ce script ne telecharge rien. Pour l'installer :\n  ollama pull {nom}")
 
 
-def plongeur_ollama(nom):
-    def plonger(textes):
+# Ollama 0.40.22 + bge-m3 refuse une requete d'environ 300 textes (HTTP 400, son
+# tokeniseur s'arrete) ; 200 passent. Les textes partent donc par lots fixes.
+LOT_EMBEDDINGS = 64
+
+
+def plongeur_ollama(nom, lot=LOT_EMBEDDINGS):
+    def une_requete(textes):
         corps = json.dumps({"model": nom, "input": list(textes)}).encode("utf-8")
         req = urllib.request.Request(f"{OLLAMA}/api/embed", data=corps,
                                      headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=300) as rep:
             return np.array(json.loads(rep.read().decode("utf-8"))["embeddings"], dtype=float)
+
+    def plonger(textes):
+        textes = list(textes)
+        if not textes:
+            return np.zeros((0, 1))
+        return np.vstack([une_requete(textes[i:i + lot]) for i in range(0, len(textes), lot)])
     return plonger
 
 
