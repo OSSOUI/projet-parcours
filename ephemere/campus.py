@@ -38,7 +38,7 @@ from datetime import datetime
 
 from . import contrat
 from .agents_llm import souvenirs as mettre_en_forme_souvenirs
-from .contrat import SCHEMAS_RUN, SENS, modele_social
+from .contrat import SCHEMAS_RUN, SENS, SENS_V2, modele_social
 from .emergence_flux import EmergenceFlux
 from .horloge import Horloge
 from .regles_v1 import regle_lisible
@@ -289,8 +289,9 @@ class Campus:
             self._compter_decision(evt)
             a = self._agent(evt["agent"])
             self._noter_abandon(a, evt)
+            # sens_libre : evenement V2 d'Ephemere (contrat 1.12) ; absent en V1.
             a.update({k: evt[k] for k in ("porte", "categorie", "sens", "raison",
-                                          "moteur", "valide") if k in evt})
+                                          "moteur", "valide", "sens_libre") if k in evt})
             a["derniere_maj"] = evt.get("t_sim_lisible")
             self._raisons[(evt["agent"], evt["t_sim"])] = evt.get("raison", "")
             a["memoire"] = (a["memoire"] + [{
@@ -573,7 +574,9 @@ class Campus:
         return {
             "t_sim": self.t_sim, "t_sim_lisible": self.t_sim_lisible,
             "taux_adoption": sum(a["porte"] for a in self.agents.values()) / n,
-            "repartition_sens": {s: cats.get(s, 0) for s in SENS},
+            # "autre" (V2) seulement s'il est present : un run V1 garde les six sens.
+            "repartition_sens": {s: cats.get(s, 0) for s in
+                                 (SENS_V2 if cats.get("autre") else SENS)},
             "sens_dominant": dominant, "part_sens_dominant": nb / n,
             "incidents": dict(self.incidents),
             "evenements_vus": self.vus,

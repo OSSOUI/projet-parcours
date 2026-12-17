@@ -27,6 +27,10 @@ from collections import namedtuple
 from datetime import datetime
 
 VERSION_CONTRAT = "1.11.0"   # 1.1 : perception, coherence, energie ; 1.2 : run.v2 ; 1.3 : population.v2 ; 1.4 : reseau.v1 ; 1.5 : perception.v2 ; 1.6 : decision.v2, publication.v2 ; 1.7 : replique.v1 ; 1.8 : ombre.v1 ; 1.9 : seq dans l'enveloppe ; 1.10 : narratrice.v1, narration.v1 ; 1.11 : champs facultatifs types, regimes, parametres et archive (ajouts seuls, rien d'exige)
+# 1.12 : evenements V2 d'Ephemere (sens_libre, categorie autre, version_ephemere), ajouts seuls.
+# Ecrite par les runs V2 seulement : un run V1 ecrit toujours 1.11.0, pour que ses
+# journaux restent identiques octet pour octet (empreintes de reference, rejeu).
+VERSION_CONTRAT_V2 = "1.12.0"
 
 # En-tetes de run. run.v1 ne dit pas quel modele social a tourne : il se lit
 # toujours comme "v1". run.v2 le rend obligatoire.
@@ -56,6 +60,25 @@ SENS = {
     "ironie": "on le porte pour s'en moquer",
     "aucun_sens": "ca ne veut rien dire",
 }
+
+# V2 d'Ephemere (contrat 1.12.0, lot 4.1) : la meme liste, plus "autre". Le sens
+# premier d'une decision V2 est sa description libre (sens_libre, 15 mots au
+# plus) ; la categorie devient facultative pour le modele, et "autre" dit
+# qu'aucune des six ne convient (ou qu'il n'en a pas donne). La V1 garde SENS.
+SENS_V2 = {**SENS, "autre": "aucune de ces lectures ne convient"}
+# Champs ajoutes en 1.12 : le schema JSON publie de 1.11.0 ne les contient pas
+# (schema_json.generer("1.11.0") les retire ; une version publiee ne change pas).
+AJOUTS_1_12 = {"run.v2": ("version_ephemere",),
+               "decision.v1": ("sens_libre", "categorie_omise"),
+               "perception.v1": ("sens_libre_tronque",)}
+SENS_LIBRE_MAX_MOTS = 15
+
+
+def evenement_v2(evt):
+    """Vrai pour un evenement V2 d'Ephemere : decision.v1 porteuse de sens_libre,
+    indicateurs.v1 dont la repartition compte "autre"."""
+    return "sens_libre" in evt or "autre" in (evt.get("repartition_sens") or {})
+
 
 NUL = type(None)
 
@@ -189,10 +212,17 @@ FACULTATIFS = {
         "cloisonne": bool, "canal_public": bool, "reglages": dict, "decision": dict,
         # 1.11 : ce que le rejeu ne peut pas deduire, et le lien vers les contenus figes
         "parametres": dict, "archive": dict,
+        # 1.12 : "v2" pour un run de la V2 d'Ephemere (config ephemere_v2)
+        "version_ephemere": str,
     },
     "decision.v1": {"t_decision": int, "t_effet": int, "latence_s": (float, NUL),
-                    "reflexion_min": int, "reponse_brute": (str, NUL)},
-    "perception.v1": {"categorie_corrigee": dict, "t_decision": int},
+                    "reflexion_min": int, "reponse_brute": (str, NUL),
+                    # 1.12 (V2) : description libre, null pour un agent a regles ;
+                    # categorie_omise : le modele n'a pas donne de categorie.
+                    "sens_libre": (str, NUL), "categorie_omise": bool},
+    "perception.v1": {"categorie_corrigee": dict, "t_decision": int,
+                      # 1.12 (V2) : la description libre depassait 15 mots, coupee
+                      "sens_libre_tronque": bool},
     "recuperation.v1": {"t_decision": int},
     "publication.v1": {"t_decision": int},
     # Seulement pour l'incident d'une decision, pas pour celui d'une conversation.
@@ -527,8 +557,12 @@ def verifier(evt, regime=None):
         return False, f"modele_social inconnu : {evt['modele_social']!r}"
     if nom == "decision.v2" and evt["sens_percu"] not in SENS:
         return False, f"sens_percu hors liste fermee : {evt['sens_percu']!r}"
-    if nom in ("decision.v1", "decision.v2") and evt["categorie"] not in SENS:
+    if nom in ("decision.v1", "decision.v2") and evt["categorie"] not in (
+            SENS_V2 if nom == "decision.v1" and evenement_v2(evt) else SENS):
         return False, f"categorie hors liste fermee : {evt['categorie']!r}"
+    if nom == "decision.v1" and isinstance(evt.get("sens_libre"), str) \
+            and len(evt["sens_libre"].split()) > SENS_LIBRE_MAX_MOTS:
+        return False, f"sens_libre de plus de {SENS_LIBRE_MAX_MOTS} mots"
     if nom == "replique.v1" and evt["categorie"] is not None and evt["categorie"] not in SENS:
         return False, f"categorie hors liste fermee : {evt['categorie']!r}"
     if nom == "ombre.v1":
@@ -543,6 +577,7 @@ def verifier(evt, regime=None):
         for a in evt["affirmations"]:
             if not isinstance(a, dict) or a.get("type") not in TYPES_AFFIRMATION:
                 return False, f"affirmation sans type valide : {a!r}"[:200]
-    if nom == "indicateurs.v1" and evt["sens_dominant"] not in SENS:
+    if nom == "indicateurs.v1" and evt["sens_dominant"] not in (
+            SENS_V2 if evenement_v2(evt) else SENS):
         return False, f"sens_dominant hors liste fermee : {evt['sens_dominant']!r}"
     return True, None

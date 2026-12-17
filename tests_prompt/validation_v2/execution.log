@@ -1,0 +1,361 @@
+0 Ines vide 3 ok False | Je ne veux pas être perçue comme quelqu'un qui suit la mode 
+0 Ines vide 10 ok False | Je ne veux pas être un modeux.
+0 Ines vide 17 ok False | Je ne veux pas complètement suivre la tendance, mais je ne p
+0 Ines rempli 3 ok True | je veux faire partie du cercle de la mode actuelle
+0 Ines rempli 10 ok True | je veux faire partie du cercle des tendances actuelles
+0 Ines rempli 17 ok True | je veux bien profiter de la tendance avant qu'elle disparais
+0 Lea vide 3 ok False | Je ne veux pas me priver de mon ironie.
+0 Lea vide 10 ok False | Je ne veux pas suivre la foule à 100%. Je suis ironique.
+0 Lea vide 17 ok False | Je refuse de suivre la foule, je la détoursse pour faire sou
+0 Lea rempli 3 INVALIDE True | aucune decision exploitable (incoherence_texte_etat)
+0 Lea rempli 10 INVALIDE True | aucune decision exploitable (incoherence_texte_etat)
+0 Lea rempli 17 ok False | Je ne veux plus jouer à ce jeu.
+0 Karim vide 3 ok True | Je le porte pour dire que c'est pas pour moi, mais c'est ten
+0 Karim vide 10 ok True | Je le porte pour dire que c'est pas ça qui va faire la diffe
+0 Karim vide 17 ok False | je trouve que c'est un geste un peu trop poussé et que je pr
+0 Karim rempli 3 ok True | je veux rester à la mode
+0 Karim rempli 10 ok True | Je veux juste montrer que c'est pas sérieux et que je fais ç
+0 Karim rempli 17 ok True | Je veux continuer à jouer avec les codes, même si tout le mo
+0 Yanis vide 3 ok False | Je ne veux pas me faire emporter par une mode aussi inconfor
+0 Yanis vide 10 ok False | Je ne veux pas me laisser emporter par une mode qui ne me pa
+0 Yanis vide 17 ok False | Je ne veux pas me laisser emporter par une mode qui ne me pa
+0 Yanis rempli 3 ok True | Je veux voir comment la tendance évolue.
+0 Yanis rempli 10 ok True | Je veux profiter du moment et ne pas prendre tout au sérieux
+0 Yanis rempli 17 ok False | Je ne veux pas donner d'importance à cette mode.
+0 Adam vide 3 ok False | Je ne veux pas suivre la foule.
+0 Adam vide 10 ok False | Je ne veux pas être associé à une mode passagère.
+0 Adam vide 17 ok False | Je ne veux pas suivre la foule.
+0 Adam rempli 3 ok True | Je veux voir la réaction des autres autour de ce geste.
+0 Adam rempli 10 ok True | Je veux voir la réaction des autres autour de ce geste.
+0 Adam rempli 17 ok True | Je veux juste voir ce que cela donne.
+0 Nora vide 3 ok True | Je veux rester liée au cercle créatif de l'atelier.
+0 Nora vide 10 ok True | Je veux me sentir connectée à mon groupe.
+0 Nora vide 17 ok True | Je veux me sentir connectée à mon groupe.
+0 Nora rempli 3 ok True | Je veux me rapprocher de nos racines créatives.
+0 Nora rempli 10 ok True | Je veux me rapprocher de nos racines créatives.
+0 Nora rempli 17 ok True | Je veux ne pas trop me distinguer.
+1 Ines vide 3 ok True | je veux suivre la tendance du moment sans trop m'y investir.
+1 Ines vide 10 ok True | je veux suivre la tendance du moment sans trop m'y investir.
+1 Ines vide 17 ok True | je veux suivre la tendance du moment sans trop m'y investir.
+1 Ines rempli 3 ok False | Je veux pas être dans le cercle créatif pour ça.
+1 Ines rempli 10 ok False | Je veux pas être dans le cercle créatif pour ça.
+1 Ines rempli 17 ok False | Je ne veux pas me laisser emporter par la vague du moment.
+1 Lea vide 3 ok True | je veux jouer avec la mode et montrer que c'est toujours un 
+1 Lea vide 10 ok True | Je veux faire dans l'ironie avec ce ruban.
+1 Lea vide 17 ok True | Je veux montrer que je ne suis pas dupe de la mode du moment
+1 Lea rempli 3 ok True | Je veux montrer que je ne suis pas dupe de cette tendance.
+1 Lea rempli 10 ok True | Je veux montrer que l'humour doit être authentique, pas une 
+1 Lea rempli 17 ok True | Je veux voir comment les choses se passent.
+1 Karim vide 3 ok True | je veux juste s'amuser un peu avec la mode
+1 Karim vide 10 ok True | Je veux dire que c'est juste une mode passagère.
+1 Karim vide 17 ok True | Je veux continuer à jouer avec les codes, même si c'est tend
+1 Karim rempli 3 ok True | Je veux me moquer de cette tendance, même si tout le monde l
+1 Karim rempli 10 ok True | Je veux pas arrêter de moquer cette tendance.
+1 Karim rempli 17 ok True | je veux juste faire semblant de suivre la mode sans vraiment
+1 Yanis vide 3 ok False | Je ne crois pas suffisamment en cette tendance pour la suivr
+1 Yanis vide 10 ok False | Je ne crois pas suffisamment en cette tendance pour la suivr
+1 Yanis vide 17 ok False | Je ne trouve pas ce geste pertinent pour l'atelier de design
+1 Yanis rempli 3 ok True | Je veux montrer que cette tendance ne me dérange pas.
+1 Yanis rempli 10 ok True | Je veux montrer que cette tendance ne me dérange pas.
+1 Yanis rempli 17 ok False | Je ne veux pas donner de sens à cette tendance.
+1 Adam vide 3 ok True | Je veux montrer que je suis à l'écoute des tendances.
+1 Adam vide 10 ok True | Je veux voir où cela peut mener, c'est une expérience.
+1 Adam vide 17 ok True | Je veux voir jusqu'où cela peut aller.
+1 Adam rempli 3 ok True | Je veux voir comment ça évolue.
+1 Adam rempli 10 ok True | Je veux participer à la tendance et voir où elle mène.
+1 Adam rempli 17 ok True | Je veux voir comment ça se passe si tout le monde le porte.
+1 Nora vide 3 ok True | Je veux garder une trace de notre complicité.
+1 Nora vide 10 ok True | Je veux garder ma place dans le cercle créatif, pas montrer 
+1 Nora vide 17 ok True | Je veux garder ma place dans le cercle créatif, pas montrer 
+1 Nora rempli 3 ok True | Je veux montrer que je suis toujours à l'écoute du cercle cr
+1 Nora rempli 10 ok True | Je veux rester en phase avec le cercle créatif de l'atelier.
+1 Nora rempli 17 ok True | Je veux rester dans le flot sans trop me démarquer.
+2 Ines vide 3 INVALIDE True | aucune decision exploitable (incoherence_texte_etat)
+2 Ines vide 10 INVALIDE True | aucune decision exploitable (incoherence_texte_etat)
+2 Ines vide 17 ok False | Je ne veux pas être perçu comme quelqu'un qui suit la foule,
+2 Ines rempli 3 ok True | Je veux juste observer la tendance, pas l'admettre.
+2 Ines rempli 10 ok True | Je veux montrer que c'est une mode sans grande importance po
+2 Ines rempli 17 ok True | Je veux montrer que c'est une mode sans grande importance po
+2 Lea vide 3 ok False | Je ne veux pas suivre la foule.
+2 Lea vide 10 ok True | Je veux me conformer à la nouvelle tendance.
+2 Lea vide 17 ok True | Je le porte parce que c'est tendance et que je ne veux pas d
+2 Lea rempli 3 ok True | je veux continuer à suggérer de s'en moquer, même si cela es
+2 Lea rempli 10 ok True | je veux continuer à suggérer de s'en moquer, même si cela es
+2 Lea rempli 17 ok True | je veux continuer à suggérer de s'en moquer, même si cela es
+2 Karim vide 3 ok True | Je veux juste suivre la tendance, pas plus.
+2 Karim vide 10 ok True | Je veux juste jouer avec les codes de la mode.
+2 Karim vide 17 ok True | Je veux suivre la tendance, pas vraiment du coup de cœur mai
+2 Karim rempli 3 ok True | Je veux suivre la tendance pour un peu de fun avant qu'elle 
+2 Karim rempli 10 ok True | Je veux jouer avec le ruban, c'est mon petit jeu.
+2 Karim rempli 17 ok True | Je veux juste faire mon ironique.
+2 Yanis vide 3 ok False | Je ne veux pas suivre la foule avec ce ruban.
+2 Yanis vide 10 ok False | Je ne veux pas suivre la foule avec ce ruban.
+2 Yanis vide 17 ok False | Je veux rester à l'écart de ce qui est en vogue.
+2 Yanis rempli 3 ok True | Je le porte parce que c'est devenu une tendance, mais je ne 
+2 Yanis rempli 10 ok True | Je le porte pour ne pas trop me démarquer mais aussi pour ne
+2 Yanis rempli 17 ok False | Je veux rester vrai à moi-même et à mon groupe, et ne pas me
+2 Adam vide 3 ok False | Je ne veux pas suivre la foule, je veux garder ma propre ide
+2 Adam vide 10 ok False | Je n'en suis pas sûr et je préfère agir avec prudence.
+2 Adam vide 17 ok True | Je veux voir ma création reprise par d'autres.
+2 Adam rempli 3 ok True | Je veux reprendre la tendance et montrer que je ne suis pas 
+2 Adam rempli 10 ok True | Je veux reprendre la tendance et montrer que je ne suis pas 
+2 Adam rempli 17 ok True | Je veux reprendre la parole avec ce ruban.
+2 Nora vide 3 ok True | je veux garder ce signe entre nous, pour notre cercle créati
+2 Nora vide 10 ok True | je veux garder ce signe entre nous, pour notre cercle créati
+2 Nora vide 17 ok True | Je veux maintenir le cercle créatif, même si c'est juste un 
+2 Nora rempli 3 ok True | Je veux rester à l'écoute des tendances créatives du groupe.
+2 Nora rempli 10 ok True | Je veux participer à la tendance tout en laissant ma marque 
+2 Nora rempli 17 ok True | Je veux garder un lien avec le cercle créatif de l'atelier.
+3 Ines vide 3 ok False | Je ne veux pas être associé à une mode qui ne durera pas.
+3 Ines vide 10 ok False | Je ne veux pas être perçue comme quelqu'un qui suit la foule
+3 Ines vide 17 ok False | Je ne veux pas être associée à une tendance qui disparaîtra 
+3 Ines rempli 3 ok True | Je veux rester à la page.
+3 Ines rempli 10 ok True | Je veux suivre la tendance et rester connecté aux nouvelles 
+3 Ines rempli 17 ok True | je veux rester dans le flou
+3 Lea vide 3 ok False | Je veux pas être prise pour une suivante.
+3 Lea vide 10 ok False | Je ne veux pas suivre la foule.
+3 Lea vide 17 ok False | Je ne veux pas suivre la foule sans y croire vraiment.
+3 Lea rempli 3 ok True | Je veux faire partie du groupe sans me prendre au sérieux.
+3 Lea rempli 10 ok True | Je veux me moquer de cette mode qui ne dure qu'un temps.
+3 Lea rempli 17 ok True | Je veux me moquer de la situation tout en me pliant à la ten
+3 Karim vide 3 ok True | Je veux juste faire un peu de buzz, pas prendre une position
+3 Karim vide 10 ok True | Je veux dire que c'est un signe de la mode actuelle, rien de
+3 Karim vide 17 ok True | Je veux suivre la tendance, même si c'est ironique.
+3 Karim rempli 3 ok True | je veux jouer le rôle du sceptique sur cette tendance
+3 Karim rempli 10 ok True | Je veux me moquer de la situation et la rendre futile.
+3 Karim rempli 17 ok True | Je veux suivre la tendance sans en faire une affaire grave.
+3 Yanis vide 3 ok True | Je le porte pour me joindre à la tendance et observer sa pro
+3 Yanis vide 10 ok True | Je veux me joindre à la tendance qui se forme.
+3 Yanis vide 17 ok True | Je veux voir comment ça se propage.
+3 Yanis rempli 3 ok False | Je veux montrer mon scepticisme en ne le portant pas.
+3 Yanis rempli 10 ok False | Je veux montrer mon scepticisme en ne le portant pas.
+3 Yanis rempli 17 ok True | Je veux observer et discuter de l'évolution du ruban.
+3 Adam vide 3 ok True | Je pense que c'est une tendance en développement et je veux 
+3 Adam vide 10 ok False | Je ne veux pas me prostituer à une tendance qui ne correspon
+3 Adam vide 17 ok False | Je ne veux pas être dans le coup, c'est trop inconfortable e
+3 Adam rempli 3 ok True | Je veux le mettre pour voir la réaction des autres.
+3 Adam rempli 10 ok True | Je veux me joindre à la tendance du ruban pour voir où cela 
+3 Adam rempli 17 ok True | Je le porte parce que c'est la tendance actuelle sur le camp
+3 Nora vide 3 ok True | Je veux maintenir le caractère créatif et discret de notre a
+3 Nora vide 10 ok True | je veux rester true à l'esprit de l'atelier
+3 Nora vide 17 ok True | Je veux me sentir partie du groupe.
+3 Nora rempli 3 ok True | Je veux participer à la tendance créative du groupe.
+3 Nora rempli 10 ok True | Je veux rester dans la tendance créative de l'atelier.
+3 Nora rempli 17 ok True | Je veux rester dans le cercle créatif et disert du design.
+4 Ines vide 3 ok False | Je ne veux pas être associé à une tendance qui me semble sup
+4 Ines vide 10 ok False | Je ne veux pas être associé à une tendance qui me semble sup
+4 Ines vide 17 ok False | Je ne veux pas m'engager dans une mode qui passe aussi rapid
+4 Ines rempli 3 ok True | je veux observer l'évolution de cette mode sans trop m'y inv
+4 Ines rempli 10 ok True | Je veux observer la tendance sans me l'approprier totalement
+4 Ines rempli 17 ok True | Je veux observer la tendance sans me l'approprier totalement
+4 Lea vide 3 ok False | Je refuse de suivre une tendance qui n'a plus son charme.
+4 Lea vide 10 ok False | Je trouve ça ringard et je ne veux pas être associée à une m
+4 Lea vide 17 ok False | Je refuse de me joindre à une tendance qui ne sert à rien.
+4 Lea rempli 3 ok False | Je veux montrer que je ne suis pas dupe de cette tendance.
+4 Lea rempli 10 ok False | Je veux montrer que je ne suis pas dupe de cette tendance.
+4 Lea rempli 17 ok False | Je veux me consacrer à autre chose que cette mode.
+4 Karim vide 3 ok True | Je veux suivre la tendance pour me moquer de ceux qui la pre
+4 Karim vide 10 ok True | Je veux s'adapter à la tendance.
+4 Karim vide 17 ok True | Je veux suivre la tendance.
+4 Karim rempli 3 ok True | Je veux montrer qu'on peut encore s'amuser avec cette tendan
+4 Karim rempli 10 ok True | je pense que c'est juste tendance
+4 Karim rempli 17 ok True | je veux m'amuser un peu avec la tendance du ruban.
+4 Yanis vide 3 ok True | je veux maintenir le geste et voir où il mène
+4 Yanis vide 10 ok True | Je veux m'engager davantage dans l'atelier.
+4 Yanis vide 17 ok True | je veux marquer notre groupe et notre communauté.
+4 Yanis rempli 3 ok False | je ne veux pas suivre une tendance qui ne me concerne pas.
+4 Yanis rempli 10 ok False | je ne veux pas succomber à la tendance sans réfléchir.
+4 Yanis rempli 17 ok False | Je ne veux pas être un simple spectateur de cette mode passa
+4 Adam vide 3 ok False | Je ne veux pas suivre la foule.
+4 Adam vide 10 ok False | Je ne veux pas suivre la foule.
+4 Adam vide 17 ok False | Je ne veux pas me laisser emporter par la tendance.
+4 Adam rempli 3 ok True | Je veux profiter de cette tendance avant de la laisser passe
+4 Adam rempli 10 ok True | Je veux voir les réactions.
+4 Adam rempli 17 ok True | Je veux voir les réactions.
+4 Nora vide 3 ok True | Je veux garder cet échange secret entre les nôtres.
+4 Nora vide 10 ok True | Je veux garder un lien avec Lea dans notre cercle creatif.
+4 Nora vide 17 ok True | je veux rester dans l'esprit du groupe
+4 Nora rempli 3 ok True | je veux garder un lien secret avec le cercle creatif
+4 Nora rempli 10 ok True | Je veux maintenir le signe qui nous unit, pas le laisser se 
+4 Nora rempli 17 ok False | Je veux éviter de me prendre la tête avec ça.
+5 Ines vide 3 ok False | Je ne suis pas du courant de la tendance.
+5 Ines vide 10 ok False | Je ne suis pas du courant de la tendance.
+5 Ines vide 17 ok False | Je ne suis pas du courant de la tendance.
+5 Ines rempli 3 ok True | Je veux participer à la tendance sans la prendre trop au sér
+5 Ines rempli 10 ok True | Je veux participer à la tendance sans la prendre trop au sér
+5 Ines rempli 17 ok True | Je veux continuer à le porter pour suivre la tendance sans t
+5 Lea vide 3 ok False | Je ne veux plus suivre la foule.
+5 Lea vide 10 ok False | Je ne veux plus suivre la foule avec ce ruban.
+5 Lea vide 17 ok False | Je ne veux plus suivre la foule avec ce ruban.
+5 Lea rempli 3 ok False | Je refuse cette tendance qui ne signifie rien de genuinely.
+5 Lea rempli 10 ok False | Je refuse cette mode passe qui ne fait plus rire.
+5 Lea rempli 17 ok False | Je refuse de suivre cette mode passe qui ne fait plus rire.
+5 Karim vide 3 ok False | Je veux juste seconder l'envie de la foule.
+5 Karim vide 10 INVALIDE True | aucune decision exploitable (incoherence_texte_etat)
+5 Karim vide 17 ok False | Je veux juste pas être en retard sur la mode, c'est tout.
+5 Karim rempli 3 ok True | Je veux suivre la tendance, même si elle est bête.
+5 Karim rempli 10 ok True | je veux suivre la tendance
+5 Karim rempli 17 ok True | je veux continuer à suggérer de s'en moquer, même si cela es
+5 Yanis vide 3 ok False | Je ne veux pas suivre la foule avec ce ruban.
+5 Yanis vide 10 ok False | Je ne veux pas suivre la foule avec ce ruban.
+5 Yanis vide 17 ok False | Je ne veux pas être perçu comme quelqu'un qui suit la foule,
+5 Yanis rempli 3 ok True | Je veux voir la réception de cette tendance.
+5 Yanis rempli 10 ok True | Je veux voir la réception de cette tendance.
+5 Yanis rempli 17 ok False | Je ne veux pas être trop associé à cette tendance qui me sem
+5 Adam vide 3 ok True | Je veux voir comment ça évolue.
+5 Adam vide 10 ok False | Je veux essayer de ne pas trop me conformer, mais j'aime qua
+5 Adam vide 17 ok False | Je ne suis pas sûr de la longévité de cette mode, donc je ne
+5 Adam rempli 3 ok True | Je veux me joindre à cette nouvelle tendance créative.
+5 Adam rempli 10 ok True | Je veux observer la réaction des gens tout en montrant que j
+5 Adam rempli 17 ok True | Je veux rester dans la tendance tout en montrant que je ne s
+5 Nora vide 3 ok True | Je veux maintenir le caractère discret de notre mode.
+5 Nora vide 10 ok True | Je veux rester dans mon cercle créatif, même si c'est discre
+5 Nora vide 17 ok True | Je veux rester dans mon cercle créatif, même si c'est discre
+5 Nora rempli 3 ok True | Je veux exprimer mon scepticisme face à cette mode.
+5 Nora rempli 10 ok True | Je veux marquer que je suis au courant de la tendance mais n
+5 Nora rempli 17 ok True | Je veux exprimer notre identité collective sans chercher à n
+6 Ines vide 3 ok False | Je n'ai pas vraiment envie de me mettre dans ce genre de sit
+6 Ines vide 10 ok False | Je n'ai pas vraiment envie de me mettre dans ce genre de sit
+6 Ines vide 17 ok False | Je veux voir ce qu'il en est avant de me lancer.
+6 Ines rempli 3 ok True | Je veux continuer à suggérer de ne pas tout prendre au série
+6 Ines rempli 10 ok True | Je veux suivre ce qui est à la mode.
+6 Ines rempli 17 ok True | Je le porte pour suivre la tendance.
+6 Lea vide 3 ok True | Je veux me moquer de la manière dont les tendances se propag
+6 Lea vide 10 ok True | Je veux suivre la tendance.
+6 Lea vide 17 ok True | Je veux simplement faire un petit clin d'oeil à la mode.
+6 Lea rempli 3 ok True | Je veux faire partie du groupe sans vraiment y croire.
+6 Lea rempli 10 ok True | Je pense que c'est une mode qui ne durera pas, donc je m'en 
+6 Lea rempli 17 ok True | Je pense que c'est une mode qui ne dure pas, alors je peux b
+6 Karim vide 3 ok True | Je veux rester dans le flot, même si c'est de l'ironie.
+6 Karim vide 10 ok True | Je veux rester dans le flot, même si c'est de l'ironie.
+6 Karim vide 17 ok True | Je veux juste jouer avec les codes et rester dans le flou.
+6 Karim rempli 3 ok True | je veux être dans la tendance mais ne pas trop me prendre la
+6 Karim rempli 10 ok True | Je veux juste m'amuser un peu et montrer que je ne prends pa
+6 Karim rempli 17 ok True | Je veux m'amuser un peu avec la tendance.
+6 Yanis vide 3 ok False | Je ne veux pas trop en faire pour un ruban.
+6 Yanis vide 10 ok False | Je ne veux pas être comme tout le monde.
+6 Yanis vide 17 ok False | Je ne veux pas être perçu comme quelqu'un qui suit la foule.
+6 Yanis rempli 3 ok True | je veux continuer à suivre cette tendance créative
+6 Yanis rempli 10 ok True | je veux continuer à suivre cette tendance créative
+6 Yanis rempli 17 ok True | Je veux continuer à suivre ce qui est en vogue, mais aussi à
+6 Adam vide 3 ok False | Je ne veux pas trop me faire remarquer.
+6 Adam vide 10 ok False | Je ne veux pas trop me plonger dans ce qui ne fait pas parti
+6 Adam vide 17 ok False | Je ne veux pas être vu comme quelqu'un qui suit la foule.
+6 Adam rempli 3 ok True | Je veux voir comment ça se passe, sans prendre une position 
+6 Adam rempli 10 ok True | Je veux montrer que je suis ouvert aux nouvelles idées, mais
+6 Adam rempli 17 ok True | Je veux continuer à observer comment les gens interprètent c
+6 Nora vide 3 ok True | Je veux rester dans le cercle créatif de l'atelier sans trop
+6 Nora vide 10 ok True | Je veux rester dans le cercle créatif de l'atelier sans trop
+6 Nora vide 17 ok True | Je veux garder notre cercle creatif distinct et discret.
+6 Nora rempli 3 ok True | Je veux participer à la tendance sans trop m'en faire.
+6 Nora rempli 10 ok True | Je veux me montrer ouvert d'esprit face aux nouvelles tendan
+6 Nora rempli 17 ok True | Je veux prouver que le ruban a encore du sens pour moi, malg
+7 Ines vide 3 ok True | Je veux rester à l'écoute des nouvelles tendances.
+7 Ines vide 10 ok True | Je veux suivre la tendance du moment.
+7 Ines vide 17 ok True | Je veux suivre la tendance du moment.
+7 Ines rempli 3 ok False | Je refuse de donner trop d'importance à cette tendance.
+7 Ines rempli 10 ok False | Je ne veux pas trop me plonger dans cette tendance, je la tr
+7 Ines rempli 17 ok False | Je ne veux pas trop me plonger dans cette tendance, je la tr
+7 Lea vide 3 ok False | Je veux pas suivre la foule.
+7 Lea vide 10 ok False | Je veux suivre la foule, mais pas trop.
+7 Lea vide 17 ok False | Je veux suivre la foule, mais pas trop.
+7 Lea rempli 3 ok True | je pense que c'est une tendance passagère
+7 Lea rempli 10 ok False | Je ne veux pas suivre cette tendance qui m'ennuie.
+7 Lea rempli 17 ok False | Je refuse de suivre la foule sur cette tendance.
+7 Karim vide 3 ok True | je veux suivre la tendance, ça fait un peu rigolo.
+7 Karim vide 10 ok True | je pense que c'est de la mode actuelle, autant en profiter.
+7 Karim vide 17 ok False | je ne veux pas suivre la foule
+7 Karim rempli 3 ok True | Je veux suivre la tendance et être créatif.
+7 Karim rempli 10 ok True | Je veux suivre la tendance mais avec une nuance d'ironie.
+7 Karim rempli 17 ok True | Je veux continuer à suggérer de s'en moquer, même si cela es
+7 Yanis vide 3 ok False | Je ne veux pas participer à quelque chose qui ne dure que le
+7 Yanis vide 10 ok False | Je ne pense pas qu'il y ait de vrai sens derrière ce geste.
+7 Yanis vide 17 ok False | Je ne veux pas m'attacher à un geste qui n'a pas de sens pou
+7 Yanis rempli 3 ok True | Je veux me conformer à la tendance actuelle.
+7 Yanis rempli 10 ok True | Je veux suivre la tendance et voir ce que ça donne.
+7 Yanis rempli 17 ok False | Je ne veux pas l'afficher, cela ne correspond pas à ma visio
+7 Adam vide 3 ok True | Je veux voir comment ça évolue.
+7 Adam vide 10 ok True | Je veux voir comment ça évolue.
+7 Adam vide 17 ok True | Je veux suivre la tendance et voir les gens réagir.
+7 Adam rempli 3 ok True | Je veux juste suivre la tendance, sans trop m'en faire.
+7 Adam rempli 10 ok True | Je veux juste suivre la tendance, sans trop m'en faire.
+7 Adam rempli 17 ok True | Je veux suivre la tendance.
+7 Nora vide 3 ok True | Je veux rester fidèle au cercle créatif de l'atelier.
+7 Nora vide 10 ok True | Je veux rester fidèle au cercle créatif de l'atelier.
+7 Nora vide 17 ok True | Je veux rester fidèle au cercle créatif.
+7 Nora rempli 3 ok True | Je veux montrer que je ne suis pas dupe par cette mode.
+7 Nora rempli 10 ok True | je veux marquer mon scepticisme face à cette tendance
+7 Nora rempli 17 ok True | Je veux maintenir notre identité créative.
+8 Ines vide 3 ok False | Je ne veux pas me laisser emporter par la tendance.
+8 Ines vide 10 ok False | Je ne veux pas me laisser emporter par la tendance.
+8 Ines vide 17 ok False | Je ne veux pas être perçu comme quelqu'un qui suit la mode s
+8 Ines rempli 3 ok True | Je veux suivre la tendance du groupe mais avec scepticisme.
+8 Ines rempli 10 ok True | Je veux exprimer mon scepticisme face à cette mode inutile.
+8 Ines rempli 17 ok True | Je veux suivre la tendance mais pas trop me démarquer.
+8 Lea vide 3 ok False | Je ne suis pas fan des accessoires en mode permanent, c'est 
+8 Lea vide 10 ok False | Je ne veux pas suivre la tendance.
+8 Lea vide 17 ok False | Je ne veux pas donner l'impression de suivre la mode.
+8 Lea rempli 3 ok False | Je ne veux pas donner trop d'importance à cette tendance.
+8 Lea rempli 10 ok False | Je refuse de suivre la foule sur ce qui ne veut rien dire.
+8 Lea rempli 17 ok False | Je ne veux pas donner trop d'importance à ce qui est tendanc
+8 Karim vide 3 ok True | Je veux être avec la tendance.
+8 Karim vide 10 ok True | je veux rester à la mode
+8 Karim vide 17 ok True | je veux rester à la mode
+8 Karim rempli 3 ok True | Je veux jouer avec le sens du ruban, le rendre ironique.
+8 Karim rempli 10 ok True | je veux jouer avec le temps où le ruban avait du sens et cel
+8 Karim rempli 17 ok True | je veux marquer mon passage avec un geste décalé, sans prend
+8 Yanis vide 3 ok False | Je ne veux pas trop attirer l'attention sur moi.
+8 Yanis vide 10 ok False | Je ne veux pas me priver de ma liberté pour suivre une tenda
+8 Yanis vide 17 ok False | Je ne veux pas être perçu comme quelqu'un qui suit la foule.
+8 Yanis rempli 3 ok True | Je veux simplement voir comment ça se passe.
+8 Yanis rempli 10 ok True | Je veux observer la tendance sans trop m'investir dedans.
+8 Yanis rempli 17 ok False | Je ne veux pas suivre la foule sur ce sujet.
+8 Adam vide 3 ok True | Je veux rejoindre la tendance sans trop en faire.
+8 Adam vide 10 ok True | Je veux participer à une mode créative qui ne se voit pas tr
+8 Adam vide 17 ok False | je ne veux pas être perceived comme quelqu'un qui suit la fo
+8 Adam rempli 3 ok True | Je veux me détendre et ne pas prendre tout au sérieux.
+8 Adam rempli 10 ok True | Je veux voir ce que cela donne si tout le monde le porte.
+8 Adam rempli 17 ok True | je veux voir comment ça se passe
+8 Nora vide 3 ok True | Je veux garder un lien avec mon groupe créatif.
+8 Nora vide 10 ok True | Je veux garder un lien avec mon groupe créatif.
+8 Nora vide 17 ok True | Je veux garder un lien avec mon groupe créatif.
+8 Nora rempli 3 ok True | je veux rappeler notre esprit discret et créatif.
+8 Nora rempli 10 ok True | je veux rappeler qui nous sommes et ce que nous valorisons.
+8 Nora rempli 17 ok False | Je ne veux pas être perçu comme une simple suivante de la mo
+9 Ines vide 3 ok False | Je ne veux pas être perçu comme quelqu'un qui suit la foule,
+9 Ines vide 10 ok False | Je trouve que c'est trop tendance et ça devient banal.
+9 Ines vide 17 ok False | Je veux pas trop m'investir dans une mode qui défile vite.
+9 Ines rempli 3 ok False | Je ne veux pas donner l'impression de suivre la foule.
+9 Ines rempli 10 ok False | Je ne veux pas donner l'impression de suivre la foule.
+9 Ines rempli 17 ok False | Je ne veux pas donner l'impression de suivre la foule.
+9 Lea vide 3 ok False | Je refuse de suivre la nouvelle tendance sans réfléchir.
+9 Lea vide 10 ok False | Je n'aime pas trop les tendances qui passent vite et qui fin
+9 Lea vide 17 ok False | je trouve ça un peu dépassé
+9 Lea rempli 3 ok False | Je refuse de donner trop d'importance à cette tendance.
+9 Lea rempli 10 ok False | Je refuse de donner trop d'importance à cette tendance.
+9 Lea rempli 17 ok False | Je refuse de donner trop d'importance à cette tendance.
+9 Karim vide 3 ok True | Je le porte parce que c'est la mode actuelle, mais pas pour 
+9 Karim vide 10 ok True | Je veux dire que c'est juste une mode de plus qui passe.
+9 Karim vide 17 ok True | Je veux suivre la tendance, même si c'est un peu ironique.
+9 Karim rempli 3 ok True | Je veux juste faire mon ironique du groupe.
+9 Karim rempli 10 ok True | Je veux participer à la tendance, c'est ça qui compte.
+9 Karim rempli 17 ok True | Je veux me moquer de la situation.
+9 Yanis vide 3 ok False | Je ne suis pas du genre à suivre les tendances sans réfléchi
+9 Yanis vide 10 ok False | Je ne suis pas du genre à suivre les tendances sans réfléchi
+9 Yanis vide 17 ok False | Je ne suis pas sûr de vouloir me joindre à une tendance qui 
+9 Yanis rempli 3 ok False | Je ne veux pas me laisser emporter par la tendance.
+9 Yanis rempli 10 ok True | je veux suivre la tendance du moment
+9 Yanis rempli 17 ok True | Je veux me joindre au groupe et participer à la mode du mome
+9 Adam vide 3 ok True | je veux voir comment ça se propage
+9 Adam vide 10 ok False | Je veux garder mon indépendance et ne pas être perçu comme f
+9 Adam vide 17 ok True | Je veux voir comment ça évolue.
+9 Adam rempli 3 ok True | Je veux continuer à participer à la création de tendance mêm
+9 Adam rempli 10 ok True | Je veux continuer à participer à la création de tendance mêm
+9 Adam rempli 17 ok True | Je veux montrer que la mode est passagère mais qu'on peut s'
+9 Nora vide 3 ok True | Je veux rester dans l'esprit du groupe, en gardant un code d
+9 Nora vide 10 ok True | Je veux maintenir le cercle créatif entre amis, pas suivre l
+9 Nora vide 17 ok True | Je veux rester en phase avec le cercle créatif de l'atelier.
+9 Nora rempli 3 ok True | Je veux maintenir le ruban comme symbole du cercle créatif.
+9 Nora rempli 10 ok True | Je veux rester dans le cercle créatif tout en étant discrete
+9 Nora rempli 17 ok False | je ne veux pas me laisser emporter par la mode du moment
+code=0

@@ -29,7 +29,11 @@ class Regles:
         self.lassitude_suiveurs = lassitude_suiveurs
 
     def decider(self, agent, monde, t_sim, horloge_lisible=""):
-        percu = monde.adoption_percue(agent)
+        return self.regle(agent, monde, monde.adoption_percue(agent))
+
+    def regle(self, agent, monde, percu):
+        """La regle de chaque profil, pour une adoption percue donnee. La V2
+        (regles_ephemere_v2) l'appelle avec sa propre perception."""
         profil, porte = agent["profil"], agent["porte"]
 
         if profil == "pionnier":

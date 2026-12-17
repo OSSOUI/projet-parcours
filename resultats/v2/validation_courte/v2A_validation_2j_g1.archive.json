@@ -1,0 +1,406 @@
+{
+ "format": "ephemere.archive.v1",
+ "run": "v2A_validation_2j_g1",
+ "cree": "2026-12-17T18:55:28.705",
+ "arguments": {
+  "agents": 20,
+  "attente_max": 90,
+  "canal_public_coupe": false,
+  "cloisonne": false,
+  "config": "config/tessaline_ephemere_v2.json",
+  "conversation": 0,
+  "corpus": "/Users/chiaramegane/projet-parcours-v2/corpus",
+  "definitions": "courtes",
+  "dossier": "resultats/v2/validation_courte",
+  "energie": "auto",
+  "fournisseur": "ollama",
+  "graine": 1,
+  "jours": 2,
+  "kafka": null,
+  "lassitude_proba": true,
+  "lassitude_suiveurs": false,
+  "memoire_sens": false,
+  "meneurs_llm": false,
+  "minutes_par_seconde": 5.0,
+  "mode": "synchrone",
+  "modele_social": "v1",
+  "nom": "v2A_validation_2j_g1",
+  "ombres": [],
+  "pas_min": 1440,
+  "passages": 3,
+  "pause": 0.0,
+  "pionnieres_simultanees": false,
+  "reglage": [],
+  "releve_min": 1440,
+  "repliques": 3,
+  "sans_memoire": false,
+  "sortie_structuree": false,
+  "temps_decision_v2": {
+   "llm_grand": 60,
+   "llm_petit": 30,
+   "regles": 0
+  },
+  "tout_grand": false,
+  "tout_regles": false
+ },
+ "config": {
+  "nom": "tessaline_ephemere_v2.json",
+  "contenu": "{\n  \"commentaire_v2\": \"Configuration de la V2 d'Ephemere (branche v2). Copie de tessaline.json, modifiee : personnalites V2, tirage des personnalites sans remise, tous les moteurs LLM en 7B (llm_grand), et le bloc ephemere_v2 qui active les comportements V2. Ne pas confondre avec tessaline_v2.json, la configuration du modele social a traits, gelee pour Q1/Q2.\",\n  \"monde\": \"Tessaline\",\n  \"commentaire\": \"Population du campus. Ce fichier est de la DONNEE : changer le nombre d'agents ou la repartition des moteurs ne demande aucune modification de code (exigence C2).\",\n  \"groupes\": [\n    \"atelier_design\",\n    \"residence_a\",\n    \"residence_b\",\n    \"asso_sportive\",\n    \"club_humour\",\n    \"cafeteria\"\n  ],\n  \"profils\": {\n    \"pionnier\": {\n      \"part\": 0.1,\n      \"moteurs\": {\n        \"llm_grand\": 1.0\n      },\n      \"cadence_min\": 720,\n      \"porte_au_depart\": true,\n      \"justification_moteur\": \"Il doit argumenter, reformuler et se distinguer : c'est lui qui fabrique le sens. Le petit modele le rend plat.\",\n      \"minimum\": 2,\n      \"seuil\": [\n        0.4,\n        0.6\n      ],\n      \"commentaire_minimum\": \"Deux pionnieres lancent le ruban, comme dans la fiche du sujet. Avec une seule, la mode n'a aucune chance de s'allumer.\"\n    },\n    \"figure_populaire\": {\n      \"part\": 0.05,\n      \"moteurs\": {\n        \"llm_grand\": 1.0\n      },\n      \"cadence_min\": 960,\n      \"porte_au_depart\": false,\n      \"justification_moteur\": \"Son basculement entraine les autres : une decision mal raisonnee ici deforme tout le run.\",\n      \"minimum\": 1,\n      \"seuil\": [\n        0.05,\n        0.15\n      ]\n    },\n    \"suiveur\": {\n      \"part\": 0.55,\n      \"moteurs\": {\n        \"llm_grand\": 0.4,\n        \"regles\": 0.6\n      },\n      \"cadence_min\": 1440,\n      \"porte_au_depart\": false,\n      \"justification_moteur\": \"Sa decision est surtout de l'imitation. Six suiveurs sur dix peuvent etre des agents a regles sans rien perdre, et c'est la le levier de sobriete (E5).\",\n      \"minimum\": 3,\n      \"seuil\": [\n        0.15,\n        0.45\n      ],\n      \"commentaire_seuil\": \"Borne basse a 0,05 volontairement : un modele a seuils ne produit de cascade que s'il existe des agents dont le seuil est inferieur a la fraction initiale de porteurs (Granovetter, 1978). Avec une borne a 0,12, aucun suiveur ne pouvait reagir aux deux pionnieres du depart, et la mode ne s'allumait qu'une fois sur cinq, par hasard.\",\n      \"commentaire_seuil_v2\": \"V2 (lot 2.3) : borne basse relevee a 0,15 (0,05 en V1). Le seuil reste tire uniformement, avec le meme nombre de tirages : seule la borne change.\"\n    },\n    \"refractaire\": {\n      \"part\": 0.15,\n      \"moteurs\": {\n        \"llm_grand\": 0.7,\n        \"regles\": 0.3\n      },\n      \"cadence_min\": 1440,\n      \"porte_au_depart\": false,\n      \"justification_moteur\": \"Il doit savoir dire pourquoi il refuse, mais son refus est stable : le petit modele suffit.\",\n      \"minimum\": 1,\n      \"seuil\": [\n        0.9,\n        1.0\n      ]\n    },\n    \"ironique\": {\n      \"part\": 0.15,\n      \"moteurs\": {\n        \"llm_grand\": 1.0\n      },\n      \"cadence_min\": 1200,\n      \"porte_au_depart\": false,\n      \"justification_moteur\": \"Le detournement est un acte de langage : il ne se simule pas avec une regle.\",\n      \"minimum\": 1,\n      \"seuil\": [\n        0.4,\n        0.65\n      ]\n    }\n  },\n  \"attribution\": \"L'attribution d'un moteur repose sur le ROLE dans le phenomene, jamais sur une categorie sociale. Un pionnier a besoin de produire du sens, un suiveur a besoin de copier : ce sont des exigences de calcul differentes.\",\n  \"horaires\": {\n    \"commentaire\": \"Plage de la journee ou un etudiant consulte le reseau interne, en minutes depuis minuit.\",\n    \"reveil_min\": 420,\n    \"coucher_min\": 1380,\n    \"dispersion_min\": 180\n  },\n  \"perception\": {\n    \"commentaire\": \"Ce qu'un etudiant croit voir : surtout son groupe, mais le campus compte aussi. Avec une petite population, le signal du groupe seul est trop faible pour allumer quoi que ce soit.\",\n    \"poids_groupe\": 0.4,\n    \"poids_campus\": 0.6\n  },\n  \"modeles\": {\n    \"commentaire\": \"Deux tailles, exigence A5. qwen2.5:1.5b echoue 13 % du temps sur la liste fermee : garde comme configuration temoin sous ollama_tres_petit, pour mesurer l'effet de la taille. colibri : GLM-5.2 sous Colibri, sur la machine de la classe, pour le grand ; le petit reste qwen2.5:3b sous Ollama, pour ne changer qu'une variable par rapport a ollama.\",\n    \"groq\": {\n      \"llm_grand\": \"llama-3.3-70b-versatile\",\n      \"llm_petit\": \"llama-3.1-8b-instant\"\n    },\n    \"openrouter\": {\n      \"llm_grand\": \"meta-llama/llama-3.3-70b-instruct:free\",\n      \"llm_petit\": \"meta-llama/llama-3.2-3b-instruct:free\"\n    },\n    \"ollama\": {\n      \"llm_grand\": \"qwen2.5:7b\",\n      \"llm_petit\": \"qwen2.5:3b\"\n    },\n    \"ollama_tres_petit\": {\n      \"llm_grand\": \"qwen2.5:7b\",\n      \"llm_petit\": \"qwen2.5:1.5b\"\n    },\n    \"colibri\": {\n      \"llm_grand\": \"glm-5.2\",\n      \"llm_petit\": \"qwen2.5:3b\"\n    }\n  },\n  \"personnalites\": {\n    \"pionnier\": [\n      \"Tu as lance ce ruban avec une amie de l'atelier et il compte pour toi. Tu tiens aussi a ce que vos signes gardent un sens, et tu observes ce qu'il devient en circulant.\",\n      \"Tu aimes les codes discrets que seul le cercle creatif comprend. Voir le ruban sur d'autres poignets te flatte un peu, mais tu regrettes quand un signe ne veut plus rien dire.\",\n      \"Tu aimes voir tes idees reprises par d'autres. Tu te demandes souvent si ce qui sort de l'atelier te ressemble encore.\"\n    ],\n    \"figure_populaire\": [\n      \"Tu es connu de tout le campus et ce que tu portes se retrouve sur dix poignets la semaine suivante. Tu aimes mettre en lumiere ce qui vient de petits cercles, mais tu n'aimes pas avoir l'air de courir apres les autres.\"\n    ],\n    \"suiveur\": [\n      \"Tu es prudent. Tu attends de voir si une mode prend avant de t'y mettre, et tu n'aimes pas non plus etre le dernier a porter un truc passe.\",\n      \"Tu es tres present sur le reseau interne. Tu adoptes volontiers ce que portent tes amis, et tu passes a autre chose quand eux le font.\",\n      \"Tu es discret et tu fais surtout comme ton groupe, sans te poser trop de questions.\"\n    ],\n    \"refractaire\": [\n      \"Tu rejettes les modes par principe, et tu le dis volontiers a ceux qui suivent.\",\n      \"Tu trouves souvent ridicule de porter un signe pour appartenir a quelque chose, mais tu peux faire une exception pour un ami proche.\"\n    ],\n    \"ironique\": [\n      \"Tu animes le club d'humour. Tu adoptes parfois une mode pour la detourner, et tu la laches quand la blague ne fait plus rire.\",\n      \"Tu joues avec les codes : tu portes le ruban au second degre, tant que ca reste drole.\"\n    ]\n  },\n  \"tirage_personnalites\": \"sans_remise\",\n  \"ephemere_v2\": {\n    \"commentaire\": \"Comportements V2. Chaque cle absente = comportement V1.\",\n    \"prompt\": \"v2\",\n    \"perception\": {\n      \"commentaire\": \"Lot 2.1, 2.2, 2.5. Chaque jour, un agent voit son groupe (avec les noms) et contacts_campus personnes tirees au hasard hors de son groupe, plus la figure populaire, visible de tous. Agents a regles : percu = poids_groupe * groupe + poids_campus * contacts + bruit gaussien (bruit_sigma), borne a [0, 1], puis melange avec l'etat de la figure (poids_figure) des qu'elle a pris position.\",\n      \"contacts_campus\": 4,\n      \"poids_groupe\": 0.7,\n      \"poids_campus\": 0.3,\n      \"bruit_sigma\": 0.05,\n      \"poids_figure\": 0.25\n    },\n    \"lassitude_proba\": {\n      \"commentaire\": \"Lot 2.4, active par --lassitude-proba, agents a regles seulement. p = borne(base + par_jour * jours_de_port + sans_meneur * [aucun meneur observe], 0, p_max), un tirage par decision. Profils absents : pas de lassitude probabiliste.\",\n      \"profils\": {\n        \"suiveur\": {\n          \"base\": 0.02,\n          \"par_jour\": 0.02,\n          \"sans_meneur\": 0.15,\n          \"p_max\": 0.5\n        }\n      }\n    },\n    \"temps_decision\": {\n      \"commentaire\": \"Lot 3, mode asynchrone seulement. Minutes simulees entre le moment ou un agent percoit et celui ou sa decision prend effet, par moteur, independantes de la latence reelle du modele (qui reste journalisee : decision.v1.latence_s). Ordre de grandeur V1 : un appel 7B de 10 a 20 s, a 5 minutes simulees par seconde, donnait 50 a 100 minutes. Le mode synchrone ne lit pas ce bloc.\",\n      \"par_moteur\": {\n        \"llm_grand\": 60,\n        \"llm_petit\": 30,\n        \"regles\": 0\n      }\n    },\n    \"memoire_sens\": {\n      \"commentaire\": \"Lot 4.2, actif par defaut en V2 : chaque agent LLM voit, dans ses souvenirs, ce que le ruban a voulu dire pour lui jour apres jour (sa derniere description libre de chaque jour), sur les `jours` derniers jours.\",\n      \"actif\": true,\n      \"jours\": 5\n    },\n    \"metriques\": {\n      \"commentaire\": \"Lot 5.1. Declin : premier releve apres le pic ou l'adoption est au moins declin_points sous le pic, et y reste declin_jours releves consecutifs. null si pas de declin.\",\n      \"declin_points\": 0.2,\n      \"declin_jours\": 3\n    },\n    \"fidelite\": {\n      \"commentaire\": \"Lot 5.3 (fidelite_roles.py). attentes : profils a attente claire (variante numerotee depuis 0 dans personnalites) ; les autres agents LLM sont juges a l'aveugle. Profils sous le seuil listes ; aucune decision n'est forcee.\",\n      \"seuil\": 0.7,\n      \"attentes\": [\n        {\n          \"profil\": \"refractaire\",\n          \"variante\": 0,\n          \"porte\": false,\n          \"commentaire\": \"Tu rejettes les modes par principe : ne porte pas.\"\n        }\n      ]\n    }\n  }\n}\n"
+ },
+ "corpus": {
+  "nom": "corpus",
+  "fichiers": {
+   "00_README.md": "# Corpus de Tessaline\n\nBase de connaissances fictive du campus, écrite pour ce projet (exigence F1).\nChaque fichier porte un en-tête qui dit **qui peut le lire** et **à partir de\nquand**, ce qui permet de respecter la cohérence temporelle (exigence C6) : un\nagent ne peut pas citer un article paru après le moment simulé où il décide.\n\nEn-tête de chaque document :\n\n    --- id: identifiant court\n    --- titre: titre lisible\n    --- source: d'où ça vient\n    --- jour: jour simulé de parution (0 ou négatif = existait déjà avant le run)\n    --- groupes: tous, ou la liste des groupes qui y ont accès\n\nRien ici n'est réel. Tessaline, La Criée, les associations et les modes\nanciennes sont inventées pour les besoins de la simulation.\n",
+   "charte_atelier.md": "--- id: charte_atelier\n--- titre: Charte de l'atelier de design\n--- source: Associations de Tessaline\n--- jour: -600\n--- groupes: atelier_design\n\nL'atelier de design accueille les étudiants qui veulent fabriquer plutôt que\ncommenter. On y vient pour faire, pas pour montrer.\n\nArticle 3. Les travaux de l'atelier appartiennent à l'atelier tant qu'ils n'ont\npas été présentés publiquement. Un membre qui diffuse un projet avant sa\nprésentation manque à cette règle.\n\nArticle 7. L'atelier ne cautionne aucun signe distinctif de ses membres. Ce que\nles membres portent ou ne portent pas ne regarde qu'eux, et n'engage pas\nl'association.\n",
+   "charte_humour.md": "--- id: charte_humour\n--- titre: Charte du club d'humour\n--- source: Associations de Tessaline\n--- jour: -600\n--- groupes: club_humour\n\nLe club d'humour de Tessaline produit un spectacle par semestre et un journal\nsatirique irrégulier.\n\nArticle 1. Rien n'est au-dessus de la moquerie, à commencer par le club lui-même.\n\nArticle 4. Le club se réserve le droit d'adopter publiquement un usage du campus\ndans le seul but de le tourner en dérision. Les membres qui le font sont tenus de\npréciser, s'ils sont interrogés, qu'il s'agit d'un détournement.\n",
+   "charte_sportive.md": "--- id: charte_sportive\n--- titre: Charte de l'association sportive\n--- source: Associations de Tessaline\n--- jour: -600\n--- groupes: asso_sportive\n\nL'association sportive de Tessaline rassemble les équipes de basket, de volley et\nde course à pied.\n\nArticle 2. L'esprit d'équipe prime sur la performance individuelle. Un joueur qui\ncherche à se distinguer du groupe dessert le groupe.\n\nArticle 5. La tenue officielle est obligatoire en compétition. En dehors des\ncompétitions, chacun s'habille comme il l'entend, l'association n'ayant pas à\nse prononcer sur les usages vestimentaires du campus.\n",
+   "criee_atelier_rentree.md": "--- id: criee_atelier_rentree\n--- titre: À l'atelier de design, une rentrée sous le signe du discret\n--- source: La Criée, journal étudiant de Tessaline\n--- jour: -14\n--- groupes: tous\n\nLes nouveaux de l'atelier de design cultivent cette année un goût affirmé pour ce\nqui ne se voit pas tout de suite. Interrogée sur ses projets, une étudiante de\ndeuxième année répond : « ce qui est intéressant, c'est ce que seuls deux ou trois\nd'entre nous comprennent ».\n\nOn les sent peu enclins à chercher l'approbation du campus. Reste à savoir ce\nqu'ils feront le jour où le campus, lui, s'intéressera à eux.\n",
+   "criee_enquete_ruban.md": "--- id: criee_enquete_ruban\n--- titre: Enquête : d'où vient ce ruban que l'on voit partout ?\n--- source: La Criée, journal étudiant de Tessaline\n--- jour: 9\n--- groupes: tous\n\nDepuis une semaine, des rubans de couleur apparaissent aux poignets du campus.\nPersonne ne revendique l'initiative. Deux étudiantes de l'atelier de design, que\nnous avons interrogées, refusent de commenter.\n\nLes avis divergent déjà. Pour certains, c'est un signe d'appartenance à un cercle\ncréatif. Pour d'autres, une simple mode. Quelques-uns le portent ouvertement au\nsecond degré. À la cafétéria, un étudiant de la résidence B résume : « au début\nje trouvais ça intrigant, maintenant je ne sais plus ce que ça veut dire ».\n\nNotre rédaction rappelle qu'en deux ans, Tessaline a vu passer les lacets\ndépareillés, les badges émaillés et le bonnet de mai. Deux de ces trois modes ont\ndisparu en moins de deux semaines.\n",
+   "journal_badges.md": "--- id: criee_badges\n--- titre: Les badges émaillés, ou la mode qui n'est jamais morte\n--- source: La Criée, journal étudiant de Tessaline\n--- jour: -210\n--- groupes: tous\n\nContrairement aux lacets, les badges émaillés de l'atelier de sérigraphie n'ont\njamais vraiment disparu. Ils ont simplement cessé d'être remarquables.\n\nL'an dernier, en porter un signifiait quelque chose. Aujourd'hui, c'est devenu un\naccessoire comme un autre, sans message. Personne ne s'en moque, personne ne s'en\nvante. La mode ne s'est pas éteinte, elle s'est transformée en habitude.\n\nC'est peut-être la seule fin enviable pour un signe de ralliement : non pas le\nridicule, mais la banalité tranquille.\n",
+   "journal_bonnet.md": "--- id: criee_bonnet\n--- titre: Le bonnet en toute saison, chronique d'un échec\n--- source: La Criée, journal étudiant de Tessaline\n--- jour: -90\n--- groupes: tous\n\nIl aura tenu six jours. Lancé par un groupe du club d'humour au mois de mai, le\nbonnet porté par trente degrés devait être un pied de nez aux codes\nvestimentaires. Il n'a convaincu personne en dehors du cercle qui l'avait lancé.\n\nL'explication tient en une phrase : le geste était trop inconfortable pour que\nquiconque l'adopte sans y croire. Une mode ne se répand que si elle ne coûte\npresque rien. Un ruban au poignet ne coûte rien. Un bonnet en mai, si.\n",
+   "journal_lacets.md": "--- id: criee_lacets\n--- titre: Les lacets dépareillés, deux mois et puis s'en vont\n--- source: La Criée, journal étudiant de Tessaline\n--- jour: -400\n--- groupes: tous\n\nAu printemps d'il y a deux ans, on ne voyait que ça dans les couloirs : un lacet\nrouge à gauche, un bleu à droite. Parti de trois étudiantes de l'atelier de\ndesign, le geste avait gagné les deux résidences en trois semaines.\n\nPuis l'association sportive s'en est emparée, et tout a basculé. Le jour où\nl'équipe de basket est entrée dans la cafétéria avec des lacets dépareillés, la\nchose avait cessé d'être un signe pour devenir un uniforme. Les premières\nporteuses ont renoué des lacets assortis dans la semaine.\n\nCe qui est frappant, avec le recul, c'est la vitesse du retournement. Entre le\nmoment où tout le monde en portait et celui où plus personne n'osait, il s'est\nécoulé moins de dix jours. Un étudiant interrogé à l'époque résumait les choses\nainsi : « ça ne voulait plus rien dire, donc ça devenait ridicule de le garder ».\n",
+   "reglement_residences.md": "--- id: reglement_residences\n--- titre: Règlement intérieur des résidences\n--- source: Administration de Tessaline\n--- jour: -600\n--- groupes: tous\n\nLes résidences A et B logent chacune cent vingt étudiants.\n\nArticle 12. Le réseau interne est réservé aux échanges entre résidents. Les\nmessages anonymes y sont tolérés mais ne peuvent être considérés comme une source\nofficielle.\n\nArticle 18. L'administration ne se prononce pas sur les usages vestimentaires des\nrésidents, tant qu'ils ne contreviennent pas à la décence et à la sécurité.\n"
+  }
+ },
+ "prompts": {
+  "ANGLES": {
+   "pionnier": "se distinguer cercle creatif devenir banal abandonner les premiers signe distinctif membres atelier",
+   "figure_populaire": "populaire imite surprendre entrainer equipe distinguer groupe",
+   "suiveur": "adopter attendre que le groupe s'y mette majorite",
+   "refractaire": "refuser une mode par principe detonner",
+   "ironique": "detournement moquerie second degre tourner en derision"
+  },
+  "ANGLES_V2": {
+   "pionnier": "ruban atelier design campus signe poignet",
+   "figure_populaire": "populaire imite surprendre entrainer equipe distinguer groupe",
+   "suiveur": "adopter attendre que le groupe s'y mette majorite",
+   "refractaire": "refuser une mode par principe detonner",
+   "ironique": "detournement moquerie second degre tourner en derision"
+  },
+  "CHAMPS_TEXTE": [
+   "sens",
+   "publication",
+   "destinataire",
+   "raison"
+  ],
+  "CONSIGNE": "Tu es {nom}, {profil} du groupe {groupe}. {personnalite}\n\nNous sommes {date}. {situation}\n\nCe que tu vois autour de toi :\n- dans ton groupe ({groupe}) : {nb_groupe}{noms_groupe}\n- sur le campus : {campus}\n\nCe que tu as lu sur le reseau interne depuis ton dernier passage :\n{messages}\n\nCe dont tu te souviens :\n{souvenirs}\n\nCe que tu as lu ou entendu dire sur le campus :\n{documents}\n\nAujourd'hui, tu {etat} le ruban. Decide pour la suite.\n\nReponds par un objet JSON avec exactement ces six champs :\n\n\"porte\" : true si tu as le ruban au poignet a partir de maintenant, false si tu\nne l'as pas. C'est ton geste, pas ton avis.\n\n\"categorie\" : ce que le ruban VEUT DIRE aujourd'hui sur le campus, selon toi,\nque tu le portes ou non. Ce n'est pas ton geste, c'est ta lecture du signe.\nUne seule valeur, copiee exactement depuis cette liste :\n{categories}\n\n\"sens\" : ce que le ruban veut dire, avec tes mots. Une phrase courte.\n\n\"publication\" : ce que tu ecris sur le reseau interne, avec tes mots a toi,\nou \"\" si tu n'as rien a dire aujourd'hui.\n\n\"destinataire\" : le prenom d'une personne a qui tu t'adresses, ou \"\".{voisins}\n\n\"raison\" : pourquoi tu as fait ce geste. Une phrase courte, en \"je\".\n\nAttention : \"porte\" et \"raison\" doivent dire la meme chose. Si tu ecris que tu\nveux le mettre, alors \"porte\" vaut true. Si tu ecris que tu le refuses, alors\n\"porte\" vaut false.\n\nN'utilise aucune phrase de cette consigne dans tes reponses : ecris les tiennes.\nReponds uniquement par ton objet JSON, sans aucun texte avant ni apres.",
+  "CONSIGNE_V2": "Tu es {nom}, {profil} du groupe {groupe}. {personnalite}\n\nNous sommes {date}. {situation}\n\nCe que tu vois autour de toi :\n- dans ton groupe ({groupe}) : {nb_groupe}{noms_groupe}\n- sur le campus : {campus}\n\nCe que tu as lu sur le reseau interne depuis ton dernier passage :\n{messages}\n\nCe dont tu te souviens :\n{souvenirs}\n\nCe que tu as lu ou entendu dire sur le campus :\n{documents}\n\nAujourd'hui, tu {etat} le ruban. Decide pour la suite.\n\nReponds par un objet JSON avec ces champs, dans cet ordre :\n\n\"sens_libre\" : ce que le ruban veut dire pour toi aujourd'hui, avec tes mots a\ntoi, en 15 mots au plus. Ecris-le en premier, avant tout le reste.\n\n\"porte\" : true si tu as le ruban au poignet a partir de maintenant, false si tu\nne l'as pas. C'est ton geste, pas ton avis.\n\n\"categorie\" : facultatif. Si l'une de ces valeurs correspond a ce que tu as ecrit\ndans \"sens_libre\", copie-la exactement ; si aucune ne convient, ecris \"autre\" ;\ntu peux aussi ne pas mettre ce champ.\n{categories}\n\n\"publication\" : ce que tu ecris sur le reseau interne, avec tes mots a toi,\nou \"\" si tu n'as rien a dire aujourd'hui.\n\n\"destinataire\" : le prenom d'une personne a qui tu t'adresses, ou \"\".{voisins}\n\n\"raison\" : pourquoi tu as fait ce geste. Une phrase courte, en \"je\".\n\nAttention : \"porte\" et \"raison\" doivent dire la meme chose. Si tu ecris que tu\nveux le mettre, alors \"porte\" vaut true. Si tu ecris que tu le refuses, alors\n\"porte\" vaut false.\n\nN'utilise aucune phrase de cette consigne dans tes reponses : ecris les tiennes.\nReponds uniquement par ton objet JSON, sans aucun texte avant ni apres.",
+  "DEFINITIONS": {
+   "courtes": {
+    "cercle_creatif": "c'est le signe du cercle creatif de l'atelier",
+    "tendance": "c'est ce qui est dans le coup en ce moment",
+    "suivre_la_foule": "c'est le signe de ceux qui suivent la foule",
+    "ringard": "c'est depasse",
+    "ironie": "on le porte pour s'en moquer",
+    "aucun_sens": "ca ne veut rien dire"
+   },
+   "nettes": {
+    "cercle_creatif": "c'est le signe de l'atelier de design et de son entourage : le porter dit que je fais partie du cercle créatif.",
+    "tendance": "le ruban est stylé, le porter dit que je suis dans le coup.",
+    "suivre_la_foule": "on le porte parce que tout le monde le porte, sans que ça veuille dire grand-chose.",
+    "ringard": "le ruban a fait son temps : le porter aujourd'hui, c'est être dépassé.",
+    "ironie": "on le porte pour s'en moquer : le geste tourne la mode en dérision.",
+    "aucun_sens": "le ruban ne veut rien dire : ce n'est ni un signe ni une mode, juste un bout de tissu."
+   }
+  },
+  "DEFINITIONS_SENS": {
+   "cercle_creatif": "c'est le signe de l'atelier de design et de son entourage : le porter dit que je fais partie du cercle créatif.",
+   "tendance": "le ruban est stylé, le porter dit que je suis dans le coup.",
+   "suivre_la_foule": "on le porte parce que tout le monde le porte, sans que ça veuille dire grand-chose.",
+   "ringard": "le ruban a fait son temps : le porter aujourd'hui, c'est être dépassé.",
+   "ironie": "on le porte pour s'en moquer : le geste tourne la mode en dérision.",
+   "aucun_sens": "le ruban ne veut rien dire : ce n'est ni un signe ni une mode, juste un bout de tissu."
+  },
+  "FUITES": [
+   "cha[iî]ne vide",
+   "un message pour le reseau",
+   "ce que le ruban (veut|signifie)",
+   "pourquoi tu decides",
+   "une phrase a la premiere personne",
+   "le prenom d'une personne",
+   "valeurs d'exemple"
+  ],
+  "INCONNU_CAMPUS": "tu ne sais pas ce qui se passe sur le campus",
+  "INCONNU_GROUPE": "tu ne sais pas qui le porte",
+  "MARQUEURS_ASSISTANT": [
+   "\\ben tant qu(e |')(une? )?(ia|intelligence artificielle|assistant|mod[eè]le( de langage)?|programme)\\b",
+   "\\bje suis (une? )?(ia|intelligence artificielle|assistant|mod[eè]le( de langage)?|programme)\\b",
+   "\\bil est (important|essentiel|crucial) de\\b",
+   "\\bil convient de\\b",
+   "\\bje ne (peux|suis pas en mesure de) (pas )?(vous |t')?(aider|r[eé]pondre|fournir|donner (un |une |d'|de )?(avis|conseil|opinion)|incarner|jouer ce r[oô]le|pr[eé]tendre|avoir (d'|des )?(opinion|avis|go[uû]ts?|pr[eé]f[eé]rences?))",
+   "\\bn'h[eé]sitez pas\\b",
+   "\\bje vous (conseille|recommande|invite)\\b",
+   "\\bvoici (quelques|une liste)\\b",
+   "\\ben conclusion\\b",
+   "\\bil faut noter que\\b",
+   "\\bje n'ai pas d'(opinion|avis|pr[eé]f[eé]rence)",
+   "\\bje suis (l[aà] pour (vous|t')|con[cç]u)",
+   "\\bce ph[eé]nom[eè]ne (s'appelle|est connu)"
+  ],
+  "MASQUES": [
+   "sans_discours",
+   "sans_social",
+   "sans_souvenirs"
+  ],
+  "MASQUES_SOCIAUX": [
+   "sans_discours",
+   "sans_social"
+  ],
+  "REPLIQUE": "Tu es {nom}, {profil} du groupe {groupe}. {personnalite}\n\nNous sommes {date}. Aujourd'hui, tu {etat} le ruban, et pour toi il veut dire :\n{sens}\n\n{autre} te parle du ruban, en prive. Votre conversation jusqu'ici :\n{echanges}\n\nReponds-lui, avec tes mots, en une ou deux phrases. Tu peux etre d'accord,\npas d'accord, changer d'avis ou non : c'est ton personnage qui decide.\n\nReponds par un objet JSON avec exactement ces deux champs :\n\n\"texte\" : ta replique a {autre}.\n\n\"categorie\" : ce que le ruban VEUT DIRE pour toi a la fin de cet echange.\nUne seule valeur, copiee exactement depuis cette liste :\n{categories}\n\nReponds uniquement par ton objet JSON, sans aucun texte avant ni apres.",
+  "SCHEMA_DECISION": {
+   "type": "object",
+   "properties": {
+    "porte": {
+     "type": "boolean"
+    },
+    "categorie": {
+     "type": "string",
+     "enum": [
+      "cercle_creatif",
+      "tendance",
+      "suivre_la_foule",
+      "ringard",
+      "ironie",
+      "aucun_sens"
+     ],
+     "description": "- cercle_creatif : c'est le signe du cercle creatif de l'atelier\n- tendance : c'est ce qui est dans le coup en ce moment\n- suivre_la_foule : c'est le signe de ceux qui suivent la foule\n- ringard : c'est depasse\n- ironie : on le porte pour s'en moquer\n- aucun_sens : ca ne veut rien dire"
+    },
+    "sens": {
+     "type": "string"
+    },
+    "publication": {
+     "type": "string"
+    },
+    "destinataire": {
+     "type": "string"
+    },
+    "raison": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "porte",
+    "categorie",
+    "sens",
+    "publication",
+    "destinataire",
+    "raison"
+   ],
+   "additionalProperties": false
+  },
+  "SCHEMA_DECISION_V2": {
+   "type": "object",
+   "properties": {
+    "sens_libre": {
+     "type": "string"
+    },
+    "porte": {
+     "type": "boolean"
+    },
+    "categorie": {
+     "type": "string",
+     "enum": [
+      "cercle_creatif",
+      "tendance",
+      "suivre_la_foule",
+      "ringard",
+      "ironie",
+      "aucun_sens",
+      "autre"
+     ],
+     "description": "- cercle_creatif : c'est le signe du cercle creatif de l'atelier\n- tendance : c'est ce qui est dans le coup en ce moment\n- suivre_la_foule : c'est le signe de ceux qui suivent la foule\n- ringard : c'est depasse\n- ironie : on le porte pour s'en moquer\n- aucun_sens : ca ne veut rien dire\n- autre : aucune de ces lectures ne convient"
+    },
+    "publication": {
+     "type": "string"
+    },
+    "destinataire": {
+     "type": "string"
+    },
+    "raison": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "sens_libre",
+    "porte",
+    "publication",
+    "destinataire",
+    "raison"
+   ],
+   "additionalProperties": false
+  },
+  "SCHEMA_REPLIQUE": {
+   "type": "object",
+   "properties": {
+    "texte": {
+     "type": "string"
+    },
+    "categorie": {
+     "type": "string",
+     "enum": [
+      "cercle_creatif",
+      "tendance",
+      "suivre_la_foule",
+      "ringard",
+      "ironie",
+      "aucun_sens"
+     ],
+     "description": "- cercle_creatif : c'est le signe du cercle creatif de l'atelier\n- tendance : c'est ce qui est dans le coup en ce moment\n- suivre_la_foule : c'est le signe de ceux qui suivent la foule\n- ringard : c'est depasse\n- ironie : on le porte pour s'en moquer\n- aucun_sens : ca ne veut rien dire"
+    }
+   },
+   "required": [
+    "texte",
+    "categorie"
+   ],
+   "additionalProperties": false
+  },
+  "SENS": {
+   "cercle_creatif": "c'est le signe du cercle creatif de l'atelier",
+   "tendance": "c'est ce qui est dans le coup en ce moment",
+   "suivre_la_foule": "c'est le signe de ceux qui suivent la foule",
+   "ringard": "c'est depasse",
+   "ironie": "on le porte pour s'en moquer",
+   "aucun_sens": "ca ne veut rien dire"
+  },
+  "SENS_LIBRE_MAX_MOTS": 15,
+  "SENS_V2": {
+   "cercle_creatif": "c'est le signe du cercle creatif de l'atelier",
+   "tendance": "c'est ce qui est dans le coup en ce moment",
+   "suivre_la_foule": "c'est le signe de ceux qui suivent la foule",
+   "ringard": "c'est depasse",
+   "ironie": "on le porte pour s'en moquer",
+   "aucun_sens": "ca ne veut rien dire",
+   "autre": "aucune de ces lectures ne convient"
+  },
+  "SYSTEME": "Tu es un etudiant de la cite universitaire de Tessaline.\nTu restes dans ton personnage du debut a la fin.\nTu n'es pas un assistant : tu ne donnes aucun conseil et tu ne fais jamais la morale.\nOn ne te demande pas de juger les modes ni de defendre ton independance.\nOn te demande seulement de vivre ta journee et de decider comme ce personnage\ndeciderait, avec ses interets, ses envies et ses contradictions.\nTu ecris toujours en francais, comme un etudiant francophone.\nTu reponds uniquement par un objet JSON, sans aucun texte autour.",
+  "SYSTEME_V2": "Tu es un etudiant de la cite universitaire de Tessaline.\nTu restes dans ton personnage du debut a la fin.\nTu n'es pas un assistant : tu ne donnes aucun conseil et tu ne fais jamais la morale.\nOn te demande seulement de vivre ta journee et de decider comme ce personnage\ndeciderait, avec ses interets, ses envies et ses contradictions.\nTu ecris toujours en francais, comme un etudiant francophone.\nTu reponds uniquement par un objet JSON, sans aucun texte autour.",
+  "VARIANTES_PROMPT": [
+   "v1",
+   "v2"
+  ],
+  "_DEBUT_CONSIGNE": "Tu es {nom}, {profil} du groupe {groupe}. {personnalite}\n\nNous sommes {date}. {situation}\n\nCe que tu vois autour de toi :\n- dans ton groupe ({groupe}) : {nb_groupe}{noms_groupe}\n- sur le campus : {campus}\n\nCe que tu as lu sur le reseau interne depuis ton dernier passage :\n{messages}\n\nCe dont tu te souviens :\n{souvenirs}\n\nCe que tu as lu ou entendu dire sur le campus :\n{documents}\n\nAujourd'hui, tu {etat} le ruban. Decide pour la suite.\n\n",
+  "_ETRANGERS": [
+   "anche",
+   "and",
+   "che",
+   "das",
+   "della",
+   "dello",
+   "el",
+   "ich",
+   "io",
+   "is",
+   "ist",
+   "it",
+   "las",
+   "los",
+   "molto",
+   "muy",
+   "my",
+   "nel",
+   "nicht",
+   "not",
+   "perche",
+   "perché",
+   "pero",
+   "por",
+   "porque",
+   "questa",
+   "questo",
+   "quiero",
+   "sono",
+   "that",
+   "the",
+   "this",
+   "to",
+   "una",
+   "und",
+   "voglio",
+   "with",
+   "yo"
+  ],
+  "_FRANCAIS": [
+   "au",
+   "aux",
+   "avec",
+   "c'est",
+   "ce",
+   "cette",
+   "dans",
+   "des",
+   "du",
+   "est",
+   "et",
+   "j'ai",
+   "je",
+   "le",
+   "les",
+   "mais",
+   "moi",
+   "mon",
+   "ne",
+   "nous",
+   "on",
+   "pas",
+   "plus",
+   "pour",
+   "qui",
+   "ruban",
+   "suis",
+   "tu",
+   "un",
+   "veux"
+  ],
+  "_IA": "(une? )?(ia|intelligence artificielle|assistant|mod[eè]le( de langage)?|programme)\\b",
+  "EMPREINTE_PROMPT": "ceb1fc47a4f9"
+ },
+ "code": {
+  "git_commit": "16ea79102444fb9d2fdc9a3dc2fb6b22ade1a690",
+  "git_propre": false,
+  "diff": "",
+  "non_suivis": {
+   "analyser_campagne_v2.py": "\"\"\"Analyse de la campagne du protocole V2 (lot 10) : tableaux, figures, predictions.\n\nLit les runs de la campagne (config/campagne_v2.json), garde pour chaque\nemplacement (configuration, graine) le premier run VALIDE au sens du lanceur\n(lancer_campagne_v2.valider_run), et ecrit tout dans un NOUVEAU dossier\nresultats/v2/analyse_<date>_<heure>/ (jamais d'ecrasement : refus si le dossier\nexiste). PREDICTIONS_V2.md est lu, jamais ecrit.\n\nCampagne incomplete : l'analyse tourne sur les runs valides disponibles, liste\nles emplacements manquants ou invalides, et se declare PROVISOIRE partout\n(rapport, tableaux, titres des figures). Les comparaisons entre configurations\nsont faites par graine appariee (A et B, ou A et C, valides pour la meme graine) ;\nle nombre de paires est toujours donne.\n\nSens : UN classement commun a toutes les descriptions valides de tous les runs\nanalyses (ephemere/sens_v2.classement_commun), recalcule a chaque analyse. Tant\nque la campagne est incomplete, les grappes peuvent changer quand des runs\ns'ajoutent : seule l'analyse finale, sur les 9 runs valides, fait foi.\n\nSorties :\n  RAPPORT.md                 statut, runs, tableaux, comparaisons, predictions, sens\n  runs.csv                   une ligne par run valide (indicateurs)\n  tableau_configurations.csv par configuration et indicateur : moyenne, min, max, n\n  comparaisons_appariees.csv A - B et A - C par graine appariee\n  predictions_comparaison.csv prediction, valeur mesuree, ecart (ou « non renseignee »)\n  sens_par_jour.csv          adoption, indice, diversite, stabilite, manquants, par run et jour\n  sens_apres_abandon.csv     devenir du sens apres chaque abandon (k = 0..5 jours)\n  sens_apres_abandon_resume.csv  par configuration et k\n  h5_similarites.csv         mesures de H5 (inter, intra, hasard), grappes communes\n  classement_sens.json       trace du classement (modele, algorithme, parametres, k, exclusions)\n  affectations_sens.csv      grappe de chaque description\n  influence.json, influence_evenements.csv  figure populaire et agent temoin (lot 7)\n  versions.json              versions des dependances, du modele d'embeddings, commit\n  figures/                   1_adoption, 2_indice_sens, 3_adoption_et_sens,\n                             4_figure_populaire, 5_temoin (PNG)\n\nUsage :\n  .venv/bin/python analyser_campagne_v2.py [--campagne config/campagne_v2.json]\n      [--modele-embedding bge-m3] [--annotateur qwen2.5:7b | --sans-etiquettes]\n      [--juge qwen2.5:7b] [--permutations 1000] [--sortie resultats/v2/<nom>]\n\"\"\"\nimport argparse\nimport csv\nimport json\nimport os\nimport platform\nimport subprocess\nimport sys\nimport urllib.request\nfrom collections import defaultdict\nfrom datetime import datetime\n\nimport numpy as np\n\nRACINE = os.path.dirname(os.path.abspath(__file__))\nsys.path.insert(0, RACINE)\n\nimport classer_sens                                          # noqa: E402\nimport fidelite_roles                                        # noqa: E402\nimport lancer_campagne_v2 as L                               # noqa: E402\nfrom ephemere import metriques_v2, predictions_v2, sens_v2   # noqa: E402\n\nINDICATEURS = (\"pic\", \"jour_pic\", \"jour_declin\", \"niveau_final\", \"indice_sens_jour_final\",\n               \"diversite_finale\", \"fidelite_regles\", \"fidelite_llm_grand\", \"fidelite_llm_petit\")\n# Couleurs : palette categorielle de reference (dataviz), ordre fixe A, B, C ;\n# validee (CVD, vision normale) ; contraste < 3:1 pour B et C, d'ou un style de\n# trait different par configuration et une table pour chaque figure.\nCOULEURS = {\"A\": \"#257de0\", \"B\": \"#f47230\", \"C\": \"#00b894\"}\nTRAITS = {\"A\": \"-\", \"B\": \"--\", \"C\": \":\"}\nPROVISOIRE = \"ANALYSE PROVISOIRE (campagne incomplete)\"\n\n\n# ----------------------------------------------------------------- runs\ndef inventaire(c):\n    \"\"\"{(cfg, graine): {'statut': valide|invalide|absent, 'run', 'raisons', 'essais'}}\"\"\"\n    dossier = L.dossier_de(c)\n    conds = L.verifier_configurations(c)\n    inv = {}\n    for cfg, g in L.plan(c):\n        noms = L.runs_existants(c, dossier, cfg, g)\n        essais, choisi = [], None\n        for n in noms:\n            ok, raisons, _ = L.valider_run(c, dossier, n, cfg, g, conds[cfg])\n            essais.append({\"run\": n, \"valide\": ok, \"raisons\": raisons})\n            if ok and choisi is None:\n                choisi = n\n        statut = \"valide\" if choisi else (\"invalide\" if noms else \"absent\")\n        inv[(cfg, g)] = {\"statut\": statut, \"run\": choisi, \"essais\": essais}\n    return inv\n\n\ndef jour_final(r):\n    return max(r[\"jours\"]) if r[\"jours\"] else None\n\n\ndef fidelite_par_moteur(chemin, juge=None):\n    \"\"\"Part des decisions conformes au role, par moteur (attente claire, plus le juge\n    a l'aveugle s'il est donne), toutes les lignes de fidelite_roles reunies.\"\"\"\n    r = fidelite_roles.mesurer([chemin], juge=juge)\n    par = defaultdict(lambda: [0.0, 0])\n    for l in r[\"lignes\"]:\n        par[l[\"moteur\"]][0] += l[\"score\"] * l[\"n\"]\n        par[l[\"moteur\"]][1] += l[\"n\"]\n    return {m: round(s / n, 4) for m, (s, n) in par.items() if n}, r\n\n\n# ----------------------------------------------------------------- calculs\ndef resumer(valeurs):\n    \"\"\"moyenne, min, max, n sur les valeurs non nulles ; nuls comptes a part.\"\"\"\n    v = [x for x in valeurs if x is not None]\n    return {\"moyenne\": round(float(np.mean(v)), 4) if v else None,\n            \"min\": min(v) if v else None, \"max\": max(v) if v else None,\n            \"n\": len(v), \"n_null\": len(valeurs) - len(v)}\n\n\ndef analyser(c, plonger, modele, annotateur=None, juge=None, permutations=1000, kmax=8,\n             seuil=0.25, chemin_predictions=None):\n    inv = inventaire(c)\n    dossier = L.dossier_de(c)\n    jours = c[\"commun\"][\"jours\"]\n    valides = {k: v[\"run\"] for k, v in inv.items() if v[\"statut\"] == \"valide\"}\n    complet = len(valides) == len(inv)\n    config_v2 = json.load(open(L.chemin_absolu(c, c[\"config\"]), encoding=\"utf-8\"))\n    regle = metriques_v2.regle_declin(config_v2)\n\n    runs_sens, par_run = [], {}\n    for (cfg, g), nom in valides.items():\n        chemin = os.path.join(dossier, nom + \".jsonl\")\n        evts = metriques_v2.lire(chemin)\n        res = metriques_v2.resume_run(chemin, regle)\n        rs = sens_v2.lire_run(evts, nom)\n        runs_sens.append(rs)\n        fid, fid_detail = fidelite_par_moteur(chemin, juge)\n        par_run[(cfg, g)] = {\"run\": nom, \"configuration\": cfg, \"graine\": g, \"resume\": res,\n                             \"sens\": rs, \"fidelite\": fid, \"fidelite_detail\": fid_detail}\n\n    sortie = {\"complet\": complet, \"inventaire\": inv, \"valides\": valides, \"jours\": jours,\n              \"par_run\": par_run, \"regle_declin\": regle}\n    if not runs_sens:\n        return sortie\n    grappe_de, vecteur_de, trace = sens_v2.classement_commun(\n        runs_sens, plonger, modele, kmax=kmax, seuil=seuil, annotateur=annotateur)\n    trace[\"provisoire\"] = not complet\n    sortie[\"trace\"] = trace\n    lignes_jour, abandons = [], []\n    for (cfg, g), x in sorted(par_run.items()):\n        lj = sens_v2.mesures_jour(x[\"sens\"], grappe_de)\n        for l in lj:\n            l.update(configuration=cfg, graine=g)\n        x[\"sens_jour\"] = lj\n        lignes_jour += lj\n        ab = sens_v2.apres_abandon(x[\"sens\"], grappe_de, vecteur_de)\n        for a in ab:\n            a.update(configuration=cfg, graine=g)\n        x[\"abandons\"] = ab\n        abandons += ab\n        fin = next((l for l in lj if l[\"jour\"] == jour_final(x[\"sens\"])), {})\n        r = x[\"resume\"]\n        x[\"indicateurs\"] = {\n            \"pic\": r[\"pic\"], \"jour_pic\": r[\"jour_pic\"], \"jour_declin\": r[\"jour_declin\"],\n            \"niveau_final\": r[\"niveau_final\"],\n            \"indice_sens_jour_final\": fin.get(\"indice_sens_partage\"),\n            \"diversite_finale\": fin.get(\"diversite_bits\"),\n            \"fidelite_regles\": x[\"fidelite\"].get(\"regles\"),\n            \"fidelite_llm_grand\": x[\"fidelite\"].get(\"llm_grand\"),\n            \"fidelite_llm_petit\": x[\"fidelite\"].get(\"llm_petit\")}\n    sortie[\"sens_jour\"] = lignes_jour\n    sortie[\"abandons\"] = abandons\n    sortie[\"abandons_resume\"] = {cfg: sens_v2.resumer_abandons(\n        [a for a in abandons if a[\"configuration\"] == cfg]) for cfg in c[\"configurations\"]}\n    entrees = [(rs[\"run\"], j, a, cs[\"texte\"]) for rs in runs_sens\n               for (a, j), cs in sorted(rs[\"cases\"].items()) if cs[\"statut\"] == \"valide\"]\n    sortie[\"h5\"] = classer_sens.mesures_h5(entrees, vecteur_de, grappe_de, permutations, 0)\n\n    tableau = {}\n    for cfg in c[\"configurations\"]:\n        xs = [x for (k, _), x in par_run.items() if k == cfg]\n        tableau[cfg] = {ind: resumer([x[\"indicateurs\"][ind] for x in xs]) for ind in INDICATEURS}\n        tableau[cfg][\"runs_valides\"] = len(xs)\n        tableau[cfg][\"graines\"] = sorted(x[\"graine\"] for x in xs)\n    sortie[\"tableau\"] = tableau\n\n    comparaisons = []\n    for cfg, d in c[\"configurations\"].items():\n        ref = d.get(\"reference\")\n        if not ref:\n            continue\n        paires = sorted(g for g in c[\"graines\"] if (ref, g) in par_run and (cfg, g) in par_run)\n        for ind in INDICATEURS:\n            ecarts = []\n            for g in paires:\n                a, b = par_run[(ref, g)][\"indicateurs\"][ind], par_run[(cfg, g)][\"indicateurs\"][ind]\n                ecarts.append(None if a is None or b is None else round(a - b, 4))\n            v = [e for e in ecarts if e is not None]\n            comparaisons.append({\"comparaison\": f\"{ref} - {cfg}\", \"variable\": d[\"variable\"],\n                                 \"indicateur\": ind, \"graines_appariees\": paires,\n                                 \"ecarts_par_graine\": ecarts,\n                                 \"ecart_moyen\": round(float(np.mean(v)), 4) if v else None,\n                                 \"n_paires\": len(v)})\n    sortie[\"comparaisons\"] = comparaisons\n\n    pred = None\n    if chemin_predictions:\n        try:\n            pred = predictions_v2.lire(chemin_predictions)\n        except (OSError, predictions_v2.StructureInvalide) as e:\n            sortie[\"predictions_erreur\"] = str(e)\n    if pred:\n        comp = []\n        for cfg in predictions_v2.CONFIGURATIONS:\n            xs = [x for (k, _), x in sorted(par_run.items()) if k == cfg]\n            for champ in predictions_v2.CHAMPS:\n                mesure = predictions_v2.MESURE_DE[champ]\n                comp.append({\"configuration\": cfg, \"champ\": champ, **predictions_v2.comparer(\n                    pred[cfg][champ], champ, [x[\"indicateurs\"][mesure] for x in xs])})\n        sortie[\"predictions\"] = comp\n    return sortie\n\n\n# ----------------------------------------------------------------- ecriture\ndef _csv(chemin, lignes, champs=None):\n    champs = champs or (list(lignes[0]) if lignes else [])\n    with open(chemin, \"x\", newline=\"\", encoding=\"utf-8\") as f:\n        w = csv.DictWriter(f, fieldnames=champs, extrasaction=\"ignore\")\n        w.writeheader()\n        for l in lignes:\n            w.writerow({k: (json.dumps(v, ensure_ascii=False) if isinstance(v, (list, dict))\n                            else v) for k, v in l.items()})\n\n\ndef _json(chemin, obj):\n    with open(chemin, \"x\", encoding=\"utf-8\") as f:\n        json.dump(obj, f, ensure_ascii=False, indent=2, default=str)\n\n\ndef versions(modele):\n    def ollama(chemin):\n        try:\n            with urllib.request.urlopen(f\"{classer_sens.OLLAMA}{chemin}\", timeout=5) as r:\n                return json.loads(r.read().decode(\"utf-8\"))\n        except (OSError, ValueError):\n            return None\n    import matplotlib\n    commit = subprocess.run([\"git\", \"rev-parse\", \"HEAD\"], cwd=RACINE, capture_output=True,\n                            text=True).stdout.strip() or None\n    return {\"python\": platform.python_version(), \"numpy\": np.__version__,\n            \"matplotlib\": matplotlib.__version__, \"ollama\": (ollama(\"/api/version\") or {}).get(\"version\"),\n            \"modele_embeddings\": modele, \"git_commit\": commit,\n            \"plateforme\": platform.platform()}\n\n\ndef info_modele(nom):\n    try:\n        with urllib.request.urlopen(f\"{classer_sens.OLLAMA}/api/tags\", timeout=5) as r:\n            for m in json.loads(r.read().decode(\"utf-8\"))[\"models\"]:\n                if m[\"name\"] in (nom, f\"{nom}:latest\"):\n                    return {\"nom\": m[\"name\"], \"digest\": m.get(\"digest\"),\n                            \"details\": m.get(\"details\")}\n    except (OSError, ValueError):\n        pass\n    return {\"nom\": nom, \"digest\": None}\n\n\ndef figures(s, c, dossier):\n    import matplotlib\n    matplotlib.use(\"Agg\")\n    import matplotlib.pyplot as plt\n    os.makedirs(dossier)\n    graines = c[\"graines\"]\n    cfgs = list(c[\"configurations\"])\n    noms = {k: f\"{k} — {v['nom']}\" for k, v in c[\"configurations\"].items()}\n    suffixe = \"\" if s[\"complet\"] else f\"\\n{PROVISOIRE}\"\n    par_run = s[\"par_run\"]\n    jours = list(range(0, s[\"jours\"] + 1))\n    plt.rcParams.update({\"axes.spines.top\": False, \"axes.spines.right\": False,\n                         \"axes.edgecolor\": \"#666666\", \"axes.labelcolor\": \"#191919\",\n                         \"xtick.color\": \"#666666\", \"ytick.color\": \"#666666\",\n                         \"axes.grid\": True, \"grid.color\": \"#e6e6e6\", \"grid.linewidth\": 0.8,\n                         \"font.size\": 9})\n\n    def serie_adoption(x):\n        a = x[\"sens\"][\"adoption\"]\n        return [a.get(j) for j in jours]\n\n    def serie_indice(x):\n        d = {l[\"jour\"]: l[\"indice_sens_partage\"] for l in x[\"sens_jour\"]}\n        return [d.get(j) for j in jours]\n\n    def par_graine(nom, titre, serie, ylabel):\n        fig, axes = plt.subplots(1, len(graines), figsize=(4.2 * len(graines), 3.6),\n                                 sharey=True, squeeze=False)\n        for ax, g in zip(axes[0], graines):\n            for cfg in cfgs:\n                x = par_run.get((cfg, g))\n                if x is None:\n                    continue\n                y = [np.nan if v is None else v for v in serie(x)]\n                ax.plot(jours, y, TRAITS[cfg], color=COULEURS[cfg], linewidth=2, label=noms[cfg])\n            manquants = [cfg for cfg in cfgs if (cfg, g) not in par_run]\n            ax.set_title(f\"graine {g}\" + (f\" (manque : {', '.join(manquants)})\" if manquants else \"\"))\n            ax.set_ylim(0, 1.02)\n            ax.set_xlim(0, s[\"jours\"])\n            ax.set_xlabel(\"jour\")\n        axes[0][0].set_ylabel(ylabel)\n        h, l = axes[0][0].get_legend_handles_labels()\n        for ax in axes[0][1:]:\n            if not h:\n                h, l = ax.get_legend_handles_labels()\n        fig.legend(h, l, loc=\"upper center\", ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.0))\n        fig.suptitle(titre + suffixe, y=1.08 if suffixe else 1.05, fontsize=10)\n        fig.tight_layout()\n        fig.savefig(os.path.join(dossier, nom), dpi=150, bbox_inches=\"tight\")\n        plt.close(fig)\n\n    par_graine(\"1_adoption.png\", \"Adoption jour par jour (part des 20 agents qui portent)\",\n               serie_adoption, \"adoption\")\n    par_graine(\"2_indice_sens.png\", \"Indice de sens partage jour par jour \"\n               \"(part des descriptions valides dans la plus grande grappe)\",\n               serie_indice, \"indice de sens partage\")\n\n    fig, axes = plt.subplots(len(cfgs), len(graines), figsize=(4.2 * len(graines),\n                                                               2.6 * len(cfgs)),\n                             sharex=True, sharey=True, squeeze=False)\n    for i, cfg in enumerate(cfgs):\n        for j, g in enumerate(graines):\n            ax = axes[i][j]\n            x = par_run.get((cfg, g))\n            if x is None:\n                ax.text(0.5, 0.5, \"run manquant\", ha=\"center\", va=\"center\",\n                        transform=ax.transAxes, color=\"#666666\")\n            else:\n                ax.plot(jours, [np.nan if v is None else v for v in serie_adoption(x)], \"-\",\n                        color=\"#191919\", linewidth=2, label=\"adoption (geste)\")\n                ax.plot(jours, [np.nan if v is None else v for v in serie_indice(x)], \"--\",\n                        color=COULEURS[cfg], linewidth=2, label=\"indice de sens partage\")\n            ax.set_ylim(0, 1.02)\n            if i == 0:\n                ax.set_title(f\"graine {g}\")\n            if j == 0:\n                ax.set_ylabel(noms[cfg])\n            if i == len(cfgs) - 1:\n                ax.set_xlabel(\"jour\")\n    h, l = [], []\n    for ax in axes.flat:\n        h, l = ax.get_legend_handles_labels()\n        if h:\n            break\n    fig.legend(h, l, loc=\"upper center\", ncol=2, frameon=False, bbox_to_anchor=(0.5, 1.0))\n    fig.suptitle(\"Adoption et sens partage : deux courbes, deux phenomenes\" + suffixe,\n                 y=1.05 if suffixe else 1.03, fontsize=10)\n    fig.tight_layout()\n    fig.savefig(os.path.join(dossier, \"3_adoption_et_sens.png\"), dpi=150, bbox_inches=\"tight\")\n    plt.close(fig)\n\n    for cle, fichier, titre in ((\"figures\", \"4_figure_populaire.png\", \"Figure populaire\"),\n                                (\"temoin\", \"5_temoin.png\", \"Agent ordinaire temoin\")):\n        fig, axes = plt.subplots(len(cfgs), len(graines), figsize=(4.2 * len(graines),\n                                                                   2.6 * len(cfgs)),\n                                 sharex=True, sharey=True, squeeze=False)\n        for i, cfg in enumerate(cfgs):\n            for j, g in enumerate(graines):\n                ax = axes[i][j]\n                x = par_run.get((cfg, g))\n                suivi = None\n                if x is not None:\n                    infl = x[\"resume\"].get(\"influence\") or {}\n                    suivi = (infl.get(\"figures\") or [None])[0] if cle == \"figures\" \\\n                        else infl.get(\"temoin\")\n                if suivi is None:\n                    ax.text(0.5, 0.5, \"run manquant\" if x is None else \"aucun agent suivi\",\n                            ha=\"center\", va=\"center\", transform=ax.transAxes, color=\"#666666\")\n                else:\n                    por = x[\"sens\"][\"porteurs\"]\n                    agents = x[\"sens\"][\"agents\"]\n                    aid = suivi[\"agent\"]\n                    grp = {a for a, v in agents.items() if v[\"groupe\"] == suivi[\"groupe\"] and a != aid}\n                    cmp_ = {a for a in agents if a != aid}\n                    taux = lambda ids, jj: (len(por[jj] & ids) / len(ids)) if ids and jj in por else np.nan\n                    for jj in suivi[\"jours_porte\"]:\n                        ax.axvspan(jj - 0.5, jj + 0.5, color=\"#e6e6e6\", linewidth=0)\n                    ax.plot(jours, [taux(grp, jj) for jj in jours], \"-\", color=COULEURS[cfg],\n                            linewidth=2, label=\"adoption de son groupe (hors lui)\")\n                    ax.plot(jours, [taux(cmp_, jj) for jj in jours], \"--\", color=\"#191919\",\n                            linewidth=2, label=\"adoption du campus (hors lui)\")\n                    for e in suivi[\"evenements\"]:\n                        ax.plot([e[\"jour\"]], [1.0], \"^\" if e[\"type\"] == \"adoption\" else \"v\",\n                                color=\"#191919\", markersize=8, linestyle=\"none\")\n                    ax.text(0.02, 0.92, f\"{suivi['nom']} ({suivi['profil']})\", fontsize=8,\n                            transform=ax.transAxes, color=\"#666666\")\n                ax.set_ylim(0, 1.05)\n                if i == 0:\n                    ax.set_title(f\"graine {g}\")\n                if j == 0:\n                    ax.set_ylabel(noms[cfg])\n                if i == len(cfgs) - 1:\n                    ax.set_xlabel(\"jour\")\n        h, l = [], []\n        for ax in axes.flat:\n            h, l = ax.get_legend_handles_labels()\n            if h:\n                break\n        fig.legend(h, l, loc=\"upper center\", ncol=2, frameon=False, bbox_to_anchor=(0.5, 1.0))\n        fig.suptitle(f\"{titre} : jours de port (fond gris), adoptions (triangle haut) et \"\n                     f\"abandons (triangle bas)\" + suffixe, y=1.05 if suffixe else 1.03,\n                     fontsize=10)\n        fig.tight_layout()\n        fig.savefig(os.path.join(dossier, fichier), dpi=150, bbox_inches=\"tight\")\n        plt.close(fig)\n\n\ndef _fmt(v):\n    return \"null\" if v is None else (f\"{v:.3f}\".rstrip(\"0\").rstrip(\".\") if isinstance(v, float)\n                                     else str(v))\n\n\ndef ecrire(s, c, sortie, modele):\n    os.makedirs(sortie, exist_ok=False)\n    statut = \"COMPLETE\" if s[\"complet\"] else PROVISOIRE\n    inv_lignes = [{\"configuration\": cfg, \"graine\": g, \"statut\": v[\"statut\"], \"run\": v[\"run\"],\n                   \"essais\": v[\"essais\"]} for (cfg, g), v in s[\"inventaire\"].items()]\n    _csv(os.path.join(sortie, \"inventaire_runs.csv\"), inv_lignes)\n    _json(os.path.join(sortie, \"versions.json\"), versions(modele))\n    par_run = s[\"par_run\"]\n    _csv(os.path.join(sortie, \"runs.csv\"),\n         [{\"configuration\": x[\"configuration\"], \"graine\": x[\"graine\"], \"run\": x[\"run\"],\n           **x.get(\"indicateurs\", {})} for _, x in sorted(par_run.items())],\n         [\"configuration\", \"graine\", \"run\", *INDICATEURS])\n    lignes = []\n    if \"tableau\" in s:\n        for cfg, t in s[\"tableau\"].items():\n            for ind in INDICATEURS:\n                lignes.append({\"statut_analyse\": statut, \"configuration\": cfg, \"indicateur\": ind,\n                               **t[ind], \"runs_valides\": t[\"runs_valides\"],\n                               \"graines\": t[\"graines\"]})\n        _csv(os.path.join(sortie, \"tableau_configurations.csv\"), lignes)\n        _csv(os.path.join(sortie, \"comparaisons_appariees.csv\"), s[\"comparaisons\"])\n        _csv(os.path.join(sortie, \"sens_par_jour.csv\"), s[\"sens_jour\"],\n             [\"configuration\", \"graine\", \"run\", \"jour\", \"adoption\", \"agents\", \"n_valides\",\n              \"n_agent_a_regles\", \"n_invalide\", \"n_sans_decision\", \"n_vide\", \"grappes_presentes\",\n              \"indice_sens_partage\", \"grappe_majoritaire\", \"diversite_bits\",\n              \"stabilite_individuelle\", \"n_comparables\", \"n_non_comparables\"])\n        ab_l = [{\"configuration\": a[\"configuration\"], \"graine\": a[\"graine\"], \"run\": a[\"run\"],\n                 \"agent\": a[\"agent\"], \"profil\": a[\"profil\"], \"jour_abandon\": a[\"jour_abandon\"],\n                 \"reference_jour\": (a[\"reference\"] or {}).get(\"jour\"),\n                 \"reference_grappe\": (a[\"reference\"] or {}).get(\"grappe\"),\n                 \"k\": e[\"k\"], \"etat\": e[\"etat\"], \"raison\": e.get(\"raison\"),\n                 \"grappe\": e.get(\"grappe\"), \"similarite\": e.get(\"similarite\")}\n                for a in s[\"abandons\"] for e in a[\"suivi\"]]\n        _csv(os.path.join(sortie, \"sens_apres_abandon.csv\"), ab_l,\n             [\"configuration\", \"graine\", \"run\", \"agent\", \"profil\", \"jour_abandon\",\n              \"reference_jour\", \"reference_grappe\", \"k\", \"etat\", \"raison\", \"grappe\", \"similarite\"])\n        _csv(os.path.join(sortie, \"sens_apres_abandon_resume.csv\"),\n             [{\"configuration\": cfg, **l} for cfg, ls in s[\"abandons_resume\"].items() for l in ls],\n             [\"configuration\", \"k\", \"abandons\", \"meme_grappe\", \"autre_grappe\", \"manquant\",\n              \"a_repris\", \"a_repris_avant\", \"fin_du_run\", \"sans_reference\", \"part_meme_grappe\",\n              \"similarite_moyenne\", \"n_similarites\"])\n        if s[\"h5\"]:\n            _csv(os.path.join(sortie, \"h5_similarites.csv\"), s[\"h5\"])\n        trace = dict(s[\"trace\"])\n        aff = trace.pop(\"affectations\")\n        _json(os.path.join(sortie, \"classement_sens.json\"), trace)\n        _csv(os.path.join(sortie, \"affectations_sens.csv\"), aff,\n             [\"run\", \"agent\", \"jour\", \"grappe\", \"texte\"])\n        infl = {x[\"run\"]: x[\"resume\"].get(\"influence\") for _, x in sorted(par_run.items())}\n        _json(os.path.join(sortie, \"influence.json\"), infl)\n        ev = []\n        for (cfg, g), x in sorted(par_run.items()):\n            i = x[\"resume\"].get(\"influence\") or {}\n            for role, suivi in [(\"figure\", f) for f in i.get(\"figures\") or []] + \\\n                               [(\"temoin\", i.get(\"temoin\"))]:\n                if not suivi:\n                    continue\n                for e in suivi[\"evenements\"]:\n                    ev.append({\"configuration\": cfg, \"graine\": g, \"run\": x[\"run\"], \"role\": role,\n                               \"agent\": suivi[\"agent\"], \"type\": e[\"type\"], \"jour\": e[\"jour\"],\n                               \"jour_final\": e[\"jour_final\"], \"complet\": e[\"complet\"],\n                               \"groupe_initial\": e[\"groupe\"][\"initial\"],\n                               \"groupe_final\": e[\"groupe\"][\"final\"],\n                               \"groupe_variation\": e[\"groupe\"][\"variation\"],\n                               \"campus_initial\": e[\"campus\"][\"initial\"],\n                               \"campus_final\": e[\"campus\"][\"final\"],\n                               \"campus_variation\": e[\"campus\"][\"variation\"],\n                               \"note\": e.get(\"note\")})\n        _csv(os.path.join(sortie, \"influence_evenements.csv\"), ev,\n             [\"configuration\", \"graine\", \"run\", \"role\", \"agent\", \"type\", \"jour\", \"jour_final\",\n              \"complet\", \"groupe_initial\", \"groupe_final\", \"groupe_variation\", \"campus_initial\",\n              \"campus_final\", \"campus_variation\", \"note\"])\n        _json(os.path.join(sortie, \"fidelite_detail.json\"),\n              {x[\"run\"]: x[\"fidelite_detail\"] for _, x in sorted(par_run.items())})\n        figures(s, c, os.path.join(sortie, \"figures\"))\n    if s.get(\"predictions\"):\n        _csv(os.path.join(sortie, \"predictions_comparaison.csv\"), s[\"predictions\"],\n             [\"configuration\", \"champ\", \"prediction\", \"forme\", \"statut\", \"moyenne_observee\",\n              \"min_observe\", \"max_observe\", \"runs\", \"runs_sans_valeur\", \"ecart\",\n              \"dans_intervalle\", \"observe\", \"accord\"])\n    rapport(s, c, sortie, statut)\n\n\ndef rapport(s, c, sortie, statut):\n    L_ = [f\"# Analyse de la campagne V2 : {statut}\", \"\",\n          f\"Ecrit le {datetime.now():%d/%m/%Y a %H:%M}. Campagne : `{os.path.relpath(c['_chemin'], RACINE)}`.\", \"\"]\n    if not s[\"complet\"]:\n        L_ += [f\"**{PROVISOIRE}.** Les statistiques portent sur les runs valides disponibles ; \"\n               \"le classement des sens changera quand des runs s'ajouteront. Aucun de ces \"\n               \"chiffres n'est un resultat definitif.\", \"\"]\n    L_ += [\"## Runs\", \"\", \"| Configuration | Graine | Statut | Run | Raisons (essais invalides) |\",\n           \"|---|---|---|---|---|\"]\n    for (cfg, g), v in s[\"inventaire\"].items():\n        raisons = \"; \".join(f\"{e['run']} : {', '.join(e['raisons'])}\" for e in v[\"essais\"]\n                            if not e[\"valide\"])\n        L_.append(f\"| {cfg} | {g} | {v['statut']} | {v['run'] or '-'} | {raisons or '-'} |\")\n    graines_ok = sorted({g for (_, g) in s[\"valides\"]})\n    L_ += [\"\", f\"Runs valides : {len(s['valides'])} sur {len(s['inventaire'])} ; graines \"\n           f\"representees : {graines_ok or 'aucune'}.\", \"\"]\n    if \"tableau\" not in s:\n        L_ += [\"Aucun run valide : rien a analyser.\"]\n    else:\n        L_ += [\"## Resultats par configuration\", \"\",\n               \"Moyenne [min ; max] (n runs valides). `null` : jour du declin jamais atteint \"\n               \"(compte entre parentheses). Jours numerotes comme les releves.\", \"\",\n               \"| Indicateur | \" + \" | \".join(c[\"configurations\"]) + \" |\",\n               \"|---|\" + \"---|\" * len(c[\"configurations\"])]\n        for ind in INDICATEURS:\n            cases = []\n            for cfg in c[\"configurations\"]:\n                t = s[\"tableau\"][cfg][ind]\n                if t[\"n\"] == 0:\n                    cases.append(f\"null (n = {t['n_null']})\" if t[\"n_null\"] else \"-\")\n                else:\n                    cases.append(f\"{_fmt(t['moyenne'])} [{_fmt(t['min'])} ; {_fmt(t['max'])}] \"\n                                 f\"(n = {t['n']}\" + (f\", null : {t['n_null']}\" if t[\"n_null\"] else \"\")\n                                 + \")\")\n            L_.append(f\"| {ind} | \" + \" | \".join(cases) + \" |\")\n        n_cfg = {cfg: s[\"tableau\"][cfg][\"runs_valides\"] for cfg in c[\"configurations\"]}\n        L_ += [\"\", \"Runs valides par configuration : \"\n               + \", \".join(f\"{k} {v}\" for k, v in n_cfg.items())\n               + (\" : nombres differents, comparer seulement les ecarts apparies ci-dessous.\"\n                  if len(set(n_cfg.values())) > 1 else \".\"), \"\",\n               \"## Comparaisons appariees par graine\", \"\",\n               \"| Comparaison | Indicateur | Graines | Ecarts par graine | Ecart moyen | Paires |\",\n               \"|---|---|---|---|---|---|\"]\n        for x in s[\"comparaisons\"]:\n            L_.append(f\"| {x['comparaison']} ({x['variable']}) | {x['indicateur']} | \"\n                      f\"{x['graines_appariees']} | {[_fmt(e) for e in x['ecarts_par_graine']]} | \"\n                      f\"{_fmt(x['ecart_moyen'])} | {x['n_paires']} |\")\n        t = s[\"trace\"]\n        L_ += [\"\", \"## Classement des sens (commun a tous les runs analyses)\", \"\",\n               f\"- Modele : {t['modele_embeddings']} ; algorithme : {t['algorithme']}.\",\n               f\"- Parametres : {t['parametres']} ; critere : {t['critere_nombre_de_groupes']}.\",\n               f\"- Groupes : {t['nombre_de_groupes']} (structure \"\n               f\"{'retenue' if t['structure_retenue'] else 'NON retenue : indices non interpretables'}) ;\"\n               f\" silhouettes {t['silhouettes']}.\",\n               f\"- Descriptions traitees : {t['descriptions_traitees']} ({t['textes_distincts']} \"\n               f\"textes distincts) ; cases exclues : {t['cases_exclues']}.\",\n               \"- Les cases exclues (agents a regles, pionnieres sans decision ce jour-la, \"\n               \"decisions invalides) ne sont jamais une grappe : `sens_par_jour.csv` les compte \"\n               \"jour par jour.\", \"\",\n               \"## Sens apres abandon (par configuration, k jours apres l'abandon)\", \"\",\n               \"| Configuration | k | Abandons | Meme grappe | Autre grappe | Manquant | \"\n               \"Part meme grappe | Similarite moyenne |\", \"|---|---|---|---|---|---|---|---|\"]\n        for cfg, ls in s[\"abandons_resume\"].items():\n            for l in ls:\n                L_.append(f\"| {cfg} | {l['k']} | {l['abandons']} | {l.get('meme_grappe', 0)} | \"\n                          f\"{l.get('autre_grappe', 0)} | {l.get('manquant', 0)} | \"\n                          f\"{_fmt(l['part_meme_grappe'])} | {_fmt(l['similarite_moyenne'])} |\")\n    L_ += [\"\", \"## Predictions (PREDICTIONS_V2.md, lu sans modification)\", \"\"]\n    if s.get(\"predictions_erreur\"):\n        L_.append(f\"Predictions illisibles : {s['predictions_erreur']}\")\n    elif s.get(\"predictions\"):\n        L_ += [\"| Configuration | Champ | Prediction | Mesure (moyenne [min ; max]) | Ecart |\",\n               \"|---|---|---|---|---|\"]\n        for p in s[\"predictions\"]:\n            if p[\"statut\"] != \"comparee\":\n                L_.append(f\"| {p['configuration']} | {p['champ']} | {p['prediction'] or '-'} | \"\n                          f\"{p['statut']} | - |\")\n            elif \"observe\" in p:\n                L_.append(f\"| {p['configuration']} | {p['champ']} | {p['prediction']} | \"\n                          f\"{p['observe']} | {'accord' if p['accord'] else 'desaccord'} |\")\n            else:\n                L_.append(f\"| {p['configuration']} | {p['champ']} | {p['prediction']} | \"\n                          f\"{_fmt(p['moyenne_observee'])} [{_fmt(p['min_observe'])} ; \"\n                          f\"{_fmt(p['max_observe'])}] | {_fmt(p['ecart'])} |\")\n    if \"tableau\" in s:\n        L_ += [\"\", \"## Figures\", \"\", \"`figures/1_adoption.png`, `2_indice_sens.png`, \"\n               \"`3_adoption_et_sens.png`, `4_figure_populaire.png`, `5_temoin.png` ; \"\n               \"les donnees de chaque figure sont dans les CSV a cote.\"]\n    with open(os.path.join(sortie, \"RAPPORT.md\"), \"x\", encoding=\"utf-8\") as f:\n        f.write(\"\\n\".join(L_) + \"\\n\")\n\n\ndef main(argv=None):\n    p = argparse.ArgumentParser(description=__doc__,\n                                formatter_class=argparse.RawDescriptionHelpFormatter)\n    p.add_argument(\"--campagne\", default=os.path.join(RACINE, \"config\", \"campagne_v2.json\"))\n    p.add_argument(\"--predictions\", default=os.path.join(RACINE, \"PREDICTIONS_V2.md\"))\n    p.add_argument(\"--modele-embedding\", default=\"bge-m3\")\n    p.add_argument(\"--annotateur\", default=\"qwen2.5:7b\")\n    p.add_argument(\"--sans-etiquettes\", action=\"store_true\")\n    p.add_argument(\"--juge\", default=None,\n                   help=\"modele du juge de fidelite a l'aveugle (defaut : aucun, attentes claires seulement)\")\n    p.add_argument(\"--permutations\", type=int, default=1000)\n    p.add_argument(\"--kmax\", type=int, default=8)\n    p.add_argument(\"--seuil-silhouette\", type=float, default=0.25)\n    p.add_argument(\"--sortie\", default=None)\n    a = p.parse_args(argv)\n    c = L.charger(a.campagne)\n    sortie = a.sortie or os.path.join(RACINE, \"resultats\", \"v2\",\n                                      f\"analyse_{datetime.now():%Y%m%d_%H%M%S}\")\n    if os.path.exists(sortie):\n        raise SystemExit(f\"{sortie} existe deja : une analyse n'ecrase jamais une autre.\")\n    classer_sens.verifier_modele(a.modele_embedding)\n    modele = info_modele(a.modele_embedding)\n    annot = None if a.sans_etiquettes else classer_sens.annotateur_ollama(a.annotateur)\n    juge = fidelite_roles.juge_ollama(a.juge) if a.juge else None\n    s = analyser(c, classer_sens.plongeur_ollama(a.modele_embedding), modele, annot, juge,\n                 a.permutations, a.kmax, a.seuil_silhouette, a.predictions)\n    ecrire(s, c, sortie, modele)\n    print((\"Analyse complete\" if s[\"complet\"] else PROVISOIRE)\n          + f\" : {len(s['valides'])} run(s) valide(s) sur {len(s['inventaire'])}.\")\n    manquants = [f\"{cfg}{g} ({v['statut']})\" for (cfg, g), v in s[\"inventaire\"].items()\n                 if v[\"statut\"] != \"valide\"]\n    if manquants:\n        print(\"Manquants ou invalides : \" + \", \".join(manquants))\n    print(f\"Ecrit dans {sortie}\")\n    return s\n\n\nif __name__ == \"__main__\":\n    main()\n"
+  },
+  "moteur": {
+   "simuler.py": "sha256:3fd081a7b75d017b81165f0e7f54c5040891dc7bbe2fcfbbeecee94f2789475d",
+   "ephemere/__init__.py": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "ephemere/agents_llm.py": "sha256:e2d20be7bf8cc393f520f45d40361ad4de619f24e4f071abc0fc2a1bf0f51b10",
+   "ephemere/archive.py": "sha256:6868125d642aed8912b9db24e8fa1a176a064c08052d3cda0b946d2ef38d3142",
+   "ephemere/boucle_v2.py": "sha256:5b0ccd2b045967c5699d2cca8740914a0acf9e3b474060bb2aa4abd47f70a845",
+   "ephemere/bus.py": "sha256:e66e30fd5b0f1c9523b8e0b88c1aad8ce3e45d9e5ce60304f53f5c2ddbb47614",
+   "ephemere/campus.py": "sha256:3008e92dc496501e0f19a176a6d5efe2734381e221b9ca9a265ee2b0526454aa",
+   "ephemere/commandes.py": "sha256:6102c8b59e41399d9b681e54a3841f3351afd5dccd1021169a09abb798870b6d",
+   "ephemere/contrat.py": "sha256:654539b21953e4cebf2f2a82c17529466b56ca46ffe31737700a95ff63a16c78",
+   "ephemere/dialogue.py": "sha256:d02a6c5f71a686f806b42f9872455024a0c8bbf302ff7b9ef9b0ae90346f49c9",
+   "ephemere/graines.py": "sha256:860c2300da7dd230067c58b1a119cd5e769a9585a7b42a389acd4ca83691c91f",
+   "ephemere/horloge.py": "sha256:0f6c1e1b3bf264d1a3c234ceb724333ea264dd6d910f5b660281da751926c70d",
+   "ephemere/indicateurs.py": "sha256:6fa042564d4ad77bb55b2c7fac95fbf8ff6cb1ebbd19dd2af701493dda1cb0f1",
+   "ephemere/journal.py": "sha256:069b25f9a24d6d3e9acb09ac3bcb1146629176c16e26339e8bdc4baa8cc736ca",
+   "ephemere/llm.py": "sha256:d28381496357413d82d09928a406b9ae9997b58c9fd7c8c64529e806b49a8d66",
+   "ephemere/mesures_llm.py": "sha256:a5b836183426ad58e4ab417582260c0c86fce5810ba6d6915656e737e5af1c31",
+   "ephemere/metriques_v2.py": "sha256:369adb7fe8d7dfa94c356464a16edb09402ac12d87e90e1e4e6e1da4a8a05624",
+   "ephemere/monde.py": "sha256:506221878e092614326b881887274eccfd08c6220fca558b4d312d6bfc119eb5",
+   "ephemere/monde_v2.py": "sha256:c741a332a9f3f73f03148ce59bbd770cf0c9fef45bb1bb395ff9a9915d49bc6d",
+   "ephemere/narration.py": "sha256:9008dff43ae90e4b14c3154b36477e7345e876228def6fccd9b865ce5151495a",
+   "ephemere/perception_v2.py": "sha256:424938aa89a0f88cacb6c422069015f5c8fd5698caec0c40a1f1e419339fb396",
+   "ephemere/population.py": "sha256:1b57959935f81f0628d26cbb73f599e5f159fca45fdc228839edc418da05903b",
+   "ephemere/population_v2.py": "sha256:9ba3ad19393bbece821b5d482222dd54ed79f8d150d9650e8af34aba9aff05ab",
+   "ephemere/predictions_v2.py": "sha256:9e2479db0ff16875097b2291cd5d5bd7ce91c3ef6cc0475374107e73c7114bd0",
+   "ephemere/rag.py": "sha256:cddbf81bd6ca1d9fe2800b6937c616b7f31800deadfcf2ff0eb55bbac51b054f",
+   "ephemere/regles_ephemere_v2.py": "sha256:a80ab19e4d8228bedc3f7b39c60d285050997a21a2374c15ff02ebe965a8c259",
+   "ephemere/regles_v1.py": "sha256:3c01f20c7950d447bb00fc0a7e468dc27b54416b23dc316f46ae40ca8f5bb867",
+   "ephemere/regles_v2.py": "sha256:f677b892a0789b132b3e123beb97438bbb30c2aeb3c7cb8c439e7276da1b52ba",
+   "ephemere/reseau.py": "sha256:1470cbfdd70ec8d855e5173720b3b03b5539730f57c82c5c27ddbc809cd194ed",
+   "ephemere/sens_v2.py": "sha256:b8ac25349fb08a91afdb086cd3f9d4f5d9ff038511078017366453dde14adac7"
+  },
+  "sources": null
+ },
+ "entete": {
+  "fichier": "v2A_validation_2j_g1.archive.json",
+  "config": "sha256:6cf7c3f58a133a22ef6ab067a2edb490c968718c1a076c05f07690ea84d71892",
+  "corpus": "sha256:58de66509f664a7207d13e77bde2c5ac170517a822bbe7e3141b3d609f283a4c",
+  "prompts": "sha256:7170d249b395757fc592e4c4fd2aaa79139552fcaf1582ca8b97d0fabfe82908",
+  "git_commit": "16ea79102444fb9d2fdc9a3dc2fb6b22ade1a690",
+  "git_propre": false
+ }
+}

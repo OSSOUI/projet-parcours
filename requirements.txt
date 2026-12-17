@@ -4,3 +4,8 @@ kafka-python>=2.0,<3        # publication et lecture du topic Kafka
 websockets>=12              # pont.py -> scene Godot
 # Facultatif : mesure de l'energie des runs (exigence E4)
 # codecarbon>=2.3
+# Analyse de la V2 (classer_sens.py, analyser_campagne_v2.py), pas la simulation.
+# Versions de l'environnement de reference (.venv du Mac, Python 3.15.0), 17/12/2026.
+# Embeddings : Ollama 0.40.22, modele bge-m3 (digest 790764642607), hors pip.
+numpy==2.5.4
+matplotlib==3.11.2
