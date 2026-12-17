@@ -7,6 +7,54 @@ Un lundi, deux étudiantes de l'atelier de design nouent un ruban à leur poigne
 La simulation observe ce que ce ruban finit par **vouloir dire** pour le campus,
 et si ce sens se stabilise, se fragmente ou s'effondre.
 
+## Branches, tag et démonstration (état du 17/12/2026)
+
+| Référence | Rôle |
+|---|---|
+| tag `soutenance-v1` (`352736c`) | État gelé de la V1 pour la soutenance : runs de comparaison V1, sorties Q1/Q2, test pionnier-foule. Point de départ de `v2`. |
+| branche `main` (défaut) | V1 stabilisée (contrat d'événements, pont, Kafka, scène Godot 2D/3D). |
+| branche `demo-v1` | La démonstration Godot finale de la V1 : bande d'état, inspection, injections, plein écran, décor. Modèle des agents inchangé. |
+| branche `v2` | La V2 du modèle (personnalités, perception, lassitude probabiliste, temps de décision, sens libre), son lanceur de campagne et son analyse ; bilan dans `BILAN_V2.md`. |
+
+### Démo en rejeu (sans Kafka, sans LLM)
+
+```bash
+git checkout demo-v1
+python3 pont.py --rejeu runs/exp_reference_llm_reference_01.jsonl
+# dans un second terminal (ou ouvrir godot/ dans l'éditeur et lancer la scène) :
+/chemin/vers/Godot --path godot
+```
+
+En rejeu, la scène pilote la lecture (pause, reprise, saut à un jour). Touches : V plan 2D/3D, T panneau, P plein écran, X décor, Maj+X micro-animations, clic sur un étudiant : sa fiche. Les valeurs absentes du flux (latences en rejeu, appels LLM avant le bilan) s'affichent « N/D ».
+
+### Un run V1
+
+```bash
+git checkout main            # ou soutenance-v1
+python3 simuler.py --agents 20 --jours 25 --mode synchrone --fournisseur ollama --nom mon_run_v1
+python3 simuler.py --agents 20 --jours 25 --tout-regles --nom baseline   # sans LLM
+```
+
+### Un run V2
+
+```bash
+git checkout v2
+# un run isolé (configuration A : V2 complète)
+python3 simuler.py --config config/tessaline_ephemere_v2.json --agents 20 --jours 25 \
+    --mode synchrone --graine 1 --fournisseur ollama --lassitude-proba --nom mon_run_v2
+# la campagne exploratoire du 17/12 (A, B sans lassitude, A + tendance rivale programmée au jour 12 ;
+# synchrone, 1 graine, sans prédictions) ; une injection se programme avec --injection NATURE@JOUR
+python3 lancer_campagne_v2.py --campagne config/campagne_v2_exploratoire.json --exploratoire
+python3 analyser_campagne_v2.py --campagne config/campagne_v2_exploratoire.json --exploratoire
+```
+
+### Versions et modèles
+
+- Python 3 (testé en 3.15.0) ; `pip install -r requirements.txt` pour le pont et l'analyse (numpy, matplotlib).
+- Godot 4.7 (testé en 4.7.2 stable).
+- Ollama 0.40.22 ; modèles : `qwen2.5:7b` (digest `845dbda0ea48`, grand modèle V1 et tous les agents LLM de la V2), `qwen2.5:3b` (petit modèle V1), `bge-m3` (embeddings de l'analyse V2 du sens).
+- Kafka (`docker compose up -d`) seulement pour le suivi en direct ; le rejeu n'en a pas besoin.
+
 ## Lancer
 
 ```bash
