@@ -44,6 +44,7 @@ signal batiment_clique(groupe: String)
 
 const Personnage := preload("res://personnage3d.gd")
 const Charte := preload("res://theme_ephemere.gd")
+const Representation := preload("res://representation.gd")
 
 const COLONNE := 13.0        # écart entre centres de bâtiments, en mètres (15 avant le 17/12)
 const RANG := 17.0           # 20 avant le 17/12 : un campus plus resserré, mieux cadré
@@ -455,6 +456,7 @@ func _construire_agents() -> void:
 			p.construire(app, habit.lightened(app["nuance"]) if app["nuance"] > 0
 				else habit.darkened(-app["nuance"]), prenom, police)
 			p.position = _places[id]
+			p.rotation.y = _regard(id)
 			_agents.add_child(p)
 			var champ := VisibleOnScreenNotifier3D.new()
 			champ.aabb = AABB(Vector3(-0.5, 0.0, -0.5), Vector3(1.0, 2.3, 1.0))
@@ -1606,10 +1608,16 @@ func vider_animations() -> void:
 	for id in _marches.keys() + _sauts.keys() + _echanges.keys():
 		if _perso.has(id):
 			(_perso[id] as Node3D).position = _places[id]
-			(_perso[id] as Node3D).rotation.y = 0.0
+			(_perso[id] as Node3D).rotation.y = _regard(id)
 	_marches.clear()
 	_sauts.clear()
 	_echanges.clear()
+
+
+func _regard(id: String) -> float:
+	## Orientation de repos : face à la caméra, à ±16° près, fixe et tirée de
+	## l'identifiant (aucune donnée) : la foule paraît moins alignée au cordeau.
+	return deg_to_rad(float(Representation.empreinte(id + ":regard") % 33 - 16))
 
 
 func _position(id: String) -> Vector3:
@@ -1774,7 +1782,7 @@ func _animer(delta: float) -> void:
 				if not _hors_champ.has(id):
 					p.echanger(_t)
 			elif not _hors_champ.has(id):
-				p.rotation.y = lerp_angle(p.rotation.y, 0.0, 1.0 - exp(-4.0 * delta))
+				p.rotation.y = lerp_angle(p.rotation.y, _regard(id), 1.0 - exp(-4.0 * delta))
 				p.attendre(_t)
 		var hauteur := 0.0
 		if _sauts.has(id):
