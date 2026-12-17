@@ -321,3 +321,99 @@ Resultats sur les deux runs reels courts (5 agents, 3 jours, classement commun a
 - Corrige en preparant l'estimation : Ollama 0.40.22 + bge-m3 refuse une requete d'environ 300 textes (HTTP 400) ; `classer_sens.plongeur_ollama` envoyait tout d'un coup, une campagne (~2 000 textes) aurait echoue. Lots fixes de 64 textes (`LOT_EMBEDDINGS`, ecrit dans la trace) ; verifie : un texte a le meme vecteur seul ou dans un lot (ecart 0,0) ; 2 000 textes en 32 s.
 - `requirements.txt` : numpy 2.5.4 et matplotlib 3.11.2 (analyse seulement ; la simulation n'en depend pas). matplotlib installe dans le `.venv` ; plotly non installe (pas de figure interactive).
 - Tests : `tests/test_v2_analyse.py` (38 verifications) : lecture et comparaison des predictions ; campagne complete simulee (6 runs) ; predictions non renseignees ; deux graines sur trois ; run invalide (journal sans bilan) exclu et comparaisons reduites a la graine appariee ; vrais runs : le run 9.4 est valide et analyse (B et C absents, provisoire), le run reel du lot 5 est refuse avec sa raison (chemin absolu du corpus dans son manifeste). Suite : 52 verts, les 4 echecs de reference.
+
+---
+
+# Bilan final de la mission 2 (lots 6 a 10)
+
+## 1. Modifications par lot
+
+| Lot | Modifications | Fichiers | Tests | Commit |
+|---|---|---|---|---|
+| 6 | option `--sans-memoire` | `simuler.py`, `ephemere/agents_llm.py`, `tests/client_simule.py` | `test_v2_sans_memoire.py` 19/19 ; suite 48 verts + 4 echecs de reference | `72c3d4b` |
+| 7 | figure populaire et agent temoin dans le resume | `ephemere/metriques_v2.py` | `test_v2_influence.py` 19/19 | `adbc9f3` |
+| 8 | adoption et sens par jour, manquants explicites, stabilite, sens apres abandon, classement commun ; CAH rapide | `ephemere/sens_v2.py`, `classer_sens.py` | `test_v2_sens_jour.py` 28/28 ; `test_v2_sens` 48, `test_v2_h5` 22 | `db53596` |
+| 9 | campagne A/B/C, lanceur, `--dossier`, predictions du protocole ; run reel court | `config/campagne_v2.json`, `lancer_campagne_v2.py`, `ephemere/predictions_v2.py`, `PREDICTIONS_V2.md`, `simuler.py`, `ephemere/metriques_v2.py`, `tests/test_v2_metriques.py` | `test_v2_campagne.py` 38/38, `test_v2_metriques.py` 33/33 ; suite 51 verts + 4 | `16ea791`, `e70e752` |
+| 10 | script d'analyse, figures, embeddings par lots, dependances | `analyser_campagne_v2.py`, `classer_sens.py`, `ephemere/sens_v2.py`, `requirements.txt` | `test_v2_analyse.py` 38/38 ; suite 52 verts + 4 | `626ceb8` |
+
+Suite complete apres le lot 10 : 52 verts ; les 4 echecs sont ceux de la reference V1 (`test_contexte_memoire`, `test_interactions`, `test_memoire_niveaux`, `test_rag_memoire`), pas un de plus. La reproductibilite V1 (`test_v2_reproductibilite_v1`, 12 runs et 7 rejeux) reste verte. Kafka, le pont et Godot ne sont pas modifies.
+
+## 2. Tests et resultats
+
+Detailles dans les sections des lots ci-dessus : diff exact du prompt avec et sans memoire (lot 6) ; tableau de validation de la figure (lot 7) ; mesures de sens et de stabilite sur les runs reels courts (lot 8) ; tests du lanceur et run 9.4 (lot 9) ; tests de l'analyse (lot 10). Aucun resultat experimental n'existe : la campagne n'a pas ete lancee, et toutes les campagnes des tests sont simulees (LLM et embeddings simules).
+
+## 3. Elements non faits ou fragiles
+
+- **Personnalites non validees, dont la figure populaire.** Ce qui manque : Ines (figure), Lea, Karim, Nora ne passent pas la validation 1.4 ; l'adoption de la figure n'a jamais ete testee ; la validation entiere date de l'ancien prompt (compteur exact du campus, sans sens libre). Pourquoi : hors de cette mission, et les personnalites ne se reecrivent pas ici (vos reecritures de Nora et Karim ne sont pas dans la config). Consequence : la campagne tournerait avec ces textes ; un effet nul de la figure pourrait venir d'une figure qui n'adopte jamais. A faire : decider des textes, puis revalider sur le prompt final (bloc de revalidation prevu) AVANT la campagne, car changer la config apres invaliderait la comparaison.
+- **Sens absent pour une partie des agents.** Agents a regles (8 sur 20 pour la graine 1) : aucun texte, non applicable. Pionnieres (3 pour la graine 1) : elles se relaient en synchrone (comportement V1), donc une description un jour sur deux, et jamais deux jours consecutifs (verifie sur le run 9.4) : elles n'entrent jamais dans la stabilite individuelle. Consequence : les mesures du sens portent sur 9 a 11 agents par jour, et la stabilite sur les agents LLM non pionniers. Tout est compte comme manquant explicite. A faire si vous le jugez necessaire : une question de sens sans decision pour les pionnieres les jours ou elles ne decident pas (nouveau mecanisme, non fait).
+- **Memoire residuelle dans C** : l'observation precedente (« a ton passage precedent... ») et la duree de port restent dans le prompt (gardees identiques, comme demande). L'effet mesure A - C est celui des trois blocs retires, pas de toute memoire.
+- **Fidelite par moteur limitee** : sans `--juge`, seuls les agents a regles et la refractaire variante 0 (LLM) ont une mesure ; la colonne `fidelite_llm_grand` ne represente donc que cette variante. Le juge a l'aveugle n'a jamais tourne sur des donnees reelles (environ 2 000 decisions, 2 a 3 h).
+- **Classement des sens** : unite = texte distinct (non pondere), seuil de silhouette 0,25 et kmax 8 choisis par moi ; jamais execute sur une vraie campagne. Les grappes d'une analyse provisoire peuvent changer a l'analyse finale.
+- **Puissance** : 3 graines par configuration ; les comparaisons sont des ecarts apparies descriptifs, sans test statistique.
+- **Manifeste et fichiers non suivis** : l'archive met `git_propre: false` des qu'un fichier non suivi existe, alors que le lanceur ne refuse que les modifications de fichiers suivis. Le commit enregistre reste juste ; lancer la campagne sans fichier non suivi dans le depot evite l'ambiguite.
+- **Conventions de jour** : `sens_v2` et l'analyse comptent les jours comme les releves ; `classer_sens.py` lance seul (H5 du lot 5) compte a partir de J02. Les deux sont documentes ; l'analyse n'utilise que la premiere.
+- **Runs courts du lot 5** : leur manifeste contient le chemin absolu du corpus (ecrit avant la correction) : le lanceur les refuse, a juste titre ; ils ne font pas partie du protocole.
+- **Asynchrone** : hors du protocole ; la duree simulee par moteur (60/30/0 min) reste un facteur confondant a corriger avant toute comparaison synchrone/asynchrone.
+
+## 4. Estimation de la campagne
+
+Mesure (run 9.4, A, graine 1, 2 jours, 20 agents dont 12 LLM) : 21 appels, 4,8 s par appel en moyenne, 101,7 s de simulation, soit 50,8 s par jour simule (10,5 appels par jour, les pionnieres se relayant) ; preparation 0,2 s par run ; premier appel 8,3 s (chargement du modele).
+
+- Simulation, par run de 25 jours : 25 x 50,8 s = 21 min a latence constante. Le prompt grossit avec la memoire (souvenirs, historique du sens, fil) : environ 5 a 6 s par appel en fin de run, d'ou 20 a 30 min par run (C un peu plus court, sans memoire).
+- Neuf runs : 3 h a 4 h 30, environ 3 h 30 au centre ; deux triplets : 2 h a 3 h.
+- Preparation : moins d'une seconde par run, plus un chargement du modele (quelques secondes) au premier run.
+- Analyse (sans juge) : embeddings d'environ 2 000 textes distincts 35 s (mesure : 2 000 textes en 32 s), classement 10 s, references de hasard H5, etiquettes (8 appels au plus) et figures : 2 a 3 min. Avec `--juge` : 2 a 3 h de plus.
+- Limites : 2 jours seulement, sur une machine sans autre charge ; la croissance du prompt est estimee, pas mesuree ; les jours de forte publication allongent le fil ; `--kafka` et la mesure d'energie ajoutent peu. Lire la duree reelle de A1 dans `runs/campagne_v2/campagne.jsonl` et recaler l'estimation des le premier run.
+
+## 5. Commandes exactes
+
+Depuis le depot de la branche `v2` (worktree `/Users/chiaramegane/projet-parcours-v2`), avec le Python du `.venv` :
+
+```
+cd /Users/chiaramegane/projet-parcours-v2
+P=/Users/chiaramegane/projet-parcours/.venv/bin/python
+
+# 0. Remplir les 15 champs de PREDICTIONS_V2.md, puis les commiter AVANT tout run
+git add PREDICTIONS_V2.md && git commit -m "docs(v2): predictions du protocole"
+
+# 1. Verifier sans rien lancer (predictions, configurations, runs deja faits)
+$P lancer_campagne_v2.py --verifier
+
+# 2. Lancer la campagne complete (A1 B1 C1, A2 B2 C2, A3 B3 C3)
+$P lancer_campagne_v2.py
+
+# 3. Reprendre apres une interruption : la meme commande (runs valides sautes,
+#    runs invalides gardes et relances sous _r2)
+$P lancer_campagne_v2.py
+#    seulement certaines graines :
+$P lancer_campagne_v2.py --graines 1 2
+
+# 4. Analyse (campagne complete ou provisoire), dans resultats/v2/analyse_<date>_<heure>/
+$P analyser_campagne_v2.py
+#    sans etiquettes LLM des grappes, ou avec le juge de fidelite a l'aveugle :
+$P analyser_campagne_v2.py --sans-etiquettes
+$P analyser_campagne_v2.py --juge qwen2.5:7b
+
+# 5. Suivi dans Godot (facultatif) : Kafka, le pont, la scene, puis la campagne avec --kafka
+docker start ephemere-kafka            # ou : docker compose up -d kafka
+$P pont.py                             # second terminal ; puis ouvrir le projet godot/ et lancer la scene
+$P lancer_campagne_v2.py --kafka       # ou --kafka hote:port
+
+# Push (non execute)
+git push -u origin v2
+git push origin soutenance-v1
+git push -u origin demo-v1
+```
+## 6. Preparation de l'oral (fichiers modifies ou crees par la mission 2)
+
+- `simuler.py` : le simulateur, qui fait tourner un run. J'y ai ajoute deux options. `--sans-memoire` coupe l'injection de la memoire dans le prompt des agents LLM : c'est la variable de la configuration C. `--dossier` choisit ou ecrire le run, pour separer la campagne du run de validation. Sans ces options, rien ne change : la V1 reste reproductible, verifie par la suite de tests (memes 4 echecs de reference, pas un de plus).
+- `ephemere/agents_llm.py` : construit le prompt de chaque agent LLM. Avec `sans_memoire`, le bloc « Ce dont tu te souviens » ne montre ni decisions passees, ni messages recus, ni historique du sens ; tout le reste est identique a l'octet pres, ce que prouve le test du diff (30 appels compares sur le meme etat du monde). Raison scientifique : isoler l'effet de la memoire, a personnalite, perception, fil et documents constants.
+- `ephemere/metriques_v2.py` : le resume de chaque run. Ajout du suivi de la figure populaire et d'un agent ordinaire tire au hasard avec la graine du run : jours de port, et apres chaque adoption ou abandon, l'adoption de son groupe et du campus au jour du changement et deux jours apres, hors de l'agent lui-meme. Si le run finit trop tot, la mesure est dite incomplete au lieu d'etre inventee. Le temoin donne une ligne de base : une figure n'a d'influence que si elle fait mieux qu'un agent quelconque.
+- `ephemere/sens_v2.py` (nouveau) : separe le geste (porter) du sens (ce que le ruban veut dire). Chaque agent, chaque jour, a une case ; les cases sans description (agent a regles, pas de decision, decision invalide) sont des manquants comptes avec leur raison, jamais une grappe. Il calcule l'indice de sens partage, la diversite (entropie), la stabilite individuelle (avec son denominateur explicite) et le devenir du sens apres un abandon. Le classement des sens est fait une seule fois pour tous les runs, pour que les grappes soient comparables entre A, B et C.
+- `classer_sens.py` : l'algorithme de regroupement des sens. La version d'origine etait cubique en Python et ne tenait pas 2 500 descriptions ; je l'ai remplacee par le meme algorithme (lien moyen) avec une mise a jour incrementale. Un test montre que les partitions, les silhouettes et le nombre de groupes sont identiques a l'ancienne version sur 25 jeux aleatoires ; 2 500 textes passent en 10 s.
+- `config/campagne_v2.json` (nouveau) : le protocole en donnees : un seul fichier de config pour A, B et C, les options qui les distinguent, les graines 1 a 3, 20 agents, 25 jours, synchrone, le seuil de validite. Changer le protocole ne demande pas de toucher au code.
+- `lancer_campagne_v2.py` (nouveau) : lance les 9 runs graine par graine. Il refuse de demarrer si une prediction est vide, si deux configurations different par autre chose que la variable etudiee, ou si le code a change en cours de campagne. Il valide chaque run (bilan, manifeste, 25 jours, donnees du sens, aucun rejet) ; il saute un run valide, garde un run invalide et le relance sous un nouveau nom. Garantie : on peut interrompre et reprendre sans jamais perdre ni melanger un run.
+- `ephemere/predictions_v2.py` (nouveau) : lit les predictions de `PREDICTIONS_V2.md` sans jamais l'ecrire, comprend les formes simples (0,45 ; 45 % ; un intervalle ; null) et compare a la mesure. Une prediction vide donne « prédiction non renseignée » et aucun calcul. Raison : les predictions sont fixees avant les resultats et ne bougent plus.
+- `analyser_campagne_v2.py` (nouveau) : le script unique d'analyse. Il inventorie les runs, ne garde que les valides, refait le classement commun des sens, produit le tableau par configuration (moyenne, min, max, n), les ecarts A - B et A - C par graine appariee, la comparaison aux predictions et les figures. Campagne incomplete : il le dit partout (« analyse provisoire ») et ne compare que des graines appariees.
+- `PREDICTIONS_V2.md` : la question de recherche en tete, le protocole, 15 champs de prediction vides (a remplir par nous), deux hypotheses sans sens predit, la note sur l'interaction non mesuree ; les hypotheses du lot 5 en annexe.
+- Tests (`tests/test_v2_sans_memoire.py`, `test_v2_influence.py`, `test_v2_sens_jour.py`, `test_v2_campagne.py`, `test_v2_analyse.py`, et `client_simule.py`, `test_v2_metriques.py` adaptes) : chaque lot a son test, avec un LLM simule qui ne depend que de la graine et de la cle d'appel, ce qui permet des comparaisons exactes sans appeler le modele.
