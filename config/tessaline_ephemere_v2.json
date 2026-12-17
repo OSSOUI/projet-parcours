@@ -125,7 +125,7 @@
   "personnalites": {
     "pionnier": [
       "Tu as lance ce ruban avec une amie de l'atelier et il compte pour toi. Tu tiens aussi a ce que vos signes gardent un sens, et tu observes ce qu'il devient en circulant.",
-      "Tu aimes les codes discrets que seul le cercle creatif comprend. Voir le ruban sur d'autres poignets te flatte un peu, mais tu regrettes quand un signe ne veut plus rien dire.",
+      "Tu aimes les codes discrets que seul le cercle creatif comprend, et tu changes souvent de signes pour en essayer d'autres.",
       "Tu aimes voir tes idees reprises par d'autres. Tu te demandes souvent si ce qui sort de l'atelier te ressemble encore."
     ],
     "figure_populaire": [
@@ -142,7 +142,7 @@
     ],
     "ironique": [
       "Tu animes le club d'humour. Tu adoptes parfois une mode pour la detourner, et tu la laches quand la blague ne fait plus rire.",
-      "Tu joues avec les codes : tu portes le ruban au second degre, tant que ca reste drole."
+      "Tu joues avec les codes : tu portes le ruban au second degre, et tu passes vite a une autre blague quand plus personne ne la remarque."
     ]
   },
   "tirage_personnalites": "sans_remise",
@@ -169,11 +169,11 @@
       }
     },
     "temps_decision": {
-      "commentaire": "Lot 3, mode asynchrone seulement. Minutes simulees entre le moment ou un agent percoit et celui ou sa decision prend effet, par moteur, independantes de la latence reelle du modele (qui reste journalisee : decision.v1.latence_s). Ordre de grandeur V1 : un appel 7B de 10 a 20 s, a 5 minutes simulees par seconde, donnait 50 a 100 minutes. Le mode synchrone ne lit pas ce bloc.",
+      "commentaire": "Lot 3, mode asynchrone seulement. Minutes simulees entre le moment ou un agent percoit et celui ou sa decision prend effet, par moteur, independantes de la latence reelle du modele (qui reste journalisee : decision.v1.latence_s). Ordre de grandeur V1 : un appel 7B de 10 a 20 s, a 5 minutes simulees par seconde, donnait 50 a 100 minutes. 17/12 : MEME duree (30 min) pour tous les moteurs, regles comprises ; avec 0 min pour les regles, en asynchrone les agents a regles agissaient plus souvent que les LLM et la comparaison synchrone/asynchrone ne valait rien. Le mode synchrone ne lit pas ce bloc.",
       "par_moteur": {
-        "llm_grand": 60,
+        "llm_grand": 30,
         "llm_petit": 30,
-        "regles": 0
+        "regles": 30
       }
     },
     "memoire_sens": {

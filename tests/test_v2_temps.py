@@ -90,6 +90,8 @@ finally:
     os.unlink(sans_bloc)
 
 print("4. Configuration")
+verifier("config V2 : meme duree simulee pour tous les moteurs (regles comprises)",
+         len(set(DUREES.values())) == 1 and set(DUREES) >= {"llm_grand", "regles"}, DUREES)
 agents = [{"moteur": "llm_grand"}, {"moteur": "regles"}]
 verifier("constante", simuler.lire_temps_decision(
     {"ephemere_v2": {"temps_decision": {"constante": 45}}}, agents)

@@ -10,6 +10,11 @@ Branche `v2`, creee depuis le tag `soutenance-v1` (commit `352736c`).
 - Tag annote `soutenance-v1` sur `352736c` ; branche `v2` creee depuis ce tag.
 - Suite de tests de reference : 40/44 verts. Les 4 en echec (`test_contexte_memoire`, `test_interactions`, `test_memoire_niveaux`, `test_rag_memoire`) parcourent tout `runs/` et echouent sur 1 ou 2 prompts sur 9579, ou sur des comptes F5 modifies ; cause probable, non verifiee run par run : les runs ajoutes le 17/12. Critere pour la V2 : ces 4 echecs, pas un de plus.
 
+## Modifications du 17/12 au soir (avant la campagne exploratoire)
+
+- Personnalites remplacees dans `config/tessaline_ephemere_v2.json`, a la demande de l'etudiante : pionnier var. 2 (Nora) -> « Tu aimes les codes discrets que seul le cercle creatif comprend, et tu changes souvent de signes pour en essayer d'autres. » ; ironique var. 2 (Karim) -> « Tu joues avec les codes : tu portes le ruban au second degre, et tu passes vite a une autre blague quand plus personne ne la remarque. » **Textes non revalides faute de temps** (la validation 1.4 ci-dessous porte sur les anciens textes).
+- Temps asynchrone (lot 3) : meme duree simulee par decision pour tous les moteurs, 30 min (`llm_grand`, `llm_petit` et `regles`), au lieu de 60 / 30 / 0. Raison : avec 0 min pour les regles, en asynchrone les agents a regles agissaient plus souvent que les LLM, et la comparaison synchrone/asynchrone ne valait rien. Test du lot 3 (`tests/test_v2_temps.py`) vert, avec une verification ajoutee (meme duree pour tous les moteurs).
+
 ## Lot 1 : personnalites, tirage, prompt, RAG
 
 Commits `c9835a0` (code), `8ece362` (resultats de la validation).
