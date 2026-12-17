@@ -1,0 +1,393 @@
+{
+ "abandons": [
+  {
+   "run": "comparaison_sync_25j_g1",
+   "jour": 2,
+   "heure": "J02 00:00",
+   "agent": "Adam",
+   "profil": "pionnier",
+   "campus": "3 etudiants sur 20 le portent, trop tot pour le dire",
+   "groupe": "2/4",
+   "messages_fil": 0,
+   "messages_mots": 0,
+   "raison": "Je ne veux pas suivre la foule.",
+   "perception_trouvee": true
+  },
+  {
+   "run": "comparaison_sync_25j_g1",
+   "jour": 7,
+   "heure": "J07 00:00",
+   "agent": "Yanis",
+   "profil": "pionnier",
+   "campus": "17 etudiants sur 20 le portent, en hausse",
+   "groupe": "2/4",
+   "messages_fil": 6,
+   "messages_mots": 4,
+   "raison": "Je ne veux pas suivre la foule.",
+   "perception_trouvee": true
+  },
+  {
+   "run": "comparaison_sync_25j_g1",
+   "jour": 11,
+   "heure": "J11 00:00",
+   "agent": "Nora",
+   "profil": "pionnier",
+   "campus": "15 etudiants sur 20 le portent, en hausse",
+   "groupe": "1/4",
+   "messages_fil": 6,
+   "messages_mots": 0,
+   "raison": "Je ne veux pas me laisser emporter par la foule.",
+   "perception_trouvee": true
+  },
+  {
+   "run": "comparaison_async_25j_g1",
+   "jour": 3,
+   "heure": "J03 12:36",
+   "agent": "Adam",
+   "profil": "pionnier",
+   "campus": "14 etudiants sur 20 le portent, en hausse",
+   "groupe": "2/4",
+   "messages_fil": 3,
+   "messages_mots": 0,
+   "raison": "Je veux rester fidèle à mes principes de refus de la mode.",
+   "perception_trouvee": true
+  },
+  {
+   "run": "comparaison_async_25j_g1",
+   "jour": 5,
+   "heure": "J05 06:26",
+   "agent": "Nora",
+   "profil": "pionnier",
+   "campus": "13 etudiants sur 20 le portent, en hausse",
+   "groupe": "1/4",
+   "messages_fil": 2,
+   "messages_mots": 0,
+   "raison": "Je ne veux pas donner de sens à quelque chose qui ne le mérite pas.",
+   "perception_trouvee": true
+  },
+  {
+   "run": "comparaison_async_25j_g1",
+   "jour": 8,
+   "heure": "J08 16:28",
+   "agent": "Yanis",
+   "profil": "pionnier",
+   "campus": "15 etudiants sur 20 le portent, stable",
+   "groupe": "0/4",
+   "messages_fil": 1,
+   "messages_mots": 0,
+   "raison": "Je ne veux plus faire partie des masses.",
+   "perception_trouvee": true
+  },
+  {
+   "run": "configA_sync_25j_g3",
+   "jour": 7,
+   "heure": "J07 00:00",
+   "agent": "Nora",
+   "profil": "pionnier",
+   "campus": "16 etudiants sur 20 le portent, en hausse",
+   "groupe": "7/7",
+   "messages_fil": 6,
+   "messages_mots": 2,
+   "raison": "Je ne veux pas être emportée par la tendance.",
+   "perception_trouvee": true
+  },
+  {
+   "run": "configA_sync_25j_g3",
+   "jour": 8,
+   "heure": "J08 00:00",
+   "agent": "Adam",
+   "profil": "pionnier",
+   "campus": "16 etudiants sur 20 le portent, en hausse",
+   "groupe": "6/7",
+   "messages_fil": 6,
+   "messages_mots": 1,
+   "raison": "Je ne veux pas me laisser emporter par la foule.",
+   "perception_trouvee": true
+  },
+  {
+   "run": "configA_sync_25j_g3",
+   "jour": 17,
+   "heure": "J17 00:00",
+   "agent": "Yanis",
+   "profil": "pionnier",
+   "campus": "16 etudiants sur 20 le portent, stable",
+   "groupe": "5/7",
+   "messages_fil": 6,
+   "messages_mots": 0,
+   "raison": "Je veux rester cool et ne pas me prendre la tête avec des signes de mode.",
+   "perception_trouvee": true
+  },
+  {
+   "run": "configA_sync_25j_g25",
+   "jour": 2,
+   "heure": "J02 00:00",
+   "agent": "Adam",
+   "profil": "pionnier",
+   "campus": "3 etudiants sur 20 le portent, trop tot pour le dire",
+   "groupe": "2/6",
+   "messages_fil": 0,
+   "messages_mots": 0,
+   "raison": "Je ne veux pas donner un sens à ça.",
+   "perception_trouvee": true
+  },
+  {
+   "run": "configA_sync_25j_g25",
+   "jour": 3,
+   "heure": "J03 00:00",
+   "agent": "Yanis",
+   "profil": "pionnier",
+   "campus": "7 etudiants sur 20 le portent, en hausse",
+   "groupe": "2/6",
+   "messages_fil": 0,
+   "messages_mots": 0,
+   "raison": "Je ne veux pas suivre la foule et préfère garder mon autonomie.",
+   "perception_trouvee": true
+  },
+  {
+   "run": "configA_sync_25j_g25",
+   "jour": 3,
+   "heure": "J03 00:00",
+   "agent": "Nora",
+   "profil": "pionnier",
+   "campus": "7 etudiants sur 20 le portent, en hausse",
+   "groupe": "2/6",
+   "messages_fil": 0,
+   "messages_mots": 0,
+   "raison": "Je ne veux pas me fondre dans la foule et perdre l'essence de ce qui nous unit.",
+   "perception_trouvee": true
+  },
+  {
+   "run": "configAL_sync_25j_g1",
+   "jour": 2,
+   "heure": "J02 00:00",
+   "agent": "Adam",
+   "profil": "pionnier",
+   "campus": "3 etudiants sur 20 le portent, trop tot pour le dire",
+   "groupe": "2/4",
+   "messages_fil": 0,
+   "messages_mots": 0,
+   "raison": "Je ne veux pas suivre la foule.",
+   "perception_trouvee": true
+  },
+  {
+   "run": "configAL_sync_25j_g1",
+   "jour": 7,
+   "heure": "J07 00:00",
+   "agent": "Yanis",
+   "profil": "pionnier",
+   "campus": "17 etudiants sur 20 le portent, en hausse",
+   "groupe": "2/4",
+   "messages_fil": 6,
+   "messages_mots": 2,
+   "raison": "Je veux me démarquer et ne pas me laisser emporter par la mode.",
+   "perception_trouvee": true
+  },
+  {
+   "run": "configAL_sync_25j_g1",
+   "jour": 7,
+   "heure": "J07 00:00",
+   "agent": "Nora",
+   "profil": "pionnier",
+   "campus": "17 etudiants sur 20 le portent, en hausse",
+   "groupe": "2/4",
+   "messages_fil": 6,
+   "messages_mots": 2,
+   "raison": "Je veux rester cohérente avec mes opinions et ne pas me laisser emporter par la mode.",
+   "perception_trouvee": true
+  },
+  {
+   "run": "configAL_sync_25j_g3",
+   "jour": 7,
+   "heure": "J07 00:00",
+   "agent": "Nora",
+   "profil": "pionnier",
+   "campus": "16 etudiants sur 20 le portent, en hausse",
+   "groupe": "7/7",
+   "messages_fil": 6,
+   "messages_mots": 2,
+   "raison": "Je ne veux pas être emportée par la tendance.",
+   "perception_trouvee": true
+  },
+  {
+   "run": "configAL_sync_25j_g3",
+   "jour": 8,
+   "heure": "J08 00:00",
+   "agent": "Adam",
+   "profil": "pionnier",
+   "campus": "16 etudiants sur 20 le portent, en hausse",
+   "groupe": "6/7",
+   "messages_fil": 6,
+   "messages_mots": 1,
+   "raison": "Je ne veux pas me laisser emporter par la foule.",
+   "perception_trouvee": true
+  },
+  {
+   "run": "configAL_sync_25j_g3",
+   "jour": 17,
+   "heure": "J17 00:00",
+   "agent": "Yanis",
+   "profil": "pionnier",
+   "campus": "16 etudiants sur 20 le portent, stable",
+   "groupe": "5/7",
+   "messages_fil": 6,
+   "messages_mots": 0,
+   "raison": "Je veux rester cool et ne pas me prendre la tête avec des signes de mode.",
+   "perception_trouvee": true
+  },
+  {
+   "run": "configAL_sync_25j_g25",
+   "jour": 2,
+   "heure": "J02 00:00",
+   "agent": "Adam",
+   "profil": "pionnier",
+   "campus": "3 etudiants sur 20 le portent, trop tot pour le dire",
+   "groupe": "2/6",
+   "messages_fil": 0,
+   "messages_mots": 0,
+   "raison": "Je ne veux pas donner un sens à ça.",
+   "perception_trouvee": true
+  },
+  {
+   "run": "configAL_sync_25j_g25",
+   "jour": 3,
+   "heure": "J03 00:00",
+   "agent": "Yanis",
+   "profil": "pionnier",
+   "campus": "7 etudiants sur 20 le portent, en hausse",
+   "groupe": "2/6",
+   "messages_fil": 0,
+   "messages_mots": 0,
+   "raison": "Je ne veux pas suivre la foule et préfère garder mon autonomie.",
+   "perception_trouvee": true
+  },
+  {
+   "run": "configAL_sync_25j_g25",
+   "jour": 3,
+   "heure": "J03 00:00",
+   "agent": "Nora",
+   "profil": "pionnier",
+   "campus": "7 etudiants sur 20 le portent, en hausse",
+   "groupe": "2/6",
+   "messages_fil": 0,
+   "messages_mots": 0,
+   "raison": "Je ne veux pas me fondre dans la foule et perdre l'essence de ce qui nous unit.",
+   "perception_trouvee": true
+  }
+ ],
+ "porteurs_fin": {
+  "configAL_sync_25j_g1": [
+   {
+    "nom": "Lea",
+    "profil": "ironique",
+    "moteur": "llm_petit",
+    "depuis_jour": 2
+   },
+   {
+    "nom": "Karim",
+    "profil": "ironique",
+    "moteur": "llm_petit",
+    "depuis_jour": 2
+   },
+   {
+    "nom": "Sofia",
+    "profil": "ironique",
+    "moteur": "llm_petit",
+    "depuis_jour": 2
+   },
+   {
+    "nom": "Theo",
+    "profil": "refractaire",
+    "moteur": "llm_petit",
+    "depuis_jour": 16
+   },
+   {
+    "nom": "Mehdi",
+    "profil": "refractaire",
+    "moteur": "llm_petit",
+    "depuis_jour": 3
+   },
+   {
+    "nom": "Ilyas",
+    "profil": "suiveur",
+    "moteur": "llm_petit",
+    "depuis_jour": 12
+   }
+  ],
+  "configAL_sync_25j_g3": [
+   {
+    "nom": "Lea",
+    "profil": "ironique",
+    "moteur": "llm_petit",
+    "depuis_jour": 5
+   },
+   {
+    "nom": "Karim",
+    "profil": "ironique",
+    "moteur": "llm_petit",
+    "depuis_jour": 4
+   },
+   {
+    "nom": "Sofia",
+    "profil": "ironique",
+    "moteur": "llm_petit",
+    "depuis_jour": 25
+   },
+   {
+    "nom": "Theo",
+    "profil": "refractaire",
+    "moteur": "llm_petit",
+    "depuis_jour": 7
+   },
+   {
+    "nom": "Mehdi",
+    "profil": "refractaire",
+    "moteur": "llm_petit",
+    "depuis_jour": 4
+   },
+   {
+    "nom": "Ayoub",
+    "profil": "suiveur",
+    "moteur": "llm_petit",
+    "depuis_jour": 10
+   }
+  ],
+  "configAL_sync_25j_g25": [
+   {
+    "nom": "Lea",
+    "profil": "ironique",
+    "moteur": "llm_petit",
+    "depuis_jour": 2
+   },
+   {
+    "nom": "Karim",
+    "profil": "ironique",
+    "moteur": "llm_petit",
+    "depuis_jour": 2
+   },
+   {
+    "nom": "Sofia",
+    "profil": "ironique",
+    "moteur": "llm_petit",
+    "depuis_jour": 2
+   },
+   {
+    "nom": "Mehdi",
+    "profil": "refractaire",
+    "moteur": "llm_petit",
+    "depuis_jour": 3
+   },
+   {
+    "nom": "Omar",
+    "profil": "suiveur",
+    "moteur": "llm_petit",
+    "depuis_jour": 26
+   },
+   {
+    "nom": "Maya",
+    "profil": "suiveur",
+    "moteur": "llm_petit",
+    "depuis_jour": 4
+   }
+  ]
+ }
+}
