@@ -204,6 +204,25 @@ func _initialize() -> void:
 	await pause(1.0)
 	verifier("P, clics et inspection ne changent ni l'état ni les indicateurs", photo() == avant)
 
+	print("== décor (X) et micro-animations (Maj+X)")
+	var v3 = scene.vue3d
+	var decor: Node3D = v3._monde.get_node("Decor")
+	verifier("nœud « Decor » séparé, affiché par défaut", decor != null and decor.visible)
+	var etudiants_avant: int = v3._perso.size()
+	scene._basculer_decor(false)
+	await pause(0.3)
+	verifier("X masque le nœud Decor", not decor.visible and not v3.decor_visible)
+	verifier("décor masqué : étudiants et bâtiments toujours là", v3._perso.size() == etudiants_avant
+		and v3._batiments.visible and v3._agents.visible)
+	await image("demo_sans_decor.png")
+	scene._basculer_decor(true)
+	verifier("Maj+X arrête les micro-animations décoratives", not v3.animations_decor)
+	scene._basculer_decor(true)
+	scene._basculer_decor(false)
+	await pause(0.3)
+	verifier("X le réaffiche", decor.visible)
+	verifier("décor et animations ne changent ni l'état ni les indicateurs", photo() == avant)
+
 	print("== panneau d'injection")
 	scene.champ_texte.text = ""
 	scene.champ_auteur.text = ""

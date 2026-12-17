@@ -204,4 +204,9 @@ func apparence(id: String) -> Dictionary:
 		"nuance": ((h >> 16) % 7 - 3) * 0.035,      # nuance du haut autour de la couleur du groupe
 		"taille": 0.94 + float((h >> 20) % 9) * 0.015,
 		"phase": float((h >> 24) % 628) / 100.0,    # décalage de l'attente, pour que tous ne respirent pas ensemble
+		# Démo du 17/12 : accessoires, pour distinguer les étudiants d'un même groupe.
+		# Dérivés de l'identifiant comme le reste : décoratifs, sans aucune donnée.
+		"accessoire": ["aucun", "sac", "sac", "casquette", "echarpe", "bonnet", "lunettes"][
+			empreinte(id + ":accessoire") % 7],
+		"couleur_accessoire": empreinte(id + ":couleur") % 7,
 	}

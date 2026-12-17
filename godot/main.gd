@@ -83,14 +83,9 @@ const JOUR := 1440
 
 # Une couleur par sens possible du ruban. C'est la lecture principale de
 # la scène : la couleur dit ce que le ruban VEUT DIRE pour cet étudiant.
-var COULEURS := {
-	"cercle_creatif": Color("#7b5cd6"),
-	"tendance": Color("#2a9d8f"),
-	"suivre_la_foule": Color("#e9a23b"),
-	"ringard": Color("#c8553d"),
-	"ironie": Color("#3d7cc8"),
-	"aucun_sens": Color("#9a97a6"),
-}
+# Couleurs et formes : thème unique (theme_ephemere.gd), rien n'est défini ici.
+const Charte := preload("res://theme_ephemere.gd")
+var COULEURS: Dictionary = Charte.SENS.duplicate()
 const LIBELLES := {
 	"cercle_creatif": "cercle créatif", "tendance": "tendance",
 	"suivre_la_foule": "suit la foule", "ringard": "ringard",
@@ -121,15 +116,15 @@ const MOTS := [
 const PRENOMS := ["Ines:Inès", "Lea:Léa", "Theo:Théo", "Ismail:Ismaïl",
 	"Said:Saïd", "Chaima:Chaïma"]
 
-var FOND := Color("#f7f6fa")
-var ENCRE := Color("#24212e")
-var DOUX := Color("#64607a")
-var TRAIT := Color("#dcd8e6")
-var ALERTE := Color("#c8553d")
-var VERT := Color("#2a9d8f")
-var SOL := Color("#ece8de")
-var CHEMIN := Color("#d6d0bd")
-var RETIRE := Color("#4f4b5c")   # a retiré le ruban (même teinte qu'en 3D)
+var FOND: Color = Charte.FOND
+var ENCRE: Color = Charte.ENCRE
+var DOUX: Color = Charte.DOUX
+var TRAIT: Color = Charte.TRAIT
+var ALERTE: Color = Charte.ALERTE
+var VERT: Color = Charte.VERT
+var SOL: Color = Charte.SOL_2D
+var CHEMIN: Color = Charte.CHEMIN_2D
+var RETIRE: Color = Charte.RETIRE   # a retiré le ruban (même teinte qu'en 3D)
 # Mise en page (17/12), en pixels d'interface : la fenêtre logique fait 1320 × 780
 # (project.godot, étirement canvas_items), quelle que soit la taille de l'écran.
 const LARGEUR := 1320.0
@@ -534,7 +529,8 @@ func _animer(evt: Dictionary) -> void:
 			var de: String = ev["de"]
 			if not positions.has(de):
 				return
-			var couleur: Color = COULEURS.get(ev["categorie"], DOUX)
+			# Sans catégorie transmise par le message : trait neutre, jamais un sens inventé.
+			var couleur: Color = COULEURS.get(ev["categorie"], Charte.SANS_SENS)
 			if ev["type"] == "prive":
 				vols.append({"de": de, "vers": ev["vers"], "couleur": couleur, "reste": DUREE_VOL})
 			else:
@@ -685,7 +681,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed:
 		if en_3d and not secours and vue3d.touche(event):
 			return   # touche de caméra (campus3d_stylise.gd)
-		if event.keycode == KEY_L:
+		if event.keycode == KEY_X:
+			_basculer_decor(event.shift_pressed)
+		elif event.keycode == KEY_L:
 			voir_reseau = not voir_reseau
 		elif event.keycode == KEY_ESCAPE:
 			selection = ""
@@ -781,6 +779,8 @@ func _clic_interface(event: InputEventMouseButton, p: Vector2) -> bool:
 					_basculer_panneau_lateral()
 				"plein":
 					_basculer_panneaux()
+				"decor":
+					_basculer_decor(false)
 			return true
 	if rect_incidents.has_point(p):
 		_montrer_incidents()
@@ -836,6 +836,20 @@ func _montrer_incidents() -> void:
 	_choisir_onglet("journal")
 	journal_incidents = true
 	_montrer_vues()
+
+
+func _basculer_decor(animations: bool) -> void:
+	## X : le nœud « Decor » du campus 3D (végétation, mobilier, identité des lieux,
+	## cœur du campus) ; Maj+X : ses seules micro-animations. Les données, les
+	## étudiants et les animations d'événements ne changent pas.
+	if animations:
+		vue3d.animations_decor = not vue3d.animations_decor
+		bandeau = {"texte": "animations décoratives " + ("actives" if vue3d.animations_decor else "arrêtées"),
+			"couleur": ENCRE, "reste": 2.0}
+	else:
+		vue3d.decor_visible = not vue3d.decor_visible
+		bandeau = {"texte": "décor " + ("affiché" if vue3d.decor_visible else "masqué : bâtiments, sol et étudiants seuls"),
+			"couleur": ENCRE, "reste": 2.5}
 
 
 func _basculer_vue() -> void:
@@ -1158,11 +1172,11 @@ func _etiquettes_campus() -> void:
 		r = _sans_chevauchement(r, poses, zone)
 		poses.append(r)
 		var choisi: bool = g == selection_batiment
-		draw_rect(r, Color(ENCRE, 0.84))
+		draw_rect(r, Color(Charte.ETIQUETTE, 0.84))
 		draw_rect(r, Color.WHITE if choisi else Color(1, 1, 1, 0.18), false, 2.0 if choisi else 1.0)
 		_txt(r.position + Vector2((l - _largeur(nom, 15, true)) / 2.0, 18), nom, 15, Color.WHITE, true)
 		var x2 := r.position.x + (l - _largeur(ligne2, 12) - 16.0) / 2.0
-		_txt(Vector2(x2, r.position.y + 35), compte + " · ", 12, Color("#d9d6e3"))
+		_txt(Vector2(x2, r.position.y + 35), compte + " · ", 12, Charte.SUR_SOMBRE_DOUX)
 		var xs := x2 + _largeur(compte + " · ", 12)
 		if sens["cle"] != "":
 			_forme_sens(Vector2(xs + 5, r.position.y + 31), sens["cle"], 5.0)
@@ -1172,7 +1186,7 @@ func _etiquettes_campus() -> void:
 		var l := _largeur(t, 13, true) + 14.0
 		var r := Rect2(e["pos"] - Vector2(l / 2.0, 22.0), Vector2(l, 20.0))
 		r.position = r.position.clamp(zone.position, zone.end - r.size)
-		draw_rect(r, Color(ENCRE, 0.86))
+		draw_rect(r, Color(Charte.ETIQUETTE, 0.86))
 		_txt(r.position + Vector2(7, 15), t, 13, Color.WHITE, true)
 
 
@@ -1210,6 +1224,7 @@ func _boutons_en_tete(droite: float) -> float:
 	var liste := [["vue", "plan 2D (V)" if en_3d else "vue 3D (V)", false],
 		["panneau", "panneau (T)", not panneau_replie]]
 	if en_3d and not secours:
+		liste.insert(0, ["decor", "décor (X)", vue3d.decor_visible])
 		liste.append(["plein", "plein écran (P)", _plein()])
 	var x := droite
 	for i in range(liste.size() - 1, -1, -1):
@@ -1456,7 +1471,7 @@ func _bande_etat() -> void:
 	## Toujours visible, plein écran compris : mode, horloges, appels LLM,
 	## incidents, latences. Fond sombre, texte clair ; « N/D » si le flux ne dit rien.
 	var y0 := HAUT_BANDEAU
-	draw_rect(Rect2(0, y0, LARGEUR, HAUT_ETAT), ENCRE)
+	draw_rect(Rect2(0, y0, LARGEUR, HAUT_ETAT), Charte.ETIQUETTE)
 	rect_incidents = Rect2()
 	var lignes := _segments_etat()
 	for i in lignes.size():
@@ -1471,17 +1486,16 @@ func _bande_etat() -> void:
 			var debut := x
 			if seg[0] != "":
 				var lib := str(seg[0]) + " "
-				_txt(Vector2(x, y), lib, 12, Color("#b9b5c9"))
+				_txt(Vector2(x, y), lib, 12, Charte.SUR_SOMBRE_DOUX)
 				x += _largeur(lib, 12)
 			var dernier: bool = j == segs.size() - 1
 			var valeur := _tronquer(str(seg[1]), 12, (LARGEUR - 16.0 - x) if dernier else minf(LARGEUR - 16.0 - x, 420.0))
-			var c := Color("#fbfaf7")
+			var c: Color = Charte.SUR_SOMBRE
 			if str(seg[1]).begins_with("N/D"):
-				c = Color("#e9a23b")
-			if seg[2] == "incidents" and not str(seg[1]).begins_with("0"):
-				c = Color("#ff9b85")
-			if seg[2] == "pont" and not connecte:
-				c = Color("#ff9b85")
+				c = Charte.ND
+			if (seg[2] == "incidents" and not str(seg[1]).begins_with("0")) \
+					or (seg[2] == "pont" and not connecte):
+				c = ALERTE.lightened(0.35)
 			_txt(Vector2(x, y), valeur, 12, c, true)
 			x += _largeur(valeur, 12, true)
 			if seg[2] == "incidents":
@@ -1490,7 +1504,7 @@ func _bande_etat() -> void:
 					draw_line(Vector2(debut, y + 2), Vector2(x, y + 2), Color(c, 0.6), 1.0)
 			x += 10.0
 			if not dernier:
-				draw_circle(Vector2(x - 1, y - 4), 1.6, Color("#77738a"))
+				draw_circle(Vector2(x - 1, y - 4), 1.6, DOUX)
 				x += 10.0
 
 
@@ -1550,8 +1564,9 @@ func _cles_etat() -> Array:
 			["retire", "l'a retiré"], ["alerte", "réponse inexploitable"]]
 	if secours:
 		return [["plein", "corps franc + anneau : porte"], ["pale", "pâle : ne porte pas"]]
-	return [["disque", "disque + losange : porte"], ["neutre", "terne : ne porte pas"],
-		["retire", "anneau gris : l'a retiré"], ["alerte", "cercle rouge : invalide"]]
+	return [["disque", "disque + repère : porte"], ["neutre", "terne : ne porte pas"],
+		["retire", "anneau gris : l'a retiré"], ["alerte", "cercle rouge : invalide"],
+		["echange", "trait : message privé reçu"]]
 
 
 func _symbole(c: Vector2, forme: String, couleur: Color, r := 6.0) -> void:
@@ -1562,24 +1577,35 @@ func _symbole(c: Vector2, forme: String, couleur: Color, r := 6.0) -> void:
 			draw_circle(c, r, Color.WHITE)
 			draw_arc(c, r, 0, TAU, 20, couleur, 1.8)
 		"neutre", "pale":
-			draw_circle(c, r, Color("#bdb9c4"))
+			draw_circle(c, r, Charte.NEUTRE)
 		"retire":
 			draw_arc(c, r, 0, TAU, 20, RETIRE, 2.5)
 		"alerte":
 			draw_arc(c, r, 0, TAU, 20, ALERTE, 2.0)
+		"echange":
+			draw_line(c - Vector2(r, -r * 0.4), c + Vector2(r, -r * 0.4), Charte.SANS_SENS, 2.5)
 
 
 func _legende_panneau(x: float, y: float, l: float) -> float:
-	## La clé de lecture (exigence D1) : couleur = ce que le ruban veut dire.
-	_txt(Vector2(x, y), "Légende", 16, ENCRE, true)
+	## La clé de lecture (exigence D1), en deux blocs : ce que le ruban veut dire
+	## (couleur ET forme), puis l'état de l'étudiant. Un clic sur le titre la replie.
+	var titre := "Légende %s" % ("▸" if legende_repliee else "▾")
+	_txt(Vector2(x, y), titre, 16, ENCRE, true)
+	rect_legende_titre = Rect2(x - 4, y - 18, _largeur(titre, 16, true) + 8, 24)
+	if legende_repliee:
+		return y + 10.0
+	_txt(Vector2(x + _largeur(titre, 16, true) + 12, y), "le ruban veut dire", 12, DOUX)
 	y += 22.0
 	var demi := l / 2.0
 	for i in ORDRE_SENS.size():
 		var cle: String = ORDRE_SENS[i]
 		var p := Vector2(x + (i % 2) * demi, y + (i / 2) * 20.0)
-		draw_circle(p + Vector2(6, -5), 6.0, COULEURS[cle])
+		_forme_sens(p + Vector2(6, -5), cle, 6.0)
 		_txt(p + Vector2(18, 0), LIBELLES[cle], 13, ENCRE)
-	y += 3 * 20.0 + 4.0
+	y += 3 * 20.0
+	draw_line(Vector2(x, y - 8), Vector2(x + l, y - 8), Color(TRAIT, 0.8), 1.0)
+	_txt(Vector2(x, y + 6), "état", 12, DOUX)
+	y += 22.0
 	var cles := _cles_etat()
 	for i in cles.size():
 		var p := Vector2(x + (i % 2) * demi, y + (i / 2) * 20.0)
@@ -2417,8 +2443,24 @@ func _fiche_agent(agent: Dictionary, x: float, y: float, l: float, bas: float) -
 
 
 func _forme_sens(c: Vector2, cle: String, r := 6.0) -> void:
-	## Le sens, en couleur ET en forme (lisible sans les couleurs).
-	draw_circle(c, r, COULEURS.get(cle, DOUX))
+	## Le sens, en couleur ET en forme (lisible sans les couleurs) : la même
+	## forme que le repère 3D au-dessus d'un porteur (Charte.FORMES).
+	var col: Color = COULEURS.get(cle, DOUX)
+	match str(Charte.FORMES.get(cle, "rond")):
+		"losange":
+			draw_colored_polygon(PackedVector2Array([c + Vector2(0, -r * 1.25), c + Vector2(r, 0),
+				c + Vector2(0, r * 1.25), c + Vector2(-r, 0)]), col)
+		"triangle":
+			draw_colored_polygon(PackedVector2Array([c + Vector2(0, -r * 1.15), c + Vector2(r * 1.1, r * 0.85),
+				c + Vector2(-r * 1.1, r * 0.85)]), col)
+		"carre":
+			draw_rect(Rect2(c - Vector2(r, r) * 0.88, Vector2(r, r) * 1.76), col)
+		"anneau":
+			draw_arc(c, r * 0.78, 0, TAU, 24, col, r * 0.55)
+		"tiret":
+			draw_rect(Rect2(c - Vector2(r, r * 0.38), Vector2(r * 2.0, r * 0.76)), col)
+		_:
+			draw_circle(c, r, col)
 
 
 func _lignes_memoire(agent: Dictionary) -> Array:

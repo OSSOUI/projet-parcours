@@ -22,7 +22,8 @@ const HAUT_TETE := 1.6
 ## Agrandissement des étudiants (refonte du 17/12) : ×1,7 par rapport au 12/12,
 ## pour qu'on les distingue un par un à l'échelle normale de l'interface.
 const ECHELLE := 1.7
-const RETIRE := Color("#4f4b5c")
+const Charte := preload("res://theme_ephemere.gd")
+const RETIRE := Charte.RETIRE
 
 # Maillages et matériaux partagés par tous les personnages : un maillage par
 # forme, un matériau par couleur. Cinquante étudiants ne créent pas cinquante
@@ -40,7 +41,10 @@ var ruban: MeshInstance3D
 var marque: MeshInstance3D
 var alerte: MeshInstance3D
 var halo: MeshInstance3D
+var lisere: MeshInstance3D   # liseré sombre autour du disque : il se détache du sol (démo 17/12)
+var socle: MeshInstance3D    # ombre de contact sous chaque étudiant, porteur ou non
 var retrait: MeshInstance3D
+var _forme := "losange"
 var nom: Label3D
 var corps: Node3D
 
@@ -83,10 +87,35 @@ static func maillage(cle: String) -> Mesh:
 			m = TorusMesh.new(); m.inner_radius = 0.062; m.outer_radius = 0.135; m.rings = 14; m.ring_segments = 6
 		"losange":
 			m = SphereMesh.new(); m.radius = 0.15; m.height = 0.42; m.radial_segments = 4; m.rings = 2
+		# Repères des autres sens (Charte.FORMES) : même encombrement que le losange.
+		"triangle":
+			m = CylinderMesh.new(); m.top_radius = 0.0; m.bottom_radius = 0.2; m.height = 0.34; m.radial_segments = 3; m.rings = 1
+		"rond":
+			m = SphereMesh.new(); m.radius = 0.15; m.height = 0.3; m.radial_segments = 12; m.rings = 6
+		"anneau":
+			m = TorusMesh.new(); m.inner_radius = 0.08; m.outer_radius = 0.17; m.rings = 16; m.ring_segments = 6
+		"carre":
+			m = BoxMesh.new(); m.size = Vector3(0.25, 0.25, 0.25)
+		"tiret":
+			m = BoxMesh.new(); m.size = Vector3(0.36, 0.1, 0.1)
 		"halo":
-			m = CylinderMesh.new(); m.top_radius = 0.5; m.bottom_radius = 0.5; m.height = 0.02; m.radial_segments = 28
+			m = CylinderMesh.new(); m.top_radius = 0.62; m.bottom_radius = 0.62; m.height = 0.02; m.radial_segments = 32
+		"lisere":
+			m = TorusMesh.new(); m.inner_radius = 0.6; m.outer_radius = 0.68; m.rings = 32; m.ring_segments = 4
+		"socle":
+			m = CylinderMesh.new(); m.top_radius = 0.4; m.bottom_radius = 0.4; m.height = 0.01; m.radial_segments = 20
+		"sac":
+			m = BoxMesh.new(); m.size = Vector3(0.28, 0.34, 0.14)
+		"visiere":
+			m = BoxMesh.new(); m.size = Vector3(0.22, 0.025, 0.16)
+		"echarpe":
+			m = TorusMesh.new(); m.inner_radius = 0.06; m.outer_radius = 0.12; m.rings = 12; m.ring_segments = 6
+		"bonnet":
+			m = SphereMesh.new(); m.radius = 0.17; m.height = 0.22; m.is_hemisphere = true; m.radial_segments = 14; m.rings = 5
+		"verre":
+			m = TorusMesh.new(); m.inner_radius = 0.028; m.outer_radius = 0.042; m.rings = 10; m.ring_segments = 4
 		"retrait":
-			m = TorusMesh.new(); m.inner_radius = 0.4; m.outer_radius = 0.5; m.rings = 28; m.ring_segments = 4
+			m = TorusMesh.new(); m.inner_radius = 0.48; m.outer_radius = 0.6; m.rings = 28; m.ring_segments = 4
 		"alerte":
 			m = TorusMesh.new(); m.inner_radius = 0.36; m.outer_radius = 0.42; m.rings = 24; m.ring_segments = 4
 	_maillages[cle] = m
@@ -184,13 +213,34 @@ func construire(app: Dictionary, haut: Color, prenom: String, police: Font) -> v
 			r.scale = Vector3(0.97, 0.7, 0.97)
 		_:
 			_piece(tete, "calotte", Vector3(0, 0.03, -0.015), cheveux)
+	# Accessoire (dérivé de l'identifiant, décoratif) : distinguer les étudiants.
+	var acc := matiere(Charte.ACCESSOIRES[int(app.get("couleur_accessoire", 0)) % Charte.ACCESSOIRES.size()], 0.0, 0.7)
+	match str(app.get("accessoire", "aucun")):
+		"sac":
+			_piece(corps, "sac", Vector3(0, 1.2, -0.2), acc)
+		"casquette":
+			_piece(tete, "calotte", Vector3(0, 0.05, -0.01), acc)
+			_piece(tete, "visiere", Vector3(0, 0.07, 0.15), acc, false, 30.0)
+		"echarpe":
+			var e := _piece(corps, "echarpe", Vector3(0, 1.47, 0), acc, false)
+			e.scale = Vector3(1.0, 0.8, 0.9)
+		"bonnet":
+			_piece(tete, "bonnet", Vector3(0, 0.06, -0.01), acc)
+		"lunettes":
+			var sombre_v := matiere(Color("#1d1b22"), 0.0, 0.3)
+			for cote in [-1.0, 1.0]:
+				var v := _piece(tete, "verre", Vector3(0.055 * cote, 0.02, 0.15), sombre_v, false, 22.0)
+				v.rotation.x = PI / 2.0
 	marque = _piece(self, "losange", Vector3(0, 2.08, 0), matiere(Color.GRAY), false)
 	marque.visible = false
 	alerte = _piece(self, "alerte", Vector3(0, 0.02, 0), matiere(Color("#c8553d"), 0.0, 1.0, true), false)
 	alerte.visible = false
 	# Au-dessus du parvis (dalle de 5 cm) : à 0,015 il était caché dessous.
+	socle = _piece(self, "socle", Vector3(0, 0.04, 0), _ombre(), false)
 	halo = _piece(self, "halo", Vector3(0, 0.045, 0), matiere(Color.GRAY, 0.0, 1.0, true), false)
 	halo.visible = false
+	lisere = _piece(self, "lisere", Vector3(0, 0.05, 0), matiere(Charte.ENCRE, 0.0, 1.0, true), false)
+	lisere.visible = false
 	retrait = _piece(self, "retrait", Vector3(0, 0.05, 0), matiere(RETIRE, 0.0, 1.0, true), false)
 	retrait.visible = false
 	nom = Label3D.new()
@@ -212,8 +262,19 @@ func construire(app: Dictionary, haut: Color, prenom: String, police: Font) -> v
 	add_child(nom)
 
 
+static func _ombre() -> StandardMaterial3D:
+	if _matieres.has("ombre"):
+		return _matieres["ombre"]
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Charte.SOCLE
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_matieres["ombre"] = m
+	return m
+
+
 func montrer(couleur_sens: Color, porte: bool, valide: bool, estompe: bool,
-		abandon := false) -> void:
+		abandon := false, forme := "losange") -> void:
 	## Le ruban dit le sens ; franc et lumineux s'il le porte. Le disque au sol
 	## reprend la couleur du sens des seuls porteurs ; l'anneau gris foncé marque
 	## celui qui a retiré le ruban (donnée de l'état, jamais déduite ici).
@@ -225,9 +286,13 @@ func montrer(couleur_sens: Color, porte: bool, valide: bool, estompe: bool,
 		c = couleur_sens.lerp(Color("#bdb9c4"), 0.65)
 	ruban.material_override = matiere(c, energie, 0.4)
 	ruban.scale = Vector3.ONE * (1.25 if porte else 0.8)
+	if forme != _forme:
+		_forme = forme
+		marque.mesh = maillage(forme)   # la forme dit le sens, comme la couleur
 	marque.visible = porte and not estompe
 	marque.material_override = matiere(couleur_sens, 1.6, 0.3)
 	halo.visible = porte
+	lisere.visible = porte and not estompe
 	halo.material_override = matiere(Color(couleur_sens, 0.35 if estompe else 0.9), 0.0, 1.0, true)
 	if halo.material_override.transparency == BaseMaterial3D.TRANSPARENCY_DISABLED:
 		halo.material_override.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -239,6 +304,7 @@ func pulser(force: float) -> void:
 	## Changement d'état reçu : le disque (ou l'anneau) s'élargit un instant.
 	var e := 1.0 + 0.7 * force
 	halo.scale = Vector3(e, 1.0, e)
+	lisere.scale = Vector3(e, 1.0, e)
 	retrait.scale = Vector3(e, 1.0, e)
 
 
@@ -254,7 +320,7 @@ func attendre(t: float) -> void:
 	tete.rotation.y = sin(u * 0.35) * 0.18
 	corps.position.y = 0.0
 	marque.position.y = 2.08 + sin(u * 2.0) * 0.04
-	marque.rotation.y = u * 0.8
+	marque.rotation.y = u * 0.8 if _forme != "anneau" else 0.0
 
 
 func marcher(distance: float) -> void:
