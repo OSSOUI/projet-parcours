@@ -51,10 +51,11 @@
       "justification_moteur": "Sa decision est surtout de l'imitation. Six suiveurs sur dix peuvent etre des agents a regles sans rien perdre, et c'est la le levier de sobriete (E5).",
       "minimum": 3,
       "seuil": [
-        0.05,
+        0.15,
         0.45
       ],
-      "commentaire_seuil": "Borne basse a 0,05 volontairement : un modele a seuils ne produit de cascade que s'il existe des agents dont le seuil est inferieur a la fraction initiale de porteurs (Granovetter, 1978). Avec une borne a 0,12, aucun suiveur ne pouvait reagir aux deux pionnieres du depart, et la mode ne s'allumait qu'une fois sur cinq, par hasard."
+      "commentaire_seuil": "Borne basse a 0,05 volontairement : un modele a seuils ne produit de cascade que s'il existe des agents dont le seuil est inferieur a la fraction initiale de porteurs (Granovetter, 1978). Avec une borne a 0,12, aucun suiveur ne pouvait reagir aux deux pionnieres du depart, et la mode ne s'allumait qu'une fois sur cinq, par hasard.",
+      "commentaire_seuil_v2": "V2 (lot 2.3) : borne basse relevee a 0,15 (0,05 en V1). Le seuil reste tire uniformement, avec le meme nombre de tirages : seule la borne change."
     },
     "refractaire": {
       "part": 0.15,
@@ -147,6 +148,25 @@
   "tirage_personnalites": "sans_remise",
   "ephemere_v2": {
     "commentaire": "Comportements V2. Chaque cle absente = comportement V1.",
-    "prompt": "v2"
+    "prompt": "v2",
+    "perception": {
+      "commentaire": "Lot 2.1, 2.2, 2.5. Chaque jour, un agent voit son groupe (avec les noms) et contacts_campus personnes tirees au hasard hors de son groupe, plus la figure populaire, visible de tous. Agents a regles : percu = poids_groupe * groupe + poids_campus * contacts + bruit gaussien (bruit_sigma), borne a [0, 1], puis melange avec l'etat de la figure (poids_figure) des qu'elle a pris position.",
+      "contacts_campus": 4,
+      "poids_groupe": 0.7,
+      "poids_campus": 0.3,
+      "bruit_sigma": 0.05,
+      "poids_figure": 0.25
+    },
+    "lassitude_proba": {
+      "commentaire": "Lot 2.4, active par --lassitude-proba, agents a regles seulement. p = borne(base + par_jour * jours_de_port + sans_meneur * [aucun meneur observe], 0, p_max), un tirage par decision. Profils absents : pas de lassitude probabiliste.",
+      "profils": {
+        "suiveur": {
+          "base": 0.02,
+          "par_jour": 0.02,
+          "sans_meneur": 0.15,
+          "p_max": 0.5
+        }
+      }
+    }
   }
 }

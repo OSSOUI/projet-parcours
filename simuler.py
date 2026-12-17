@@ -54,6 +54,21 @@ def variante_prompt(config):
     return (config.get("ephemere_v2") or {}).get("prompt", "v1")
 
 
+def fabriquer_regles(args, config):
+    """Regles V1 (inchangees), ou regles V2 si la configuration ou une option V2
+    les demande : perception V2 (ephemere_v2.perception), --lassitude-proba."""
+    lassitude_suiveurs = getattr(args, "lassitude_suiveurs", False)
+    proba = getattr(args, "lassitude_proba", False)
+    if proba and lassitude_suiveurs:
+        raise SystemExit("--lassitude-proba et --lassitude-suiveurs s'excluent : "
+                         "deux lassitudes differentes pour les memes suiveurs.")
+    if not proba and not (config.get("ephemere_v2") or {}).get("perception"):
+        return Regles(lassitude_suiveurs=lassitude_suiveurs)
+    from ephemere.regles_ephemere_v2 import ReglesEphemereV2, lire_lassitude
+    return ReglesEphemereV2(args.graine, lassitude_suiveurs=lassitude_suiveurs,
+                            lassitude=lire_lassitude(config) if proba else None)
+
+
 def fabriquer_decideurs(agents, args, config, base=None, client=None):
     """Un moteur de decision par agent (exigences A5 et A6).
 
@@ -64,7 +79,7 @@ def fabriquer_decideurs(agents, args, config, base=None, client=None):
     client : un client deja construit (rejeu P7 : il rend les reponses
     enregistrees). Sans lui, un ClientLLM est cree s'il y a des agents LLM.
     """
-    regles = Regles(lassitude_suiveurs=getattr(args, "lassitude_suiveurs", False))
+    regles = fabriquer_regles(args, config)
     if getattr(args, "tout_grand", False):
         # Reference de l'exigence E5 : meme population, meme graine, mais
         # chaque agent raisonne avec le plus grand modele.
@@ -539,6 +554,10 @@ def analyser(argv=None):
                         "lassitude.actif=false, alpha=0 (valeur lue en JSON)")
     p.add_argument("--lassitude-suiveurs", action="store_true",
                    help="v1.1 : les suiveurs a regles quittent quand plus aucun meneur ne porte")
+    p.add_argument("--lassitude-proba", action="store_true",
+                   help="V2 : un agent a regles qui porte peut se lasser, avec une "
+                        "probabilite qui croit avec ses jours de port et quand il ne voit "
+                        "aucun meneur (parametres dans ephemere_v2.lassitude_proba)")
     p.add_argument("--sortie-structuree", action="store_true",
                    help="schema JSON impose au modele (Ollama le respecte a la generation) "
                         "puis verifie : moins de reponses inexploitables (A4)")
@@ -620,6 +639,9 @@ def executer_v1(args, dossier=None, client=None, ecoute=None, entete_archive=Non
         print("  sortie structuree : schema JSON impose et verifie")
     print()
     monde = Monde(agents, config.get("perception"))
+    # V2 (lot 2) : perception imparfaite, seulement si la configuration la demande.
+    from ephemere.perception_v2 import PerceptionV2
+    monde.perception_v2 = PerceptionV2.depuis_config(config, args.graine)
     horloge = Horloge(0)
 
     bus = None

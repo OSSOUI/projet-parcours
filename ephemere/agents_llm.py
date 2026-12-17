@@ -508,6 +508,10 @@ class DecideurLLM:
             # Temoin B3 : le campus n'existe plus comme espace commun. Un agent
             # LLM ne doit pas plus le voir qu'un agent a regles.
             campus = "tu ne sais pas ce qui se passe hors de ton groupe"
+        elif getattr(monde, "perception_v2", None) is not None:
+            # V2 (lot 2.1) : ce que l'agent a croise aujourd'hui, et ses propres
+            # observations passees ; aucun compteur du campus entier.
+            campus = monde.perception_v2.texte_campus(agent, monde, t_sim)
         else:
             campus = (f"{len(monde.porteurs())} etudiants sur {len(monde.agents)} "
                       f"le portent, {monde.tendance()}")
