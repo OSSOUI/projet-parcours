@@ -127,46 +127,68 @@ def distances_cosinus(x):
     return np.clip(1.0 - u @ u.T, 0.0, 2.0)
 
 
-def cah_moyenne(d):
-    """Classification ascendante hierarchique, lien moyen. Renvoie la suite des
-    partitions : partitions[k] = etiquettes (0..k-1) pour k groupes."""
+def cah_moyenne(d, kmax=None):
+    """Classification ascendante hierarchique, lien moyen. Renvoie les partitions :
+    partitions[k] = etiquettes (0..k-1, dans l'ordre du plus petit indice de chaque
+    groupe) pour k groupes ; toutes les partitions si kmax est None, sinon celles
+    de k <= kmax seulement (et k = n).
+
+    Mise a jour de Lance-Williams : la distance moyenne entre le groupe fusionne
+    (a + b) et un groupe c vaut (|a| d(a, c) + |b| d(b, c)) / (|a| + |b|), egale a
+    la moyenne des distances entre leurs elements : meme algorithme que la
+    moyenne recalculee bloc par bloc, en O(n^2) par fusion au lieu de O(n^3).
+    Egalites : la paire (a, b), a < b, la premiere dans l'ordre lexicographique,
+    comme avant ; le groupe garde l'indice a."""
     n = len(d)
+    s = np.array(d, dtype=float, copy=True)
+    np.fill_diagonal(s, np.inf)
+    taille = np.ones(n)
     groupes = {i: [i] for i in range(n)}
     partitions = {n: list(range(n))}
-    while len(groupes) > 1:
-        cles = sorted(groupes)
-        meilleur = None
-        for ia, a in enumerate(cles):
-            for b in cles[ia + 1:]:
-                moy = d[np.ix_(groupes[a], groupes[b])].mean()
-                if meilleur is None or moy < meilleur[0]:
-                    meilleur = (moy, a, b)
-        _, a, b = meilleur
-        groupes[a] = groupes[a] + groupes.pop(b)
-        etiquettes = [0] * n
-        for k, cle in enumerate(sorted(groupes, key=lambda c: min(groupes[c]))):
+
+    def etiquettes():
+        e = [0] * n
+        for k, cle in enumerate(sorted(groupes)):
             for i in groupes[cle]:
-                etiquettes[i] = k
-        partitions[len(groupes)] = etiquettes
+                e[i] = k
+        return e
+
+    while len(groupes) > 1:
+        a, b = divmod(int(np.argmin(s)), n)
+        a, b = min(a, b), max(a, b)
+        nouvelle = (taille[a] * s[a] + taille[b] * s[b]) / (taille[a] + taille[b])
+        s[a, :] = nouvelle
+        s[:, a] = nouvelle
+        s[a, a] = np.inf
+        s[b, :] = np.inf
+        s[:, b] = np.inf
+        taille[a] += taille[b]
+        groupes[a] = groupes[a] + groupes.pop(b)
+        if kmax is None or len(groupes) <= kmax:
+            partitions[len(groupes)] = etiquettes()
     return partitions
 
 
 def silhouette(d, etiquettes):
     """Silhouette moyenne (distance precalculee). None si moins de 2 groupes."""
-    etiquettes = np.asarray(etiquettes)
-    ks = np.unique(etiquettes)
-    if len(ks) < 2 or len(ks) >= len(etiquettes):
+    e = np.asarray(etiquettes)
+    ks = np.unique(e)
+    if len(ks) < 2 or len(ks) >= len(e):
         return None
-    s = []
-    for i in range(len(etiquettes)):
-        meme = etiquettes == etiquettes[i]
-        if meme.sum() == 1:
-            s.append(0.0)
-            continue
-        a = d[i, meme].sum() / (meme.sum() - 1)
-        b = min(d[i, etiquettes == k].mean() for k in ks if k != etiquettes[i])
-        s.append((b - a) / max(a, b) if max(a, b) > 0 else 0.0)
-    return float(np.mean(s))
+    d = np.asarray(d, dtype=float)
+    sommes = np.stack([d[:, e == k].sum(axis=1) for k in ks], axis=1)   # (n, K)
+    effectifs = np.array([(e == k).sum() for k in ks])
+    propre = np.searchsorted(ks, e)
+    n = len(e)
+    seul = effectifs[propre] == 1
+    a = sommes[np.arange(n), propre] / np.maximum(effectifs[propre] - 1, 1)
+    autres = sommes / effectifs
+    autres[np.arange(n), propre] = np.inf
+    b = autres.min(axis=1)
+    m = np.maximum(a, b)
+    s = np.where(m > 0, (b - a) / np.where(m > 0, m, 1), 0.0)
+    s[seul] = 0.0
+    return float(s.mean())
 
 
 def regrouper(vecteurs, kmax=8, seuil=0.25):
@@ -175,7 +197,7 @@ def regrouper(vecteurs, kmax=8, seuil=0.25):
     if n < 3:
         return [0] * n, 1, {}, False
     d = distances_cosinus(vecteurs)
-    partitions = cah_moyenne(d)
+    partitions = cah_moyenne(d, kmax)
     scores = {k: silhouette(d, partitions[k]) for k in range(2, min(kmax, n - 1) + 1)}
     scores = {k: v for k, v in scores.items() if v is not None}
     if not scores:
