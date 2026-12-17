@@ -1,0 +1,46 @@
+temoin vs public_coupe abandons_ringard                     diff=7.967 [2 ; 13.92] p=0.0108 controles=ok
+temoin vs public_coupe assortativite_sens_finale            diff=-0.08666 [-0.1326 ; -0.04048] p=0.0004 controles=ok
+temoin vs public_coupe cercle_creatif_adoptions             diff=-0.3333 [-1.714 ; 1.067] p=0.6635 controles=ok
+temoin vs public_coupe cercle_creatif_delai_median_jours    diff=1.471 [1.179 ; 1.763] p=0.0001 controles=ok
+temoin vs public_coupe cercle_creatif_jour_mi_diffusion     diff=-0.281 [-2.997 ; 2.417] p=0.8508 controles=ok
+temoin vs public_coupe cercle_creatif_part_attribuees       diff=0 [-1.398e-12 ; 1.398e-12] p=1.0000 DEGENERE controles=ok
+temoin vs public_coupe cercle_creatif_part_exposees         diff=0 [-1.398e-12 ; 1.398e-12] p=1.0000 DEGENERE controles=ok
+temoin vs public_coupe cercle_creatif_part_mesurable        diff=0 [-1.398e-12 ; 1.398e-12] p=1.0000 DEGENERE controles=ok
+temoin vs public_coupe cercle_creatif_profondeur_attribuee  diff=-0.1667 [-0.6667 ; 0.3333] p=0.5914 controles=ok
+temoin vs public_coupe divergence_js_exces_finale           diff=-0.1295 [-0.1717 ; -0.08755] p=0.0001 controles=ok
+temoin vs public_coupe divergence_js_finale                 diff=-0.1661 [-0.2078 ; -0.1241] p=0.0001 controles=ok
+temoin vs public_coupe ei_groupes_moyen                     diff=1.304 [1.262 ; 1.345] p=0.0001 controles=ok
+temoin vs public_coupe lectures_densite                     diff=0.6712 [0.6198 ; 0.7219] p=0.0001 controles=ok
+temoin vs public_coupe lectures_jaccard_aretes              diff=-0.282 [-0.2973 ; -0.2667] p=0.0001 controles=ok
+temoin vs public_coupe lectures_modularite                  diff=-0.7678 [-0.7844 ; -0.7511] p=0.0001 controles=ok
+temoin vs public_coupe lectures_modularite_z                diff=-2.654 [-4.558 ; -0.6848] p=0.0051 controles=ok
+temoin vs public_coupe lectures_nmi_groupes                 diff=-0.517 [-0.5758 ; -0.4593] p=0.0001 controles=ok
+temoin vs public_coupe lectures_stabilite_communautes       diff=-0.1917 [-0.2167 ; -0.1664] p=0.0001 controles=ok
+temoin vs public_coupe observations_densite                 diff=0 [-0.007792 ; 0.007823] p=1.0000 controles=ok
+temoin vs public_coupe observations_jaccard_aretes          diff=0 [-0.01977 ; 0.01995] p=1.0000 controles=ok
+temoin vs public_coupe observations_modularite              diff=0 [-0.01356 ; 0.01343] p=1.0000 controles=ok
+temoin vs public_coupe observations_modularite_z            diff=0 [-1.359 ; 1.359] p=1.0000 controles=ok
+temoin vs public_coupe observations_nmi_groupes             diff=0 [-0.03319 ; 0.03318] p=1.0000 controles=ok
+temoin vs public_coupe observations_stabilite_communautes   diff=0 [-0.04576 ; 0.04575] p=1.0000 controles=ok
+temoin vs public_coupe repoussoirs_intergroupes             diff=1.267 [-3.563 ; 6.133] p=0.6135 controles=ok
+temoin vs public_coupe ringard_adoptions                    diff=4.1 [0.1 ; 7.933] p=0.0453 controles=ok
+temoin vs public_coupe ringard_delai_median_jours           diff=1.743 [1.545 ; 1.938] p=0.0001 controles=ok
+temoin vs public_coupe ringard_jour_mi_diffusion            diff=5.167 [3.083 ; 7.214] p=0.0001 controles=ok
+temoin vs public_coupe ringard_part_attribuees              diff=-0.04381 [-0.0652 ; -0.02277] p=0.0001 controles=ok
+temoin vs public_coupe ringard_part_exposees                diff=0.2981 [0.2103 ; 0.3824] p=0.0001 controles=ok
+temoin vs public_coupe ringard_part_mesurable               diff=0 [-1.364e-12 ; 1.364e-12] p=1.0000 DEGENERE controles=ok
+temoin vs public_coupe ringard_profondeur_attribuee         diff=0.6333 [-0.1429 ; 1.389] p=0.1202 controles=ok
+temoin vs public_coupe ruban_adoptions                      diff=3.933 [-1.072e-12 ; 7.786] p=0.0515 controles=ok
+temoin vs public_coupe ruban_association_f1                 diff=0.01732 [-0.001189 ; 0.03622] p=0.0647 controles=ok
+temoin vs public_coupe ruban_association_f3                 diff=0.018 [-0.002252 ; 0.03828] p=0.0794 controles=ok
+temoin vs public_coupe ruban_association_f7                 diff=0.01613 [-0.004853 ; 0.03738] p=0.1338 controles=ok
+temoin vs public_coupe ruban_delai_median_jours             diff=0.15 [-0.2667 ; 0.5625] p=0.5186 controles=ok
+temoin vs public_coupe ruban_jour_mi_diffusion              diff=0.3667 [-0.25 ; 1] p=0.3166 controles=ok
+temoin vs public_coupe ruban_part_attribuees                diff=0 [-1.364e-12 ; 1.364e-12] p=1.0000 DEGENERE controles=ok
+temoin vs public_coupe ruban_part_exposees                  diff=-0.001527 [-0.008283 ; 0.005167] p=0.6491 controles=ok
+temoin vs public_coupe ruban_part_mesurable                 diff=0 [-1.364e-12 ; 1.364e-12] p=1.0000 DEGENERE controles=ok
+temoin vs public_coupe ruban_profondeur_attribuee           diff=0 [-1.364e-12 ; 1.364e-12] p=1.0000 DEGENERE controles=ok
+temoin vs public_coupe sens_part_attribuee_intergroupe      diff=0.2128 [0.1584 ; 0.2675] p=0.0001 controles=ok
+
+controles en echec : 0
+ecrit : /Users/chiaramegane/projet-parcours/resultats/phase4/q2_intervalles_a3.json
