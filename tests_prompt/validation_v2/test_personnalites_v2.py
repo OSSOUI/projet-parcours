@@ -130,15 +130,16 @@ def analyser():
         taux = {k: (a / n if n else None) for k, (a, n, _) in cases.items()}
         tous = [t for t in taux.values() if t is not None]
         degenere = all(t == 0 for t in tous) or all(t == 1 for t in tous)
-        kmax = max(taux, key=lambda k: taux[k]); kmin = min(taux, key=lambda k: taux[k])
+        pleines = [k for k in taux if taux[k] is not None]
+        kmax = max(pleines, key=lambda k: taux[k]); kmin = min(pleines, key=lambda k: taux[k])
         a1, n1, _ = cases[kmax]; a2, n2, _ = cases[kmin]
         p_ext = fisher(a1, n1 - a1, a2, n2 - a2)
         valide = (not degenere) and p_ext < 0.05
         verdicts.append((nom, prof, variante, degenere, round(p_ext, 4), valide))
         for k, (a, n, inv) in cases.items():
-            lo, hi = wilson(a, n) if n else (None, None)
+            ic = "[{:.0%} ; {:.0%}]".format(*wilson(a, n)) if n else "aucune reponse valide"
             lignes.append(f"| {nom} ({prof}, var. {variante}) | {k[0]} | {k[1]}/20 | {a}/{n} = "
-                          f"{(a / n if n else 0):.0%} | [{lo:.0%} ; {hi:.0%}] | {inv} |")
+                          f"{(a / n if n else 0):.0%} | {ic} | {inv} |")
     texte = ["| Personnalite | Fil | Campus | Abandons | IC 95 % Wilson | Invalides |",
              "|---|---|---|---|---|---|"] + lignes + ["", "| Personnalite | Profil | Variante | "
              "0 % ou 100 % partout | Fisher, case la plus haute contre la plus basse | VALIDEE |",
