@@ -85,7 +85,7 @@ Suite complete (`tests/test_*.py`, 50 fichiers) : 46 verts ; les 4 echecs sont c
 | `test_v2_metriques.py` | 31 | resume, manifeste, agregation, fidelite, predictions, rejeu V2 |
 | `run_reel_court_v2.py` (hors suite, Ollama) | 16 | deux moteurs, sync et async, 5 agents, 3 jours |
 
-Validation des personnalites (lot 1.4) : persona au jour 4 (porte depuis 3 jours, groupe 2/5), campus 3, 10 ou 17 porteurs sur 20, fil vide ou rempli (6 vrais messages de `configAL_sync_25j_g1`), 10 tirages apparies par case, qwen2.5:7b, code reel (RAG, prompt V2 du lot 1). Abandon = la reponse enlève le ruban. Critere : pas 0 % ou 100 % partout, et Fisher bilateral case la plus haute contre la plus basse < 0,05 (critere exploratoire : comparaison choisie apres coup parmi 6 cases, non corrigee).
+Validation des personnalites (lot 1.4) : persona au jour 4 (porte depuis 3 jours, groupe 2/5), campus 3, 10 ou 17 porteurs sur 20, fil vide ou rempli (6 vrais messages de `configAL_sync_25j_g1`), 10 tirages apparies par case, qwen2.5:7b, code reel (RAG, prompt V2 du lot 1). Abandon = la reponse enleve le ruban. Critere : pas 0 % ou 100 % partout, et Fisher bilateral case la plus haute contre la plus basse < 0,05 (critere exploratoire : comparaison choisie apres coup parmi 6 cases, non corrigee).
 
 | Personnalite | Fil | Campus | Abandons | IC 95 % Wilson | Invalides |
 |---|---|---|---|---|---|
@@ -139,7 +139,7 @@ Lecture factuelle : la variation observee vient surtout du fil (vide ou rempli),
 
 ## 4. Elements non faits ou fragiles
 
-- **Validation 1.4 faite avec le prompt du lot 1**, avant les lots 2 et 4 : elle montrait encore le compteur exact du campus et ne demandait pas le sens libre. Le prompt V2 final (perception imparfaite, description d'abord) n'a PAS ete revalide (budget : seul ce test de 45 min etait autorise ; il a dure environ 95 min).
+- **Validation 1.4 faite avec le prompt du lot 1**, avant les lots 2 et 4 : elle montrait encore le compteur exact du campus et ne demandait pas le sens libre. Le prompt V2 final (perception imparfaite, description d'abord) n'a PAS ete revalide (budget : seul ce test de 45 min etait autorise ; il a dure environ 28 min, de 16 h 25 a 16 h 53).
 - **Classement des sens (4.3) non execute sur des donnees reelles** : aucun modele d'embedding installe (`qwen2.5:3b` et `7b` seulement) et aucune bibliotheque de clustering (`sklearn`, `hdbscan`) ; rien n'a ete telecharge. Le script fonctionne (CAH + silhouette en numpy), teste sur donnees synthetiques. Commande a lancer : `ollama pull bge-m3`.
 - **Juge de fidelite (5.3) non execute sur des donnees reelles** (budget) ; teste avec un juge simule. Le controle des agents a regles relit l'adoption arrondie au pour cent dans la raison : tolerance de 0,6 point autour des seuils.
 - **Contrat** : l'invariant I5 du regime strict 2.x (`reflexion_min = latence x minutes_par_seconde`) contredit le temps simule V2 ; le contrat est en 1.x ou I5 ne s'applique pas. A revoir avant tout passage en 2.0. La condition « `autre` seulement avec `sens_libre` » n'est pas exprimable dans le schema JSON (notee dans `non_exprime`).
