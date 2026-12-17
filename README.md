@@ -1,13 +1,17 @@
 # Éphémère · naissance, gloire et mort d'une mode à Tessaline
 
-**Vidéo : <lien>**
+## Vidéos du scénario
+- Partie 1 — [run réel en direct, 6 jours, injection cliquée depuis Godot, inspection d'un agent] :
+  https://myeigsi-my.sharepoint.com/:v:/r/personal/cm_bedoume_27_edu_eigsi_org/_layouts/15/stream.aspx?id=%2Fpersonal%2Fcm_bedoume_27_edu_eigsi_org%2FDocuments%2FEPHEMERE_6J.mov&share=cQrpE43rhJPTSJn1Whwp1Z-kEgUDJeh4A2A3Mk2PEenogPQjcw
+- Partie 2 — [rejeu du run configAL_sync_25j_g3, cycle complet sur 25 jours, sans appel au LLM] :
+  https://myeigsi-my.sharepoint.com/:v:/r/personal/cm_bedoume_27_edu_eigsi_org/_layouts/15/stream.aspx?id=%2Fpersonal%2Fcm_bedoume_27_edu_eigsi_org%2FDocuments%2FRUN_EPHEMERE_1.mov&share=cQpRfLKHvzD6Tbcxd65Lrn79EgUD_G47zE7he4MJPDmbitifCQ
 
 **Rendu final** : tag `rendu-final`. La **V1 est la version de référence** (résultats, démonstration,
 rapport) ; la **V2 est exploratoire** (une graine, aucune prédiction enregistrée avant les runs ; voir
 `BILAN_V2.md`). Documents : [`docs/architecture.png`](docs/architecture.png),
 [`docs/choix_techniques.md`](docs/choix_techniques.md),
 [`docs/contrat_evenements.md`](docs/contrat_evenements.md) (topics et schémas, [`schemas/`](schemas/)),
-`docs/rapport_technique.pdf`, corpus fictif dans [`corpus/`](corpus/).
+[`docs/rapport_technique.pdf`](docs/rapport_technique.pdf) : rapport technique ; corpus fictif dans [`corpus/`](corpus/).
 
 ## Démarrage rapide
 

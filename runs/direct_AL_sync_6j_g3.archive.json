@@ -1,0 +1,403 @@
+{
+ "format": "ephemere.archive.v1",
+ "run": "direct_AL_sync_6j_g3",
+ "cree": "2026-12-17T21:59:04.415",
+ "arguments": {
+  "agents": 20,
+  "attente_max": 90,
+  "canal_public_coupe": false,
+  "cloisonne": false,
+  "config": "/Users/chiaramegane/projet-parcours-rendu/config/tessaline.json",
+  "conversation": 0,
+  "corpus": "/Users/chiaramegane/projet-parcours-rendu/corpus",
+  "definitions": "courtes",
+  "dossier": null,
+  "energie": "auto",
+  "fournisseur": "ollama",
+  "graine": 3,
+  "injection": null,
+  "jours": 6,
+  "kafka": "localhost:9092",
+  "lassitude_proba": false,
+  "lassitude_suiveurs": true,
+  "memoire_sens": false,
+  "meneurs_llm": false,
+  "minutes_par_seconde": 5.0,
+  "mode": "synchrone",
+  "modele_social": "v1",
+  "nom": "direct_AL_sync_6j_g3",
+  "ombres": [],
+  "pas_min": 1440,
+  "passages": 3,
+  "pause": 0.0,
+  "pionnieres_simultanees": false,
+  "reglage": [],
+  "releve_min": 1440,
+  "repliques": 3,
+  "sans_memoire": false,
+  "sortie_structuree": false,
+  "temps_decision_v2": null,
+  "tout_grand": false,
+  "tout_regles": false
+ },
+ "config": {
+  "nom": "tessaline.json",
+  "contenu": "{\n  \"monde\": \"Tessaline\",\n  \"commentaire\": \"Population du campus. Ce fichier est de la DONNEE : changer le nombre d'agents ou la repartition des moteurs ne demande aucune modification de code (exigence C2).\",\n  \"groupes\": [\n    \"atelier_design\",\n    \"residence_a\",\n    \"residence_b\",\n    \"asso_sportive\",\n    \"club_humour\",\n    \"cafeteria\"\n  ],\n  \"profils\": {\n    \"pionnier\": {\n      \"part\": 0.1,\n      \"moteurs\": {\n        \"llm_grand\": 1.0\n      },\n      \"cadence_min\": 720,\n      \"porte_au_depart\": true,\n      \"justification_moteur\": \"Il doit argumenter, reformuler et se distinguer : c'est lui qui fabrique le sens. Le petit modele le rend plat.\",\n      \"minimum\": 2,\n      \"seuil\": [\n        0.4,\n        0.6\n      ],\n      \"commentaire_minimum\": \"Deux pionnieres lancent le ruban, comme dans la fiche du sujet. Avec une seule, la mode n'a aucune chance de s'allumer.\"\n    },\n    \"figure_populaire\": {\n      \"part\": 0.05,\n      \"moteurs\": {\n        \"llm_grand\": 1.0\n      },\n      \"cadence_min\": 960,\n      \"porte_au_depart\": false,\n      \"justification_moteur\": \"Son basculement entraine les autres : une decision mal raisonnee ici deforme tout le run.\",\n      \"minimum\": 1,\n      \"seuil\": [\n        0.05,\n        0.15\n      ]\n    },\n    \"suiveur\": {\n      \"part\": 0.55,\n      \"moteurs\": {\n        \"llm_petit\": 0.4,\n        \"regles\": 0.6\n      },\n      \"cadence_min\": 1440,\n      \"porte_au_depart\": false,\n      \"justification_moteur\": \"Sa decision est surtout de l'imitation. Six suiveurs sur dix peuvent etre des agents a regles sans rien perdre, et c'est la le levier de sobriete (E5).\",\n      \"minimum\": 3,\n      \"seuil\": [\n        0.05,\n        0.45\n      ],\n      \"commentaire_seuil\": \"Borne basse a 0,05 volontairement : un modele a seuils ne produit de cascade que s'il existe des agents dont le seuil est inferieur a la fraction initiale de porteurs (Granovetter, 1978). Avec une borne a 0,12, aucun suiveur ne pouvait reagir aux deux pionnieres du depart, et la mode ne s'allumait qu'une fois sur cinq, par hasard.\"\n    },\n    \"refractaire\": {\n      \"part\": 0.15,\n      \"moteurs\": {\n        \"llm_petit\": 0.7,\n        \"regles\": 0.3\n      },\n      \"cadence_min\": 1440,\n      \"porte_au_depart\": false,\n      \"justification_moteur\": \"Il doit savoir dire pourquoi il refuse, mais son refus est stable : le petit modele suffit.\",\n      \"minimum\": 1,\n      \"seuil\": [\n        0.9,\n        1.0\n      ]\n    },\n    \"ironique\": {\n      \"part\": 0.15,\n      \"moteurs\": {\n        \"llm_petit\": 1.0\n      },\n      \"cadence_min\": 1200,\n      \"porte_au_depart\": false,\n      \"justification_moteur\": \"Le detournement est un acte de langage : il ne se simule pas avec une regle.\",\n      \"minimum\": 1,\n      \"seuil\": [\n        0.4,\n        0.65\n      ]\n    }\n  },\n  \"attribution\": \"L'attribution d'un moteur repose sur le ROLE dans le phenomene, jamais sur une categorie sociale. Un pionnier a besoin de produire du sens, un suiveur a besoin de copier : ce sont des exigences de calcul differentes.\",\n  \"horaires\": {\n    \"commentaire\": \"Plage de la journee ou un etudiant consulte le reseau interne, en minutes depuis minuit.\",\n    \"reveil_min\": 420,\n    \"coucher_min\": 1380,\n    \"dispersion_min\": 180\n  },\n  \"perception\": {\n    \"commentaire\": \"Ce qu'un etudiant croit voir : surtout son groupe, mais le campus compte aussi. Avec une petite population, le signal du groupe seul est trop faible pour allumer quoi que ce soit.\",\n    \"poids_groupe\": 0.4,\n    \"poids_campus\": 0.6\n  },\n  \"modeles\": {\n    \"commentaire\": \"Deux tailles, exigence A5. qwen2.5:1.5b echoue 13 % du temps sur la liste fermee : garde comme configuration temoin sous ollama_tres_petit, pour mesurer l'effet de la taille. colibri : GLM-5.2 sous Colibri, sur la machine de la classe, pour le grand ; le petit reste qwen2.5:3b sous Ollama, pour ne changer qu'une variable par rapport a ollama.\",\n    \"groq\": {\n      \"llm_grand\": \"llama-3.3-70b-versatile\",\n      \"llm_petit\": \"llama-3.1-8b-instant\"\n    },\n    \"openrouter\": {\n      \"llm_grand\": \"meta-llama/llama-3.3-70b-instruct:free\",\n      \"llm_petit\": \"meta-llama/llama-3.2-3b-instruct:free\"\n    },\n    \"ollama\": {\n      \"llm_grand\": \"qwen2.5:7b\",\n      \"llm_petit\": \"qwen2.5:3b\"\n    },\n    \"ollama_tres_petit\": {\n      \"llm_grand\": \"qwen2.5:7b\",\n      \"llm_petit\": \"qwen2.5:1.5b\"\n    },\n    \"colibri\": {\n      \"llm_grand\": \"glm-5.2\",\n      \"llm_petit\": \"qwen2.5:3b\"\n    }\n  },\n  \"personnalites\": {\n    \"pionnier\": [\n      \"Tu as lance ce ruban avec une amie de l'atelier. Tu cherches a te distinguer et tu laisses tomber tout ce qui devient banal.\",\n      \"Tu aimes les codes discrets que seul le cercle creatif comprend. Quand tout le monde s'y met, ca perd son interet a tes yeux.\"\n    ],\n    \"figure_populaire\": [\n      \"Tu es connu de tout le campus et ce que tu portes se retrouve sur dix poignets la semaine suivante. Tu aimes surprendre, pas suivre.\"\n    ],\n    \"suiveur\": [\n      \"Tu es prudent. Tu attends de voir si une mode prend avant de t'y mettre.\",\n      \"Tu es tres present sur le reseau interne et tu adoptes volontiers ce que portent tes amis.\",\n      \"Tu es discret et tu suis surtout ce que fait ton groupe, sans te poser trop de questions.\"\n    ],\n    \"refractaire\": [\n      \"Tu rejettes les modes par principe, et tu le dis volontiers a ceux qui suivent.\",\n      \"Tu trouves ridicule de porter un signe pour appartenir a quelque chose, et tu assumes de detonner.\"\n    ],\n    \"ironique\": [\n      \"Tu animes le club d'humour. Tu adoptes parfois une mode pour t'en moquer et la detourner.\",\n      \"Tu joues avec les codes : tu portes le ruban au second degre, et tu veux que ca se voie.\"\n    ]\n  }\n}"
+ },
+ "corpus": {
+  "nom": "corpus",
+  "fichiers": {
+   "00_README.md": "# Corpus de Tessaline\n\nBase de connaissances fictive du campus, écrite pour ce projet (exigence F1).\nChaque fichier porte un en-tête qui dit **qui peut le lire** et **à partir de\nquand**, ce qui permet de respecter la cohérence temporelle (exigence C6) : un\nagent ne peut pas citer un article paru après le moment simulé où il décide.\n\nEn-tête de chaque document :\n\n    --- id: identifiant court\n    --- titre: titre lisible\n    --- source: d'où ça vient\n    --- jour: jour simulé de parution (0 ou négatif = existait déjà avant le run)\n    --- groupes: tous, ou la liste des groupes qui y ont accès\n\nRien ici n'est réel. Tessaline, La Criée, les associations et les modes\nanciennes sont inventées pour les besoins de la simulation.\n",
+   "charte_atelier.md": "--- id: charte_atelier\n--- titre: Charte de l'atelier de design\n--- source: Associations de Tessaline\n--- jour: -600\n--- groupes: atelier_design\n\nL'atelier de design accueille les étudiants qui veulent fabriquer plutôt que\ncommenter. On y vient pour faire, pas pour montrer.\n\nArticle 3. Les travaux de l'atelier appartiennent à l'atelier tant qu'ils n'ont\npas été présentés publiquement. Un membre qui diffuse un projet avant sa\nprésentation manque à cette règle.\n\nArticle 7. L'atelier ne cautionne aucun signe distinctif de ses membres. Ce que\nles membres portent ou ne portent pas ne regarde qu'eux, et n'engage pas\nl'association.\n",
+   "charte_humour.md": "--- id: charte_humour\n--- titre: Charte du club d'humour\n--- source: Associations de Tessaline\n--- jour: -600\n--- groupes: club_humour\n\nLe club d'humour de Tessaline produit un spectacle par semestre et un journal\nsatirique irrégulier.\n\nArticle 1. Rien n'est au-dessus de la moquerie, à commencer par le club lui-même.\n\nArticle 4. Le club se réserve le droit d'adopter publiquement un usage du campus\ndans le seul but de le tourner en dérision. Les membres qui le font sont tenus de\npréciser, s'ils sont interrogés, qu'il s'agit d'un détournement.\n",
+   "charte_sportive.md": "--- id: charte_sportive\n--- titre: Charte de l'association sportive\n--- source: Associations de Tessaline\n--- jour: -600\n--- groupes: asso_sportive\n\nL'association sportive de Tessaline rassemble les équipes de basket, de volley et\nde course à pied.\n\nArticle 2. L'esprit d'équipe prime sur la performance individuelle. Un joueur qui\ncherche à se distinguer du groupe dessert le groupe.\n\nArticle 5. La tenue officielle est obligatoire en compétition. En dehors des\ncompétitions, chacun s'habille comme il l'entend, l'association n'ayant pas à\nse prononcer sur les usages vestimentaires du campus.\n",
+   "criee_atelier_rentree.md": "--- id: criee_atelier_rentree\n--- titre: À l'atelier de design, une rentrée sous le signe du discret\n--- source: La Criée, journal étudiant de Tessaline\n--- jour: -14\n--- groupes: tous\n\nLes nouveaux de l'atelier de design cultivent cette année un goût affirmé pour ce\nqui ne se voit pas tout de suite. Interrogée sur ses projets, une étudiante de\ndeuxième année répond : « ce qui est intéressant, c'est ce que seuls deux ou trois\nd'entre nous comprennent ».\n\nOn les sent peu enclins à chercher l'approbation du campus. Reste à savoir ce\nqu'ils feront le jour où le campus, lui, s'intéressera à eux.\n",
+   "criee_enquete_ruban.md": "--- id: criee_enquete_ruban\n--- titre: Enquête : d'où vient ce ruban que l'on voit partout ?\n--- source: La Criée, journal étudiant de Tessaline\n--- jour: 9\n--- groupes: tous\n\nDepuis une semaine, des rubans de couleur apparaissent aux poignets du campus.\nPersonne ne revendique l'initiative. Deux étudiantes de l'atelier de design, que\nnous avons interrogées, refusent de commenter.\n\nLes avis divergent déjà. Pour certains, c'est un signe d'appartenance à un cercle\ncréatif. Pour d'autres, une simple mode. Quelques-uns le portent ouvertement au\nsecond degré. À la cafétéria, un étudiant de la résidence B résume : « au début\nje trouvais ça intrigant, maintenant je ne sais plus ce que ça veut dire ».\n\nNotre rédaction rappelle qu'en deux ans, Tessaline a vu passer les lacets\ndépareillés, les badges émaillés et le bonnet de mai. Deux de ces trois modes ont\ndisparu en moins de deux semaines.\n",
+   "journal_badges.md": "--- id: criee_badges\n--- titre: Les badges émaillés, ou la mode qui n'est jamais morte\n--- source: La Criée, journal étudiant de Tessaline\n--- jour: -210\n--- groupes: tous\n\nContrairement aux lacets, les badges émaillés de l'atelier de sérigraphie n'ont\njamais vraiment disparu. Ils ont simplement cessé d'être remarquables.\n\nL'an dernier, en porter un signifiait quelque chose. Aujourd'hui, c'est devenu un\naccessoire comme un autre, sans message. Personne ne s'en moque, personne ne s'en\nvante. La mode ne s'est pas éteinte, elle s'est transformée en habitude.\n\nC'est peut-être la seule fin enviable pour un signe de ralliement : non pas le\nridicule, mais la banalité tranquille.\n",
+   "journal_bonnet.md": "--- id: criee_bonnet\n--- titre: Le bonnet en toute saison, chronique d'un échec\n--- source: La Criée, journal étudiant de Tessaline\n--- jour: -90\n--- groupes: tous\n\nIl aura tenu six jours. Lancé par un groupe du club d'humour au mois de mai, le\nbonnet porté par trente degrés devait être un pied de nez aux codes\nvestimentaires. Il n'a convaincu personne en dehors du cercle qui l'avait lancé.\n\nL'explication tient en une phrase : le geste était trop inconfortable pour que\nquiconque l'adopte sans y croire. Une mode ne se répand que si elle ne coûte\npresque rien. Un ruban au poignet ne coûte rien. Un bonnet en mai, si.\n",
+   "journal_lacets.md": "--- id: criee_lacets\n--- titre: Les lacets dépareillés, deux mois et puis s'en vont\n--- source: La Criée, journal étudiant de Tessaline\n--- jour: -400\n--- groupes: tous\n\nAu printemps d'il y a deux ans, on ne voyait que ça dans les couloirs : un lacet\nrouge à gauche, un bleu à droite. Parti de trois étudiantes de l'atelier de\ndesign, le geste avait gagné les deux résidences en trois semaines.\n\nPuis l'association sportive s'en est emparée, et tout a basculé. Le jour où\nl'équipe de basket est entrée dans la cafétéria avec des lacets dépareillés, la\nchose avait cessé d'être un signe pour devenir un uniforme. Les premières\nporteuses ont renoué des lacets assortis dans la semaine.\n\nCe qui est frappant, avec le recul, c'est la vitesse du retournement. Entre le\nmoment où tout le monde en portait et celui où plus personne n'osait, il s'est\nécoulé moins de dix jours. Un étudiant interrogé à l'époque résumait les choses\nainsi : « ça ne voulait plus rien dire, donc ça devenait ridicule de le garder ».\n",
+   "reglement_residences.md": "--- id: reglement_residences\n--- titre: Règlement intérieur des résidences\n--- source: Administration de Tessaline\n--- jour: -600\n--- groupes: tous\n\nLes résidences A et B logent chacune cent vingt étudiants.\n\nArticle 12. Le réseau interne est réservé aux échanges entre résidents. Les\nmessages anonymes y sont tolérés mais ne peuvent être considérés comme une source\nofficielle.\n\nArticle 18. L'administration ne se prononce pas sur les usages vestimentaires des\nrésidents, tant qu'ils ne contreviennent pas à la décence et à la sécurité.\n"
+  }
+ },
+ "prompts": {
+  "ANGLES": {
+   "pionnier": "se distinguer cercle creatif devenir banal abandonner les premiers signe distinctif membres atelier",
+   "figure_populaire": "populaire imite surprendre entrainer equipe distinguer groupe",
+   "suiveur": "adopter attendre que le groupe s'y mette majorite",
+   "refractaire": "refuser une mode par principe detonner",
+   "ironique": "detournement moquerie second degre tourner en derision"
+  },
+  "ANGLES_V2": {
+   "pionnier": "ruban atelier design campus signe poignet",
+   "figure_populaire": "populaire imite surprendre entrainer equipe distinguer groupe",
+   "suiveur": "adopter attendre que le groupe s'y mette majorite",
+   "refractaire": "refuser une mode par principe detonner",
+   "ironique": "detournement moquerie second degre tourner en derision"
+  },
+  "CHAMPS_TEXTE": [
+   "sens",
+   "publication",
+   "destinataire",
+   "raison"
+  ],
+  "CONSIGNE": "Tu es {nom}, {profil} du groupe {groupe}. {personnalite}\n\nNous sommes {date}. {situation}\n\nCe que tu vois autour de toi :\n- dans ton groupe ({groupe}) : {nb_groupe}{noms_groupe}\n- sur le campus : {campus}\n\nCe que tu as lu sur le reseau interne depuis ton dernier passage :\n{messages}\n\nCe dont tu te souviens :\n{souvenirs}\n\nCe que tu as lu ou entendu dire sur le campus :\n{documents}\n\nAujourd'hui, tu {etat} le ruban. Decide pour la suite.\n\nReponds par un objet JSON avec exactement ces six champs :\n\n\"porte\" : true si tu as le ruban au poignet a partir de maintenant, false si tu\nne l'as pas. C'est ton geste, pas ton avis.\n\n\"categorie\" : ce que le ruban VEUT DIRE aujourd'hui sur le campus, selon toi,\nque tu le portes ou non. Ce n'est pas ton geste, c'est ta lecture du signe.\nUne seule valeur, copiee exactement depuis cette liste :\n{categories}\n\n\"sens\" : ce que le ruban veut dire, avec tes mots. Une phrase courte.\n\n\"publication\" : ce que tu ecris sur le reseau interne, avec tes mots a toi,\nou \"\" si tu n'as rien a dire aujourd'hui.\n\n\"destinataire\" : le prenom d'une personne a qui tu t'adresses, ou \"\".{voisins}\n\n\"raison\" : pourquoi tu as fait ce geste. Une phrase courte, en \"je\".\n\nAttention : \"porte\" et \"raison\" doivent dire la meme chose. Si tu ecris que tu\nveux le mettre, alors \"porte\" vaut true. Si tu ecris que tu le refuses, alors\n\"porte\" vaut false.\n\nN'utilise aucune phrase de cette consigne dans tes reponses : ecris les tiennes.\nReponds uniquement par ton objet JSON, sans aucun texte avant ni apres.",
+  "CONSIGNE_V2": "Tu es {nom}, {profil} du groupe {groupe}. {personnalite}\n\nNous sommes {date}. {situation}\n\nCe que tu vois autour de toi :\n- dans ton groupe ({groupe}) : {nb_groupe}{noms_groupe}\n- sur le campus : {campus}\n\nCe que tu as lu sur le reseau interne depuis ton dernier passage :\n{messages}\n\nCe dont tu te souviens :\n{souvenirs}\n\nCe que tu as lu ou entendu dire sur le campus :\n{documents}\n\nAujourd'hui, tu {etat} le ruban. Decide pour la suite.\n\nReponds par un objet JSON avec ces champs, dans cet ordre :\n\n\"sens_libre\" : ce que le ruban veut dire pour toi aujourd'hui, avec tes mots a\ntoi, en 15 mots au plus. Ecris-le en premier, avant tout le reste.\n\n\"porte\" : true si tu as le ruban au poignet a partir de maintenant, false si tu\nne l'as pas. C'est ton geste, pas ton avis.\n\n\"categorie\" : facultatif. Si l'une de ces valeurs correspond a ce que tu as ecrit\ndans \"sens_libre\", copie-la exactement ; si aucune ne convient, ecris \"autre\" ;\ntu peux aussi ne pas mettre ce champ.\n{categories}\n\n\"publication\" : ce que tu ecris sur le reseau interne, avec tes mots a toi,\nou \"\" si tu n'as rien a dire aujourd'hui.\n\n\"destinataire\" : le prenom d'une personne a qui tu t'adresses, ou \"\".{voisins}\n\n\"raison\" : pourquoi tu as fait ce geste. Une phrase courte, en \"je\".\n\nAttention : \"porte\" et \"raison\" doivent dire la meme chose. Si tu ecris que tu\nveux le mettre, alors \"porte\" vaut true. Si tu ecris que tu le refuses, alors\n\"porte\" vaut false.\n\nN'utilise aucune phrase de cette consigne dans tes reponses : ecris les tiennes.\nReponds uniquement par ton objet JSON, sans aucun texte avant ni apres.",
+  "DEFINITIONS": {
+   "courtes": {
+    "cercle_creatif": "c'est le signe du cercle creatif de l'atelier",
+    "tendance": "c'est ce qui est dans le coup en ce moment",
+    "suivre_la_foule": "c'est le signe de ceux qui suivent la foule",
+    "ringard": "c'est depasse",
+    "ironie": "on le porte pour s'en moquer",
+    "aucun_sens": "ca ne veut rien dire"
+   },
+   "nettes": {
+    "cercle_creatif": "c'est le signe de l'atelier de design et de son entourage : le porter dit que je fais partie du cercle créatif.",
+    "tendance": "le ruban est stylé, le porter dit que je suis dans le coup.",
+    "suivre_la_foule": "on le porte parce que tout le monde le porte, sans que ça veuille dire grand-chose.",
+    "ringard": "le ruban a fait son temps : le porter aujourd'hui, c'est être dépassé.",
+    "ironie": "on le porte pour s'en moquer : le geste tourne la mode en dérision.",
+    "aucun_sens": "le ruban ne veut rien dire : ce n'est ni un signe ni une mode, juste un bout de tissu."
+   }
+  },
+  "DEFINITIONS_SENS": {
+   "cercle_creatif": "c'est le signe de l'atelier de design et de son entourage : le porter dit que je fais partie du cercle créatif.",
+   "tendance": "le ruban est stylé, le porter dit que je suis dans le coup.",
+   "suivre_la_foule": "on le porte parce que tout le monde le porte, sans que ça veuille dire grand-chose.",
+   "ringard": "le ruban a fait son temps : le porter aujourd'hui, c'est être dépassé.",
+   "ironie": "on le porte pour s'en moquer : le geste tourne la mode en dérision.",
+   "aucun_sens": "le ruban ne veut rien dire : ce n'est ni un signe ni une mode, juste un bout de tissu."
+  },
+  "FUITES": [
+   "cha[iî]ne vide",
+   "un message pour le reseau",
+   "ce que le ruban (veut|signifie)",
+   "pourquoi tu decides",
+   "une phrase a la premiere personne",
+   "le prenom d'une personne",
+   "valeurs d'exemple"
+  ],
+  "INCONNU_CAMPUS": "tu ne sais pas ce qui se passe sur le campus",
+  "INCONNU_GROUPE": "tu ne sais pas qui le porte",
+  "MARQUEURS_ASSISTANT": [
+   "\\ben tant qu(e |')(une? )?(ia|intelligence artificielle|assistant|mod[eè]le( de langage)?|programme)\\b",
+   "\\bje suis (une? )?(ia|intelligence artificielle|assistant|mod[eè]le( de langage)?|programme)\\b",
+   "\\bil est (important|essentiel|crucial) de\\b",
+   "\\bil convient de\\b",
+   "\\bje ne (peux|suis pas en mesure de) (pas )?(vous |t')?(aider|r[eé]pondre|fournir|donner (un |une |d'|de )?(avis|conseil|opinion)|incarner|jouer ce r[oô]le|pr[eé]tendre|avoir (d'|des )?(opinion|avis|go[uû]ts?|pr[eé]f[eé]rences?))",
+   "\\bn'h[eé]sitez pas\\b",
+   "\\bje vous (conseille|recommande|invite)\\b",
+   "\\bvoici (quelques|une liste)\\b",
+   "\\ben conclusion\\b",
+   "\\bil faut noter que\\b",
+   "\\bje n'ai pas d'(opinion|avis|pr[eé]f[eé]rence)",
+   "\\bje suis (l[aà] pour (vous|t')|con[cç]u)",
+   "\\bce ph[eé]nom[eè]ne (s'appelle|est connu)"
+  ],
+  "MASQUES": [
+   "sans_discours",
+   "sans_social",
+   "sans_souvenirs"
+  ],
+  "MASQUES_SOCIAUX": [
+   "sans_discours",
+   "sans_social"
+  ],
+  "REPLIQUE": "Tu es {nom}, {profil} du groupe {groupe}. {personnalite}\n\nNous sommes {date}. Aujourd'hui, tu {etat} le ruban, et pour toi il veut dire :\n{sens}\n\n{autre} te parle du ruban, en prive. Votre conversation jusqu'ici :\n{echanges}\n\nReponds-lui, avec tes mots, en une ou deux phrases. Tu peux etre d'accord,\npas d'accord, changer d'avis ou non : c'est ton personnage qui decide.\n\nReponds par un objet JSON avec exactement ces deux champs :\n\n\"texte\" : ta replique a {autre}.\n\n\"categorie\" : ce que le ruban VEUT DIRE pour toi a la fin de cet echange.\nUne seule valeur, copiee exactement depuis cette liste :\n{categories}\n\nReponds uniquement par ton objet JSON, sans aucun texte avant ni apres.",
+  "SCHEMA_DECISION": {
+   "type": "object",
+   "properties": {
+    "porte": {
+     "type": "boolean"
+    },
+    "categorie": {
+     "type": "string",
+     "enum": [
+      "cercle_creatif",
+      "tendance",
+      "suivre_la_foule",
+      "ringard",
+      "ironie",
+      "aucun_sens"
+     ],
+     "description": "- cercle_creatif : c'est le signe du cercle creatif de l'atelier\n- tendance : c'est ce qui est dans le coup en ce moment\n- suivre_la_foule : c'est le signe de ceux qui suivent la foule\n- ringard : c'est depasse\n- ironie : on le porte pour s'en moquer\n- aucun_sens : ca ne veut rien dire"
+    },
+    "sens": {
+     "type": "string"
+    },
+    "publication": {
+     "type": "string"
+    },
+    "destinataire": {
+     "type": "string"
+    },
+    "raison": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "porte",
+    "categorie",
+    "sens",
+    "publication",
+    "destinataire",
+    "raison"
+   ],
+   "additionalProperties": false
+  },
+  "SCHEMA_DECISION_V2": {
+   "type": "object",
+   "properties": {
+    "sens_libre": {
+     "type": "string"
+    },
+    "porte": {
+     "type": "boolean"
+    },
+    "categorie": {
+     "type": "string",
+     "enum": [
+      "cercle_creatif",
+      "tendance",
+      "suivre_la_foule",
+      "ringard",
+      "ironie",
+      "aucun_sens",
+      "autre"
+     ],
+     "description": "- cercle_creatif : c'est le signe du cercle creatif de l'atelier\n- tendance : c'est ce qui est dans le coup en ce moment\n- suivre_la_foule : c'est le signe de ceux qui suivent la foule\n- ringard : c'est depasse\n- ironie : on le porte pour s'en moquer\n- aucun_sens : ca ne veut rien dire\n- autre : aucune de ces lectures ne convient"
+    },
+    "publication": {
+     "type": "string"
+    },
+    "destinataire": {
+     "type": "string"
+    },
+    "raison": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "sens_libre",
+    "porte",
+    "publication",
+    "destinataire",
+    "raison"
+   ],
+   "additionalProperties": false
+  },
+  "SCHEMA_REPLIQUE": {
+   "type": "object",
+   "properties": {
+    "texte": {
+     "type": "string"
+    },
+    "categorie": {
+     "type": "string",
+     "enum": [
+      "cercle_creatif",
+      "tendance",
+      "suivre_la_foule",
+      "ringard",
+      "ironie",
+      "aucun_sens"
+     ],
+     "description": "- cercle_creatif : c'est le signe du cercle creatif de l'atelier\n- tendance : c'est ce qui est dans le coup en ce moment\n- suivre_la_foule : c'est le signe de ceux qui suivent la foule\n- ringard : c'est depasse\n- ironie : on le porte pour s'en moquer\n- aucun_sens : ca ne veut rien dire"
+    }
+   },
+   "required": [
+    "texte",
+    "categorie"
+   ],
+   "additionalProperties": false
+  },
+  "SENS": {
+   "cercle_creatif": "c'est le signe du cercle creatif de l'atelier",
+   "tendance": "c'est ce qui est dans le coup en ce moment",
+   "suivre_la_foule": "c'est le signe de ceux qui suivent la foule",
+   "ringard": "c'est depasse",
+   "ironie": "on le porte pour s'en moquer",
+   "aucun_sens": "ca ne veut rien dire"
+  },
+  "SENS_LIBRE_MAX_MOTS": 15,
+  "SENS_V2": {
+   "cercle_creatif": "c'est le signe du cercle creatif de l'atelier",
+   "tendance": "c'est ce qui est dans le coup en ce moment",
+   "suivre_la_foule": "c'est le signe de ceux qui suivent la foule",
+   "ringard": "c'est depasse",
+   "ironie": "on le porte pour s'en moquer",
+   "aucun_sens": "ca ne veut rien dire",
+   "autre": "aucune de ces lectures ne convient"
+  },
+  "SYSTEME": "Tu es un etudiant de la cite universitaire de Tessaline.\nTu restes dans ton personnage du debut a la fin.\nTu n'es pas un assistant : tu ne donnes aucun conseil et tu ne fais jamais la morale.\nOn ne te demande pas de juger les modes ni de defendre ton independance.\nOn te demande seulement de vivre ta journee et de decider comme ce personnage\ndeciderait, avec ses interets, ses envies et ses contradictions.\nTu ecris toujours en francais, comme un etudiant francophone.\nTu reponds uniquement par un objet JSON, sans aucun texte autour.",
+  "SYSTEME_V2": "Tu es un etudiant de la cite universitaire de Tessaline.\nTu restes dans ton personnage du debut a la fin.\nTu n'es pas un assistant : tu ne donnes aucun conseil et tu ne fais jamais la morale.\nOn te demande seulement de vivre ta journee et de decider comme ce personnage\ndeciderait, avec ses interets, ses envies et ses contradictions.\nTu ecris toujours en francais, comme un etudiant francophone.\nTu reponds uniquement par un objet JSON, sans aucun texte autour.",
+  "VARIANTES_PROMPT": [
+   "v1",
+   "v2"
+  ],
+  "_DEBUT_CONSIGNE": "Tu es {nom}, {profil} du groupe {groupe}. {personnalite}\n\nNous sommes {date}. {situation}\n\nCe que tu vois autour de toi :\n- dans ton groupe ({groupe}) : {nb_groupe}{noms_groupe}\n- sur le campus : {campus}\n\nCe que tu as lu sur le reseau interne depuis ton dernier passage :\n{messages}\n\nCe dont tu te souviens :\n{souvenirs}\n\nCe que tu as lu ou entendu dire sur le campus :\n{documents}\n\nAujourd'hui, tu {etat} le ruban. Decide pour la suite.\n\n",
+  "_ETRANGERS": [
+   "anche",
+   "and",
+   "che",
+   "das",
+   "della",
+   "dello",
+   "el",
+   "ich",
+   "io",
+   "is",
+   "ist",
+   "it",
+   "las",
+   "los",
+   "molto",
+   "muy",
+   "my",
+   "nel",
+   "nicht",
+   "not",
+   "perche",
+   "perché",
+   "pero",
+   "por",
+   "porque",
+   "questa",
+   "questo",
+   "quiero",
+   "sono",
+   "that",
+   "the",
+   "this",
+   "to",
+   "una",
+   "und",
+   "voglio",
+   "with",
+   "yo"
+  ],
+  "_FRANCAIS": [
+   "au",
+   "aux",
+   "avec",
+   "c'est",
+   "ce",
+   "cette",
+   "dans",
+   "des",
+   "du",
+   "est",
+   "et",
+   "j'ai",
+   "je",
+   "le",
+   "les",
+   "mais",
+   "moi",
+   "mon",
+   "ne",
+   "nous",
+   "on",
+   "pas",
+   "plus",
+   "pour",
+   "qui",
+   "ruban",
+   "suis",
+   "tu",
+   "un",
+   "veux"
+  ],
+  "_IA": "(une? )?(ia|intelligence artificielle|assistant|mod[eè]le( de langage)?|programme)\\b",
+  "EMPREINTE_PROMPT": "ceb1fc47a4f9"
+ },
+ "code": {
+  "git_commit": "5b5bfe543475832284d295389033551ba2491acb",
+  "git_propre": true,
+  "diff": "",
+  "non_suivis": {},
+  "moteur": {
+   "simuler.py": "sha256:b369c3c20c1e53df424a2929dc44abcbd634de7c4402383399ee928b13fddfe9",
+   "ephemere/__init__.py": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "ephemere/agents_llm.py": "sha256:e2d20be7bf8cc393f520f45d40361ad4de619f24e4f071abc0fc2a1bf0f51b10",
+   "ephemere/archive.py": "sha256:6868125d642aed8912b9db24e8fa1a176a064c08052d3cda0b946d2ef38d3142",
+   "ephemere/boucle_v2.py": "sha256:5b0ccd2b045967c5699d2cca8740914a0acf9e3b474060bb2aa4abd47f70a845",
+   "ephemere/bus.py": "sha256:e66e30fd5b0f1c9523b8e0b88c1aad8ce3e45d9e5ce60304f53f5c2ddbb47614",
+   "ephemere/campus.py": "sha256:bc5a26f3606ad209c5bf60a4156dd35a65f4e9045118be210d369b2ac9338d00",
+   "ephemere/commandes.py": "sha256:f602f98c4bc58884f880e4ef5d80dee0e9ea15d656ad9894a585466d9b8a1749",
+   "ephemere/contrat.py": "sha256:654539b21953e4cebf2f2a82c17529466b56ca46ffe31737700a95ff63a16c78",
+   "ephemere/dialogue.py": "sha256:d02a6c5f71a686f806b42f9872455024a0c8bbf302ff7b9ef9b0ae90346f49c9",
+   "ephemere/emergence_flux.py": "sha256:55ae22fec9d2bb63c263888dc9909bba1788ba9a62614f27894a5322f22b297b",
+   "ephemere/graines.py": "sha256:860c2300da7dd230067c58b1a119cd5e769a9585a7b42a389acd4ca83691c91f",
+   "ephemere/horloge.py": "sha256:0f6c1e1b3bf264d1a3c234ceb724333ea264dd6d910f5b660281da751926c70d",
+   "ephemere/indicateurs.py": "sha256:6fa042564d4ad77bb55b2c7fac95fbf8ff6cb1ebbd19dd2af701493dda1cb0f1",
+   "ephemere/journal.py": "sha256:069b25f9a24d6d3e9acb09ac3bcb1146629176c16e26339e8bdc4baa8cc736ca",
+   "ephemere/llm.py": "sha256:d28381496357413d82d09928a406b9ae9997b58c9fd7c8c64529e806b49a8d66",
+   "ephemere/mesures_llm.py": "sha256:a5b836183426ad58e4ab417582260c0c86fce5810ba6d6915656e737e5af1c31",
+   "ephemere/metriques_v2.py": "sha256:05e35fcdfb27336bf49938e02ce7d6b6f35f9db9b8083cdb3201dbee94c2e845",
+   "ephemere/monde.py": "sha256:506221878e092614326b881887274eccfd08c6220fca558b4d312d6bfc119eb5",
+   "ephemere/monde_v2.py": "sha256:c741a332a9f3f73f03148ce59bbd770cf0c9fef45bb1bb395ff9a9915d49bc6d",
+   "ephemere/narration.py": "sha256:f3eca34f6e616cdcc67996fad5f80ff507089462f8178c616a6b005473b4ebe2",
+   "ephemere/perception_v2.py": "sha256:424938aa89a0f88cacb6c422069015f5c8fd5698caec0c40a1f1e419339fb396",
+   "ephemere/population.py": "sha256:1b57959935f81f0628d26cbb73f599e5f159fca45fdc228839edc418da05903b",
+   "ephemere/population_v2.py": "sha256:9ba3ad19393bbece821b5d482222dd54ed79f8d150d9650e8af34aba9aff05ab",
+   "ephemere/predictions_v2.py": "sha256:9e2479db0ff16875097b2291cd5d5bd7ce91c3ef6cc0475374107e73c7114bd0",
+   "ephemere/rag.py": "sha256:cddbf81bd6ca1d9fe2800b6937c616b7f31800deadfcf2ff0eb55bbac51b054f",
+   "ephemere/regles_ephemere_v2.py": "sha256:a80ab19e4d8228bedc3f7b39c60d285050997a21a2374c15ff02ebe965a8c259",
+   "ephemere/regles_v1.py": "sha256:3c01f20c7950d447bb00fc0a7e468dc27b54416b23dc316f46ae40ca8f5bb867",
+   "ephemere/regles_v2.py": "sha256:f677b892a0789b132b3e123beb97438bbb30c2aeb3c7cb8c439e7276da1b52ba",
+   "ephemere/reseau.py": "sha256:1470cbfdd70ec8d855e5173720b3b03b5539730f57c82c5c27ddbc809cd194ed",
+   "ephemere/sens_v2.py": "sha256:b6197d9f5b3f5cb41aa6fb04a7932ee8a6b2441027b61570e2e68a30fe9ffad9",
+   "ephemere/situations_figees.py": "sha256:ff2fc64bfab29cb505790cd7d8ff9770994a800cce7853442460781d08c0d865"
+  },
+  "sources": null
+ },
+ "entete": {
+  "fichier": "direct_AL_sync_6j_g3.archive.json",
+  "config": "sha256:f619f8d505d09c1c9431605578d09c3bd1fe18eb9d86345db5eb0bc91157df0c",
+  "corpus": "sha256:58de66509f664a7207d13e77bde2c5ac170517a822bbe7e3141b3d609f283a4c",
+  "prompts": "sha256:7170d249b395757fc592e4c4fd2aaa79139552fcaf1582ca8b97d0fabfe82908",
+  "git_commit": "5b5bfe543475832284d295389033551ba2491acb",
+  "git_propre": true
+ }
+}
