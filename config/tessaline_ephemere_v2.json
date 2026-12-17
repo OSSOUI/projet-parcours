@@ -167,6 +167,14 @@
           "p_max": 0.5
         }
       }
+    },
+    "temps_decision": {
+      "commentaire": "Lot 3, mode asynchrone seulement. Minutes simulees entre le moment ou un agent percoit et celui ou sa decision prend effet, par moteur, independantes de la latence reelle du modele (qui reste journalisee : decision.v1.latence_s). Ordre de grandeur V1 : un appel 7B de 10 a 20 s, a 5 minutes simulees par seconde, donnait 50 a 100 minutes. Le mode synchrone ne lit pas ce bloc.",
+      "par_moteur": {
+        "llm_grand": 60,
+        "llm_petit": 30,
+        "regles": 0
+      }
     }
   }
 }

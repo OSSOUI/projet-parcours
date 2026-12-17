@@ -186,8 +186,8 @@ def consigner_inachevees(journal, monde, en_reflexion, args):
         latence = (d.get("mesure") or {}).get("latence_s")
         journal.ecrire("incident.v1", agent=agent_id, nature="decision_apres_fin",
                        details={"latence_s": latence, "fin": args.jours * MINUTES_PAR_JOUR,
-                                "t_effet_prevu": d["t_decision"] + int(
-                                    (latence or 0) * args.minutes_par_seconde)},
+                                "t_effet_prevu": d["t_decision"]
+                                + duree_reflexion(agent, d, args)},
                        t_decision=d["t_decision"])
         _traces(journal, agent, d, d["t_decision"])
         _ombres(journal, agent, d)
@@ -450,6 +450,47 @@ def tourner_synchrone(monde, decideurs, journal, horloge, args, ecoute=None):
             relever(monde, journal, horloge)
 
 
+def lire_temps_decision(config, agents):
+    """V2 (lot 3) : duree simulee de chaque decision, fixee par la configuration
+    (ephemere_v2.temps_decision), en minutes. None = V1 : la duree vient de la
+    latence reelle du modele (--minutes-par-seconde).
+
+      {"constante": 45}                                  meme duree pour tous
+      {"par_moteur": {"llm_grand": 60, "regles": 0}}     une duree par moteur
+    Un moteur present dans la population mais absent de par_moteur arrete le run.
+    """
+    bloc = (config.get("ephemere_v2") or {}).get("temps_decision")
+    if not bloc:
+        return None
+    if "constante" in bloc:
+        duree = int(bloc["constante"])
+        durees = {a["moteur"]: duree for a in agents}
+    else:
+        par_moteur = bloc.get("par_moteur") or {}
+        manquants = sorted({a["moteur"] for a in agents} - set(par_moteur))
+        if manquants:
+            raise SystemExit("ephemere_v2.temps_decision.par_moteur : moteur(s) sans duree : "
+                             + ", ".join(manquants))
+        durees = {m: int(v) for m, v in par_moteur.items()}
+    if any(v < 0 for v in durees.values()):
+        raise SystemExit(f"ephemere_v2.temps_decision : duree negative {durees}")
+    return durees
+
+
+def duree_reflexion(agent, d, args):
+    """Minutes simulees entre la perception et l'effet d'une decision (asynchrone).
+
+    V1 : latence reelle de l'appel * --minutes-par-seconde (inchange).
+    V2 : duree fixee par la configuration, independante de la latence reelle ;
+    la latence reelle reste journalisee (decision.v1.latence_s) a cote du temps
+    simule (decision.v1.reflexion_min)."""
+    durees = getattr(args, "temps_decision_v2", None)
+    if durees is not None:
+        return durees[agent["moteur"]]
+    latence = (d.get("mesure") or {}).get("latence_s") or 0
+    return int(latence * args.minutes_par_seconde)
+
+
 def tourner_asynchrone(monde, decideurs, journal, horloge, args, rng, ecoute=None):
     """Chacun decide a sa cadence. Le monde change entre deux agents.
 
@@ -491,8 +532,7 @@ def tourner_asynchrone(monde, decideurs, journal, horloge, args, rng, ecoute=Non
         else:
             d = _decider(decideurs, agent, monde, horloge, t_sim, args)
             monde.marquer_lu(agent, t_sim)
-            latence = (d.get("mesure") or {}).get("latence_s") or 0
-            reflexion = int(latence * args.minutes_par_seconde)
+            reflexion = duree_reflexion(agent, d, args)
             if reflexion:
                 en_reflexion[agent_id] = d
                 echeancier.planifier(t_sim + reflexion, agent_id)
@@ -642,6 +682,8 @@ def executer_v1(args, dossier=None, client=None, ecoute=None, entete_archive=Non
     # V2 (lot 2) : perception imparfaite, seulement si la configuration la demande.
     from ephemere.perception_v2 import PerceptionV2
     monde.perception_v2 = PerceptionV2.depuis_config(config, args.graine)
+    # V2 (lot 3) : duree simulee des decisions fixee par la configuration.
+    args.temps_decision_v2 = lire_temps_decision(config, agents)
     horloge = Horloge(0)
 
     bus = None
