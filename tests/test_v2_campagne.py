@@ -231,6 +231,12 @@ json.dump(m, open(mf, "w", encoding="utf-8"))
 msg = refuse(L.lancer, c3, pred, autoriser_arbre_modifie=True, executer=executer_simule)
 verifier("commit different d'un run valide : refus avant A2", msg and "commit" in msg, msg)
 verifier("A2 non lance", not L.existe(L.dossier_de(c3), "v2A_sync_3j_g2"))
+with contextlib.redirect_stdout(io.StringIO()):
+    r8 = L.lancer(c3, pred, autoriser_arbre_modifie=True, executer=executer_simule,
+                  accepter_code_different=True)
+verifier("--accepter-code-different : A2 lance, ecart journalise",
+         r8.get(("A", 2)) and any(e["evenement"] == "code_different_accepte"
+                                  for e in evenements(c3)))
 garde = L.etat_git
 L.etat_git = lambda: {"commit": "x", "propre": False}
 verifier("arbre Git modifie sans autorisation : refus",
@@ -241,15 +247,15 @@ print("9. --exploratoire : predictions vides admises, jamais ecrites, mention au
 ce = L.charger(os.path.join(RACINE, "config", "campagne_v2_exploratoire.json"))
 ce = copy.deepcopy(ce)
 ce["dossier"] = os.path.join(TMP, "explo")
-ce["commun"]["agents"], ce["commun"]["jours"] = 8, 3
+ce["commun"]["agents"], ce["commun"]["jours"] = 8, 13
 vide = predictions(remplies=False)
 avant = empreinte(vide)
 verifier("sans --exploratoire : predictions vides refusees", refuse(
     L.lancer, ce, vide, autoriser_arbre_modifie=True, executer=executer_simule) is not None)
 re_ = lancer(ce, vide, exploratoire=True)
-verifier("3 runs lances dans l'ordre A, B, A_async",
+verifier("3 runs lances dans l'ordre A, B, A_rivale",
          [e["configuration"] for e in evenements(ce) if e["evenement"] == "debut_run"]
-         == ["A", "B", "A_async"], evenements(ce))
+         == ["A", "B", "A_rivale"], evenements(ce))
 verifier("les 3 runs sont valides", all(re_.values()),
          [e.get("raisons") for e in evenements(ce) if e["evenement"] == "fin_run"])
 verifier("PREDICTIONS (copie vide) inchange", empreinte(vide) == avant)
@@ -258,9 +264,14 @@ verifier("mention exacte (1 graine)", L.mention_exploratoire([1]) == mention)
 for n in re_.values():
     m = json.load(open(os.path.join(L.dossier_de(ce), n + ".manifeste.json"), encoding="utf-8"))
     verifier(f"{n} : mention au manifeste", m.get("campagne_exploratoire") == mention)
-ma = json.load(open(os.path.join(L.dossier_de(ce), re_[("A_async", 1)] + ".manifeste.json"),
+ma = json.load(open(os.path.join(L.dossier_de(ce), re_[("A_rivale", 1)] + ".manifeste.json"),
                     encoding="utf-8"))
-verifier("A_async : mode asynchrone au manifeste", "asynchrone" in json.dumps(ma), ma.get("condition"))
+verifier("A_rivale : injection programmee dans la condition du manifeste",
+         ma["condition"].get("injection") == ["tendance_rivale@12"], ma.get("condition"))
+mA = json.load(open(os.path.join(L.dossier_de(ce), re_[("A", 1)] + ".manifeste.json"),
+                    encoding="utf-8"))
+verifier("A : pas de cle injection dans la condition (runs anterieurs comparables)",
+         "injection" not in mA["condition"])
 verifier("debut de campagne : mention au journal",
          evenements(ce)[0].get("exploratoire") == mention)
 print("10. --pas-apres : un run qui n'a pas demarre a l'heure n'est pas lance")

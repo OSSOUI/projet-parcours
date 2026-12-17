@@ -626,6 +626,9 @@ def analyser(argv=None):
     p.add_argument("--graine", type=int, default=42)
     p.add_argument("--config", default=os.path.join(RACINE, "config", "tessaline.json"))
     p.add_argument("--fournisseur", default="ollama", help="ollama, colibri, groq ou openrouter")
+    p.add_argument("--injection", action="append", default=None, metavar="NATURE@JOUR",
+                   help="injection programmee avant le run, au debut du jour JOUR (J1 = "
+                        "minute 0), ex. tendance_rivale@12 ; repetable")
     p.add_argument("--pause", type=float, default=0.0,
                    help="secondes entre deux appels LLM, pour rester sous le quota")
     p.add_argument("--attente-max", type=float, default=90,
@@ -764,6 +767,11 @@ def executer_v1(args, dossier=None, client=None, ecoute=None, entete_archive=Non
         if ecoute is None:
             # Injections venues de la scene (D3), adressees a ce run seulement (P5).
             ecoute = cmd.Ecoute(args.kafka, run=nom)
+    # Injections programmees (--injection NATURE@JOUR) : fixees avant le run,
+    # appliquees au debut du jour dit, reproductibles (pas de clic).
+    programme = cmd.lire_programme(getattr(args, "injection", None), args.jours)
+    if programme:
+        ecoute = cmd.InjectionsProgrammees(programme, horloge, ecoute)
 
     if sum([args.tout_regles, args.tout_grand, args.meneurs_llm]) > 1:
         raise SystemExit("--tout-regles, --tout-grand et --meneurs-llm s'excluent.")
@@ -909,6 +917,9 @@ def executer_v2(args, dossier=None):
     ecriture dans le journal, comme en v1 (Phase 2.1) : le bus ne lit rien et ne
     change rien au run. Le v2 ne lit pas encore les commandes de la scene.
     """
+    if getattr(args, "injection", None):
+        raise SystemExit("--injection : non prise en charge par le modele social v2 (traits) ; "
+                         "seulement par le simulateur de la fiche (V1 et V2 d'Ephemere).")
     from ephemere import boucle_v2, population_v2, reseau as reseau_v2
     from ephemere.regles_v2 import ReglesV2
 

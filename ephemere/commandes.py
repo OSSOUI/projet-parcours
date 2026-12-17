@@ -185,3 +185,43 @@ def appliquer(commande, monde, horloge):
     else:
         return nature, {"ignoree": True, **details}
     return nature, details
+
+
+def lire_programme(valeurs, jours):
+    """--injection NATURE@JOUR (repetable) -> [(nature, jour)], verifie avant le run.
+    Le jour se compte comme l'horloge affichee : J1 commence a la minute 0."""
+    programme = []
+    for v in valeurs or []:
+        nature, _, jour = str(v).partition("@")
+        if nature not in NATURES or not jour.isdigit() or not 1 <= int(jour) <= jours:
+            raise SystemExit(f"--injection {v!r} : attendu NATURE@JOUR, NATURE parmi "
+                             f"{', '.join(NATURES)}, JOUR entre 1 et {jours}")
+        programme.append((nature, int(jour)))
+    return programme
+
+
+class InjectionsProgrammees:
+    """Injections fixees AVANT le run (reproductibles), servies comme des commandes de
+    la scene : chacune part une fois, au premier passage de l'horloge au debut de
+    son jour (J<jour> 00:00), avec source "programmee" et un identifiant stable.
+    Les commandes de la scene (Kafka), s'il y en a, passent aussi."""
+
+    def __init__(self, programme, horloge, autre=None):
+        self.restant = [(i, n, j) for i, (n, j) in enumerate(programme)]
+        self.horloge = horloge
+        self.autre = autre
+
+    def lier(self, journal):
+        if hasattr(self.autre, "lier"):
+            self.autre.lier(journal)
+
+    def recuperer(self):
+        dues = [x for x in self.restant if self.horloge.minutes >= (x[2] - 1) * 1440]
+        self.restant = [x for x in self.restant if x not in dues]
+        recues = [{"nature": n, "details": {}, "source": "programmee",
+                   "commande_id": f"programme-{i}-{n}-J{j}", "t_demande_reel": None,
+                   "t_sim_scene": None} for i, n, j in dues]
+        return recues + (self.autre.recuperer() if self.autre is not None else [])
+
+    def prendre_rejets(self):
+        return getattr(self.autre, "prendre_rejets", lambda: [])()

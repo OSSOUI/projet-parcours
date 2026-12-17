@@ -188,8 +188,11 @@ def condition_de(options):
     """La condition d'un run : ses options, hors graine, nom, sorties et config (dont
     l'empreinte est comparee a part). Le corpus par son nom de dossier : un chemin
     absolu separerait deux machines."""
+    # "injection" n'entre dans la condition que si le run en programme une : les runs
+    # anterieurs a l'option (manifestes sans cette cle) restent comparables.
     return {k: (os.path.basename(os.path.normpath(v)) if k == "corpus" and v else v)
-            for k, v in options.items() if k not in OPTIONS_HORS_CONDITION and k != "config"}
+            for k, v in options.items() if k not in OPTIONS_HORS_CONDITION and k != "config"
+            and not (k == "injection" and not v)}
 
 
 def manifeste(args, entete, chemin_config):

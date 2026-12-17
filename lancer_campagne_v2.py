@@ -293,7 +293,7 @@ def plan(c, graines=None):
 
 def lancer(c, chemin_predictions, kafka=None, graines=None, autoriser_arbre_modifie=False,
            verifier_seulement=False, executer=executer_processus, exploratoire=False,
-           pas_apres=None, maintenant=datetime.now):
+           pas_apres=None, maintenant=datetime.now, accepter_code_different=False):
     """La campagne. Renvoie {(cfg, graine): nom du run valide ou None}.
 
     exploratoire : PREDICTIONS_V2.md peut etre vide (il n'est ni lu pour refuser ni
@@ -335,12 +335,20 @@ def lancer(c, chemin_predictions, kafka=None, graines=None, autoriser_arbre_modi
             journaliser(dossier, evenement="run_invalide_conserve", configuration=cfg,
                         graine=g, run=n, raisons=raisons)
         if valide:
+            if mention:
+                with open(os.path.join(dossier, valide + ".manifeste.json"), encoding="utf-8") as f:
+                    if "campagne_exploratoire" not in json.load(f):
+                        marquer_manifeste(dossier, valide, mention)
             journaliser(dossier, evenement="saut", configuration=cfg, graine=g, run=valide,
                         cause="deja termine et valide")
             resultat[(cfg, g)] = valide
             continue
         deja = [v for v in resultat.values() if v]
         ecarts = verifier_meme_code(dossier, deja, git)
+        if ecarts and accepter_code_different:
+            journaliser(dossier, evenement="code_different_accepte", configuration=cfg,
+                        graine=g, commit=git["commit"], raisons=ecarts)
+            ecarts = []
         if ecarts:
             journaliser(dossier, evenement="refus", cause="code ou config change en cours "
                         "de campagne", raisons=ecarts)
@@ -395,6 +403,9 @@ def main(argv=None):
     p.add_argument("--exploratoire", action="store_true",
                    help="campagne exploratoire : demarre avec PREDICTIONS_V2.md vide (sans le "
                         "remplir) ; la mention va au manifeste, a l'analyse et aux figures")
+    p.add_argument("--accepter-code-different", action="store_true",
+                   help="lance quand meme si le code a change depuis les runs valides de la "
+                        "campagne ; l'ecart est journalise (code_different_accepte)")
     p.add_argument("--pas-apres", default=None, metavar="HH:MM",
                    help="ne demarre aucun run apres cette heure (les suivants sont journalises "
                         "non_lance)")
@@ -404,7 +415,8 @@ def main(argv=None):
         raise Refus(f"graines {a.graines} hors de la campagne {c['graines']}")
     pas_apres = datetime.strptime(a.pas_apres, "%H:%M").time() if a.pas_apres else None
     r = lancer(c, a.predictions, a.kafka, a.graines, a.autoriser_arbre_modifie, a.verifier,
-               exploratoire=a.exploratoire, pas_apres=pas_apres)
+               exploratoire=a.exploratoire, pas_apres=pas_apres,
+               accepter_code_different=a.accepter_code_different)
     if r:
         print("\nRuns valides : " + ", ".join(f"{cfg}{g}={n}" for (cfg, g), n in r.items() if n))
         manquants = [f"{cfg}{g}" for (cfg, g), n in r.items() if not n]
