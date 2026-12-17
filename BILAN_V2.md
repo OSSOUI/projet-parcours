@@ -257,3 +257,21 @@ Diff exact (appel le plus riche, les trois sortes de memoire presentes) :
  
  Ce que tu as lu ou entendu dire sur le campus :
 ```
+
+## Lot 7 : figure populaire
+
+Tableau de validation du lot 1.4 repris pour Ines (figure populaire, seule variante), 10 tirages apparies par case, qwen2.5:7b :
+
+| Fil | Campus | Garde le ruban | L'enleve | Invalides |
+|---|---|---|---|---|
+| vide | 3/20 | 2 | 7 | 1 |
+| vide | 10/20 | 2 | 7 | 1 |
+| vide | 17/20 | 2 | 8 | 0 |
+| rempli | 3/20 | 7 | 3 | 0 |
+| rempli | 10/20 | 7 | 3 | 0 |
+| rempli | 17/20 | 7 | 3 | 0 |
+
+- **Signale : l'adoption de la figure n'a jamais ete testee.** Dans toutes les cases du lot 1.4, Ines porte deja le ruban depuis 3 jours : le tableau mesure seulement si elle le garde ou l'enleve. Il n'existe aucune case ou elle part sans ruban, donc aucune donnee sur son adoption. Dans les deux runs reels courts (5 agents, 3 jours), elle ne l'a adopte a aucune de ses 7 decisions (sens libre : « un symbole discret pour un cercle creatif, pas de folie », « un signe passe »). Les comptes sont identiques d'une colonne de campus a l'autre (tirages apparies) : le nombre de porteurs du campus ne change pas sa decision, le fil la change (2/10 contre 7/10). Ces resultats viennent de l'ancien prompt (compteur exact du campus). Sa personnalite n'est pas reecrite.
+- Mesures ajoutees au resume de chaque run V2 (`metriques_v2.suivi_influence`, bloc `influence` de `<run>.resume.json`), pour la figure et pour un agent ordinaire temoin (tire par `random.Random("temoin:<graine>")` parmi les profils hors pionnier et figure, apres coup, sans toucher aux flux du run) : jours de port ; pour chaque adoption et chaque abandon (changement entre deux releves quotidiens j - 1 -> j), adoption du groupe et du campus au jour j (initiale) et au jour j + 2 (finale), et leur difference. L'agent suivi est exclu des deux taux (son propre geste n'est pas une variation chez les autres). Si le run finit avant j + 2 : `complet: false`, finale et variation `null`, et une note dit combien de jours de suivi existent. Un groupe vide hors de l'agent donne `null`.
+- Calcul depuis le journal seulement : `resume_run` le recalcule pour n'importe quel run du protocole, sans nouveau run. Les `resume.json` des runs courts ne sont pas reecrits (ecriture en `x`) ; recalcul : Ines n'a aucun jour de port ; le temoin (Yanis) adopte au jour 2, mesure incomplete (run fini au jour 3).
+- Tests : `tests/test_v2_influence.py` (19 verifications : valeurs connues a la main, bord exact du suivi, temoin reproductible et independant de l'ordre, run a LLM simule, recalcul = resume ecrit).

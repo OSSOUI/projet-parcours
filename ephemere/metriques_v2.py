@@ -6,6 +6,9 @@
      (defaut, config ephemere_v2.metriques : 0,20 et 3). null s'il n'y a pas
      de declin, ou si le run finit avant que la baisse ait tenu `jours` releves.
      jour = t_sim // 1440 : jour 0 = depart, jour 1 = fin du premier jour.
+7    suivi_influence : la figure populaire et un agent ordinaire temoin (tire
+     avec la graine du run) : jours de port, et pour chaque adoption ou abandon,
+     l'adoption du groupe et du campus au jour du changement et deux jours apres.
 5.4  manifeste : commit Git, empreinte de la config, graines, options,
      empreintes des modeles Ollama, version du contrat. Ecrit a cote du journal.
 """
@@ -59,8 +62,99 @@ def resume_run(chemin, regle=None):
     evts = lire(chemin)
     r = resume_serie(serie(evts), regle)
     entete = next((e for e in evts if e.get("schema") in ("run.v1", "run.v2")), {})
-    return {"run": entete.get("run") or os.path.basename(chemin).rsplit(".jsonl", 1)[0],
-            "graine": entete.get("graine"), "mode": entete.get("mode"), **r}
+    sortie = {"run": entete.get("run") or os.path.basename(chemin).rsplit(".jsonl", 1)[0],
+              "graine": entete.get("graine"), "mode": entete.get("mode"), **r}
+    if entete.get("version_ephemere") == "v2":
+        sortie["influence"] = suivi_influence(evts, entete.get("graine"))
+    return sortie
+
+
+# ------------------------------------------------------------------ lot 7
+SUIVI_JOURS = 2
+PROFILS_NON_ORDINAIRES = ("pionnier", "figure_populaire")
+
+
+def porteurs_par_jour(evenements):
+    """{jour: set(porteurs)} depuis les releves (indicateurs.v1) ; jour = t_sim // 1440,
+    le dernier releve d'un instant s'il y en a deux."""
+    par_t = {}
+    for e in evenements:
+        if e.get("schema") == "indicateurs.v1":
+            par_t[e["t_sim"]] = set(e.get("porteurs") or [])
+    return {t // 1440: p for t, p in sorted(par_t.items())}
+
+
+def tirer_temoin(agents, graine):
+    """L'agent ordinaire temoin : tire avec la graine du run, dans un flux dedie
+    (« temoin:<graine> »), parmi les agents qui ne sont ni pionnier ni figure.
+    Ce tirage a lieu apres coup, sur le journal : il ne touche aucun autre flux."""
+    import random
+    ordinaires = sorted(a["id"] for a in agents if a["profil"] not in PROFILS_NON_ORDINAIRES)
+    return random.Random(f"temoin:{graine}").choice(ordinaires) if ordinaires else None
+
+
+def _taux(porteurs, ids):
+    return round(len(porteurs & ids) / len(ids), 4) if ids else None
+
+
+def suivre_agent(agent, agents, porteurs, suivi=SUIVI_JOURS):
+    """Jours de port d'un agent, et pour chaque adoption ou abandon (changement entre
+    deux releves quotidiens consecutifs, jour j-1 -> j), l'adoption de son groupe et
+    du campus au jour j (valeur initiale) et au jour j + suivi (valeur finale).
+
+    L'agent lui-meme est exclu des deux taux : son propre geste ne doit pas compter
+    comme une variation chez les autres. Jour j : le releve qui suit sa decision ; en
+    synchrone, les autres ont decide au meme pas sans la voir, donc l'effet possible
+    commence a j + 1. Si le run s'arrete avant j + suivi : mesure incomplete, aucune
+    valeur finale ni variation."""
+    aid = agent["id"]
+    groupe = {a["id"] for a in agents if a["groupe"] == agent["groupe"] and a["id"] != aid}
+    campus = {a["id"] for a in agents if a["id"] != aid}
+    jours = sorted(porteurs)
+    dernier = jours[-1] if jours else None
+    evenements = []
+    for prec, j in zip(jours, jours[1:]):
+        avant, apres = aid in porteurs[prec], aid in porteurs[j]
+        if avant == apres:
+            continue
+        e = {"type": "adoption" if apres else "abandon", "jour": j,
+             "jour_final": j + suivi}
+        complet = j + suivi in porteurs
+        for nom, ids in (("groupe", groupe), ("campus", campus)):
+            ini = _taux(porteurs[j], ids)
+            fin = _taux(porteurs[j + suivi], ids) if complet else None
+            e[nom] = {"initial": ini, "final": fin,
+                      "variation": (round(fin - ini, 4)
+                                    if complet and ini is not None and fin is not None else None)}
+        e["complet"] = complet
+        if not complet:
+            e["note"] = (f"mesure incomplete : le run s'arrete au jour {dernier}, "
+                         f"{dernier - j} jour(s) de suivi sur {suivi}")
+        evenements.append(e)
+    return {"agent": aid, "nom": agent.get("nom"), "profil": agent["profil"],
+            "moteur": agent.get("moteur"), "groupe": agent["groupe"],
+            "taille_groupe_hors_agent": len(groupe), "campus_hors_agent": len(campus),
+            "jours_porte": [j for j in jours if aid in porteurs[j]],
+            "evenements": evenements}
+
+
+def suivi_influence(evenements, graine, suivi=SUIVI_JOURS):
+    """Lot 7 : la figure populaire et un agent ordinaire temoin, memes mesures."""
+    pop = next((e for e in evenements if e.get("schema") == "population.v1"), None)
+    if pop is None:
+        return None
+    agents = pop["agents"]
+    porteurs = porteurs_par_jour(evenements)
+    figures = [a for a in agents if a["profil"] == "figure_populaire"]
+    temoin = tirer_temoin(agents, graine)
+    return {"suivi_jours": suivi,
+            "definition": "taux d'adoption hors de l'agent suivi, releves quotidiens ; "
+                          "initial = jour du changement, final = jour + suivi",
+            "tirage_temoin": f"random.Random('temoin:{graine}'), parmi les profils hors "
+                             f"pionnier et figure_populaire",
+            "figures": [suivre_agent(a, agents, porteurs, suivi) for a in figures],
+            "temoin": (suivre_agent(next(a for a in agents if a["id"] == temoin), agents,
+                                    porteurs, suivi) if temoin else None)}
 
 
 # ------------------------------------------------------------------ 5.4
