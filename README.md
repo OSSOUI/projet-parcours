@@ -34,6 +34,11 @@ python3 pont.py --rejeu runs/configAL_sync_25j_g3.jsonl
 godot --path godot
 ```
 
+Vérifié depuis un clone propre de la branche le 17/12 : 1025 événements reçus par la scène, adoption
+finale affichée 30 %, commandes de lecture accusées. Ces deux runs n'ont pas de fichier
+`.narration.jsonl` (la narratrice n'a pas tourné pendant ces runs) : le panneau de récit reste vide,
+le reste de la scène (campus, courbe, fiches des étudiants) est complet.
+
 En rejeu : espace = pause / lecture, flèches = jour précédent / suivant ; V plan 2D ou 3D, P plein
 écran, T panneau, X décor ; clic sur un étudiant = sa fiche (décision et justification reçues).
 
