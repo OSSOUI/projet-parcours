@@ -19,8 +19,12 @@ SENS_LIBRES = ["un fil entre amis", "un petit signe de l'atelier", "rien de spec
 class ClientSimule:
     temperature = 0.9
 
-    def __init__(self, graine=0, latence="fixe", p_porte=0.5):
+    def __init__(self, graine=0, latence="fixe", p_porte=0.5, adresser=False):
         self.graine = graine
+        # adresser (lot 6) : une fois sur deux, un message a une personne du groupe
+        # (prise dans la consigne), pour creer des souvenirs d'echanges. Faux par
+        # defaut : les reponses des tests existants ne changent pas.
+        self.adresser = adresser
         self.latence = latence
         self.p_porte = p_porte
         self.derniere_mesure = {}
@@ -50,6 +54,11 @@ class ClientSimule:
                    "sens": "a voir",
                    "raison": "je verrai bien demain",
                    "publication": "", "destinataire": ""}
+        marque = "Dans ton groupe il y a : "
+        if self.adresser and marque in consigne and self._h(cle, "adresse") % 2 == 0:
+            noms = consigne.split(marque, 1)[1].split(".", 1)[0].split(", ")
+            reponse["destinataire"] = noms[self._h(cle, "qui") % len(noms)]
+            reponse["publication"] = "on en parle demain ?"
         if "sens_libre" in consigne:
             # V2 : description libre ; categorie parfois "autre", parfois omise.
             reponse["sens_libre"] = SENS_LIBRES[self._h(cle, "libre") % len(SENS_LIBRES)]

@@ -143,6 +143,7 @@ def fabriquer_decideurs(agents, args, config, base=None, client=None):
                                           variante=variante_prompt(config))
             moteurs[taille].simultane = getattr(args, "mode", None) == "synchrone"
             moteurs[taille].jours_sens = jours_memoire_sens(config)
+            moteurs[taille].sans_memoire = getattr(args, "sans_memoire", False)
             print(f"  {taille:10s} -> {modeles[taille]}")
     return {a["id"]: moteurs[a["moteur"]] for a in agents}, client
 
@@ -652,6 +653,10 @@ def analyser(argv=None):
     p.add_argument("--memoire-sens", action="store_true",
                    help="variante experimentale (jamais dans la reference) : chaque souvenir de "
                         "decision rappelle a l'agent LLM ce que le ruban voulait dire pour lui")
+    p.add_argument("--sans-memoire", action="store_true",
+                   help="V2 (lot 6) : le prompt des agents LLM ne montre ni souvenirs de "
+                        "decisions, ni souvenirs d'echanges, ni historique du sens ; le reste "
+                        "du prompt est identique et le sens libre reste demande")
     p.add_argument("--conversation", type=int, default=0, metavar="N",
                    help="A2 : au plus N conversations privees par jour entre agents LLM ; "
                         "chaque conversation coute --repliques - 1 appels de plus")
@@ -768,7 +773,8 @@ def executer_v1(args, dossier=None, client=None, ecoute=None, entete_archive=Non
                                      "repliques": args.repliques},
                        ombres=list(args.ombres) if client else [],
                        memoire_sens=bool((args.memoire_sens or jours_memoire_sens(config))
-                                         and client),
+                                         and client
+                                         and not getattr(args, "sans_memoire", False)),
                        **({"version_ephemere": version_ephemere(config)}
                           if version_ephemere(config) else {}),
                        temperature=client.temperature if client else None,

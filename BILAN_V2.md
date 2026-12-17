@@ -222,3 +222,38 @@ Ces runs de 20 agents x 25 jours sont une campagne (environ 3 h par run en 7B) :
 12. **Clustering** : CAH lien moyen + silhouette en numpy (aucune dependance ajoutee) plutot que HDBSCAN (non installe) ; seuil 0,25 en dessous duquel aucune structure n'est retenue.
 13. **Run reel court a 5 agents** avec une config derivee (minimum 1 par profil, suiveur en regles) : la config V2 exige 8 agents, au-dessus du budget de 6.
 14. **Duree simulee par moteur** (60/30/0 min) proche de l'ordre de grandeur V1 (7B : 10-20 s x 5 min/s).
+
+
+---
+
+# Mission 2 : protocole experimental V2 (lots 6 a 10)
+
+Prerequis verifies dans ce bilan avant de commencer : lots 1, 2, 4 et 5 presents et commites. Fragiles et dont cette mission depend : validation 1.4 faite sur l'ancien prompt (compteur exact du campus, sans sens libre) ; personnalites Ines (figure), Lea, Karim, Nora non validees et non reecrites ; classement des sens jamais execute sur des donnees reelles (bge-m3 installe depuis, digest 790764642607). Le brouillon de predictions que j'avais ecrit le 17/12 (non commite) a ete retire : les predictions sont le travail de l'etudiante (copie : `scratchpad/pred/brouillon_predictions_non_retenu.diff`, hors depot).
+
+## Lot 6 : option --sans-memoire
+
+- `--sans-memoire` (`simuler.py`, `DecideurLLM.sans_memoire`) : le prompt des agents LLM ne montre plus les souvenirs de decisions, ni les souvenirs d'echanges, ni l'historique du sens ; le bloc « Ce dont tu te souviens » vaut alors `- (rien pour l'instant)`, comme au premier jour. Personnalite, observations, fil, documents (RAG), consigne et demande du sens libre : inchanges. L'etat de l'agent continue d'enregistrer sa memoire, seule son injection est coupee. En-tete : `memoire_sens` faux ; l'option est dans l'archive des arguments et le manifeste (condition).
+- Reste dans le prompt C, et signale : la ligne « a ton passage precedent (jour N), tu en avais vu X sur Y » (observation du lot 2.1, que la mission demande de garder identique) et « depuis N jour(s) » dans la situation (etat de l'agent). Ce sont des traces de memoire courtes, hors des trois blocs.
+- Sens libre pour tous : il est demande a chaque decision d'un agent LLM, qu'il porte, ait abandonne ou n'ait jamais porte (verifie). Il ne peut pas l'etre pour un agent a regles (aucun texte) ni pour une pionniere le jour ou elle ne decide pas (alternance des pionnieres en synchrone, V1) : ces cases sont des manquants explicites au lot 8, jamais une grappe.
+- Test obligatoire `tests/test_v2_sans_memoire.py` (19 verifications) : deux runs de 8 agents x 6 jours, meme graine, LLM simule qui repond selon (graine, cle d'appel) seulement, donc meme trajectoire et meme etat du monde a chaque appel (verifie : memes decisions, memes publications) ; sur les 30 appels, tout le prompt hors du bloc de memoire est identique, octet pour octet. `tests/client_simule.py` : option `adresser` (faux par defaut) pour creer des souvenirs d'echanges.
+- Suite : 48 verts, les 4 echecs de reference, pas un de plus (runs ignores par Git relies fichier par fichier le temps de la suite, liens retires).
+
+Diff exact (appel le plus riche, les trois sortes de memoire presentes) :
+
+```diff
+# appel decision:yanis:8640, 30 appels compares
+--- prompt_avec_memoire
++++ prompt_sans_memoire
+@@ -12,10 +12,5 @@
+ 
+ Ce dont tu te souviens :
+-- J04 00:00 : Lea m'a dit : "on en parle demain ?"
+-- J04 00:00 : j'ai decide de ne pas porter le ruban (je verrai bien demain)
+-- J05 00:00 : Lea m'a dit : "on en parle demain ?"
+-- J05 00:00 : j'ai decide de porter le ruban (je verrai bien demain)
+-- J06 00:00 : j'ai decide de ne pas porter le ruban (je verrai bien demain)
+-- ce que le ruban voulait dire pour toi, jour apres jour : jour 2 : "une blague qui dure" ; jour 3 : "un fil entre amis" ; jour 4 : "un souvenir de la semaine" ; jour 5 : "rien de special" ; jour 6 : "une blague qui dure"
++- (rien pour l'instant)
+ 
+ Ce que tu as lu ou entendu dire sur le campus :
+```

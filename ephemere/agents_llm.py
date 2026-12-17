@@ -509,6 +509,12 @@ class DecideurLLM:
         self.consigne = CONSIGNE_V2 if variante == "v2" else CONSIGNE
         # V2 (lot 4.2) : jours d'historique du sens montres a l'agent ; 0 = aucun.
         self.jours_sens = 0
+        # V2 (lot 6, --sans-memoire) : le prompt ne montre ni les souvenirs de
+        # decisions, ni les souvenirs d'echanges, ni l'historique du sens. Tout le
+        # reste du prompt est identique (personnalite, observations, fil, RAG) et le
+        # sens libre est toujours demande. L'etat de l'agent continue d'enregistrer
+        # sa memoire : seule son injection dans le prompt est coupee.
+        self.sans_memoire = False
         self.client = client
         self.memoire_sens = memoire_sens   # variante experimentale, False dans la reference
         self.taille = taille
@@ -581,6 +587,8 @@ class DecideurLLM:
             messages = []
             choisis = choisir_souvenirs({"memoire": [m for m in agent.get("memoire", [])
                                                      if m.get("genre") != "echange"]})
+        if self.sans_memoire:
+            choisis = []
         if masque == "sans_social":
             campus = INCONNU_CAMPUS
         elif monde.cloisonne:
@@ -609,7 +617,8 @@ class DecideurLLM:
                     "categorie": agent["categorie"]},
         }
         perception["violations_c6"] = controler_c6(perception, t_sim, self.simultane)
-        histo = historique_sens(agent, self.jours_sens) if self.variante == "v2" else []
+        histo = (historique_sens(agent, self.jours_sens)
+                 if self.variante == "v2" and not self.sans_memoire else [])
         if histo:
             perception["vue"]["historique_sens"] = histo
         texte_souvenirs = souvenirs(agent, choisis=choisis, avec_sens=self.memoire_sens)
