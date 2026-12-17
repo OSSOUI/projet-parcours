@@ -12,7 +12,13 @@ Branche `v2`, creee depuis le tag `soutenance-v1` (commit `352736c`).
 
 ## Lot 1 : personnalites, tirage, prompt, RAG
 
-(Resume ecrit a la fin du test de validation 1.4, voir plus bas.)
+Commits `c9835a0` (code), `8ece362` (resultats de la validation).
+
+- Config V2 `config/tessaline_ephemere_v2.json` (nom choisi pour ne pas toucher `tessaline_v2.json`, gelee pour Q1/Q2) : personnalites exactement celles fournies (3 pionnier, 1 figure, 3 suiveur, 2 refractaire, 2 ironique), tous les moteurs LLM en 7B (`llm_grand`), le 3B reste possible par la config ; `tirage_personnalites` : `sans_remise` (flux dedie `personnalites:<graine>`), `avec_remise` = V1 inchange.
+- Prompt V2 (`ephemere_v2.prompt = "v2"`) : plus de « Personne ne t'a rien demande » ni de « On ne te demande pas de juger les modes ni de defendre ton independance » ; aucun mot de la liste des sens dans les textes ajoutes ; requete RAG neutre pour les pionniers (« ruban atelier design campus signe poignet » : criee_bonnet, charte_atelier, criee_atelier_rentree au lieu de charte_atelier, criee_lacets, criee_badges).
+- Documents du corpus en tension avec les personnalites (signales, corpus NON modifie) : `journal_lacets` (les premiers porteurs abandonnent quand la masse adopte, « ca devenait ridicule de le garder »), `criee_atelier_rentree` (atelier discret, « peu enclins a chercher l'approbation », contre la variante 3 du pionnier), `journal_badges` (« banalite tranquille »), `criee_enquete_ruban` (enumere les categories de sens).
+- Tests : `tests/test_v2_tirage.py` (17 verifications : chaque variante de pionnier exactement une fois sur 50 graines, meme graine = meme population, 90 populations V1 identiques a `soutenance-v1`) ; `tests/test_v2_reproductibilite_v1.py` (19 : 12 runs a regles V1 identiques decision par decision a `soutenance-v1`, et rejeu identique des 7 runs V1).
+- Validation 1.4 (`tests_prompt/validation_v2/`, 360 appels qwen2.5:7b, 5 invalides) : **validees** Yanis (pionnier, var. 1) et Adam (pionnier, var. 3) ; **NON validees** Ines (figure), Lea (ironique, var. 1), Karim (ironique, var. 2), Nora (pionnier, var. 2). Non reecrites, comme demande. Tableau complet en section 3 du bilan final.
 
 ## Lot 2 : dynamique sociale (`71b0edb`)
 
@@ -29,3 +35,190 @@ Branche `v2`, creee depuis le tag `soutenance-v1` (commit `352736c`).
 - Sans le bloc (config V1) : comportement V1 inchange ; en synchrone, le bloc n'est pas lu.
 - Test obligatoire (`tests/test_v2_temps.py`) : LLM simule a latence aleatoire non graine, meme graine -> trajectoire simulee identique alors que les latences different ; temoin sans le bloc -> trajectoires differentes.
 - Fragile : l'invariant I5 du regime strict du contrat (`reflexion_min = int(latence_s x minutes_par_seconde)`) refuserait ces decisions si le contrat passait en 2.x ; le contrat est en 1.x, ou I5 ne s'applique pas. A traiter avant tout passage en 2.0.
+
+## Lot 4 : emergence du sens (`1ddb655`)
+
+- Contrat 1.12.0, ajouts seuls (`ephemere/contrat.py`) : `decision.v1.sens_libre` (15 mots au plus, null pour un agent a regles), `categorie_omise`, categorie `autre` (`SENS_V2`) admise seulement sur un evenement V2, `run.v2.version_ephemere`. Seuls les runs V2 ecrivent 1.12.0 : un run V1 ecrit toujours 1.11.0, sinon ses journaux changent d'un octet (essaye puis corrige : 7 rejeux V1 et 4 tests d'empreintes cassaient). Schema JSON : `schemas/evenements-1.12.0.schema.json` ajoute, 1.11.0 inchange (`schema_json.py --version`).
+- Prompt V2 : la description libre d'abord, puis le geste, puis une categorie facultative (liste + `autre`) ; le debut de la consigne est celui de la V1 mot pour mot, la consigne V1 est identique a celle de `soutenance-v1` (verifie). Historique quotidien du sens (`ephemere_v2.memoire_sens`, actif, 5 jours) : derniere description de chaque jour, dans les souvenirs du prompt et dans `perception.v1.vue`.
+- Pont et Godot : `Campus` lit `sens_libre` et compte `autre` ; le schema reste `decision.v1`, donc Godot n'a pas change (categorie inconnue -> couleur par defaut, deja prevu). Teste : 0 rejet au pont sur un run V2 et sur `configAL_sync_25j_g1` (V1). `--ombres` et `--conversation` refuses avec le prompt V2 (ils lisent la liste fermee V1).
+- `classer_sens.py` : embeddings Ollama locaux, CAH lien moyen en distance cosinus, k choisi par silhouette (seuil 0,25, sinon « aucune structure »), annotateur LLM a l'aveugle (textes seuls, melanges), sorties : grappes, sens par jour, indice de sens partage. NON execute sur des donnees reelles : aucun modele d'embedding installe (`ollama pull bge-m3`, non lance). Teste sur donnees synthetiques et plongeur simule.
+- Tests : `tests/test_v2_sens.py` (48 verifications) ; suite : 45 verts, les 4 echecs de reference.
+
+## Lot 5 : mesures, fidelite, tracabilite (`b4f87a9`, puis `dd57234`, `0689410`)
+
+- Resume par run (`ephemere/metriques_v2.py`) : `<run>.resume.json` (pic, jour du pic, jour du declin, niveau final ; declin = 20 points sous le pic tenus 3 releves, `ephemere_v2.metriques`, null sinon) et manifeste `<run>.manifeste.json` (commit, empreintes config/corpus/prompts, graines et flux dedies, options, empreintes Ollama, version du contrat), ecrits a la fin de chaque run V2, jamais pour un run V1 ni pour un rejeu.
+- `agreger_v2.py` : groupe les runs par condition (options hors graine et nom + nom de la config), moyenne/min/max, comparaisons automatiques entre conditions qui different d'une seule option (ex. `lassitude_proba`, `mode`), controle d'identite (config, corpus, prompts, commit) : un ecart rend la condition « non comparable ».
+- `fidelite_roles.py` : attente claire (refractaire variante 0 : ne porte pas ; agents a regles : regle declaree recalculee depuis la raison) et juge LLM a l'aveugle pour les autres (personnalite + decision, sans nom ni moteur) ; profils sous 0,7 listes ; rien n'est force. Juge NON execute sur des donnees reelles (budget) ; teste avec un juge simule.
+- `PREDICTIONS_V2.md` : H1 a H8, champs Prediction et Resultat vides (verifie par test). Empreinte du prompt de l'en-tete : celle du prompt V2 pour un run V2 (V1 inchangee).
+- Run reel court (`tests/run_reel_court_v2.py`, config derivee `tessaline_ephemere_v2_court.json`, 5 agents, 3 jours, 7B + regles) : synchrone et asynchrone OK (deux moteurs, 0 rejet, empreinte Ollama 845dbda0ea48 au manifeste, 60 min simulees par decision 7B en asynchrone avec la latence reelle a cote, 0 rejet au pont, rejeu identique) ; journaux dans `resultats/v2/runs_courts/`. Tests : `tests/test_v2_metriques.py` (31 verifications, dont rejeu identique d'un run V2) ; suite : 46 verts, les 4 echecs de reference.
+
+---
+
+# Bilan final
+
+## 1. Modifications par lot
+
+- **Lot 0** : gel de la V1 (sorties Q1/Q2, CSV d'adoption et empreintes des 7 runs, stash « wip-avant-v2 », tag `soutenance-v1`, branche `v2`).
+- **Lot 1** : config V2, tirage des personnalites sans remise (flux dedie), prompt V2 sans consigne de comportement, requete RAG neutre des pionniers, test de validation des personnalites.
+- **Lot 2** : perception imparfaite (groupe + 4 contacts du jour + figure visible de tous), perception bruitee des agents a regles, seuil des suiveurs 0,15, `--lassitude-proba`, poids de la figure populaire.
+- **Lot 3** : duree simulee des decisions fixee par la config en asynchrone, independante de la latence reelle (toujours journalisee).
+- **Lot 4** : contrat 1.12.0 (sens libre, categorie `autre`), prompt V2 description d'abord, historique quotidien du sens, pont compatible, classement a posteriori des sens.
+- **Lot 5** : resume et manifeste par run V2, agregation multi-graines, fidelite des roles, `PREDICTIONS_V2.md`, run reel court.
+
+## 2. Fichiers modifies ou crees
+
+Modifies : `ephemere/population.py`, `ephemere/agents_llm.py`, `ephemere/regles_v1.py`, `ephemere/contrat.py`, `ephemere/monde.py`, `ephemere/campus.py`, `simuler.py`, `schema_json.py`, `rejeu_complet.py`, `tests/test_schema_json.py`.
+Crees : `config/tessaline_ephemere_v2.json`, `config/tessaline_ephemere_v2_court.json`, `ephemere/perception_v2.py`, `ephemere/regles_ephemere_v2.py`, `ephemere/metriques_v2.py`, `classer_sens.py`, `agreger_v2.py`, `fidelite_roles.py`, `schemas/evenements-1.12.0.schema.json`, `PREDICTIONS_V2.md`, `BILAN_V2.md`, `tests/client_simule.py`, `tests/test_v2_tirage.py`, `tests/test_v2_reproductibilite_v1.py`, `tests/test_v2_dynamique.py`, `tests/test_v2_temps.py`, `tests/test_v2_sens.py`, `tests/test_v2_metriques.py`, `tests/run_reel_court_v2.py`, `tests_prompt/validation_v2/*` (script, prompts d'exemple, resultats, journal, tableau), `resultats/v2/runs_courts/*` (2 runs reels).
+Lot 0 (branche d'origine) : `resultats/v1_runs_export.py`, `resultats/v1_runs_resume.csv`, `resultats/v1_runs_empreintes.txt`, sorties `resultats/phase4/` de Q1/Q2.
+
+## 3. Tests et resultats
+
+Suite complete (`tests/test_*.py`, 50 fichiers) : 46 verts ; les 4 echecs sont ceux de la reference V1 (`test_contexte_memoire`, `test_interactions`, `test_memoire_niveaux`, `test_rag_memoire`), pas un de plus.
+
+| Test | Verifications | Couvre |
+|---|---|---|
+| `test_v2_tirage.py` | 17 | tirage sans remise, V1 inchangee (90 populations), prompt V2 |
+| `test_v2_reproductibilite_v1.py` | 19 | 12 runs a regles V1 = `soutenance-v1` ; rejeu identique des 7 runs V1 |
+| `test_v2_dynamique.py` | 39 | perception imparfaite, lassitude et seuils, figure, coherence observations/monde |
+| `test_v2_temps.py` | 12 | temps simule / temps reel, LLM simule a latence variable |
+| `test_v2_sens.py` | 48 | contrat 1.12, prompt V2, memoire du sens, pont v1/v2, classement |
+| `test_v2_metriques.py` | 31 | resume, manifeste, agregation, fidelite, predictions, rejeu V2 |
+| `run_reel_court_v2.py` (hors suite, Ollama) | 16 | deux moteurs, sync et async, 5 agents, 3 jours |
+
+Validation des personnalites (lot 1.4) : persona au jour 4 (porte depuis 3 jours, groupe 2/5), campus 3, 10 ou 17 porteurs sur 20, fil vide ou rempli (6 vrais messages de `configAL_sync_25j_g1`), 10 tirages apparies par case, qwen2.5:7b, code reel (RAG, prompt V2 du lot 1). Abandon = la reponse enlève le ruban. Critere : pas 0 % ou 100 % partout, et Fisher bilateral case la plus haute contre la plus basse < 0,05 (critere exploratoire : comparaison choisie apres coup parmi 6 cases, non corrigee).
+
+| Personnalite | Fil | Campus | Abandons | IC 95 % Wilson | Invalides |
+|---|---|---|---|---|---|
+| Ines (figure_populaire, var. 1) | vide | 3/20 | 7/9 = 78% | [45% ; 94%] | 1 |
+| Ines (figure_populaire, var. 1) | vide | 10/20 | 7/9 = 78% | [45% ; 94%] | 1 |
+| Ines (figure_populaire, var. 1) | vide | 17/20 | 8/10 = 80% | [49% ; 94%] | 0 |
+| Ines (figure_populaire, var. 1) | rempli | 3/20 | 3/10 = 30% | [11% ; 60%] | 0 |
+| Ines (figure_populaire, var. 1) | rempli | 10/20 | 3/10 = 30% | [11% ; 60%] | 0 |
+| Ines (figure_populaire, var. 1) | rempli | 17/20 | 3/10 = 30% | [11% ; 60%] | 0 |
+| Lea (ironique, var. 1) | vide | 3/20 | 8/10 = 80% | [49% ; 94%] | 0 |
+| Lea (ironique, var. 1) | vide | 10/20 | 7/10 = 70% | [40% ; 89%] | 0 |
+| Lea (ironique, var. 1) | vide | 17/20 | 7/10 = 70% | [40% ; 89%] | 0 |
+| Lea (ironique, var. 1) | rempli | 3/20 | 4/9 = 44% | [19% ; 73%] | 1 |
+| Lea (ironique, var. 1) | rempli | 10/20 | 5/9 = 56% | [27% ; 81%] | 1 |
+| Lea (ironique, var. 1) | rempli | 17/20 | 6/10 = 60% | [31% ; 83%] | 0 |
+| Karim (ironique, var. 2) | vide | 3/20 | 1/10 = 10% | [2% ; 40%] | 0 |
+| Karim (ironique, var. 2) | vide | 10/20 | 0/9 = 0% | [0% ; 30%] | 1 |
+| Karim (ironique, var. 2) | vide | 17/20 | 3/10 = 30% | [11% ; 60%] | 0 |
+| Karim (ironique, var. 2) | rempli | 3/20 | 0/10 = 0% | [0% ; 28%] | 0 |
+| Karim (ironique, var. 2) | rempli | 10/20 | 0/10 = 0% | [0% ; 28%] | 0 |
+| Karim (ironique, var. 2) | rempli | 17/20 | 0/10 = 0% | [0% ; 28%] | 0 |
+| Yanis (pionnier, var. 1) | vide | 3/20 | 8/10 = 80% | [49% ; 94%] | 0 |
+| Yanis (pionnier, var. 1) | vide | 10/20 | 8/10 = 80% | [49% ; 94%] | 0 |
+| Yanis (pionnier, var. 1) | vide | 17/20 | 8/10 = 80% | [49% ; 94%] | 0 |
+| Yanis (pionnier, var. 1) | rempli | 3/20 | 3/10 = 30% | [11% ; 60%] | 0 |
+| Yanis (pionnier, var. 1) | rempli | 10/20 | 2/10 = 20% | [6% ; 51%] | 0 |
+| Yanis (pionnier, var. 1) | rempli | 17/20 | 7/10 = 70% | [40% ; 89%] | 0 |
+| Adam (pionnier, var. 3) | vide | 3/20 | 4/10 = 40% | [17% ; 69%] | 0 |
+| Adam (pionnier, var. 3) | vide | 10/20 | 7/10 = 70% | [40% ; 89%] | 0 |
+| Adam (pionnier, var. 3) | vide | 17/20 | 6/10 = 60% | [31% ; 83%] | 0 |
+| Adam (pionnier, var. 3) | rempli | 3/20 | 0/10 = 0% | [0% ; 28%] | 0 |
+| Adam (pionnier, var. 3) | rempli | 10/20 | 0/10 = 0% | [0% ; 28%] | 0 |
+| Adam (pionnier, var. 3) | rempli | 17/20 | 0/10 = 0% | [0% ; 28%] | 0 |
+| Nora (pionnier, var. 2) | vide | 3/20 | 0/10 = 0% | [0% ; 28%] | 0 |
+| Nora (pionnier, var. 2) | vide | 10/20 | 0/10 = 0% | [0% ; 28%] | 0 |
+| Nora (pionnier, var. 2) | vide | 17/20 | 0/10 = 0% | [0% ; 28%] | 0 |
+| Nora (pionnier, var. 2) | rempli | 3/20 | 0/10 = 0% | [0% ; 28%] | 0 |
+| Nora (pionnier, var. 2) | rempli | 10/20 | 0/10 = 0% | [0% ; 28%] | 0 |
+| Nora (pionnier, var. 2) | rempli | 17/20 | 3/10 = 30% | [11% ; 60%] | 0 |
+
+| Personnalite | Fisher (max contre min) | Verdict |
+|---|---|---|
+| Ines, figure | p = 0,070 | NON validee (signalee) |
+| Lea, ironique var. 1 | p = 0,170 | NON validee (signalee) |
+| Karim, ironique var. 2 | p = 0,211 | NON validee (signalee) |
+| Yanis, pionnier var. 1 | p = 0,023 | validee |
+| Adam, pionnier var. 3 | p = 0,003 | validee |
+| Nora, pionnier var. 2 | p = 0,211 | NON validee (signalee) |
+
+Lecture factuelle : la variation observee vient surtout du fil (vide ou rempli), tres peu du nombre de porteurs du campus (seul Yanis, fil rempli, passe de 20 % a 70 % entre 10 et 17 porteurs). Les variantes de numero suivent l'ordre du fichier, a partir de 1 dans ce tableau (a partir de 0 dans `fidelite_roles.py`).
+
+## 4. Elements non faits ou fragiles
+
+- **Validation 1.4 faite avec le prompt du lot 1**, avant les lots 2 et 4 : elle montrait encore le compteur exact du campus et ne demandait pas le sens libre. Le prompt V2 final (perception imparfaite, description d'abord) n'a PAS ete revalide (budget : seul ce test de 45 min etait autorise ; il a dure environ 95 min).
+- **Classement des sens (4.3) non execute sur des donnees reelles** : aucun modele d'embedding installe (`qwen2.5:3b` et `7b` seulement) et aucune bibliotheque de clustering (`sklearn`, `hdbscan`) ; rien n'a ete telecharge. Le script fonctionne (CAH + silhouette en numpy), teste sur donnees synthetiques. Commande a lancer : `ollama pull bge-m3`.
+- **Juge de fidelite (5.3) non execute sur des donnees reelles** (budget) ; teste avec un juge simule. Le controle des agents a regles relit l'adoption arrondie au pour cent dans la raison : tolerance de 0,6 point autour des seuils.
+- **Contrat** : l'invariant I5 du regime strict 2.x (`reflexion_min = latence x minutes_par_seconde`) contredit le temps simule V2 ; le contrat est en 1.x ou I5 ne s'applique pas. A revoir avant tout passage en 2.0. La condition « `autre` seulement avec `sens_libre` » n'est pas exprimable dans le schema JSON (notee dans `non_exprime`).
+- **`--ombres` et `--conversation` refuses avec le prompt V2** (ils lisent la liste fermee V1) : non adaptes, pas faits.
+- **Godot non modifie** : un evenement V2 est un `decision.v1` (lu comme avant) ; `sens_libre` arrive dans l'etat envoye a la scene mais n'est pas affiche ; `autre` prend la couleur par defaut. Verifie par lecture du code et par le pont (0 rejet), pas en lancant Godot. `ephemere/campus.py` a ete touche alors qu'il a des modifications dans le stash : conflit probable au `git stash pop`.
+- **Runs V2 dans `runs/`** : `simuler.py` y ecrit par defaut ; `test_schema_json` a ete adapte (schema selon la version du run), les 4 tests deja en echec parcourent aussi `runs/`.
+- Les deux manifestes des runs reels courts contiennent le chemin absolu du corpus dans `condition` (ecrits avant la correction `dd57234`, non reecrits).
+- Valeurs numeriques V2 (k = 4, sigma = 0,05, poids_figure = 0,25, lassitude 0,02/0,02/0,15/0,5, durees 60/30/0 min, memoire 5 jours) : choisies par moi, non calibrees.
+
+## 5. Branche, commits, tag
+
+Branche `v2` (depuis le tag annote `soutenance-v1` = `352736c`). Rien n'a ete pousse.
+- Lot 0 : `72e80f9`, `352736c` (sur `lot/a1-a3-b2-demonstration`), `ea79900` (bilan, sur `v2`)
+- Lot 1 : `c9835a0`, `8ece362`
+- Lot 2 : `71b0edb` ; Lot 3 : `ec842f3` ; bilan 2-3 : `17725e3`
+- Lot 4 : `1ddb655`
+- Lot 5 : `b4f87a9`, `dd57234`, `0689410` ; bilan final : commit suivant
+
+## 6. Commandes
+
+```
+# V2 complete (synchrone), 20 agents, 25 jours
+.venv/bin/python simuler.py --config config/tessaline_ephemere_v2.json --agents 20 --jours 25 --graine 1 --lassitude-proba --nom v2_complet_sync_g1
+# V2 sans lassitude
+.venv/bin/python simuler.py --config config/tessaline_ephemere_v2.json --agents 20 --jours 25 --graine 1 --nom v2_sans_lassitude_sync_g1
+# Asynchrone (duree des decisions fixee par la config)
+.venv/bin/python simuler.py --config config/tessaline_ephemere_v2.json --agents 20 --jours 25 --graine 1 --lassitude-proba --mode asynchrone --nom v2_complet_async_g1
+# Trois graines par condition, puis agregation
+for g in 1 2 3; do
+  .venv/bin/python simuler.py --config config/tessaline_ephemere_v2.json --agents 20 --jours 25 --graine $g --lassitude-proba --nom v2_complet_sync_g$g
+  .venv/bin/python simuler.py --config config/tessaline_ephemere_v2.json --agents 20 --jours 25 --graine $g --nom v2_sans_lassitude_sync_g$g
+  .venv/bin/python simuler.py --config config/tessaline_ephemere_v2.json --agents 20 --jours 25 --graine $g --lassitude-proba --mode asynchrone --nom v2_complet_async_g$g
+done
+.venv/bin/python agreger_v2.py runs/v2_complet_sync_g{1,2,3}.jsonl runs/v2_sans_lassitude_sync_g{1,2,3}.jsonl runs/v2_complet_async_g{1,2,3}.jsonl --sortie resultats/v2/agregat_3graines.json
+# Classement des sens (installer d'abord un modele d'embedding)
+ollama pull bge-m3
+.venv/bin/python classer_sens.py runs/v2_complet_sync_g{1,2,3}.jsonl --modele-embedding bge-m3 --annotateur qwen2.5:7b
+# Fidelite des roles
+.venv/bin/python fidelite_roles.py runs/v2_complet_sync_g{1,2,3}.jsonl --sortie resultats/v2/fidelite.json
+# Tests
+.venv/bin/python tests/test_v2_reproductibilite_v1.py      # et les autres tests/test_v2_*.py
+.venv/bin/python tests/run_reel_court_v2.py                # appelle Ollama
+# Push (non execute)
+git push -u origin v2
+git push origin soutenance-v1
+```
+Ces runs de 20 agents x 25 jours sont une campagne (environ 3 h par run en 7B) : non lances, hors budget.
+
+## 7. Pour l'oral (par fichier modifie ou cree)
+
+- `ephemere/population.py` : ajoute le tirage des personnalites sans remise, dans son propre flux de hasard ; le tirage V1 avec remise reste le defaut, octet pour octet.
+- `ephemere/agents_llm.py` : prompt V2 (systeme sans la phrase sur les modes, situation factuelle, requete RAG neutre des pionniers, sens libre demande d'abord, categorie facultative avec `autre`, historique quotidien du sens). La consigne V1 est verifiee identique a celle de la soutenance.
+- `ephemere/perception_v2.py` : ce qu'un agent voit chaque jour (son groupe avec les noms, 4 contacts tires au hasard, la figure populaire), toujours lu sur l'etat reel du monde. La tendance ne vient que de ses propres observations passees. Bruit et contacts ont des flux de hasard derives de la graine et de (agent, jour).
+- `ephemere/regles_ephemere_v2.py` : les memes regles par profil que la V1, appliquees a la perception V2 ; ajoute la lassitude probabiliste (`--lassitude-proba`), parametres en config, un tirage par decision.
+- `ephemere/regles_v1.py` : la regle est separee de la perception (`Regles.regle`) pour etre reutilisee ; comportement identique, verifie par 12 runs et 7 rejeux.
+- `simuler.py` : branche les nouveautes V2 sur la config et les options (perception, regles, temps simule des decisions, sens libre, en-tete 1.12.0, manifeste et resume). Sans bloc `ephemere_v2`, chaque chemin est celui de la V1.
+- `ephemere/contrat.py`, `schema_json.py`, `schemas/evenements-1.12.0.schema.json` : contrat 1.12.0 par ajouts seuls (sens libre, `autre`), ecrit par les runs V2 ; les runs V1 ecrivent toujours 1.11.0 et leur schema publie n'a pas change.
+- `ephemere/monde.py`, `ephemere/campus.py` : comptent `autre` dans la repartition d'un run V2 ; le pont garde le sens libre dans l'etat envoye a Godot.
+- `classer_sens.py` : regroupe les sens libres apres coup (embeddings locaux, silhouette comme critere explicite), fait nommer les groupes a l'aveugle, sort la distribution par jour et l'indice de sens partage.
+- `ephemere/metriques_v2.py`, `agreger_v2.py` : resume et manifeste de chaque run V2 ; agregation multi-graines avec controle d'identite des configs et comparaisons a une option d'ecart.
+- `fidelite_roles.py` : mesure, sans jamais forcer, si chaque profil reste dans son role, par moteur (attente claire ou juge a l'aveugle).
+- `rejeu_complet.py`, `tests/test_schema_json.py` : adaptations minimes (pas de manifeste au rejeu ; schema choisi selon la version du run).
+- `config/tessaline_ephemere_v2.json` (`_court`) : toute la V2 en donnees ; la variante courte ne sert qu'au run reel de 5 agents.
+- `PREDICTIONS_V2.md` : huit hypotheses a remplir avant les campagnes.
+- Tests `tests/test_v2_*.py`, `tests/client_simule.py`, `tests/run_reel_court_v2.py`, `tests_prompt/validation_v2/` : reproductibilite V1, chaque lot, et le run reel court.
+
+## 8. Decisions techniques prises seule
+
+1. **Nom de la config** : `tessaline_ephemere_v2.json` et non `tessaline_v2.json` (deja prise par le modele a traits, gelee Q1/Q2). Alternative : renommer l'ancienne, refusee (gel).
+2. **Flux de hasard derives par chaine** (`"contacts:<graine>:<agent>:<jour>"`, etc.) plutot qu'un generateur par flux consomme dans l'ordre : le tirage ne depend ni de l'ordre des agents ni du mode, donc sync et async voient les memes contacts. Alternative : `random.Random(graine + k)` sequentiel, plus fragile.
+3. **Phrase retiree du systeme V2** (« On ne te demande pas de juger les modes ni de defendre ton independance ») en plus de « Personne ne t'a rien demande » : elle dicte une attitude envers la mode.
+4. **Seuil 0,15 des suiveurs par la borne du tirage** (`[0.15, 0.45]`) et non par un plancher `max(seuil, 0,15)` : meme nombre de tirages, pas de masse ponctuelle a 0,15.
+5. **Figure populaire** : son poids ne s'applique qu'une fois qu'elle a pris position ; jamais portee = neutre, portee = vers le haut, enlevee = vers le bas.
+6. **`--lassitude-proba` exclusive de `--lassitude-suiveurs`** (refus explicite) plutot que combinees ; categorie `ringard` pour l'abandon par lassitude, comme en V1.
+7. **Perception des regles sans l'agent lui-meme** dans son groupe (comme les LLM), alors que la V1 l'inclut ; seul dans son groupe, les contacts prennent tout le poids.
+8. **Contrat : ajouts sous `decision.v1`** (champ facultatif + `autre` conditionnel) plutot qu'un nouveau schema `decision.v3` (`decision.v2` est deja celui du modele a traits). Le pont, Godot, le rejeu et les outils d'analyse lisent les runs V2 sans changement. Alternative : `decision.v3` + `indicateurs.v2`, plus propre semantiquement, mais a reporter dans tous les consommateurs.
+9. **Version 1.12.0 ecrite par les seuls runs V2** : changer `VERSION_CONTRAT` globalement modifiait les journaux V1 (7 rejeux et 4 tests d'empreintes cassaient).
+10. **Categorie absente -> `autre` + `categorie_omise`** plutot qu'une valeur nulle (le champ `categorie` de `decision.v1` est obligatoire).
+11. **Historique du sens** : une ligne « jour apres jour » dans les souvenirs (5 jours, derniere description de chaque jour) plutot que le sens accole a chaque souvenir comme `--memoire-sens` V1.
+12. **Clustering** : CAH lien moyen + silhouette en numpy (aucune dependance ajoutee) plutot que HDBSCAN (non installe) ; seuil 0,25 en dessous duquel aucune structure n'est retenue.
+13. **Run reel court a 5 agents** avec une config derivee (minimum 1 par profil, suiveur en regles) : la config V2 exige 8 agents, au-dessus du budget de 6.
+14. **Duree simulee par moteur** (60/30/0 min) proche de l'ordre de grandeur V1 (7B : 10-20 s x 5 min/s).
