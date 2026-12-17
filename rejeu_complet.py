@@ -244,6 +244,7 @@ def rejouer(chemin):
             args = argparse.Namespace(**contenu["arguments"])
             args.config, args.corpus, args.nom = chemin_config, chemin_corpus, nom
             args.kafka, args.energie = None, "non"
+            args.sorties_v2 = False   # V2 : ni manifeste ni resume pour un rejeu
             sortie = os.path.join(d, "rejeu")
             with contextlib.redirect_stdout(io.StringIO()):
                 chemin_r = simuler.executer_v1(args, dossier=sortie, client=client,

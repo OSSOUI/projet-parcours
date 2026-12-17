@@ -180,6 +180,23 @@
       "commentaire": "Lot 4.2, actif par defaut en V2 : chaque agent LLM voit, dans ses souvenirs, ce que le ruban a voulu dire pour lui jour apres jour (sa derniere description libre de chaque jour), sur les `jours` derniers jours.",
       "actif": true,
       "jours": 5
+    },
+    "metriques": {
+      "commentaire": "Lot 5.1. Declin : premier releve apres le pic ou l'adoption est au moins declin_points sous le pic, et y reste declin_jours releves consecutifs. null si pas de declin.",
+      "declin_points": 0.2,
+      "declin_jours": 3
+    },
+    "fidelite": {
+      "commentaire": "Lot 5.3 (fidelite_roles.py). attentes : profils a attente claire (variante numerotee depuis 0 dans personnalites) ; les autres agents LLM sont juges a l'aveugle. Profils sous le seuil listes ; aucune decision n'est forcee.",
+      "seuil": 0.7,
+      "attentes": [
+        {
+          "profil": "refractaire",
+          "variante": 0,
+          "porte": false,
+          "commentaire": "Tu rejettes les modes par principe : ne porte pas."
+        }
+      ]
     }
   }
 }

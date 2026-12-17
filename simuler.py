@@ -35,6 +35,13 @@ RACINE = os.path.dirname(os.path.abspath(__file__))
 EMPREINTE_PROMPT = hashlib.sha256((SYSTEME + CONSIGNE).encode("utf-8")).hexdigest()[:12]
 
 
+def empreinte_prompt(config):
+    """Empreinte du prompt de decision reellement pose : V1 inchangee, V2 a part."""
+    if variante_prompt(config) == "v2":
+        from ephemere.agents_llm import CONSIGNE_V2, SYSTEME_V2
+        return hashlib.sha256((SYSTEME_V2 + CONSIGNE_V2).encode("utf-8")).hexdigest()[:12]
+    return EMPREINTE_PROMPT
+
 
 def reserver_nom(nom, dossier=None):
     """Refuse un nom de run deja utilise (P2), avant tout fichier, bus, energie ou client.
@@ -765,7 +772,7 @@ def executer_v1(args, dossier=None, client=None, ecoute=None, entete_archive=Non
                        **({"version_ephemere": version_ephemere(config)}
                           if version_ephemere(config) else {}),
                        temperature=client.temperature if client else None,
-                       empreinte_prompt=EMPREINTE_PROMPT,
+                       empreinte_prompt=empreinte_prompt(config),
                        modeles=client.empreintes() if client else None,
                        parametres=parametres, archive=entete_archive)
         # Qui habite ce monde. Publie dans le flux pour que tout consommateur
@@ -803,6 +810,14 @@ def executer_v1(args, dossier=None, client=None, ecoute=None, entete_archive=Non
                        appels_ombres=getattr(args, "appels_ombres", 0))
         ecrits, rejets, chemin = journal.nb_ecrits, journal.nb_rejets, journal.chemin
     args.telemetrie.fermer()
+    if version_ephemere(config) and entete_archive is not None and not interrompu \
+            and getattr(args, "sorties_v2", True):
+        # V2 (lot 5.1, 5.4) : manifeste et resume, a cote du journal. Le rejeu
+        # (sorties_v2=False) ne les ecrit pas.
+        from ephemere.metriques_v2 import ecrire_sorties_v2
+        for f in ecrire_sorties_v2(chemin, args, args.config, config):
+            print(f"Ecrit {f}")
+
     print(f"\n{ecrits} evenements conformes, {rejets} rejetes, {incidents} incidents d'agent")
     if bilan["appels"]:
         print(f"Appels LLM : {bilan['appels']}, "
