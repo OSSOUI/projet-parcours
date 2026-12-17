@@ -296,6 +296,25 @@ def faits(fenetre, etat_avant, etat_apres, emergence=None):
                 f"ces decisions ne comptent pas.",
                 [len(incidents)], [ident(e) for e in incidents], nature="incidents")
 
+    # Injections de la scene (D3) : fait atteste, tire de injection.v1 seul. Il dit
+    # ce qui a ete injecte, quand et d'ou, jamais son effet. Il est obligatoire
+    # (valider l'ajoute si le modele ne le choisit pas) : un observateur ne doit
+    # pas taire qu'on a bouscule le monde pendant la fenetre.
+    for e in evs:
+        if e["schema"] != "injection.v1":
+            continue
+        details = e.get("details") if isinstance(e.get("details"), dict) else {}
+        texte = details.get("texte") if isinstance(details.get("texte"), str) else ""
+        quoi = NATURES_INJECTION.get(e.get("nature"), str(e.get("nature", "?")).replace("_", " "))
+        phrase = (f"Injection a {e.get('t_sim_lisible', '?')} : {quoi}, demandee par "
+                  f"{e.get('source', 'une source inconnue')}")
+        if texte:
+            phrase += f", avec le texte \"{texte.strip()[:200]}\" publie sur le reseau"
+        if e.get("statut") not in (None, "appliquee"):
+            phrase += f" (statut {e.get('statut')})"
+        ajouter(phrase + ". Le journal ne dit rien de son effet.", [], [ident(e)],
+                nature="injection", obligatoire=True)
+
     if emergence:
         _faits_emergence(emergence, evs, ajouter)
 
@@ -333,6 +352,11 @@ def _faits_emergence(r, evs, ajouter):
                 f"{'+' if o['ecart'] >= 0 else '-'}{abs(_pct(o['ecart']))} points, "
                 f"p = {o['p']:.3f}.",
                 _pcts(abs(o["ecart"])) + [round(o["p"], 3)], fin, nature="ombre")
+
+
+NATURES_INJECTION = {"relais_massif": "relais massif (l'article est montre a tout le campus)",
+                     "tendance_rivale": "tendance rivale", "message": "message anonyme",
+                     "cloisonnement": "cloisonnement des groupes"}
 
 
 def empreinte_faits(table, paroles):
@@ -375,6 +399,7 @@ THEMES = (
      {"sens", "repartition", "change", "bascule", "calme", "parole"}, "sens du ruban"),
     (re.compile(r"emerg"), {"emergence"}, "emergence"),
     (re.compile(r"\bombre|accord"), {"ombre", "emergence", "sens", "repartition"}, "accord"),
+    (re.compile(r"inject|article|relais|rumeur|cloison|rival"), {"injection"}, "injection"),
 )
 
 
@@ -417,6 +442,15 @@ def valider(brutes, table, paroles, noms, jours=()):
         a["statut"] = "rejetee" if raison else "verifiee"
         a["raison"] = raison
         sortie.append(a)
+    # Fait obligatoire (une injection) que le modele n'a pas publie : il est ajoute
+    # tel quel, comme constat, avec son origine. Sans injection, rien ne change.
+    publies = {t for a in sortie if a["statut"] == "verifiee" and a["type"] in ("observation", "mesure")
+               for t in a["etiquettes"]}
+    for tag, f in table.items():
+        if f.get("obligatoire") and tag not in publies:
+            sortie.append({"type": "mesure" if f["nombres"] else "observation", "texte": f["texte"],
+                           "etiquettes": [tag], "sources": list(f["sources"]),
+                           "statut": "verifiee", "raison": None})
     return sortie
 
 
@@ -456,6 +490,12 @@ def _rejet_lecture(a, i, connus, noms):
     # Cause : les faits ne la montrent jamais ; seule une incertitude peut l'evoquer.
     if a["type"] == "interpretation" and any(c in t for c in CAUSES):
         return "cause suggeree dans une interpretation"
+    # Injection : une coincidence dans le temps n'est pas un effet. Une interpretation
+    # qui rapproche une injection d'un autre fait est rejetee ; seule une incertitude
+    # peut poser la question.
+    natures_citees = {f.get("nature") for f in cites}
+    if a["type"] == "interpretation" and "injection" in natures_citees and len(natures_citees) > 1:
+        return "injection rapprochee d'un autre fait dans une interpretation"
     # Personnes : chaque nom ecrit doit figurer dans un fait ou une parole cite.
     sources_noms = {_norm(n) for f in cites for n in f["agents"]}
     nommes = [n for n in noms if re.search(rf"\b{re.escape(_norm(n))}\b", t)]

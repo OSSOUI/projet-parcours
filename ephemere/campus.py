@@ -21,6 +21,11 @@ meme du prompt (agents_llm.souvenirs), avec la raison de chaque decision lue
 dans son decision.v1. Pour un agent a regles, la regle et son seuil personnel
 (population.v1) sont exposes. L'ancienne memoire reconstruite reste a cote.
 
+Indicateur d'emergence (B2) : EmergenceFlux applique au flux la definition
+d'emergence.py (accord exprime des agents LLM, Delta A provisoire, puis valide
+au bilan.v1). Il est expose a part : taux_adoption et part_sens_dominant
+restent ceux de tout le campus, sous leur propre nom.
+
 Robustesse (F4) : chaque evenement est verifie contre le contrat AVANT de
 toucher a l'etat, avec le regime de l'en-tete du run en cours. Un evenement mal
 forme, d'un schema inconnu ou d'une version inconnue est rejete : l'etat reste
@@ -33,6 +38,7 @@ from datetime import datetime
 from . import contrat
 from .agents_llm import souvenirs as mettre_en_forme_souvenirs
 from .contrat import SCHEMAS_RUN, SENS, modele_social
+from .emergence_flux import EmergenceFlux
 from .horloge import Horloge
 from .regles_v1 import regle_lisible
 
@@ -52,6 +58,10 @@ REJETS_GARDES = 50
 # Champs que le consommateur ajoute lui-meme : ils ne viennent pas du producteur
 # et ne se verifient pas (en contrat 2.x strict, un champ inconnu est refuse).
 CHAMPS_DU_CONSOMMATEUR = ("delai_ms",)
+# Signature des articles injectes, telle que commandes.appliquer la pose dans le
+# fil du monde (le message anonyme porte la sienne dans details.auteur).
+AUTEURS_INJECTION = {"relais_massif": "Le journal etudiant",
+                     "tendance_rivale": "Atelier serigraphie"}
 
 
 def _entier(x):
@@ -103,6 +113,8 @@ class Campus:
         self.regime = None        # regime du contrat lu dans l'en-tete (None = regles 1.x)
         self.rejets_du_run = 0    # rejets survenus depuis l'en-tete de ce run
         self.memoire_sens = False # en-tete : les souvenirs de decision disent le sens (variante)
+        # B2 : l'indicateur d'emergence valide (emergence.py), au fil du flux.
+        self.emergence = EmergenceFlux()
         self._raisons = {}        # (agent, t_sim) -> raison de sa decision.v1 (non diffuse)
 
     def _agent(self, aid):
@@ -116,6 +128,10 @@ class Campus:
                 "memoire": [], "valide": True, "derniere_maj": None,
                 "traits": p.get("traits"),
                 "seuil": p.get("seuil"), "regle": None, "memoire_injectee": None,
+                # Refonte visuelle : instant ou l'agent a retire le ruban qu'il portait,
+                # d'apres ses seules decisions recues ; None s'il le porte ou ne l'a
+                # jamais retire depuis le debut du flux.
+                "abandon": None,
             }
         return self.agents[aid]
 
@@ -228,6 +244,8 @@ class Campus:
             self.t_sim = evt["t_sim"]
             self.t_sim_lisible = evt.get("t_sim_lisible", "")
 
+        # B2 : nourri avant le releve, pour que l'historique ait l'accord de ce releve.
+        self.emergence.appliquer(evt)
         if schema == "population.v1":
             for a in evt.get("agents", []):
                 self.profils[a["id"]] = a
@@ -260,6 +278,7 @@ class Campus:
             self._decider_v2(evt)
         elif schema == "decision.v1":
             a = self._agent(evt["agent"])
+            self._noter_abandon(a, evt)
             a.update({k: evt[k] for k in ("porte", "categorie", "sens", "raison",
                                           "moteur", "valide") if k in evt})
             a["derniere_maj"] = evt.get("t_sim_lisible")
@@ -296,9 +315,7 @@ class Campus:
                 "fait": f"{a['nom']} m'a répondu : \"{evt['texte']}\"", "raison": "",
             }])[-8:]
         elif schema == "injection.v1":
-            self.injections.append({"t_sim": evt.get("t_sim", self.t_sim),
-                                    "t_sim_lisible": evt.get("t_sim_lisible", ""),
-                                    "nature": evt.get("nature", "?")})
+            self._injecter(evt)
         elif schema == "incident.v1":
             self.incidents[evt.get("nature", "?")] += 1
             if evt.get("agent"):
@@ -310,14 +327,51 @@ class Campus:
                 "taux_adoption": evt["taux_adoption"],
                 "sens_dominant": evt["sens_dominant"],
                 "part_sens_dominant": evt["part_sens_dominant"],
+                # B2 : accord exprime (agents LLM, six sens) au meme releve, ou None.
+                "accord_exprime": self.emergence.provisoire()["lectures"]["six_sens"]["accord_exprime"],
             })
             self._relever_groupes(evt)
         return evt
 
+    def _noter_abandon(self, a, evt):
+        """Retrait du ruban : l'agent le portait et sa decision dit qu'il ne le porte
+        plus. Une decision invalide garde l'etat de la veille, donc ne compte pas."""
+        if "porte" not in evt:
+            return
+        if a["porte"] and not evt["porte"]:
+            a["abandon"] = evt.get("t_sim_lisible", "")
+        elif evt["porte"]:
+            a["abandon"] = None
+
+    def _injecter(self, evt):
+        """Une injection.v1 : reperee sur la courbe (D3) et, si elle porte un texte,
+        affichee dans le fil avec sa provenance. Rien n'est republie ni recree :
+        c'est le texte de l'evenement, tel que le simulateur l'a applique."""
+        details = evt.get("details") if isinstance(evt.get("details"), dict) else {}
+        texte = details.get("texte") if isinstance(details.get("texte"), str) else None
+        entree = {"t_sim": evt.get("t_sim", self.t_sim),
+                  "t_sim_lisible": evt.get("t_sim_lisible", ""),
+                  "nature": evt.get("nature", "?"), "texte": texte,
+                  "source": evt.get("source"), "commande_id": evt.get("commande_id"),
+                  "seq": evt.get("seq"), "statut": evt.get("statut"),
+                  "t_sim_scene": evt.get("t_sim_scene")}
+        self.injections.append(entree)
+        if texte:
+            # Jamais fusionne avec un message d'agent de meme texte (_au_fil le ferait).
+            self.fil = (self.fil + [{
+                "auteur": AUTEURS_INJECTION.get(entree["nature"], details.get("auteur") or "injection"),
+                "auteurs": [AUTEURS_INJECTION.get(entree["nature"], details.get("auteur") or "injection")],
+                "texte": texte, "portee": "campus", "destinataire": None, "categorie": None,
+                "t_sim_lisible": entree["t_sim_lisible"], "premier": entree["t_sim_lisible"], "n": 1,
+                "injection": {k: entree[k] for k in ("nature", "source", "commande_id", "seq",
+                                                     "statut", "t_sim_scene")},
+            }])[-12:]
+
     def _au_fil(self, m):
         """Un message identique a un message deja au fil s'y ajoute, au lieu de
         repousser les autres : "c'est depasse x12, J24 a J26"."""
-        meme = next((f for f in self.fil if f["texte"] == m["texte"]), None)
+        meme = next((f for f in self.fil if f["texte"] == m["texte"] and not f.get("injection")),
+                    None)
         if meme is None:
             m.update({"n": 1, "premier": m["t_sim_lisible"], "auteurs": [m["auteur"]]})
             self.fil = (self.fil + [m])[-12:]
@@ -430,6 +484,7 @@ class Campus:
 
     def _decider_v2(self, evt):
         a = self._agent(evt["agent"])
+        self._noter_abandon(a, evt)
         avant_porte, avant_sens = a["porte"], a["categorie"]
         a.update({k: evt[k] for k in ("porte", "categorie", "sens", "sens_percu", "confiance",
                                       "raison", "moteur", "valide", "termes") if k in evt})
@@ -464,6 +519,9 @@ class Campus:
             "incidents": dict(self.incidents),
             "evenements_vus": self.vus,
             "doublons_ecartes": self.doublons, "evenements_manquants": self.trous,
+            # B2 : adoption et part_sens_dominant ci-dessus portent sur TOUS les
+            # agents ; l'indicateur d'emergence valide (agents LLM) est ici.
+            "emergence": self.emergence.provisoire(),
             "evenements_rejetes": self.rejets,
             "rejets_du_run": self.rejets_du_run,
             "rejets_par_raison": dict(self.rejets_par_raison),

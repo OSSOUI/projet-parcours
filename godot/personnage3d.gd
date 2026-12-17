@@ -4,7 +4,11 @@ extends Node3D
 ##
 ## Ce que le personnage MONTRE vient de l'état reçu du pont :
 ##   - le ruban, au bras gauche, de la couleur du sens qu'il lui donne ; franc et
-##     lumineux s'il le porte, avec un losange au-dessus de la tête ; terne sinon ;
+##     lumineux s'il le porte, avec un losange au-dessus de la tête et un disque de
+##     la même couleur au sol (refonte du 17/12 : lisible de loin, vu de dessus) ;
+##     terne et sans disque sinon : un étudiant qui ne le porte pas reste neutre ;
+##   - un anneau gris foncé au sol s'il a RETIRÉ le ruban qu'il portait (champ
+##     « abandon » de l'état, tiré de ses décisions reçues par le pont) ;
 ##   - un cercle rouge au sol si sa dernière réponse était inexploitable (A4) ;
 ##   - le haut de la couleur de son groupe (nuancée), pour lire les groupes quand
 ##     des étudiants se croisent.
@@ -15,6 +19,10 @@ extends Node3D
 
 const HAUT_TORSE := 1.17
 const HAUT_TETE := 1.6
+## Agrandissement des étudiants (refonte du 17/12) : ×1,7 par rapport au 12/12,
+## pour qu'on les distingue un par un à l'échelle normale de l'interface.
+const ECHELLE := 1.7
+const RETIRE := Color("#4f4b5c")
 
 # Maillages et matériaux partagés par tous les personnages : un maillage par
 # forme, un matériau par couleur. Cinquante étudiants ne créent pas cinquante
@@ -31,6 +39,8 @@ var tete: Node3D
 var ruban: MeshInstance3D
 var marque: MeshInstance3D
 var alerte: MeshInstance3D
+var halo: MeshInstance3D
+var retrait: MeshInstance3D
 var nom: Label3D
 var corps: Node3D
 
@@ -70,9 +80,13 @@ static func maillage(cle: String) -> Mesh:
 		"boucles":
 			m = SphereMesh.new(); m.radius = 0.19; m.height = 0.3; m.radial_segments = 12; m.rings = 6
 		"ruban":
-			m = TorusMesh.new(); m.inner_radius = 0.058; m.outer_radius = 0.1; m.rings = 12; m.ring_segments = 6
+			m = TorusMesh.new(); m.inner_radius = 0.062; m.outer_radius = 0.135; m.rings = 14; m.ring_segments = 6
 		"losange":
-			m = SphereMesh.new(); m.radius = 0.11; m.height = 0.3; m.radial_segments = 4; m.rings = 2
+			m = SphereMesh.new(); m.radius = 0.15; m.height = 0.42; m.radial_segments = 4; m.rings = 2
+		"halo":
+			m = CylinderMesh.new(); m.top_radius = 0.5; m.bottom_radius = 0.5; m.height = 0.02; m.radial_segments = 28
+		"retrait":
+			m = TorusMesh.new(); m.inner_radius = 0.4; m.outer_radius = 0.5; m.rings = 28; m.ring_segments = 4
 		"alerte":
 			m = TorusMesh.new(); m.inner_radius = 0.36; m.outer_radius = 0.42; m.rings = 24; m.ring_segments = 4
 	_maillages[cle] = m
@@ -119,7 +133,7 @@ func construire(app: Dictionary, haut: Color, prenom: String, police: Font) -> v
 	var cheveux := matiere(app["cheveux"], 0.0, 0.6)
 	var sombre := matiere(Color("#2b2730"), 0.0, 0.5)
 	phase = app["phase"]
-	scale = Vector3.ONE * float(app["taille"])
+	scale = Vector3.ONE * float(app["taille"]) * ECHELLE
 	corps = Node3D.new()
 	add_child(corps)
 	_piece(corps, "bassin", Vector3(0, 0.9, 0), bas)
@@ -174,36 +188,58 @@ func construire(app: Dictionary, haut: Color, prenom: String, police: Font) -> v
 	marque.visible = false
 	alerte = _piece(self, "alerte", Vector3(0, 0.02, 0), matiere(Color("#c8553d"), 0.0, 1.0, true), false)
 	alerte.visible = false
+	# Au-dessus du parvis (dalle de 5 cm) : à 0,015 il était caché dessous.
+	halo = _piece(self, "halo", Vector3(0, 0.045, 0), matiere(Color.GRAY, 0.0, 1.0, true), false)
+	halo.visible = false
+	retrait = _piece(self, "retrait", Vector3(0, 0.05, 0), matiere(RETIRE, 0.0, 1.0, true), false)
+	retrait.visible = false
 	nom = Label3D.new()
 	nom.text = prenom
 	if police:
 		nom.font = police
-	nom.font_size = 40
-	nom.pixel_size = 0.008
+	nom.font_size = 30
+	nom.pixel_size = 0.00042
+	nom.set_meta("pixel_base", 0.00042)
+	nom.fixed_size = true      # même taille à l'écran, de près comme de loin
 	nom.modulate = Color("#fbfaf7")
 	nom.outline_size = 14
 	nom.outline_modulate = Color("#24212e")
 	nom.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	nom.no_depth_test = true
-	nom.position = Vector3(0, 2.35, 0)
+	nom.position = Vector3(0, 2.45, 0)
 	nom.visible = false
 	nom.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(nom)
 
 
-func montrer(couleur_sens: Color, porte: bool, valide: bool, estompe: bool) -> void:
-	## Le ruban dit le sens ; franc et lumineux s'il le porte.
+func montrer(couleur_sens: Color, porte: bool, valide: bool, estompe: bool,
+		abandon := false) -> void:
+	## Le ruban dit le sens ; franc et lumineux s'il le porte. Le disque au sol
+	## reprend la couleur du sens des seuls porteurs ; l'anneau gris foncé marque
+	## celui qui a retiré le ruban (donnée de l'état, jamais déduite ici).
 	var energie := 0.0
 	var c := couleur_sens
 	if porte:
 		energie = 0.35 if estompe else 1.3
 	else:
-		c = couleur_sens.lerp(Color("#bdb9c4"), 0.55)
+		c = couleur_sens.lerp(Color("#bdb9c4"), 0.65)
 	ruban.material_override = matiere(c, energie, 0.4)
-	ruban.scale = Vector3.ONE * (1.0 if porte else 0.8)
+	ruban.scale = Vector3.ONE * (1.25 if porte else 0.8)
 	marque.visible = porte and not estompe
 	marque.material_override = matiere(couleur_sens, 1.6, 0.3)
+	halo.visible = porte
+	halo.material_override = matiere(Color(couleur_sens, 0.35 if estompe else 0.9), 0.0, 1.0, true)
+	if halo.material_override.transparency == BaseMaterial3D.TRANSPARENCY_DISABLED:
+		halo.material_override.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	retrait.visible = abandon and not porte
 	alerte.visible = not valide
+
+
+func pulser(force: float) -> void:
+	## Changement d'état reçu : le disque (ou l'anneau) s'élargit un instant.
+	var e := 1.0 + 0.7 * force
+	halo.scale = Vector3(e, 1.0, e)
+	retrait.scale = Vector3(e, 1.0, e)
 
 
 func attendre(t: float) -> void:

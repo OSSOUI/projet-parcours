@@ -30,25 +30,42 @@ extends SubViewportContainer
 ##   Page préc. / Page suiv. : incliner      + / - : zoomer
 ##   C : vue d'ensemble (recentrer et cadrer le campus)
 ##   F : suivre l'étudiant sélectionné (F de nouveau : arrêter)
+##   O : caméra orthographique (isométrique, par défaut) ou en perspective
+##   I : prénoms de tous les étudiants affichés ou non
+##
+## Refonte visuelle du 17/12 (documentation/godot/REFONTE_VISUELLE_GODOT.md) :
+## caméra orthographique cadrée sur l'emprise utile du campus, étudiants ×1,45,
+## disque au sol de la couleur du sens pour les porteurs, anneau pour un retrait,
+## sol beige clair, végétation réduite. Rien de tout cela n'est une donnée de plus :
+## seule la lecture de l'état reçu change.
 
 signal agent_clique(id: String)
 signal batiment_clique(groupe: String)
 
 const Personnage := preload("res://personnage3d.gd")
 
-const COLONNE := 15.0        # écart entre centres de bâtiments, en mètres
-const RANG := 20.0
+const COLONNE := 13.0        # écart entre centres de bâtiments, en mètres (15 avant le 17/12)
+const RANG := 17.0           # 20 avant le 17/12 : un campus plus resserré, mieux cadré
 const PROFONDEUR := 5.5      # profondeur commune : les façades sont alignées
 const PARVIS := 6.0
 const LARGEUR_RUE := 2.6
 const LARGEUR_ALLEE := 2.2
-const PAS_AGENT := 0.95
+const PAS_AGENT := 1.55       # étudiants agrandis : un écart à leur mesure
+const RANG_AGENT := 1.7
 const VITESSE_MARCHE := 5.0
 const DUREE_ECHANGE := 2.2
 const DUREE_VOL := 0.9
 const DUREE_ONDE := 1.2
 const DUREE_SAUT := 0.6
-const HAUTEUR_TRAIT := 1.9
+const HAUTEUR_TRAIT := 3.0     # à hauteur des têtes (étudiants agrandis)
+# Étiquettes à taille fixe : en orthographique, Godot les dimensionne d'après la
+# hauteur du champ comme pour un champ de 90° ; notre champ fait 34°. Ce facteur
+# leur rend la taille qu'elles ont en perspective.
+const FACTEUR_ORTHO := 3.27
+# Caméra de la refonte : orthographique, plongée de 40°, orientée à 18° ; le
+# campus 3×2 occupe ainsi la largeur d'une vue 16/9 (mesures dans le rapport).
+const LACET := 18.0
+const TANGAGE := 40.0
 
 # Couleur des vêtements de chaque groupe : des tons sourds, qu'on ne peut pas
 # confondre avec les couleurs franches des sens du ruban.
@@ -58,9 +75,13 @@ const HABITS := {
 	"club_humour": Color("#b07c96"), "residence_b": Color("#68707e"),
 }
 const HABITS_AUTRES := [Color("#7d6b5a"), Color("#5e6f6a"), Color("#8b7d9c")]
-const HERBE := Color("#5f8a3c")
-const PAVE := Color("#cfc5ad")
-const RUE := Color("#8e8a82")
+# Sol neutre (17/12) : un beige clair qui ne concurrence aucune couleur de sens.
+# Les espaces verts restent, en vert sourd et en petites pelouses.
+const SOL := Color("#e7e2d6")
+const HORS_CAMPUS := Color("#dcd6c8")
+const PELOUSE := Color("#b9c4a4")
+const PAVE := Color("#f1ece1")
+const RUE := Color("#b3aea4")
 const ENCRE := Color("#24212e")
 
 var couleurs := {}
@@ -89,6 +110,8 @@ var voir_reseau := false:
 			_reveiller()
 var survol := ""
 var haute_qualite := true
+var orthographique := true
+var tous_les_noms := false   # tous les prénoms affichés (I) ; sinon au survol et à la sélection
 
 var _rep = null
 var _vp: SubViewport
@@ -131,8 +154,8 @@ var _sauts := {}
 
 # Caméra : valeurs visées et valeurs affichées (lissées, jamais de saut brusque).
 var _cible := Vector3.ZERO
-var _lacet := deg_to_rad(32.0)
-var _tangage := deg_to_rad(48.0)
+var _lacet := deg_to_rad(LACET)
+var _tangage := deg_to_rad(TANGAGE)
 var _distance := 40.0
 var _c_cible := Vector3.ZERO
 var _c_lacet := 0.0
@@ -180,7 +203,9 @@ func _ready() -> void:
 	_monde.add_child(_soleil)
 	_camera = Camera3D.new()
 	_camera.fov = 34.0
-	_camera.far = 400.0
+	_camera.far = 600.0
+	_camera.projection = Camera3D.PROJECTION_ORTHOGONAL if orthographique \
+		else Camera3D.PROJECTION_PERSPECTIVE
 	_monde.add_child(_camera)
 	_decor = Node3D.new()
 	_batiments = Node3D.new()
@@ -203,8 +228,8 @@ func _ready() -> void:
 	_monde.add_child(_traits)
 	_anneau_selection = MeshInstance3D.new()
 	var t := TorusMesh.new()
-	t.inner_radius = 0.42
-	t.outer_radius = 0.52
+	t.inner_radius = 0.8
+	t.outer_radius = 0.96
 	_anneau_selection.mesh = t
 	_anneau_selection.material_override = Personnage.matiere(ENCRE, 0.0, 1.0, true)
 	_anneau_selection.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -231,10 +256,10 @@ func _environnement() -> Environment:
 	## brouillard léger, SSAO, SSIL, glow sur les seules surfaces lumineuses.
 	var env := Environment.new()
 	var ciel := ProceduralSkyMaterial.new()
-	ciel.sky_top_color = Color("#3a78bd")
-	ciel.sky_horizon_color = Color("#b4d0ea")
-	ciel.ground_bottom_color = Color("#3d4a32")
-	ciel.ground_horizon_color = Color("#b4d0ea")
+	ciel.sky_top_color = Color("#8fb0cf")
+	ciel.sky_horizon_color = Color("#e6ebef")
+	ciel.ground_bottom_color = Color("#d6d0c2")
+	ciel.ground_horizon_color = Color("#e6ebef")
 	var sky := Sky.new()
 	sky.sky_material = ciel
 	env.background_mode = Environment.BG_SKY
@@ -371,16 +396,16 @@ func _construire_agents() -> void:
 	for g in _rep.groupes:
 		var membres: Array = _rep.par_groupe[g]
 		var n := membres.size()
-		var cols := mini(n, 6 if n <= 30 else 8)
+		var cols := mini(n, 6)
 		var habit: Color = HABITS.get(g, HABITS_AUTRES[_rep.groupes.find(g) % HABITS_AUTRES.size()])
 		for j in n:
 			var a: Dictionary = membres[j]
 			var id: String = a["id"]
 			var rang := j / cols
 			var col := j % cols
-			var decal := 0.45 if rang % 2 == 1 and cols > 1 else 0.0
+			var decal := PAS_AGENT / 2.0 if rang % 2 == 1 and cols > 1 else 0.0
 			var x := (col - (cols - 1) / 2.0) * PAS_AGENT + decal
-			_places[id] = _centre(g) + Vector3(x, 0, PROFONDEUR / 2.0 + 1.3 + rang * 1.05)
+			_places[id] = _centre(g) + Vector3(x, 0, PROFONDEUR / 2.0 + 1.4 + rang * RANG_AGENT)
 			var app: Dictionary = _rep.apparence(id)
 			var p = Personnage.new()
 			var prenom := str(a.get("nom", id))
@@ -396,6 +421,7 @@ func _construire_agents() -> void:
 			champ.screen_entered.connect(_entrer.bind(id, p))
 			p.add_child(champ)
 			_perso[id] = p
+	_ajuster_etiquettes()
 
 
 func _sortir(id: String, p) -> void:
@@ -494,24 +520,28 @@ func _construire_decor() -> void:
 	var zmax: float = _rues[lignes - 1] + LARGEUR_RUE
 	for k in cols + 1:
 		_allees.append(xmin + k * COLONNE)
-	_campus = AABB(Vector3(xmin - 2, 0, zmin - 2), Vector3(xmax - xmin + 4, 7.5, zmax - zmin + 4))
+	# Emprise utile pour le cadrage (17/12) : des façades arrière à la dernière rue,
+	# à hauteur d'étudiant ; les toits les plus hauts peuvent toucher le bord.
+	# La dernière rue (vide) n'entre pas dans le cadre : elle reste visible au bord.
+	var zcadre: float = _rues[lignes - 1]
+	_campus = AABB(Vector3(xmin + 1.0, 0, zmin + 3.0), Vector3(xmax - xmin - 2.0, 4.0, zcadre - zmin - 3.0))
 	# Le terrain : une dalle épaisse (le SDFGI voit mieux un volume qu'un plan).
 	var sol := _boite(_decor, Vector3(xmax - xmin + 40, 0.2, zmax - zmin + 34),
-		Vector3((xmin + xmax) / 2.0, -0.1, (zmin + zmax) / 2.0), _mat(HERBE, 1.0))
+		Vector3((xmin + xmax) / 2.0, -0.1, (zmin + zmax) / 2.0), _mat(SOL, 1.0))
 	sol.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	# Au-delà du campus, la prairie jusqu'à l'horizon : jamais de bord du monde.
+	# Au-delà du campus, un sol neutre jusqu'à l'horizon : jamais de bord du monde.
 	var prairie := MeshInstance3D.new()
 	var plan_prairie := PlaneMesh.new()
 	plan_prairie.size = Vector2(900, 900)
 	prairie.mesh = plan_prairie
 	prairie.position = Vector3((xmin + xmax) / 2.0, -0.21, (zmin + zmax) / 2.0)
-	prairie.material_override = _mat(HERBE.darkened(0.12), 1.0)
+	prairie.material_override = _mat(HORS_CAMPUS, 1.0)
 	prairie.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_decor.add_child(prairie)
 	# Rues devant chaque rangée et allées entre les colonnes : les étudiants
 	# n'y marchent que pour aller voir quelqu'un (message privé réel).
 	var bitume := _mat(RUE, 0.95)
-	var bordure := _mat(Color("#bdb6a6"), 0.9)
+	var bordure := _mat(Color("#d2ccbe"), 0.9)
 	for r in _rues:
 		var z: float = _rues[r]
 		_boite(_decor, Vector3(xmax - xmin + 12, 0.04, LARGEUR_RUE), Vector3((xmin + xmax) / 2.0, 0.02, z), bitume)
@@ -524,7 +554,12 @@ func _construire_decor() -> void:
 	for g in _rep.groupes:
 		_centres[g] = _centre(g)
 		_batiment(g, _centres[g])
+		# Espace vert : une pelouse derrière chaque bâtiment, en vert sourd.
+		var pelouse := _boite(_decor, Vector3(COLONNE - LARGEUR_ALLEE - 1.0, 0.03, 3.4),
+			_centres[g] + Vector3(0, 0.015, -PROFONDEUR / 2.0 - 2.2), _mat(PELOUSE, 1.0))
+		pelouse.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_vegetation_et_mobilier(xmin, xmax, zmin, zmax)
+	_ajuster_etiquettes.call_deferred()   # étiquettes posées par _batiment
 
 
 func _libre(p: Vector3, marge := 0.6) -> bool:
@@ -574,8 +609,8 @@ func _vegetation_et_mobilier(xmin: float, xmax: float, zmin: float, zmax: float)
 		candidats.append(Vector3(xmax + 6.0 + hasard.randf_range(-1, 1), 0, z))
 		z += 5.5
 	for p in candidats:
-		if not _libre(p, 1.2):
-			continue
+		if not _libre(p, 1.2) or hasard.randf() < 0.45:
+			continue   # 17/12 : moins d'arbres, la végétation ne domine plus
 		var e := hasard.randf_range(0.85, 1.25)
 		if hasard.randf() < 0.4:
 			sapins.append(Transform3D(Basis().scaled(Vector3(e, e * 1.1, e)), p + Vector3(0, 1.7 * e, 0)))
@@ -630,14 +665,14 @@ func _vegetation_et_mobilier(xmin: float, xmax: float, zmin: float, zmax: float)
 	var massif := CylinderMesh.new()
 	massif.top_radius = 0.9; massif.bottom_radius = 0.95; massif.height = 0.08; massif.radial_segments = 12
 	_multi(tronc, _mat(Color("#5d4130"), 0.9), troncs)
-	_multi(houppier, _mat(Color("#3f6e2c"), 0.95), houppiers)
-	_multi(sapin, _mat(Color("#2f5a33"), 0.95), sapins)
-	_multi(buisson, _mat(Color("#4c7d36"), 0.95), buissons)
+	_multi(houppier, _mat(Color("#7d9168"), 0.95), houppiers)
+	_multi(sapin, _mat(Color("#6b7f60"), 0.95), sapins)
+	_multi(buisson, _mat(Color("#8a9c75"), 0.95), buissons)
 	_multi(mat_lampadaire, _mat(Color("#3a3d44"), 0.5), lampadaires)
 	_multi(lanterne, _mat(Color("#ffe1a8"), 0.3, 0.8), lanternes, false)
 	_multi(assise, _mat(Color("#8a5f3c"), 0.8), bancs)
 	_multi(dossier, _mat(Color("#8a5f3c"), 0.8), dossiers)
-	_multi(massif, _mat(Color("#c97b8e"), 0.9), fleurs, false)
+	_multi(massif, _mat(PELOUSE.darkened(0.08), 0.9), fleurs, false)
 
 
 func _batiment(g: String, c: Vector3) -> void:
@@ -761,6 +796,7 @@ func _etiquette(texte: String, taille: int, couleur: Color) -> Label3D:
 	# Taille fixe à l'écran : lisible en vue d'ensemble comme de près.
 	l.fixed_size = true
 	l.pixel_size = 0.0003
+	l.set_meta("pixel_base", 0.0003)
 	l.modulate = Color("#fbfaf7")
 	l.outline_size = 14
 	l.outline_modulate = Color(couleur, 0.95)
@@ -795,25 +831,59 @@ func _construire_chemins() -> void:
 
 
 func _placer_camera() -> void:
-	var dir := Vector3(sin(_c_lacet) * cos(_c_tangage), sin(_c_tangage), cos(_c_lacet) * cos(_c_tangage))
-	_camera.look_at_from_position(_c_cible + dir * _c_distance, _c_cible, Vector3.UP)
+	_poser(_c_cible, _c_lacet, _c_tangage, _c_distance)
+
+
+func _poser(cible: Vector3, lacet: float, tangage: float, distance: float) -> void:
+	## Orthographique : la « distance » règle la hauteur du champ (même cadre
+	## qu'en perspective à cette distance) ; la caméra recule assez pour ne rien
+	## couper. Perspective : la caméra est à cette distance de sa cible.
+	var dir := Vector3(sin(lacet) * cos(tangage), sin(tangage), cos(lacet) * cos(tangage))
+	if orthographique:
+		_camera.size = 2.0 * distance * tan(deg_to_rad(_camera.fov / 2.0))
+		_camera.look_at_from_position(cible + dir * maxf(distance, 150.0), cible, Vector3.UP)
+	else:
+		_camera.look_at_from_position(cible + dir * distance, cible, Vector3.UP)
+
+
+func basculer_projection() -> void:
+	orthographique = not orthographique
+	_camera.projection = Camera3D.PROJECTION_ORTHOGONAL if orthographique \
+		else Camera3D.PROJECTION_PERSPECTIVE
+	_ajuster_etiquettes()
+	_placer_camera()
+	_reveiller()
+
+
+func _ajuster_etiquettes() -> void:
+	## Même taille à l'écran pour les noms de bâtiments et les prénoms, quelle que
+	## soit la projection (voir FACTEUR_ORTHO).
+	var f := FACTEUR_ORTHO if orthographique else 1.0
+	var liste: Array = []
+	if _batiments:
+		liste.append_array(_batiments.get_children())
+	for id in _perso:
+		liste.append(_perso[id].nom)
+	for n in liste:
+		if n is Label3D and n.has_meta("pixel_base"):
+			(n as Label3D).pixel_size = float(n.get_meta("pixel_base")) * f
 
 
 func _cadrer() -> void:
-	## Vue d'ensemble : plongée à 48°, orientée à 32°, et la distance la plus
-	## courte qui fait tenir tout le campus dans la vue, avec une marge.
+	## Vue d'ensemble : plongée à 40°, orientée à 18°, et le cadre le plus
+	## serré qui fait tenir l'emprise utile du campus dans la vue, avec une marge.
 	if _camera == null or not _camera.is_inside_tree() or _campus.size == Vector3.ZERO:
 		return
 	_suivi = false
 	_cible = _campus.get_center() * Vector3(1, 0, 1)
-	_lacet = deg_to_rad(32.0)
-	_tangage = deg_to_rad(48.0)
+	_lacet = deg_to_rad(LACET)
+	_tangage = deg_to_rad(TANGAGE)
 	var taille := Vector2(_vp.size)
 	var garde := _camera.global_transform
-	var dir := Vector3(sin(_lacet) * cos(_tangage), sin(_tangage), cos(_lacet) * cos(_tangage))
+	var garde_taille := _camera.size
 	var d := 12.0
 	while d < 260.0:
-		_camera.look_at_from_position(_cible + dir * d, _cible, Vector3.UP)
+		_poser(_cible, _lacet, _tangage, d)
 		var dedans := true
 		for i in 8:
 			var coin := _campus.get_endpoint(i)
@@ -821,13 +891,14 @@ func _cadrer() -> void:
 				dedans = false
 				break
 			var p := _camera.unproject_position(coin)
-			if p.x < taille.x * 0.03 or p.x > taille.x * 0.97 or p.y < taille.y * 0.04 or p.y > taille.y * 0.96:
+			if p.x < taille.x * 0.02 or p.x > taille.x * 0.98 or p.y < taille.y * 0.03 or p.y > taille.y * 0.97:
 				dedans = false
 				break
 		if dedans:
 			break
-		d += 1.5
+		d += 0.5
 	_camera.global_transform = garde
+	_camera.size = garde_taille
 	_distance = d
 	if _premier_cadrage:
 		_premier_cadrage = false
@@ -870,6 +941,11 @@ func touche(event: InputEventKey) -> bool:
 					_distance = clampf(_distance * 1.15, 5.0, 220.0)
 				KEY_C:
 					_cadrer()
+				KEY_O:
+					basculer_projection()
+				KEY_I:
+					tous_les_noms = not tous_les_noms
+					_vu.clear()
 				KEY_F:
 					suivre(not _suivi)
 				_:
@@ -890,7 +966,7 @@ func suivre(oui: bool) -> void:
 
 func etat_camera() -> Dictionary:
 	return {"cible": _cible, "lacet": rad_to_deg(_lacet), "tangage": rad_to_deg(_tangage),
-		"distance": _distance, "suivi": _suivi}
+		"distance": _distance, "suivi": _suivi, "orthographique": orthographique}
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -1202,6 +1278,7 @@ func _animer(delta: float) -> void:
 				_sauts.erase(id)
 			else:
 				hauteur = sin((1.0 - float(_sauts[id]) / DUREE_SAUT) * PI) * 0.45
+		p.pulser(sin((1.0 - float(_sauts[id]) / DUREE_SAUT) * PI) if _sauts.has(id) else 0.0)
 		p.position = base + Vector3(0, hauteur, 0)
 
 
@@ -1252,13 +1329,14 @@ func _colorer() -> void:
 		var c: Color = couleurs.get(a.get("categorie", "aucun_sens"), Color.GRAY)
 		var estompe: bool = selection != "" and id != selection \
 			and not _rep.voisins.get(selection, {}).has(id)
-		var nom_visible: bool = id == survol or id == selection
-		var aspect := [c, a.get("porte", false), a.get("valide", true), estompe, nom_visible]
+		var nom_visible: bool = id == survol or id == selection or (tous_les_noms and not estompe)
+		var abandon: bool = a.get("abandon") != null and not a.get("porte", false)
+		var aspect := [c, a.get("porte", false), a.get("valide", true), estompe, nom_visible, abandon]
 		if _vu.get(id) == aspect or _hors_champ.has(id):
 			continue
 		_vu[id] = aspect
 		var p = _perso[id]
-		p.montrer(c, a.get("porte", false), a.get("valide", true), estompe)
+		p.montrer(c, a.get("porte", false), a.get("valide", true), estompe, abandon)
 		p.nom.visible = nom_visible
 	for g in totaux:
 		if _comptes.has(g):
