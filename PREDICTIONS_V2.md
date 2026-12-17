@@ -56,12 +56,23 @@ nombre de runs a fixer avec la prediction.
 
 ## H5 : sens partage
 
-- Question : l'indice de sens partage (part de la plus grande grappe de sens
-  libres) suit-il l'adoption, la precede-t-il ou s'en detache-t-il ?
-- Comparaison : series jour par jour de l'adoption et de l'indice, par run.
-- Mesures : indice par jour ; ecart en jours entre le pic d'adoption et le pic de l'indice.
-- Prerequis : un modele d'embedding installe (`ollama pull bge-m3`) et une
-  structure retenue au seuil de silhouette (sinon, l'hypothese ne se tranche pas).
+- Question : les agents en viennent-ils a dire la meme chose du ruban, au-dela de
+  ce que chacun repete de lui-meme ?
+- Mesure principale (`classer_sens.py`, `h5_similarites.csv`) : par run et par jour,
+  similarite cosinus moyenne entre descriptions d'agents DIFFERENTS le meme jour
+  (inter), comparee a la similarite d'un agent avec sa propre description
+  precedente (intra). Deux courbes jour par jour.
+- Mesure secondaire : indice de grappe par agents distincts (part des agents du
+  jour dans la grappe la plus representee ce jour-la) ; nombre d'agents distincts
+  par grappe.
+- Reference de hasard, pour les deux : descriptions melangees entre toutes les
+  cases (agent, jour) du run, 1000 permutations, graine fixe ; moyenne, intervalle
+  2,5 %-97,5 %, p unilateral. Les valeurs absolues de cosinus ne se lisent pas seules
+  (bge-m3 donne environ 0,65 entre deux phrases quelconques sur le ruban) : seul
+  l'ecart au hasard compte.
+- Comparaison sans historique du sens : configuration C du protocole.
+- Limite connue : avec peu d'agents LLM par jour, p par jour est grossier (5 agents :
+  rarement sous 0,02) ; lire les courbes sur l'ensemble des jours.
 - Prediction :
 - Resultat :
 
