@@ -24,6 +24,15 @@ deciderait, avec ses interets, ses envies et ses contradictions.
 Tu ecris toujours en francais, comme un etudiant francophone.
 Tu reponds uniquement par un objet JSON, sans aucun texte autour."""
 
+# V2 (config ephemere_v2.prompt = "v2") : meme consigne de role, sans la phrase
+# qui prend position sur les modes et l'independance (« On ne te demande pas de
+# juger les modes ni de defendre ton independance »). La V2 ne dicte aucun
+# comportement envers le ruban : c'est la personnalite qui doit le porter.
+SYSTEME_V2 = SYSTEME.replace(
+    "On ne te demande pas de juger les modes ni de defendre ton independance.\n", "")
+assert SYSTEME_V2 != SYSTEME
+VARIANTES_PROMPT = ("v1", "v2")
+
 CONSIGNE = """Tu es {nom}, {profil} du groupe {groupe}. {personnalite}
 
 Nous sommes {date}. {situation}
@@ -397,21 +406,32 @@ ANGLES = {
 }
 
 
-def requete_de(agent):
+# V2 : la requete des pionniers ne contient plus « devenir banal abandonner les
+# premiers », qui allait chercher les recits de premiers porteurs qui
+# abandonnent (journal_lacets). Requete neutre sur le ruban et le campus.
+ANGLES_V2 = dict(ANGLES, pionnier="ruban atelier design campus signe poignet")
+
+
+def requete_de(agent, variante="v1"):
     """La question que l'agent se pose, transformee en requete documentaire."""
     # Pas de prefixe commun du type "ruban au poignet" : "ruban" et "poignet",
     # rares dans le corpus, ramenaient le meme passage pour TOUS les profils
     # (33 passages sur 54 lors du run d'essai). La requete est faite de l'angle
     # du profil et de son etat, rien d'autre.
     etat = "porter garder" if agent["porte"] else "refuser abandonner"
-    return f"{ANGLES.get(agent['profil'], '')} {etat}"
+    angles = ANGLES_V2 if variante == "v2" else ANGLES
+    return f"{angles.get(agent['profil'], '')} {etat}"
 
 
 class DecideurLLM:
     """Un moteur par taille de modele : llm_grand ou llm_petit (exigence A5)."""
 
     def __init__(self, client, taille, base=None, k=3, structure=False, definitions="courtes",
-                 memoire_sens=False):
+                 memoire_sens=False, variante="v1"):
+        if variante not in VARIANTES_PROMPT:
+            raise ValueError(f"variante de prompt inconnue : {variante}")
+        self.variante = variante   # "v1" : prompt de reference, inchange ; "v2" : branche v2
+        self.systeme = SYSTEME_V2 if variante == "v2" else SYSTEME
         self.client = client
         self.memoire_sens = memoire_sens   # variante experimentale, False dans la reference
         self.taille = taille
@@ -433,6 +453,17 @@ class DecideurLLM:
         comme une mode venue d'ailleurs et la refuse par principe.
         """
         jours = agent["minutes_porte"] // 1440
+        if self.variante == "v2":
+            # Des faits, rien qui dicte un comportement, et aucun mot de la liste
+            # des sens (foule, tendance, banal, ringard...).
+            if agent["porte"]:
+                debut = (f"Tu as un ruban de couleur noue au poignet depuis {jours} jour(s)."
+                         if jours else "Tu viens de nouer un ruban de couleur a ton poignet.")
+                if agent["profil"] == "pionnier":
+                    debut += " C'est toi qui l'as noue le premier, avec une amie de l'atelier."
+                return debut
+            return ("Tu n'as pas de ruban au poignet. Certains etudiants du campus "
+                    "en portent un depuis quelques jours.")
         if agent["profil"] == "pionnier" and agent["porte"]:
             return ("C'est toi qui as noue ce ruban a ton poignet le premier, "
                     "avec une amie de l'atelier. Personne ne t'a rien demande.")
@@ -447,7 +478,7 @@ class DecideurLLM:
         if self.base is None:
             return "", []
         jour = t_sim // 1440 + 1
-        requete = requete_de(agent)
+        requete = requete_de(agent, self.variante)
         trouves = self.base.chercher(requete, jour, agent["groupe"], k=self.k)
         if not trouves:
             return requete, []
@@ -523,7 +554,7 @@ class DecideurLLM:
     def decider(self, agent, monde, t_sim, horloge_lisible=""):
         requete, documents = self._recuperer(agent, t_sim)
         consigne, perception = self._consigne(agent, monde, t_sim, horloge_lisible, documents)
-        reponse = self.client.json(SYSTEME, consigne, self.taille,
+        reponse = self.client.json(self.systeme, consigne, self.taille,
                                    **self._options(self.schema_decision,
                                                    f"decision:{agent['id']}:{t_sim}"))
         mesure = dict(self.client.derniere_mesure)
@@ -575,7 +606,7 @@ class DecideurLLM:
         """
         consigne, _ = self._consigne(agent, monde, t_sim, horloge_lisible, documents,
                                      masque=masque)
-        reponse = self.client.json(SYSTEME, consigne, self.taille,
+        reponse = self.client.json(self.systeme, consigne, self.taille,
                                    **self._options(self.schema_decision,
                                                    f"decision:{agent['id']}:{t_sim}"))
         mesure = dict(self.client.derniere_mesure)
@@ -615,7 +646,7 @@ class DecideurLLM:
             echanges="\n".join(f"- {qui} : {texte}" for qui, texte in echanges),
             categories=lister_sens(self.definitions),
         )
-        reponse = self.client.json(SYSTEME, consigne, self.taille,
+        reponse = self.client.json(self.systeme, consigne, self.taille,
                                    **self._options(self.schema_replique,
                                                    f"replique:{agent['id']}:{autre['id']}:"
                                                    f"{horloge_lisible}:{len(echanges)}"))

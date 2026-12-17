@@ -49,6 +49,11 @@ def reserver_nom(nom, dossier=None):
         raise SystemExit(str(e))
 
 
+def variante_prompt(config):
+    """« v2 » si la config active le prompt V2 (bloc ephemere_v2), « v1 » sinon."""
+    return (config.get("ephemere_v2") or {}).get("prompt", "v1")
+
+
 def fabriquer_decideurs(agents, args, config, base=None, client=None):
     """Un moteur de decision par agent (exigences A5 et A6).
 
@@ -94,7 +99,8 @@ def fabriquer_decideurs(agents, args, config, base=None, client=None):
             moteurs[taille] = DecideurLLM(client, taille, base=base, k=args.passages,
                                           structure=getattr(args, "sortie_structuree", False),
                                           definitions=getattr(args, "definitions", "courtes"),
-                                          memoire_sens=getattr(args, "memoire_sens", False))
+                                          memoire_sens=getattr(args, "memoire_sens", False),
+                                          variante=variante_prompt(config))
             moteurs[taille].simultane = getattr(args, "mode", None) == "synchrone"
             print(f"  {taille:10s} -> {modeles[taille]}")
     return {a["id"]: moteurs[a["moteur"]] for a in agents}, client
