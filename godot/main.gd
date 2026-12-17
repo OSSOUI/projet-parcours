@@ -136,9 +136,12 @@ const LARGEUR := 1320.0
 const HAUTEUR := 780.0
 const MARGE := 12.0
 const HAUT_BANDEAU := 62.0
+const HAUT_ETAT := 38.0           # bande d'état, sous l'en-tête, toujours visible
 const LARGEUR_PANNEAU := 392.0
 const HAUT_BAS := 176.0
-const LARGEUR_COMMANDES := 292.0
+const LARGEUR_COMMANDES := 340.0
+const LARGEUR_COLONNE_PLEIN := 400.0   # plein écran : colonne de droite en surimpression
+const HAUT_COURBE_PLEIN := 184.0
 const PROFONDEUR := Vector2(12, -10)   # relief des bâtiments
 # Place de chaque bâtiment sur le plan : representation.gd (PLAN), commune aux modes.
 const Representation := preload("res://representation.gd")
@@ -220,6 +223,16 @@ var demandes := []              # toutes les demandes de cette session, dans l'o
 var en_attente_accuse := []     # demandes envoyées, sans accusé encore
 var par_commande := {}          # commande_id -> demande
 var n_demandes := 0
+var champ_texte: LineEdit         # panneau d'injection : texte de l'article (facultatif)
+var champ_auteur: LineEdit        # signature du message anonyme (Rumeur seulement)
+var rect_incidents := Rect2()     # bande d'état : le compteur d'incidents, cliquable
+var rect_legende := Rect2()       # légende posée sur le campus (plein écran, panneau replié)
+var rect_legende_titre := Rect2() # son titre : un clic la replie ou la déplie
+var legende_repliee := false
+var rect_fiche_compacte := Rect2()
+var journal_incidents := false    # Journal filtré sur les incidents (compteur de la bande d'état)
+var rect_filtre_incidents := Rect2()
+var rects_etiquettes := []        # étiquettes du campus posées à la dernière image (banc)
 
 
 func _ready() -> void:
@@ -245,6 +258,9 @@ func _ready() -> void:
 	add_child(vue3d)
 	vue3d.agent_clique.connect(_choisir)
 	vue3d.batiment_clique.connect(_choisir_batiment)
+	# Plein écran : la vue 3D couvre la fenêtre ; un clic sur l'interface posée
+	# par-dessus revient à la scène au lieu de sélectionner dans le campus.
+	vue3d.interface = _clic_interface
 	vue3d_secours = preload("res://campus3d.gd").new()
 	vue3d_secours.position = centre.position
 	vue3d_secours.size = centre.size
@@ -261,7 +277,39 @@ func _ready() -> void:
 	if chemin_trace != "":
 		trace = FileAccess.open(chemin_trace, FileAccess.WRITE)
 	captures = OS.get_environment("EPHEMERE_CAPTURES")
+	champ_texte = _champ("texte de l'article (vide : texte par défaut du simulateur)", 200)
+	champ_auteur = _champ("signature (Rumeur seulement)", 60)
 	_connecter()
+
+
+func _champ(indication: String, longueur: int) -> LineEdit:
+	## Un champ du panneau d'injection. Posé à chaque image par _poser_champs.
+	var c := LineEdit.new()
+	c.placeholder_text = indication
+	c.max_length = longueur
+	c.add_theme_font_override("font", police)
+	c.add_theme_font_size_override("font_size", 12)
+	c.visible = false
+	c.text_submitted.connect(func(_t): c.release_focus())
+	var fond := StyleBoxFlat.new()
+	fond.bg_color = Color.WHITE
+	fond.border_color = TRAIT.darkened(0.15)
+	fond.set_border_width_all(1)
+	fond.content_margin_left = 6
+	fond.content_margin_right = 6
+	var actif := fond.duplicate()
+	actif.border_color = ENCRE
+	var inactif := fond.duplicate()
+	inactif.bg_color = Color(TRAIT, 0.35)
+	c.add_theme_stylebox_override("normal", fond)
+	c.add_theme_stylebox_override("focus", actif)
+	c.add_theme_stylebox_override("read_only", inactif)
+	c.add_theme_color_override("font_color", ENCRE)
+	c.add_theme_color_override("font_placeholder_color", DOUX)
+	c.add_theme_color_override("font_uneditable_color", DOUX)
+	c.add_theme_color_override("caret_color", ENCRE)
+	add_child(c)
+	return c
 
 
 func _connecter() -> void:
@@ -327,6 +375,7 @@ func _process(delta: float) -> void:
 		v.voir_reseau = voir_reseau
 	vue3d.selection_batiment = selection_batiment
 	survol = _vue3d_active().survol if en_3d else _agent_sous(get_global_mouse_position())
+	_poser_champs()
 	queue_redraw()
 
 
@@ -493,6 +542,13 @@ func _animer(evt: Dictionary) -> void:
 			vue3d.animer(ev, couleur)
 			vue3d_secours.animer_message(de, ev["vers"], couleur)
 		"injection":
+			# Retour du panneau d'injection : la demande de cette scène est appliquée.
+			var cid = evt.get("commande_id")
+			if cid != null and par_commande.has(str(cid)):
+				var dd = evt.get("details", {})
+				par_commande[str(cid)]["injection"] = {"t_sim_lisible": evt.get("t_sim_lisible", ""),
+					"seq": evt.get("seq"), "statut": evt.get("statut"),
+					"agents_touches": dd.get("agents_touches") if dd is Dictionary else null}
 			# B : le texte de l'article, tel que l'événement le porte, et d'où il vient.
 			var d = evt.get("details", {})
 			var texte: String = str(d.get("texte", "")) if d is Dictionary else ""
@@ -661,61 +717,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif event.keycode == KEY_RIGHT:
 			_aller_a(_jour() + 1)
 		return
-	if event is InputEventMouseButton and event.pressed and onglet == "journal" and not panneau_replie \
-			and _rect_panneau().has_point(event.position) and not _panneau_occupe() \
-			and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
-		journal_decalage = maxi(0, journal_decalage
-			+ (3 if event.button_index == MOUSE_BUTTON_WHEEL_UP else -3))
-		return
-	if not (event is InputEventMouseButton and event.pressed
-			and event.button_index == MOUSE_BUTTON_LEFT):
+	if not (event is InputEventMouseButton and event.pressed):
 		return
 	var p: Vector2 = event.position
-	if panneaux_replies and en_3d:
-		return   # mode démonstration : les clics du campus passent par campus3d_stylise.gd
-	for nom in boutons_entete:
-		if (boutons_entete[nom] as Rect2).has_point(p):
-			match nom:
-				"vue":
-					_basculer_vue()
-				"panneau":
-					_basculer_panneau_lateral()
-				"plein":
-					_basculer_panneaux()
-			return
-	if not panneau_replie and not _panneau_occupe():
-		for o in rects_onglets:
-			if (rects_onglets[o] as Rect2).has_point(p):
-				_choisir_onglet(o)
-				return
-		if onglet == "journal" and rect_filtre.has_point(p):
-			journal_perceptions = not journal_perceptions
-			journal_decalage = 0
-			return
-	for b in boutons:
-		if (b["rect"] as Rect2).has_point(p):
-			# A : le seul chemin d'un clic de souris vers une injection.
-			_injecter(b["nature"], "clic_souris", event)
-			return
-	if etat.has("rejeu"):
-		if bouton_lecture.has_point(p):
-			_basculer_lecture()
-			return
-		if boutons_jours.get("avant", Rect2()).has_point(p):
-			_aller_a(_jour() - 1)
-			return
-		if boutons_jours.get("apres", Rect2()).has_point(p):
-			_aller_a(_jour() + 1)
-			return
-		var trace := _trace_courbe()
-		if trace.grow(6).has_point(p):
-			_aller_a(roundi((p.x - trace.position.x) / trace.size.x * _jours()))
-			return
-		if not tableau.is_empty() and onglet == "groupes" and not panneau_replie \
-				and (tableau["rect"] as Rect2).has_point(p):
-			var r: Rect2 = tableau["rect"]
-			_aller_a(int((p.x - r.position.x) / float(tableau["colonne"])))
-			return
+	if _clic_interface(event, p):
+		return
+	if event.button_index != MOUSE_BUTTON_LEFT:
+		return
 	# En 3D, les clics sur le campus passent par la vue 3D (signaux agent_clique et
 	# batiment_clique). En 2D : un étudiant, sinon le bâtiment sous le pointeur.
 	if en_3d:
@@ -731,6 +739,103 @@ func _unhandled_input(event: InputEvent) -> void:
 		if (zones[nom] as Rect2).has_point(p):
 			_choisir_batiment(nom)
 			return
+
+
+func _sur_interface(p: Vector2) -> bool:
+	## Vrai si le point est sur l'interface (en-tête, bande d'état, panneau, courbe,
+	## commandes, légende posée sur le campus) et non sur le campus lui-même.
+	if p.y < _haut():
+		return true
+	if not panneau_replie and _rect_panneau().has_point(p):
+		return true
+	for r in [_rect_courbe(), _rect_commandes(), rect_legende, rect_fiche_compacte]:
+		if (r as Rect2).has_point(p):
+			return true
+	return false
+
+
+func _clic_interface(event: InputEventMouseButton, p: Vector2) -> bool:
+	## Un clic (ou la molette) sur l'interface. Rend vrai s'il lui revient : la vue
+	## 3D l'appelle avant tout (en plein écran elle couvre la fenêtre), puis
+	## _unhandled_input pour ce qui tombe hors de la vue.
+	if not event.pressed:
+		return _sur_interface(p)
+	for c in [champ_texte, champ_auteur]:
+		if c and c.has_focus() and not c.get_global_rect().has_point(p):
+			c.release_focus()
+	if event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+		if onglet == "journal" and not panneau_replie and _rect_panneau().has_point(p) \
+				and not _panneau_occupe():
+			journal_decalage = maxi(0, journal_decalage
+				+ (3 if event.button_index == MOUSE_BUTTON_WHEEL_UP else -3))
+			return true
+		return _sur_interface(p)
+	if event.button_index != MOUSE_BUTTON_LEFT:
+		return _sur_interface(p)
+	for nom in boutons_entete:
+		if (boutons_entete[nom] as Rect2).has_point(p):
+			match nom:
+				"vue":
+					_basculer_vue()
+				"panneau":
+					_basculer_panneau_lateral()
+				"plein":
+					_basculer_panneaux()
+			return true
+	if rect_incidents.has_point(p):
+		_montrer_incidents()
+		return true
+	if rect_legende_titre.has_point(p):
+		legende_repliee = not legende_repliee
+		return true
+	if not panneau_replie and not _panneau_occupe():
+		for o in rects_onglets:
+			if (rects_onglets[o] as Rect2).has_point(p):
+				_choisir_onglet(o)
+				return true
+		if onglet == "journal" and rect_filtre.has_point(p):
+			journal_perceptions = not journal_perceptions
+			journal_decalage = 0
+			return true
+		if onglet == "journal" and rect_filtre_incidents.has_point(p):
+			journal_incidents = not journal_incidents
+			journal_decalage = 0
+			return true
+	for b in boutons:
+		if (b["rect"] as Rect2).has_point(p):
+			# A : le seul chemin d'un clic de souris vers une injection.
+			_injecter(b["nature"], "clic_souris", event, _details_injection(b["nature"]))
+			return true
+	if etat.has("rejeu"):
+		if bouton_lecture.has_point(p):
+			_basculer_lecture()
+			return true
+		if boutons_jours.get("avant", Rect2()).has_point(p):
+			_aller_a(_jour() - 1)
+			return true
+		if boutons_jours.get("apres", Rect2()).has_point(p):
+			_aller_a(_jour() + 1)
+			return true
+		var trace := _trace_courbe()
+		if trace.grow(6).has_point(p):
+			_aller_a(roundi((p.x - trace.position.x) / trace.size.x * _jours()))
+			return true
+		if not tableau.is_empty() and onglet == "groupes" and not panneau_replie \
+				and (tableau["rect"] as Rect2).has_point(p):
+			var r: Rect2 = tableau["rect"]
+			_aller_a(int((p.x - r.position.x) / float(tableau["colonne"])))
+			return true
+	return _sur_interface(p)
+
+
+func _montrer_incidents() -> void:
+	## Le compteur d'incidents de la bande d'état mène au Journal, filtré sur eux.
+	selection = ""
+	selection_batiment = ""
+	panneau_replie = false
+	_choisir_onglet("journal")
+	journal_incidents = true
+	_montrer_vues()
 
 
 func _basculer_vue() -> void:
@@ -760,6 +865,7 @@ func _basculer_panneaux() -> void:
 
 func _basculer_panneau_lateral() -> void:
 	## T : le panneau latéral se replie, le campus et la courbe s'élargissent.
+	## En plein écran, seul le panneau de la colonne de droite disparaît.
 	panneau_replie = not panneau_replie
 	_montrer_vues()
 
@@ -772,6 +878,8 @@ func _montrer_vues() -> void:
 		panneaux_replies = false
 	var r := _rect_3d()
 	vue3d.position = r.position
+	vue3d.zone_utile = Rect2(_rect_campus_libre().position - r.position, _rect_campus_libre().size) \
+		if _plein() else Rect2()
 	vue3d.redimensionner(r.size)
 	vue3d.visible = en_3d and not secours
 	vue3d_secours.visible = en_3d and secours
@@ -782,16 +890,38 @@ func _montrer_vues() -> void:
 # ------------------------------------------------------------ mise en page
 
 
+func _haut() -> float:
+	## Bas de l'en-tête et de la bande d'état : le contenu commence ici.
+	return HAUT_BANDEAU + HAUT_ETAT
+
+
+func _plein() -> bool:
+	## Plein écran (P) : le campus 3D stylisé couvre la fenêtre, l'interface reste.
+	return panneaux_replies and en_3d
+
+
 func _rect_centre() -> Rect2:
-	## Le campus : environ 68 % de la largeur, 518 px de haut ; plus large panneau replié.
+	## Le campus : environ 68 % de la largeur ; plus large panneau replié.
 	var l := LARGEUR - 2.0 * MARGE - (0.0 if panneau_replie else LARGEUR_PANNEAU + MARGE)
-	return Rect2(MARGE, HAUT_BANDEAU + 4.0, l, HAUTEUR - HAUT_BANDEAU - HAUT_BAS - 2.0 * MARGE)
+	return Rect2(MARGE, _haut() + 4.0, l, HAUTEUR - _haut() - HAUT_BAS - 2.0 * MARGE)
 
 
 func _rect_3d() -> Rect2:
-	if panneaux_replies and en_3d:
+	if _plein():
 		return Rect2(0, 0, LARGEUR, HAUTEUR)
 	return _rect_centre()
+
+
+func _rect_campus_libre() -> Rect2:
+	## La part du campus que rien ne couvre, en coordonnées de la scène : le
+	## centre, ou en plein écran la fenêtre moins l'en-tête et la colonne de droite.
+	if _plein():
+		return Rect2(0, _haut(), LARGEUR - LARGEUR_COLONNE_PLEIN - 2.0 * MARGE, HAUTEUR - _haut())
+	return _rect_centre()
+
+
+func _x_colonne() -> float:
+	return LARGEUR - MARGE - LARGEUR_COLONNE_PLEIN
 
 
 func _rect_bas() -> Rect2:
@@ -800,11 +930,16 @@ func _rect_bas() -> Rect2:
 
 
 func _rect_courbe() -> Rect2:
+	if _plein():
+		return Rect2(_x_colonne(), HAUTEUR - MARGE - HAUT_BAS - 8.0 - HAUT_COURBE_PLEIN,
+			LARGEUR_COLONNE_PLEIN, HAUT_COURBE_PLEIN)
 	var b := _rect_bas()
 	return Rect2(b.position, Vector2(b.size.x - LARGEUR_COMMANDES - 8.0, b.size.y))
 
 
 func _rect_commandes() -> Rect2:
+	if _plein():
+		return Rect2(_x_colonne(), HAUTEUR - MARGE - HAUT_BAS, LARGEUR_COLONNE_PLEIN, HAUT_BAS)
 	var b := _rect_bas()
 	return Rect2(b.end.x - LARGEUR_COMMANDES, b.position.y, LARGEUR_COMMANDES, b.size.y)
 
@@ -823,8 +958,11 @@ func _choisir_onglet(o: String) -> void:
 
 
 func _rect_panneau() -> Rect2:
-	return Rect2(LARGEUR - MARGE - LARGEUR_PANNEAU, HAUT_BANDEAU + 4.0, LARGEUR_PANNEAU,
-		HAUTEUR - HAUT_BANDEAU - 4.0 - MARGE)
+	if _plein():
+		var y := _haut() + 8.0
+		return Rect2(_x_colonne(), y, LARGEUR_COLONNE_PLEIN, _rect_courbe().position.y - 8.0 - y)
+	return Rect2(LARGEUR - MARGE - LARGEUR_PANNEAU, _haut() + 4.0, LARGEUR_PANNEAU,
+		HAUTEUR - _haut() - 4.0 - MARGE)
 
 
 func _panneau_occupe() -> bool:
@@ -857,7 +995,8 @@ func _injections_possibles() -> bool:
 	return connecte and etat.get("modele_social", "v1") != "v2" and not etat.has("rejeu")
 
 
-func _injecter(nature: String, origine := "programme", evenement: InputEvent = null) -> Dictionary:
+func _injecter(nature: String, origine := "programme", evenement: InputEvent = null,
+		details := {}) -> Dictionary:
 	## Demande au pont de bousculer le monde. La scène ne décide de rien :
 	## elle demande, le pont publie, la simulation applique. Le pont répond
 	## par un accusé, affiché dans le bandeau.
@@ -887,7 +1026,11 @@ func _injecter(nature: String, origine := "programme", evenement: InputEvent = n
 			ligne["position"] = [snappedf(b.position.x, 0.1), snappedf(b.position.y, 0.1)]
 			ligne["appareil"] = b.device
 	ligne["type"] = type
-	ligne["envoyee"] = _envoyer({"type": "injection", "nature": nature, "details": {}})
+	ligne["details"] = details.duplicate()
+	ligne["envoyee"] = _envoyer({"type": "injection", "nature": nature, "details": details})
+	if ligne["envoyee"] and not details.is_empty():
+		champ_texte.clear()
+		champ_auteur.clear()
 	if ligne["envoyee"]:
 		en_attente_accuse.append(ligne)
 	demandes.append(ligne)
@@ -957,25 +1100,100 @@ func _pastille(centre: Vector2, texte: String, taille := 12, couleur := DOUX) ->
 
 func _draw() -> void:
 	## Le fond est la couleur d'effacement : le campus 3D, dessiné sous la scène,
-	## reste visible là où elle n'écrit rien.
-	if en_3d and panneaux_replies:
-		_mode_demonstration()
-		return
-	_entete()
+	## reste visible là où elle n'écrit rien. En plein écran (P), il couvre la
+	## fenêtre et l'interface entière est posée par-dessus : rien n'est retiré.
+	rect_legende = Rect2()
+	rect_legende_titre = Rect2()
+	rect_fiche_compacte = Rect2()
+	var plein := _plein()
 	if not en_3d:
 		_groupes()
-	else:
+	elif not plein:
 		draw_rect(_rect_centre(), TRAIT.darkened(0.1), false, 1.0)
+	if en_3d and not secours:
+		_etiquettes_campus()
+	var libre := _rect_campus_libre()
+	if plein:
+		_legende_compacte(libre.position + Vector2(12, libre.size.y - 12), true)
 	_courbe()
 	_commandes()
 	if panneau_replie:
-		_legende_compacte(_rect_centre().position + Vector2(12, _rect_centre().size.y - 12), false)
-		_fiche_compacte(Vector2(_rect_centre().end.x - 316, _rect_centre().position.y + 12))
+		if not plein:
+			_legende_compacte(libre.position + Vector2(12, libre.size.y - 12), false)
+		_fiche_compacte(Vector2(libre.end.x - 316, libre.position.y + 12))
 	else:
 		_panneau()
 	if not en_3d:
 		_infobulle()
-	_toast(_rect_centre())
+	_entete()
+	_bande_etat()
+	_toast(libre)
+
+
+func _etiquettes_campus() -> void:
+	## Les noms des bâtiments et des étudiants du campus 3D, dessinés ici, en 2D,
+	## sur un fond sombre semi-opaque : contraste constant quel que soit le décor,
+	## et jamais coupés, car chaque étiquette est ramenée dans la zone visible du
+	## campus (sous l'en-tête et la bande d'état). Les positions viennent de la
+	## caméra (vue3d.etiquettes_ecran) ; le texte, de l'état reçu : effectif,
+	## porteurs, et le sens le plus fréquent du groupe (« indéterminé » à égalité).
+	var zone := _rect_campus_libre().grow(-4.0)
+	if not vue3d.visible:
+		rects_etiquettes = []
+		return
+	var poses := []   # étiquettes déjà posées : une nouvelle ne les recouvre jamais
+	rects_etiquettes = poses
+	var liste: Array = vue3d.etiquettes_ecran()
+	liste.sort_custom(func(a, b): return a["pos"].y < b["pos"].y)
+	for e in liste:
+		var g: String = e["groupe"]
+		var b := rep.batiment(g)
+		var nom := _groupe(g)
+		var compte := "%d/%d portent" % [int(b["porteurs"]), int(b["effectif"])]
+		var sens := _texte_plus_frequent(b["sens"])
+		var ligne2 := compte + " · " + str(sens["texte"])
+		var l := maxf(_largeur(nom, 15, true), _largeur(ligne2, 12) + 16.0) + 20.0
+		var r := Rect2(e["pos"] - Vector2(l / 2.0, 44.0), Vector2(l, 42.0))
+		r.position = r.position.clamp(zone.position, zone.end - r.size)
+		r = _sans_chevauchement(r, poses, zone)
+		poses.append(r)
+		var choisi: bool = g == selection_batiment
+		draw_rect(r, Color(ENCRE, 0.84))
+		draw_rect(r, Color.WHITE if choisi else Color(1, 1, 1, 0.18), false, 2.0 if choisi else 1.0)
+		_txt(r.position + Vector2((l - _largeur(nom, 15, true)) / 2.0, 18), nom, 15, Color.WHITE, true)
+		var x2 := r.position.x + (l - _largeur(ligne2, 12) - 16.0) / 2.0
+		_txt(Vector2(x2, r.position.y + 35), compte + " · ", 12, Color("#d9d6e3"))
+		var xs := x2 + _largeur(compte + " · ", 12)
+		if sens["cle"] != "":
+			_forme_sens(Vector2(xs + 5, r.position.y + 31), sens["cle"], 5.0)
+		_txt(Vector2(xs + 14, r.position.y + 35), str(sens["texte"]), 12, Color.WHITE, sens["cle"] != "")
+	for e in vue3d.noms_ecran():
+		var t := _prenom(str(e["nom"]))
+		var l := _largeur(t, 13, true) + 14.0
+		var r := Rect2(e["pos"] - Vector2(l / 2.0, 22.0), Vector2(l, 20.0))
+		r.position = r.position.clamp(zone.position, zone.end - r.size)
+		draw_rect(r, Color(ENCRE, 0.86))
+		_txt(r.position + Vector2(7, 15), t, 13, Color.WHITE, true)
+
+
+func _sans_chevauchement(r: Rect2, poses: Array, zone: Rect2) -> Rect2:
+	## Décale une étiquette verticalement (vers le bas d'abord, la plus proche
+	## de son ancre) tant qu'elle recouvre une étiquette déjà posée.
+	for _essai in 8:
+		var gene = null
+		for q in poses:
+			if (q as Rect2).grow(2.0).intersects(r):
+				gene = q
+				break
+		if gene == null:
+			return r
+		var dessous := r
+		dessous.position.y = (gene as Rect2).end.y + 3.0
+		var dessus := r
+		dessus.position.y = (gene as Rect2).position.y - r.size.y - 3.0
+		r = dessous if dessous.end.y <= zone.end.y else dessus
+		r.position = r.position.clamp(zone.position, zone.end - r.size)
+	return r
 
 
 func _bouton(r: Rect2, texte: String, actif := false) -> void:
@@ -992,7 +1210,7 @@ func _boutons_en_tete(droite: float) -> float:
 	var liste := [["vue", "plan 2D (V)" if en_3d else "vue 3D (V)", false],
 		["panneau", "panneau (T)", not panneau_replie]]
 	if en_3d and not secours:
-		liste.append(["plein", "plein écran (P)", false])
+		liste.append(["plein", "plein écran (P)", _plein()])
 	var x := droite
 	for i in range(liste.size() - 1, -1, -1):
 		var b: Array = liste[i]
@@ -1056,44 +1274,224 @@ func _point_etat(pos: Vector2, texte: String, couleur: Color, taille := 14) -> f
 
 
 func _entete() -> void:
-	## Quatre colonnes : le nom ; le jour et l'effectif ; le statut du run et le
-	## pont ; les indicateurs B2 (adoption, accord exprimé, ΔA). Bascules à droite.
-	draw_rect(Rect2(0, 0, LARGEUR, HAUT_BANDEAU), Color(1, 1, 1, 0.94))
-	draw_line(Vector2(0, HAUT_BANDEAU), Vector2(LARGEUR, HAUT_BANDEAU), TRAIT, 1.0)
+	## Quatre colonnes : le nom ; le jour et le statut du run ; les indicateurs B2
+	## (adoption, accord exprimé, ΔA) ; le sens le plus fréquent. Bascules à droite.
+	## Chaque colonne prend la largeur de son texte ; ce qui ne tient pas est
+	## raccourci avec « … », jamais coupé par un autre bloc.
+	draw_rect(Rect2(0, 0, LARGEUR, HAUT_BANDEAU), Color(1, 1, 1, 0.97))
 	_txt(Vector2(16, 33), "Éphémère", 26, ENCRE, true)
 	_txt(Vector2(16, 54), "campus de Tessaline", 13, DOUX)
 	var droite := _boutons_en_tete(LARGEUR - 14.0)
 	var x := 162.0
 	var jour := _texte_jour()
-	var effectif := _texte_effectif()
 	_txt(Vector2(x, 31), jour, 20, ENCRE, true)
-	_txt(Vector2(x, 54), _tronquer(effectif, 13, 250.0), 13, DOUX)
-	x += minf(250.0, maxf(_largeur(jour, 20, true), _largeur(effectif, 13))) + 22.0
-	var ind: Dictionary = etat.get("indicateurs", {})
 	var st := _statut_simulation()
-	var l1 := _point_etat(Vector2(x, 29), st["texte"], st["couleur"])
-	var pont := "pont connecté" if connecte else "pont absent, nouvel essai…"
-	var l2 := _point_etat(Vector2(x, 52), pont, VERT if connecte else ALERTE, 13)
-	if not ind.is_empty():
-		var recus := "· %d reçus" % int(ind.get("evenements_vus", 0))
-		_txt(Vector2(x + l2 + 6, 52), recus, 13, DOUX)
-		l2 += _largeur(recus, 13) + 6.0
-		# F4 : un message rejeté par le pont ne passe jamais inaperçu.
-		var rejetes := int(ind.get("evenements_rejetes", 0))
-		if rejetes > 0:
-			var rj := "· %d rejeté%s" % [rejetes, "s" if rejetes > 1 else ""]
-			_txt(Vector2(x + l2 + 6, 52), rj, 13, ALERTE, true)
-			l2 += _largeur(rj, 13, true) + 6.0
-	x += maxf(l1, l2) + 24.0
+	var l2 := _point_etat(Vector2(x, 53), st["texte"], st["couleur"], 13)
+	x += maxf(_largeur(jour, 20, true), l2) + 26.0
+	var ind: Dictionary = etat.get("indicateurs", {})
 	if ind.is_empty():
 		return
 	# B2 : trois grandeurs distinctes, chacune sous son nom et son périmètre.
 	var textes := _textes_indicateurs(ind)
-	_txt(Vector2(x, 30), textes["adoption"], 18, ENCRE, true)
+	var sens := _texte_plus_frequent(ind.get("repartition_sens", {}))
+	var l_sens := maxf(_largeur("sens le plus fréquent", 12), _largeur(sens["texte"], 15, true) + 16.0)
+	var fin_ind := droite - 18.0 - (l_sens + 18.0)
+	if fin_ind - x < 300.0:
+		fin_ind = droite - 10.0   # fenêtre étroite : le sens reste dans la bande d'état
+		l_sens = 0.0
+	_txt(Vector2(x, 30), _tronquer(textes["adoption"], 18, fin_ind - x), 18, ENCRE, true)
 	var xa := x + _largeur(textes["adoption"], 18, true) + 16.0
-	_txt(Vector2(xa, 30), _tronquer(textes["accord"], 15, droite - 10.0 - xa), 15, ENCRE, true)
-	_txt(Vector2(x, 53), _tronquer(textes["delta"], 13, droite - 10.0 - x), 13,
+	if xa < fin_ind - 40.0:
+		_txt(Vector2(xa, 30), _tronquer(textes["accord"], 15, fin_ind - xa), 15, ENCRE, true)
+	_txt(Vector2(x, 53), _tronquer(textes["delta"], 13, fin_ind - x), 13,
 		ALERTE if textes["statut"] == "non_calculable" else DOUX)
+	if l_sens > 0.0:
+		var xs := droite - 18.0 - l_sens
+		draw_line(Vector2(xs - 12, 14), Vector2(xs - 12, 50), TRAIT, 1.0)
+		_txt(Vector2(xs, 28), "sens le plus fréquent", 12, DOUX)
+		draw_circle(Vector2(xs + 6, 47), 6.0, COULEURS.get(sens["cle"], DOUX))
+		_txt(Vector2(xs + 16, 52), sens["texte"], 15, ENCRE, true)
+
+
+func _texte_plus_frequent(compte: Dictionary) -> Dictionary:
+	## Le sens le plus fréquent d'un comptage {sens: effectif}, « aucun sens » compris
+	## (même périmètre que l'indicateur du pont). Égalité en tête ou aucun effectif :
+	## « indéterminé », jamais un choix arbitraire. Fonction pure.
+	var cle := _plus_frequent(compte)
+	if cle == "":
+		return {"cle": "", "texte": "indéterminé"}
+	var total := 0
+	for k in compte:
+		total += int(compte[k])
+	return {"cle": cle, "texte": "%s · %d %%" % [LIBELLES.get(cle, cle),
+		roundi(100.0 * int(compte[cle]) / maxf(1.0, total))]}
+
+
+func _plus_frequent(compte: Dictionary) -> String:
+	var meilleur := ""
+	var n_max := 0
+	var egalite := false
+	for k in compte:
+		var n := int(compte[k])
+		if n > n_max:
+			meilleur = k
+			n_max = n
+			egalite = false
+		elif n == n_max and n > 0:
+			egalite = true
+	return "" if egalite or n_max == 0 else meilleur
+
+
+# ------------------------------------------------------------ bande d'état
+
+
+func _libelle_moteur(moteur: String) -> String:
+	## « à règles », ou le modèle LLM que l'en-tête du run associe à ce moteur,
+	## réduit à sa taille (« LLM 7B ») ; le nom du moteur si l'en-tête ne dit rien.
+	if moteur == "regles":
+		return "à règles"
+	var modele = etat.get("execution", {}).get("modeles", {}).get(moteur)
+	if modele == null:
+		return moteur.replace("_", " ") + " (modèle N/D)"
+	var re := RegEx.new()
+	re.compile("(\\d+(?:\\.\\d+)?)\\s*b\\b")
+	var m := re.search(str(modele).to_lower())
+	return "LLM %sB" % m.get_string(1) if m else "LLM " + str(modele)
+
+
+func _modele_de(moteur: String) -> String:
+	var modele = etat.get("execution", {}).get("modeles", {}).get(moteur)
+	return "" if modele == null else str(modele)
+
+
+func _duree(secondes) -> String:
+	if secondes == null:
+		return "N/D"
+	var s := int(round(float(secondes)))
+	if s < 60:
+		return "%d s" % s
+	if s < 3600:
+		return "%d min %02d s" % [s / 60, s % 60]
+	return "%d h %02d min" % [s / 3600, (s % 3600) / 60]
+
+
+func _virgule(x: float, decimales := 1) -> String:
+	return (("%." + str(decimales) + "f") % x).replace(".", ",")
+
+
+func _segments_etat() -> Array:
+	## La bande d'état, en deux lignes de segments [libellé, valeur, clé]. Fonction
+	## pure : tout vient de l'état reçu ; ce qui n'y est pas s'écrit « N/D ».
+	var ex: Dictionary = etat.get("execution", {}) if etat.get("execution") is Dictionary else {}
+	var ind: Dictionary = etat.get("indicateurs", {})
+	var agents: Array = etat.get("agents", [])
+	# Ligne 1 : qui est simulé, comment, et les deux horloges.
+	var par_moteur := {}
+	var ordre := []
+	for a in agents:
+		var m := str(a.get("moteur", "?"))
+		if not par_moteur.has(m):
+			ordre.append(m)
+		par_moteur[m] = int(par_moteur.get(m, 0)) + 1
+	ordre.sort_custom(func(a, b): return ("~" if a == "regles" else a) < ("~" if b == "regles" else b))
+	var moteurs := []
+	for m in ordre:
+		moteurs.append("%d %s" % [par_moteur[m], _libelle_moteur(m)])
+	var effectif := "%d étudiants" % agents.size() if not agents.is_empty() else "aucun étudiant reçu"
+	if not moteurs.is_empty():
+		effectif += " : " + " · ".join(PackedStringArray(moteurs))
+	effectif += " · modèle %s%s" % [str(etat.get("modele_social", "v1")),
+		", cloisonné" if etat.get("cloisonne", false) else ""]
+	var mode = ex.get("mode")
+	var pont := "connecté" if connecte else "absent"
+	if not ind.is_empty():
+		pont += " · %d reçus" % int(ind.get("evenements_vus", 0))
+		var rejetes := int(ind.get("evenements_rejetes", 0))
+		if rejetes > 0:
+			pont += " · %d rejeté%s" % [rejetes, "s" if rejetes > 1 else ""]
+	var ligne1 := [["", effectif, "effectif"],
+		["mode", str(mode) if mode != null else "N/D", "mode"],
+		["horloge simulée", str(ind.get("t_sim_lisible", "N/D")) if not ind.is_empty() else "N/D", "simule"],
+		["temps réel du run", _duree(ex.get("duree_reelle_s")), "reel"],
+		["pont", pont, "pont"]]
+	# Ligne 2 : appels, latences, incidents.
+	var bilan = ex.get("bilan")
+	var appels := "N/D avant le bilan"
+	var latence := "N/D avant le bilan"
+	if bilan is Dictionary:
+		var tailles := []
+		var lat := []
+		for k in (bilan.get("par_taille", {}) as Dictionary):
+			var t: Dictionary = bilan["par_taille"][k]
+			var nom := _libelle_moteur(k).replace("LLM ", "")
+			tailles.append("%s %s" % [nom, str(t.get("appels", "?"))])
+			if t.get("latence_moy_s") != null:
+				lat.append("%s %s s (max %s)" % [nom, _virgule(float(t["latence_moy_s"])),
+					_virgule(float(t.get("latence_max_s", 0.0)))])
+		appels = str(bilan.get("appels", "N/D")) + (" (%s)" % ", ".join(PackedStringArray(tailles)) if not tailles.is_empty() else "")
+		latence = "moy. " + " · ".join(PackedStringArray(lat)) if not lat.is_empty() else "N/D"
+	var dec: Dictionary = ex.get("decisions", {})
+	if not (bilan is Dictionary) and not dec.is_empty():
+		appels += " · %d décisions LLM reçues" % int(dec.get("llm", 0))
+	var delai = ind.get("delai_traitement_ms")
+	var traite = ex.get("traitement_pont_ms")
+	var pont_ms := "N/D (rejeu ou aucun horodatage)"
+	if delai is Dictionary:
+		pont_ms = "émission → pont médian %s ms" % _virgule(float(delai.get("median", 0.0)), 0)
+		if traite is Dictionary:
+			pont_ms += ", traitement %s ms" % _virgule(float(traite.get("median", 0.0)))
+	var incidents: Dictionary = ind.get("incidents", {})
+	var n_inc := 0
+	var natures := []
+	for k in incidents:
+		n_inc += int(incidents[k])
+		natures.append("%s %d" % [str(k).replace("_", " "), int(incidents[k])])
+	var inc := str(n_inc) + (" : " + " · ".join(PackedStringArray(natures)) if n_inc > 0 else "")
+	var ligne2 := [["appels LLM", appels, "appels"], ["latence LLM", latence, "latence"],
+		["délais", pont_ms, "delais"], ["incidents", inc, "incidents"]]
+	return [ligne1, ligne2]
+
+
+func _bande_etat() -> void:
+	## Toujours visible, plein écran compris : mode, horloges, appels LLM,
+	## incidents, latences. Fond sombre, texte clair ; « N/D » si le flux ne dit rien.
+	var y0 := HAUT_BANDEAU
+	draw_rect(Rect2(0, y0, LARGEUR, HAUT_ETAT), ENCRE)
+	rect_incidents = Rect2()
+	var lignes := _segments_etat()
+	for i in lignes.size():
+		var x := 16.0
+		var y := y0 + 15.0 + i * 17.0
+		var segs: Array = lignes[i]
+		for j in segs.size():
+			var seg: Array = segs[j]
+			var reste := LARGEUR - 16.0 - x
+			if reste < 60.0:
+				break
+			var debut := x
+			if seg[0] != "":
+				var lib := str(seg[0]) + " "
+				_txt(Vector2(x, y), lib, 12, Color("#b9b5c9"))
+				x += _largeur(lib, 12)
+			var dernier: bool = j == segs.size() - 1
+			var valeur := _tronquer(str(seg[1]), 12, (LARGEUR - 16.0 - x) if dernier else minf(LARGEUR - 16.0 - x, 420.0))
+			var c := Color("#fbfaf7")
+			if str(seg[1]).begins_with("N/D"):
+				c = Color("#e9a23b")
+			if seg[2] == "incidents" and not str(seg[1]).begins_with("0"):
+				c = Color("#ff9b85")
+			if seg[2] == "pont" and not connecte:
+				c = Color("#ff9b85")
+			_txt(Vector2(x, y), valeur, 12, c, true)
+			x += _largeur(valeur, 12, true)
+			if seg[2] == "incidents":
+				rect_incidents = Rect2(debut - 4, y - 13, x - debut + 8, 17)
+				if not str(seg[1]).begins_with("0"):
+					draw_line(Vector2(debut, y + 2), Vector2(x, y + 2), Color(c, 0.6), 1.0)
+			x += 10.0
+			if not dernier:
+				draw_circle(Vector2(x - 1, y - 4), 1.6, Color("#77738a"))
+				x += 10.0
 
 
 func _toast(zone: Rect2) -> void:
@@ -1195,43 +1593,66 @@ func _legende_panneau(x: float, y: float, l: float) -> float:
 
 
 func _legende_compacte(bas_gauche: Vector2, grande: bool) -> void:
-	## La légende posée sur le campus (panneau replié, mode démonstration).
-	var t := 15 if grande else 13
-	var pas := 22.0 if grande else 19.0
+	## La légende posée sur le campus (panneau replié, plein écran), en deux blocs :
+	## ce que le ruban veut dire (couleur et forme), puis l'état de l'étudiant.
+	## Un clic sur son titre la replie.
+	var t := 14 if grande else 13
+	var pas := 20.0 if grande else 18.0
+	var titre := "Légende %s" % ("▸" if legende_repliee else "▾")
+	if legende_repliee:
+		var rr := Rect2(bas_gauche - Vector2(0, 30), Vector2(_largeur(titre, t, true) + 20.0, 30))
+		draw_rect(rr, Color(1, 1, 1, 0.92))
+		draw_rect(rr, TRAIT, false, 1.0)
+		_txt(rr.position + Vector2(10, 20), titre, t, ENCRE, true)
+		rect_legende = rr
+		rect_legende_titre = rr
+		return
 	var cles := _cles_etat()
-	var largeur := 0.0
+	var col := 0.0
 	for cle in ORDRE_SENS:
-		largeur = maxf(largeur, _largeur(LIBELLES[cle], t))
-	var col := largeur + 30.0
-	var l := 3.0 * col + 16.0
-	var h := 30.0 + 2.0 * pas + 6.0 + ceili(cles.size() / 2.0) * pas
-	var r := Rect2(bas_gauche - Vector2(0, h), Vector2(maxf(l, 2.0 * 230.0), h))
-	draw_rect(r, Color(1, 1, 1, 0.9))
+		col = maxf(col, _largeur(LIBELLES[cle], t))
+	col += 30.0
+	var col_etat := 0.0
+	for c in cles:
+		col_etat = maxf(col_etat, _largeur(c[1], t))
+	col_etat += 30.0
+	var l := 2.0 * col + 24.0 + col_etat + 20.0
+	var h := 30.0 + 3.0 * pas + 8.0
+	h = maxf(h, 30.0 + cles.size() * pas + 8.0)
+	var r := Rect2(bas_gauche - Vector2(0, h), Vector2(l, h))
+	rect_legende = r
+	draw_rect(r, Color(1, 1, 1, 0.92))
 	draw_rect(r, TRAIT, false, 1.0)
-	_txt(r.position + Vector2(10, 21), "Le ruban veut dire :", t, ENCRE, true)
+	_txt(r.position + Vector2(10, 21), titre, t, ENCRE, true)
+	rect_legende_titre = Rect2(r.position, Vector2(_largeur(titre, t, true) + 20.0, 28))
+	_txt(r.position + Vector2(10 + _largeur(titre, t, true) + 14, 21), "le ruban veut dire", t - 1, DOUX)
 	for i in ORDRE_SENS.size():
-		var p := r.position + Vector2(10 + (i % 3) * col, 22 + pas + (i / 3) * pas)
-		draw_circle(p + Vector2(6, -5), 6.5, COULEURS[ORDRE_SENS[i]])
+		var p := r.position + Vector2(10 + (i % 2) * col, 26 + pas + (i / 2) * pas)
+		_forme_sens(p + Vector2(6, -5), ORDRE_SENS[i], 6.5)
 		_txt(p + Vector2(18, 0), LIBELLES[ORDRE_SENS[i]], t, ENCRE)
-	var y := r.position.y + 28.0 + 3.0 * pas
+	var xe := r.position.x + 2.0 * col + 18.0
+	draw_line(Vector2(xe - 8, r.position.y + 30), Vector2(xe - 8, r.end.y - 8), TRAIT, 1.0)
+	_txt(Vector2(xe, r.position.y + 21), "état", t - 1, DOUX)
 	for i in cles.size():
-		var p := Vector2(r.position.x + 10 + (i % 2) * (r.size.x / 2.0), y + (i / 2) * pas)
+		var p := Vector2(xe, r.position.y + 26 + pas + i * pas)
 		_symbole(p + Vector2(6, -5), cles[i][0], DOUX)
-		_txt(p + Vector2(18, 0), _tronquer(cles[i][1], t, r.size.x / 2.0 - 30.0), t, DOUX)
+		_txt(p + Vector2(18, 0), cles[i][1], t, DOUX)
 
 
 func _fiche_compacte(coin: Vector2) -> void:
-	## Panneau replié ou plein écran : l'essentiel de l'étudiant sélectionné.
+	## Panneau replié : l'essentiel de l'étudiant sélectionné (T rouvre la fiche).
 	var a := _agent(selection)
 	if a.is_empty():
 		return
 	var cat: String = a.get("categorie", "aucun_sens")
 	var porte: bool = a.get("porte", false)
-	var lignes := ["%s, %s" % [_groupe(str(a.get("groupe", ""))), "moteur " + str(a.get("moteur", ""))]]
+	var id := _identite_agent(a)
+	var lignes := [id["moteur"], id["etat"]]
 	if a.get("abandon") != null and not porte:
-		lignes.append("a retiré le ruban (%s)" % str(a["abandon"]).substr(0, 3))
+		lignes.append("a retiré le ruban (%s)" % str(a["abandon"]).substr(0, 9))
 	lignes.append("T : panneau, pour sa mémoire et sa décision")
 	var r := Rect2(coin, Vector2(304, 62 + 18 * lignes.size()))
+	rect_fiche_compacte = r
 	draw_rect(r, Color(1, 1, 1, 0.94))
 	draw_rect(r, ENCRE, false, 1.0)
 	var prenom := _prenom(str(a.get("nom", "")))
@@ -1241,58 +1662,7 @@ func _fiche_compacte(coin: Vector2) -> void:
 	_txt(r.position + Vector2(12, 46), ("porte le ruban" if porte else "ne le porte pas")
 		+ " · " + LIBELLES.get(cat, cat), 15, COULEURS.get(cat, ENCRE) if porte else ENCRE, true)
 	for i in lignes.size():
-		_txt(r.position + Vector2(12, 66 + 18 * i), lignes[i], 13, DOUX)
-
-
-func _mode_demonstration() -> void:
-	## P : le campus occupe la fenêtre. Par-dessus, l'essentiel seulement, en
-	## grand : jour, adoption, accord, statut, la légende, et la courbe réelle.
-	draw_rect(Rect2(0, 0, LARGEUR, 54), Color(1, 1, 1, 0.9))
-	_txt(Vector2(18, 37), "Éphémère", 26, ENCRE, true)
-	var x := 18.0 + _largeur("Éphémère", 26, true) + 28.0
-	var jour := _texte_jour()
-	_txt(Vector2(x, 37), jour, 22, ENCRE, true)
-	x += _largeur(jour, 22, true) + 28.0
-	var ind: Dictionary = etat.get("indicateurs", {})
-	if not ind.is_empty():
-		var textes := _textes_indicateurs(ind)
-		_txt(Vector2(x, 37), textes["adoption"], 22, ENCRE, true)
-		x += _largeur(textes["adoption"], 22, true) + 24.0
-		_txt(Vector2(x, 37), textes["accord"], 18, ENCRE, true)
-		x += _largeur(textes["accord"], 18, true) + 24.0
-	var st := _statut_simulation()
-	_point_etat(Vector2(x, 35), st["texte"], st["couleur"], 15)
-	var aide := "P : quitter le plein écran"
-	_txt(Vector2(LARGEUR - 16 - _largeur(aide, 13), 34), aide, 13, DOUX)
-	_legende_compacte(Vector2(14, HAUTEUR - 14), true)
-	_mini_courbe(Rect2(LARGEUR - 390, HAUTEUR - 164, 376, 150))
-	_fiche_compacte(Vector2(LARGEUR - 318, 66))
-	_toast(Rect2(0, 54, LARGEUR, HAUTEUR - 54))
-
-
-func _mini_courbe(r: Rect2) -> void:
-	## La courbe d'adoption des relevés reçus, en petit : aucune valeur ajoutée.
-	var hist: Array = etat.get("historique", [])
-	draw_rect(r, Color(1, 1, 1, 0.9))
-	draw_rect(r, TRAIT, false, 1.0)
-	_txt(r.position + Vector2(10, 21), "adoption, relevé par relevé", 14, ENCRE, true)
-	var z := Rect2(r.position + Vector2(12, 34), r.size - Vector2(24, 46))
-	draw_line(Vector2(z.position.x, z.end.y), z.end, TRAIT, 1.0)
-	if hist.size() < 2:
-		_txt(z.position + Vector2(0, 30), "en attente des relevés", 13, DOUX)
-		return
-	var duree := float(maxi(1, _jours()) * JOUR)
-	var points := PackedVector2Array()
-	for h in hist:
-		points.append(Vector2(z.position.x + clampf(float(h.get("t_sim", 0)) / duree, 0, 1) * z.size.x,
-			z.end.y - float(h.get("taux_adoption", 0.0)) * z.size.y))
-	for inj in etat.get("injections", []):
-		var ix := z.position.x + clampf(float(inj.get("t_sim", 0)) / duree, 0, 1) * z.size.x
-		draw_dashed_line(Vector2(ix, z.position.y), Vector2(ix, z.end.y), ALERTE, 1.5, 4.0)
-	draw_polyline(points, ENCRE, 2.5, true)
-	draw_circle(points[points.size() - 1], 4.5, ENCRE)
-	var pct := "%d %%" % roundi(float(hist[hist.size() - 1].get("taux_adoption", 0.0)) * 100)
-	_txt(points[points.size() - 1] + Vector2(-_largeur(pct, 14, true) - 8, -8), pct, 14, ENCRE, true)
+		_txt(r.position + Vector2(12, 66 + 18 * i), _tronquer(lignes[i], 13, 280.0), 13, DOUX)
 
 
 # ------------------------------------------------------------------ plan
@@ -1553,7 +1923,12 @@ func _trace_courbe() -> Rect2:
 	## Une ligne de plus en haut quand une contre-tendance est affichée.
 	var c := _rect_courbe()
 	var h := 26.0 if not etat.get("contre_tendances", []).is_empty() else 0.0
-	return Rect2(c.position.x + 52, c.position.y + 44 + h, c.size.x - 70, c.size.y - 74 - h)
+	# Marge droite : le dernier libellé de jour (J25) tient dans le cadre.
+	return Rect2(c.position.x + 52, c.position.y + 44 + h, c.size.x - 52 - 26, c.size.y - 74 - h)
+
+
+func _courbe_etroite() -> bool:
+	return _rect_courbe().size.x < 600.0
 
 
 func _x_du_jour(t_sim: float) -> float:
@@ -1571,16 +1946,16 @@ func _courbe() -> void:
 	var cadre := _rect_courbe()
 	var x := cadre.position.x
 	var y := cadre.position.y
-	draw_rect(cadre, Color(1, 1, 1, 0.92))
+	draw_rect(cadre, Color(1, 1, 1, 0.94))
 	draw_rect(cadre, TRAIT, false, 1.0)
-	_txt(Vector2(x + 14, y + 24), "Évolution de la tendance", 16, ENCRE, true)
-	var lx := x + 26 + _largeur("Évolution de la tendance", 16, true)
+	var titre := "Évolution de la tendance" if not _courbe_etroite() else "Évolution"
+	_txt(Vector2(x + 14, y + 24), titre, 16, ENCRE, true)
+	var lx := x + 26 + _largeur(titre, 16, true)
 	draw_line(Vector2(lx, y + 19), Vector2(lx + 20, y + 19), DOUX, 2.5)
 	_txt(Vector2(lx + 26, y + 24), "adoption", 13, DOUX)
 	lx += 34 + _largeur("adoption", 13)
 	draw_dashed_line(Vector2(lx, y + 19), Vector2(lx + 20, y + 19), ENCRE, 1.5, 3.0)
-	_txt(Vector2(lx + 26, y + 24), "accord exprimé (LLM)", 13, DOUX)
-	lx += 40 + _largeur("accord exprimé (LLM)", 13)
+	_txt(Vector2(lx + 26, y + 24), _tronquer("accord exprimé (LLM)", 13, cadre.end.x - lx - 30), 13, DOUX)
 	_contre_tendance(Vector2(x + 14, y + 34), cadre.size.x - 28)
 
 	var hist: Array = etat.get("historique", [])
@@ -1677,35 +2052,125 @@ func _contre_tendance(coin: Vector2, largeur: float) -> void:
 	_txt(r.position + Vector2(8, 16), texte, 13, c.lerp(Color.WHITE, vif), true)
 
 
+const NATURES_TEXTE := ["relais_massif", "tendance_rivale", "message"]   # commandes.appliquer
+
+
 func _commandes() -> void:
-	## À droite du bas : bousculer le monde (D3), puis le rejeu s'il y en a un.
+	## Bousculer le monde (D3) : ce que le simulateur sait appliquer, et rien de
+	## plus. commandes.appliquer lit details.texte (relais massif, tendance rivale,
+	## rumeur) et details.auteur (rumeur) ; le cloisonnement n'a pas de paramètre.
+	## Ni le moment ni l'intensité ne se règlent : l'injection s'applique au
+	## prochain pas simulé, telle quelle. Le suivi de la dernière demande (accusé
+	## du pont, puis injection.v1 reçue) s'affiche en bas. En rejeu : la lecture.
 	var r := _rect_commandes()
-	draw_rect(r, Color(1, 1, 1, 0.92))
+	draw_rect(r, Color(1, 1, 1, 0.94))
 	draw_rect(r, TRAIT, false, 1.0)
 	var x := r.position.x + 12.0
 	var y := r.position.y
 	var possible := _injections_possibles()
-	_txt(Vector2(x, y + 24), "Bousculer le monde", 16, ENCRE, true)
+	var rejeu := etat.has("rejeu")
+	_txt(Vector2(x, y + 21), "Bousculer le monde", 15, ENCRE, true)
+	if rejeu:
+		var lb := (r.size.x - 34.0) / 2.0
+		for i in boutons.size():
+			var b: Dictionary = boutons[i]
+			var br := Rect2(x + (i % 2) * (lb + 10.0), y + 34.0 + (i / 2) * 36.0, lb, 30)
+			b["rect"] = br
+			_bouton_injection(br, b["titre"], false)
+		_txt(Vector2(x, y + 124), _tronquer("rejeu : un run enregistré ne se bouscule pas", 13, r.size.x - 24.0), 13, DOUX)
+		_lecture(Vector2(x, y + 138), r.size.x - 24.0)
+		return
+	_txt(Vector2(x, y + 36), _tronquer("au prochain pas simulé · moment et intensité non réglables",
+		11, r.size.x - 24.0), 11, DOUX)
+	# Les champs (LineEdit) sont posés par _poser_champs aux mêmes coordonnées.
 	var l := (r.size.x - 34.0) / 2.0
 	for i in boutons.size():
 		var b: Dictionary = boutons[i]
-		var br := Rect2(x + (i % 2) * (l + 10.0), y + 36.0 + (i / 2) * 40.0, l, 34)
+		var br := Rect2(x + (i % 2) * (l + 10.0), y + 98.0 + (i / 2) * 32.0, l, 28)
 		b["rect"] = br
-		var dedans := br.has_point(get_global_mouse_position())
-		draw_rect(br, Color(1, 1, 1) if not (possible and dedans) else Color(TRAIT, 0.5))
-		draw_rect(br, ENCRE if possible and dedans else (DOUX if possible else TRAIT), false, 1.2)
-		_txt(br.position + Vector2((l - _largeur(b["titre"], 14, true)) / 2.0, 22), b["titre"], 14,
-			ENCRE if possible else TRAIT.darkened(0.2), true)
+		_bouton_injection(br, b["titre"] + (" (sans texte)" if b["nature"] == "cloisonnement" else ""), possible)
+	var suivi := _suivi_injection()
 	var note := ""
-	if etat.has("rejeu"):
-		note = "rejeu : un run enregistré ne se bouscule pas"
-	elif etat.get("modele_social", "v1") == "v2":
+	if etat.get("modele_social", "v1") == "v2":
 		note = "modèle v2 : injections prévues à l'étape 7"
 	elif not connecte:
 		note = "pont absent : rien ne peut partir"
-	if note != "":
-		_txt(Vector2(x, y + 132), _tronquer(note, 13, r.size.x - 24.0), 13, DOUX)
-	_lecture(Vector2(x, y + 140), r.size.x - 24.0)
+	var texte_bas: String = note if note != "" else suivi["texte"]
+	_txt(Vector2(x, y + 170), _tronquer(texte_bas, 12, r.size.x - 24.0), 12,
+		DOUX if note != "" else suivi["couleur"], note == "")
+
+
+func _bouton_injection(br: Rect2, titre: String, possible: bool) -> void:
+	var dedans := br.has_point(get_global_mouse_position())
+	draw_rect(br, Color(1, 1, 1) if not (possible and dedans) else Color(TRAIT, 0.5))
+	draw_rect(br, ENCRE if possible and dedans else (DOUX if possible else TRAIT), false, 1.2)
+	var t := _tronquer(titre, 13, br.size.x - 8.0)
+	_txt(br.position + Vector2((br.size.x - _largeur(t, 13, true)) / 2.0, 19), t, 13,
+		ENCRE if possible else TRAIT.darkened(0.2), true)
+
+
+func _poser_champs() -> void:
+	## Les deux champs du panneau d'injection suivent la mise en page (normale ou
+	## plein écran) ; cachés en rejeu, désactivés quand rien ne peut partir.
+	if champ_texte == null:
+		return
+	var r := _rect_commandes()
+	var montrer := not etat.has("rejeu")
+	var possible := _injections_possibles()
+	var x := r.position.x + 12.0
+	champ_texte.position = Vector2(x, r.position.y + 42.0)
+	champ_texte.size = Vector2(r.size.x - 24.0, 24.0)
+	champ_auteur.position = Vector2(x, r.position.y + 70.0)
+	champ_auteur.size = Vector2(r.size.x - 24.0, 24.0)
+	for c in [champ_texte, champ_auteur]:
+		c.visible = montrer
+		c.editable = possible
+		if not possible and c.has_focus():
+			c.release_focus()
+
+
+func _details_injection(nature: String) -> Dictionary:
+	## Les details d'une demande, d'après les champs : seulement ceux que
+	## commandes.appliquer lit pour cette nature. Champs vides : {} (ancien contrat).
+	var d := {}
+	var t := champ_texte.text.strip_edges() if champ_texte else ""
+	var a := champ_auteur.text.strip_edges() if champ_auteur else ""
+	if nature in NATURES_TEXTE and t != "":
+		d["texte"] = t
+	if nature == "message" and a != "":
+		d["auteur"] = a
+	return d
+
+
+func _suivi_injection() -> Dictionary:
+	## Le retour de la dernière demande de cette scène : envoyée, accusée (ou
+	## refusée) par le pont, puis appliquée (injection.v1 reçue, reliée par
+	## commande_id), avec le jour simulé et les agents touchés quand l'événement
+	## les donne. Fonction pure.
+	if demandes.is_empty():
+		return {"texte": "aucune demande envoyée depuis cette scène", "couleur": DOUX}
+	var d: Dictionary = demandes[-1]
+	var quoi := str(d.get("nature", "")).replace("_", " ")
+	for b in boutons:
+		if b["nature"] == d.get("nature", ""):
+			quoi = b["titre"]
+	if not d.get("envoyee", false):
+		return {"texte": "%s : pas envoyée, pont absent" % quoi, "couleur": ALERTE}
+	var acc = d.get("accuse")
+	if acc == null:
+		return {"texte": "%s : envoyée, en attente de l'accusé du pont" % quoi, "couleur": DOUX}
+	if not acc.get("ok", false):
+		return {"texte": "%s : refusée, %s" % [quoi, _lisible(str(acc.get("texte", "")))], "couleur": ALERTE}
+	var inj = d.get("injection")
+	if inj == null:
+		return {"texte": "%s : accusé reçu (%s), en attente d'application" % [quoi,
+			_lisible(str(acc.get("texte", "")))], "couleur": ENCRE}
+	var t := "%s : appliquée à %s" % [quoi, str(inj.get("t_sim_lisible", "?"))]
+	if inj.get("agents_touches") != null:
+		t += " · %d agents touchés" % int(inj["agents_touches"])
+	if inj.get("statut") != null:
+		t += " · %s" % str(inj["statut"])
+	return {"texte": t, "couleur": VERT}
 
 
 func _lecture(coin: Vector2, largeur: float) -> void:
@@ -1828,9 +2293,13 @@ func _panneau() -> void:
 		_fiche_batiment(selection_batiment, x + 16, y + 28, l - 32, bas)
 		return
 	if agent.is_empty():
-		y = _etat_tendances(x + 16, y + 26, l - 32)
-		y = _legende_panneau(x + 16, y + 14, l - 32)
-		y = _onglets(x + 12, y + 8, l - 24)
+		if _plein():
+			# Plein écran : tendances dans l'en-tête et la courbe, légende sur le campus.
+			y = _onglets(x + 12, y + 10, l - 24) - 6.0
+		else:
+			y = _etat_tendances(x + 16, y + 26, l - 32)
+			y = _legende_panneau(x + 16, y + 14, l - 32)
+			y = _onglets(x + 12, y + 8, l - 24)
 		match onglet:
 			"recit":
 				_recit(x + 16, y + 22, l - 32, bas)
@@ -1843,47 +2312,7 @@ func _panneau() -> void:
 			_:
 				_fil(x + 16, y + 22, l - 32, bas)
 		return
-	y += 30
-	var prenom := _prenom(str(agent.get("nom", "")))
-	_txt(Vector2(x + 16, y), prenom, 19, ENCRE, true)
-	var profil: String = PROFILS.get(agent.get("profil", ""), str(agent.get("profil", "")))
-	_txt(Vector2(x + 26 + _largeur(prenom, 19, true), y), profil, 14, DOUX)
-	y += 22
-	var vs: Dictionary = voisins.get(selection, {})
-	var details := "%s, moteur %s" % [_groupe(str(agent.get("groupe", ""))), agent.get("moteur", "")]
-	if not vs.is_empty():
-		var forts := 0
-		for v in vs:
-			if vs[v] == "fort":
-				forts += 1
-		details += ", %d proches, %d ponts" % [forts, vs.size() - forts]
-	_txt(Vector2(x + 16, y), details, 13, DOUX)
-	if en_3d and not secours:
-		# Décision du 12/12 : dire que la place 3D n'est pas une position simulée.
-		y = _bloc(x + 16, y + 17, l - 32,
-			"place attribuée devant son bâtiment : le moteur ne simule pas l'espace", 9999.0, 2, DOUX, 13) - 16
-	y += 28
-	var cat: String = agent.get("categorie", "aucun_sens")
-	var porte: bool = agent.get("porte", false)
-	_txt(Vector2(x + 16, y), ("porte le ruban" if porte else "ne le porte pas")
-		+ ", pour lui : " + LIBELLES.get(cat, cat), 15, COULEURS.get(cat, ENCRE), true)
-	if agent.get("abandon") != null and not porte:
-		y += 20
-		_txt(Vector2(x + 16, y), "a retiré le ruban qu'il portait (%s)" % str(agent["abandon"]).substr(0, 9),
-			13, RETIRE, true)
-	y += 6
-	if agent.get("termes") != null:
-		y = _croyances(agent, x + 16, y + 18, l - 32)
-		y = _score(agent["termes"], x + 16, y + 14, l - 32)
-		y = _vu(agent, x + 16, y + 8, l - 32)
-		y = _sources(agent, x + 16, y + 6, l - 32, bas)
-	else:
-		y += 16
-		y = _bloc(x + 16, y, l - 32, _lisible(str(agent.get("sens", ""))), bas)
-		y += 8
-		_txt(Vector2(x + 16, y), "dernière décision", 13, DOUX)
-		y += 18
-		y = _bloc(x + 16, y, l - 32, _lisible(str(agent.get("raison", ""))), bas)
+	y = _fiche_agent(agent, x + 16, y + 30, l - 32, bas)
 	y += 10
 	for section in _lignes_memoire(agent):
 		if y > bas - 40:
@@ -1898,6 +2327,98 @@ func _panneau() -> void:
 				ALERTE if section.get("alerte", false) else ENCRE)
 			y += 2
 		y += 6
+
+
+func _identite_agent(a: Dictionary) -> Dictionary:
+	## Ce que la fiche dit d'un étudiant, d'après l'état reçu seulement. Fonction
+	## pure (vérifiée sans dessin) : rien n'est complété quand le flux ne dit rien.
+	var moteur := str(a.get("moteur", "?"))
+	var libelle := _libelle_moteur(moteur)
+	var modele := _modele_de(moteur)
+	var t_moteur := "moteur : " + libelle
+	if moteur != "regles" and modele != "" and not libelle.contains(modele):
+		t_moteur += " (%s)" % modele
+	var maj = a.get("derniere_maj")
+	var t_etat := "état : aucune décision reçue"
+	if not a.get("valide", true):
+		t_etat = "état : dernière réponse inexploitable (incident)"
+	elif maj != null:
+		t_etat = "état : décision valide du %s" % str(maj)
+	var cat := str(a.get("categorie", "aucun_sens"))
+	var sens_texte := _lisible(str(a.get("sens", "")))
+	var raison := _lisible(str(a.get("raison", "")))
+	var regles := moteur == "regles"
+	return {"id": "id %s · %s" % [str(a.get("id", "?")), _groupe(str(a.get("groupe", "")))],
+		"moteur": t_moteur, "etat": t_etat,
+		"ruban": "porte le ruban" if a.get("porte", false) else "ne le porte pas",
+		"sens": "sens personnel : " + LIBELLES.get(cat, cat),
+		"formule": ("« %s »" % sens_texte) if sens_texte != "" else
+			("aucune formulation reçue" if maj != null else ""),
+		"titre_decision": "dernière décision : règle appliquée et adoption perçue" if regles
+			else "dernière décision : justification donnée par le modèle",
+		"raison": raison if raison != "" else ("aucune justification fournie par le moteur"
+			if maj != null else "aucune décision reçue pour l'instant")}
+
+
+func _fiche_agent(agent: Dictionary, x: float, y: float, l: float, bas: float) -> float:
+	## La fiche d'inspection (onglet Agent) : identité, moteur réel (règles, ou
+	## LLM 3B / 7B d'après l'en-tête du run), état, ruban, sens personnel, dernière
+	## décision et sa justification ; la mémoire suit (_lignes_memoire).
+	var id := _identite_agent(agent)
+	var prenom := _prenom(str(agent.get("nom", "")))
+	_txt(Vector2(x, y), prenom, 19, ENCRE, true)
+	var profil: String = PROFILS.get(agent.get("profil", ""), str(agent.get("profil", "")))
+	_txt(Vector2(x + 10 + _largeur(prenom, 19, true), y), profil, 14, DOUX)
+	y += 21
+	var vs: Dictionary = voisins.get(selection, {})
+	var details: String = id["id"]
+	if not vs.is_empty():
+		var forts := 0
+		for v in vs:
+			if vs[v] == "fort":
+				forts += 1
+		details += " · %d proches, %d ponts" % [forts, vs.size() - forts]
+	_txt(Vector2(x, y), _tronquer(details, 13, l), 13, DOUX)
+	y += 18
+	_txt(Vector2(x, y), _tronquer(id["moteur"], 13, l), 13, ENCRE, true)
+	y += 18
+	_txt(Vector2(x, y), _tronquer(id["etat"], 13, l), 13,
+		ALERTE if not agent.get("valide", true) else DOUX)
+	if en_3d and not secours and not _plein():
+		# Décision du 12/12 : dire que la place 3D n'est pas une position simulée.
+		y = _bloc(x, y + 17, l,
+			"place attribuée devant son bâtiment : le moteur ne simule pas l'espace", 9999.0, 2, DOUX, 12) - 16
+	y += 24
+	var cat: String = agent.get("categorie", "aucun_sens")
+	var porte: bool = agent.get("porte", false)
+	_forme_sens(Vector2(x + 6, y - 5), cat, 6.5)
+	_txt(Vector2(x + 18, y), "%s · %s" % [id["ruban"], id["sens"]], 14,
+		COULEURS.get(cat, ENCRE) if porte else ENCRE, true)
+	if agent.get("abandon") != null and not porte:
+		y += 18
+		_txt(Vector2(x, y), "a retiré le ruban porté jusque-là (%s)" % str(agent["abandon"]).substr(0, 9),
+			13, RETIRE, true)
+	y += 6
+	if agent.get("termes") != null:
+		y = _croyances(agent, x, y + 18, l)
+		y = _score(agent["termes"], x, y + 14, l)
+		y = _vu(agent, x, y + 8, l)
+		y = _sources(agent, x, y + 6, l, bas)
+		return y
+	if id["formule"] != "":
+		y += 14
+		y = _bloc(x, y, l, id["formule"], bas, 3)
+	y += 6
+	_txt(Vector2(x, y), id["titre_decision"], 13, DOUX)
+	y += 18
+	y = _bloc(x, y, l, id["raison"], bas, 4,
+		DOUX if id["raison"].begins_with("aucune") else ENCRE)
+	return y
+
+
+func _forme_sens(c: Vector2, cle: String, r := 6.0) -> void:
+	## Le sens, en couleur ET en forme (lisible sans les couleurs).
+	draw_circle(c, r, COULEURS.get(cle, DOUX))
 
 
 func _lignes_memoire(agent: Dictionary) -> Array:
@@ -2238,10 +2759,20 @@ func _journal(x: float, y: float, l: float, bas: float) -> void:
 	draw_rect(rect_filtre, TRAIT, false, 1.0)
 	_txt(rect_filtre.position + Vector2(6, 15), cache, 13, DOUX)
 	y += 18
+	# Filtre « incidents » : ouvert par le compteur de la bande d'état.
+	var filtre := "incidents seulement : %s" % ("oui" if journal_incidents else "non")
+	rect_filtre_incidents = Rect2(x + l - _largeur(filtre, 13) - 13, y - 13, _largeur(filtre, 13) + 13, 20)
+	draw_rect(rect_filtre_incidents, ALERTE if journal_incidents else TRAIT, false, 1.0)
+	_txt(rect_filtre_incidents.position + Vector2(6, 15), filtre, 13, ALERTE if journal_incidents else DOUX)
+	y += 14
 	y = _y_note(x, y, l, journal_depuis) + 2
 	var lignes := []
 	var masquees := 0
 	for e in journal:
+		if journal_incidents:
+			if e["schema"] == "incident.v1":
+				lignes.append(e)
+			continue
 		if not journal_perceptions and e["nature"] == "perception":
 			masquees += 1
 			continue
@@ -2262,6 +2793,8 @@ func _journal(x: float, y: float, l: float, bas: float) -> void:
 		y += 4
 	if journal.is_empty():
 		_txt(Vector2(x, y), "aucun événement reçu depuis la connexion.", 13, DOUX)
+	elif journal_incidents and lignes.is_empty():
+		_txt(Vector2(x, y), "aucun incident dans le Journal reçu.", 13, DOUX)
 
 
 func _criee(x: float, y: float, l: float, bas: float) -> void:

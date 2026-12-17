@@ -54,6 +54,7 @@ const PAS_AGENT := 1.55       # étudiants agrandis : un écart à leur mesure
 const RANG_AGENT := 1.7
 const VITESSE_MARCHE := 5.0
 const DUREE_ECHANGE := 2.2
+const ACCELERATION := 1.2       # mètres de mise en marche et d'arrêt (interpolation)
 const DUREE_VOL := 0.9
 const DUREE_ONDE := 1.2
 const DUREE_SAUT := 0.6
@@ -112,6 +113,12 @@ var survol := ""
 var haute_qualite := true
 var orthographique := true
 var tous_les_noms := false   # tous les prénoms affichés (I) ; sinon au survol et à la sélection
+## Clic sur l'interface posée par-dessus la vue (plein écran) : main.gd le traite
+## et rend vrai ; la vue ne sélectionne alors rien. Callable(event, position) -> bool.
+var interface := Callable()
+## Part de la vue que l'interface ne couvre pas (coordonnées locales, pixels
+## logiques) ; vide : toute la vue. Le cadrage y loge le campus et ses étiquettes.
+var zone_utile := Rect2()
 
 var _rep = null
 var _vp: SubViewport
@@ -168,6 +175,11 @@ var _echelle := 1.0
 var _taille_affichee := Vector2.ZERO
 var _a_cadrer := true      # cadrer dès que la vue a sa taille définitive
 var _premier_cadrage := true
+var _appui_interface := false   # bouton enfoncé sur l'interface : ni glisser ni cliquer
+var _decalage := Vector2.ZERO    # décalage du cadre (fraction de la hauteur vue), zone utile
+var _c_decalage := Vector2.ZERO
+var _noms := []                  # ids dont le prénom est affiché (dessiné par main.gd)
+const HAUT_ETIQUETTE := 48.0     # place réservée au-dessus des toits (étiquette 2D)
 # Ce que la vue a montré, pour les tests : chaque effet vient d'un événement.
 var compteurs := {"marches": 0, "billes": 0, "ondes": 0, "prolongees": 0, "hors_champ": 0, "sauts": 0}
 
@@ -777,14 +789,8 @@ func _batiment(g: String, c: Vector3) -> void:
 	var parvis := _boite(_batiments, Vector3(9.4, 0.05, PARVIS), c + Vector3(0, 0.025, avant + PARVIS / 2.0), _mat(PAVE, 0.9))
 	parvis.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_boites[g] = AABB(c + Vector3(-largeur / 2.0, 0, -PROFONDEUR / 2.0), Vector3(largeur, hauteur + 1.5, PROFONDEUR))
-	var nom := _etiquette(groupes_lisibles.get(g, g.replace("_", " ")), 64, ENCRE)
-	nom.position = c + Vector3(0, hauteur + 2.0, 0)
-	nom.offset = Vector2(0, 50)      # en pixels de police : au-dessus du compte
-	_batiments.add_child(nom)
-	var compte := _etiquette("", 44, Color("#64607a"))
-	compte.position = c + Vector3(0, hauteur + 2.0, 0)
-	_batiments.add_child(compte)
-	_comptes[g] = compte
+	# Nom, effectif et sens du groupe : étiquette 2D dessinée par main.gd au-dessus
+	# du toit (etiquettes_ecran), sur fond sombre, jamais coupée par le bandeau.
 
 
 func _etiquette(texte: String, taille: int, couleur: Color) -> Label3D:
@@ -832,6 +838,9 @@ func _construire_chemins() -> void:
 
 func _placer_camera() -> void:
 	_poser(_c_cible, _c_lacet, _c_tangage, _c_distance)
+	var h := 2.0 * _c_distance * tan(deg_to_rad(_camera.fov / 2.0))
+	_camera.h_offset = _c_decalage.x * h
+	_camera.v_offset = _c_decalage.y * h
 
 
 func _poser(cible: Vector3, lacet: float, tangage: float, distance: float) -> void:
@@ -869,36 +878,65 @@ func _ajuster_etiquettes() -> void:
 			(n as Label3D).pixel_size = float(n.get_meta("pixel_base")) * f
 
 
+func _zone_vp() -> Rect2:
+	## La zone utile en pixels du viewport (toute la vue si zone_utile est vide).
+	var taille := Vector2(_vp.size)
+	if zone_utile.size == Vector2.ZERO:
+		return Rect2(Vector2.ZERO, taille)
+	return Rect2(zone_utile.position * _echelle, zone_utile.size * _echelle).intersection(
+		Rect2(Vector2.ZERO, taille))
+
+
+func _emprise_ecran() -> Rect2:
+	## Ce qu'il faut voir, projeté : l'emprise utile du campus, plus la place des
+	## étiquettes 2D au-dessus des toits (HAUT_ETIQUETTE pixels logiques).
+	var boite := Rect2(_camera.unproject_position(_campus.get_endpoint(0)), Vector2.ZERO)
+	for i in 8:
+		boite = boite.expand(_camera.unproject_position(_campus.get_endpoint(i)))
+	for g in _boites:
+		var b: AABB = _boites[g]
+		var p := _camera.unproject_position(Vector3(b.get_center().x, b.end.y + 0.4, b.get_center().z))
+		boite = boite.expand(p - Vector2(0, HAUT_ETIQUETTE * _echelle))
+	return boite
+
+
 func _cadrer() -> void:
-	## Vue d'ensemble : plongée à 40°, orientée à 18°, et le cadre le plus
-	## serré qui fait tenir l'emprise utile du campus dans la vue, avec une marge.
+	## Vue d'ensemble : plongée à 40°, orientée à 18°, et le cadre le plus serré
+	## qui fait tenir l'emprise utile du campus ET ses étiquettes dans la zone
+	## utile, avec une marge ; puis le cadre est recentré sur cette zone par un
+	## décalage d'objectif (h_offset, v_offset), sans tourner la caméra.
 	if _camera == null or not _camera.is_inside_tree() or _campus.size == Vector3.ZERO:
 		return
 	_suivi = false
 	_cible = _campus.get_center() * Vector3(1, 0, 1)
 	_lacet = deg_to_rad(LACET)
 	_tangage = deg_to_rad(TANGAGE)
-	var taille := Vector2(_vp.size)
+	var zone := _zone_vp()
 	var garde := _camera.global_transform
 	var garde_taille := _camera.size
+	var garde_h := _camera.h_offset
+	var garde_v := _camera.v_offset
+	_camera.h_offset = 0.0
+	_camera.v_offset = 0.0
 	var d := 12.0
+	var emprise := Rect2()
 	while d < 260.0:
 		_poser(_cible, _lacet, _tangage, d)
-		var dedans := true
+		var derriere := false
 		for i in 8:
-			var coin := _campus.get_endpoint(i)
-			if _camera.is_position_behind(coin):
-				dedans = false
+			if _camera.is_position_behind(_campus.get_endpoint(i)):
+				derriere = true
+		if not derriere:
+			emprise = _emprise_ecran()
+			if emprise.size.x <= zone.size.x * 0.96 and emprise.size.y <= zone.size.y * 0.95:
 				break
-			var p := _camera.unproject_position(coin)
-			if p.x < taille.x * 0.02 or p.x > taille.x * 0.98 or p.y < taille.y * 0.03 or p.y > taille.y * 0.97:
-				dedans = false
-				break
-		if dedans:
-			break
 		d += 0.5
+	var ecart := zone.get_center() - emprise.get_center()
+	_decalage = Vector2(-ecart.x, ecart.y) / maxf(1.0, float(_vp.size.y))
 	_camera.global_transform = garde
 	_camera.size = garde_taille
+	_camera.h_offset = garde_h
+	_camera.v_offset = garde_v
 	_distance = d
 	if _premier_cadrage:
 		_premier_cadrage = false
@@ -906,6 +944,7 @@ func _cadrer() -> void:
 		_c_lacet = _lacet
 		_c_tangage = _tangage
 		_c_distance = _distance
+		_c_decalage = _decalage
 		_placer_camera()
 	_reveiller()
 
@@ -970,6 +1009,21 @@ func etat_camera() -> Dictionary:
 
 
 func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and interface.is_valid():
+		var bi := event as InputEventMouseButton
+		if bi.pressed and bi.button_index == MOUSE_BUTTON_LEFT:
+			_appui_interface = false
+		# Position de l'événement (pas celle du curseur) dans le repère de la scène.
+		var ou: Vector2 = get_global_transform() * bi.position
+		if (bi.pressed or _appui_interface) and interface.call(bi, ou):
+			_appui_interface = bi.pressed and bi.button_index == MOUSE_BUTTON_LEFT
+			accept_event()
+			return
+		if not bi.pressed and bi.button_index == MOUSE_BUTTON_LEFT:
+			_appui_interface = false
+	if event is InputEventMouseMotion and _appui_interface:
+		accept_event()
+		return
 	if event is InputEventMouseButton:
 		var b := event as InputEventMouseButton
 		if b.button_index == MOUSE_BUTTON_WHEEL_UP and b.pressed:
@@ -1151,6 +1205,40 @@ func _position(id: String) -> Vector3:
 	return _places.get(id, Vector3.ZERO)
 
 
+func _ecran(v: Vector3) -> Vector2:
+	## Un point du monde en coordonnées de la scène principale (pixels logiques).
+	return position + _camera.unproject_position(v) / _echelle
+
+
+func etiquettes_ecran() -> Array:
+	## Ancre à l'écran de l'étiquette de chaque bâtiment (au-dessus du toit).
+	## Le texte est composé par main.gd depuis l'état ; ici, la seule géométrie.
+	var r := []
+	if _camera == null or not is_visible_in_tree():
+		return r
+	for g in _boites:
+		var b: AABB = _boites[g]
+		var haut := Vector3(b.get_center().x, b.end.y + 0.4, b.get_center().z)
+		if not _camera.is_position_behind(haut):
+			r.append({"groupe": g, "pos": _ecran(haut)})
+	return r
+
+
+func noms_ecran() -> Array:
+	## Prénoms affichés (survol, sélection, ou tous avec I), à suivre la tête.
+	var r := []
+	if _camera == null or not is_visible_in_tree():
+		return r
+	for id in _noms:
+		if not _perso.has(id) or _hors_champ.has(id):
+			continue
+		var p: Node3D = _perso[id]
+		var tete := p.position + Vector3(0, 2.45 * p.scale.y, 0)
+		if not _camera.is_position_behind(tete):
+			r.append({"id": id, "nom": p.nom.text, "pos": _ecran(tete)})
+	return r
+
+
 func place_de(id: String) -> Vector3:
 	## Place attribuée (pour les tests et la fiche) : pas une position simulée.
 	return _places.get(id, Vector3.INF)
@@ -1219,6 +1307,7 @@ func _process(delta: float) -> void:
 	_c_lacet = lerpf(_c_lacet, _lacet, k)
 	_c_tangage = lerpf(_c_tangage, _tangage, k)
 	_c_distance = lerpf(_c_distance, _distance, k)
+	_c_decalage = _c_decalage.lerp(_decalage, k)
 	_placer_camera()
 	_animer(delta)
 	if _sale:
@@ -1288,7 +1377,11 @@ func _marcher(id: String, delta: float) -> Vector3:
 	var p = _perso[id]
 	var longueur: float = m["longueur"]
 	if m["t"] < longueur:
-		m["t"] = minf(longueur, m["t"] + VITESSE_MARCHE * delta)
+		# Interpolation : départ et arrivée en douceur sur ACCELERATION mètres,
+		# allure constante entre les deux. Le trajet reste celui des rues.
+		var bord := minf(m["t"], longueur - m["t"])
+		var allure := clampf(0.3 + 0.7 * bord / ACCELERATION, 0.3, 1.0)
+		m["t"] = minf(longueur, m["t"] + VITESSE_MARCHE * allure * delta)
 	elif m["pause"] > 0.0 and not m["retour"]:
 		m["pause"] -= delta
 		_echanges[m["vers"]] = {"avec": id, "reste": 0.2}
@@ -1304,12 +1397,13 @@ func _marcher(id: String, delta: float) -> Vector3:
 		return _places[id]
 	var ici: Array = _le_long(m["chemin"], m["t"])
 	var dir: Vector3 = ici[1]
+	var tourner := 1.0 - exp(-12.0 * delta)   # tourne aux angles, sans pivot sec
 	if m["t"] < longueur:
-		p.rotation.y = atan2(dir.x, dir.z)
+		p.rotation.y = lerp_angle(p.rotation.y, atan2(dir.x, dir.z), tourner)
 		p.marcher(m["t"])
 	else:
 		var vers := _position(m["vers"]) - (ici[0] as Vector3)
-		p.rotation.y = atan2(vers.x, vers.z)
+		p.rotation.y = lerp_angle(p.rotation.y, atan2(vers.x, vers.z), tourner)
 		p.echanger(_t)
 	return ici[0]
 
@@ -1337,10 +1431,16 @@ func _colorer() -> void:
 		_vu[id] = aspect
 		var p = _perso[id]
 		p.montrer(c, a.get("porte", false), a.get("valide", true), estompe, abandon)
-		p.nom.visible = nom_visible
-	for g in totaux:
-		if _comptes.has(g):
-			(_comptes[g] as Label3D).text = "%d/%d portent" % [int(porteurs.get(g, 0)), int(totaux[g])]
+		p.nom.visible = false      # prénom : étiquette 2D sur fond sombre (noms_ecran)
+	_noms = []
+	for a in etat.get("agents", []):
+		var id: String = a["id"]
+		if not _perso.has(id):
+			continue
+		var estompe: bool = selection != "" and id != selection \
+			and not _rep.voisins.get(selection, {}).has(id)
+		if id == survol or id == selection or (tous_les_noms and not estompe):
+			_noms.append(id)
 	_anneau_selection.visible = selection != "" and _perso.has(selection)
 	if selection_batiment != "" and _boites.has(selection_batiment):
 		var b: AABB = _boites[selection_batiment]
