@@ -13,7 +13,7 @@ et un contexte commun.
 """
 from collections import Counter
 
-from .contrat import SENS
+from .contrat import SENS, SENS_V2
 
 # Plafonds de memoire, comptes SEPAREMENT. Avec un plafond commun de 12, une
 # pionniere (deux decisions par jour) perdait un echange au bout de 6 jours,
@@ -38,6 +38,7 @@ class Monde:
         p = perception or {}
         self.poids_groupe = p.get("poids_groupe", 0.4)
         self.poids_campus = p.get("poids_campus", 0.6)
+        self.version_ephemere = None   # "v2" : V2 d'Ephemere (categorie "autre" comptee)
         self.fil = []          # messages du reseau interne, tries par temps simule
         self.historique = []   # un point d'indicateurs par releve
 
@@ -163,9 +164,10 @@ class Monde:
         n = len(self.agents) or 1
         cats = Counter(a["categorie"] for a in self.agents.values())
         dominant, nb = cats.most_common(1)[0]
+        liste = SENS_V2 if self.version_ephemere == "v2" else SENS
         return {
             "taux_adoption": self.taux_adoption(),
-            "repartition_sens": {s: cats.get(s, 0) for s in SENS},
+            "repartition_sens": {s: cats.get(s, 0) for s in liste},
             "sens_dominant": dominant,
             "part_sens_dominant": nb / n,
             "porteurs": self.porteurs(),

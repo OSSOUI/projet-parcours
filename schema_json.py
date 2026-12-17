@@ -54,6 +54,12 @@ NON_EXPRIME = [
     "champ (float, null) : le contrat refuse l'entier JSON (5), le schema l'accepte",
     "champ entier : le contrat refuse 5.0, le schema l'accepte (JSON Schema : 5.0 est un entier)",
 ]
+# 1.12.0 (V2 d'Ephemere) : ce que le schema de cette version ne dit pas.
+NON_EXPRIME_1_12 = [
+    "decision.v1 : categorie autre seulement si l'evenement porte sens_libre (le schema l'admet toujours)",
+    "indicateurs.v1 : sens_dominant autre seulement si la repartition compte autre",
+    "decision.v1 : sens_libre de 15 mots au plus",
+]
 SENS = sorted(contrat.SENS)
 
 
@@ -78,17 +84,21 @@ def nullable(regle):
 
 
 # Regles en plus du type, par (schema, champ). Toutes viennent de contrat.verifier.
-def regles_champs():
+def regles_champs(v2=False):
     enum_sens = {"enum": SENS}
+    # 1.12 : "autre" admis pour decision.v1 et indicateurs.v1 (runs V2). La condition
+    # exacte (seulement avec sens_libre, ou "autre" dans la repartition) n'est pas
+    # exprimee ici : voir x-ephemere.non_exprime.
+    enum_v2 = {"enum": sorted(contrat.SENS_V2)} if v2 else enum_sens
     r = {
-        ("decision.v1", "categorie"): enum_sens,
+        ("decision.v1", "categorie"): enum_v2,
         ("decision.v2", "categorie"): enum_sens,
         ("decision.v2", "sens_percu"): enum_sens,
         ("replique.v1", "categorie"): nullable(enum_sens),
         ("ombre.v1", "masque"): {"enum": list(contrat.MASQUES_OMBRE)},
         ("ombre.v1", "categorie"): nullable(enum_sens),
         ("ombre.v1", "reel_categorie"): enum_sens,
-        ("indicateurs.v1", "sens_dominant"): enum_sens,
+        ("indicateurs.v1", "sens_dominant"): enum_v2,
         ("run.v2", "modele_social"): {"enum": list(contrat.MODELES_SOCIAUX)},
         ("narration.v1", "statut"): {"enum": list(contrat.STATUTS_NARRATION)},
         ("narration.v1", "affirmations"): {"items": {
@@ -128,13 +138,21 @@ def schema_archive():
     return s
 
 
-def generer():
-    regles = regles_champs()
+def generer(version=None):
+    """Schema d'une version publiee du contrat (defaut : VERSION_CONTRAT, 1.11.0).
+    1.12.0 (V2 d'Ephemere) : les memes tables, plus contrat.AJOUTS_1_12."""
+    version = version or contrat.VERSION_CONTRAT
+    if version not in (contrat.VERSION_CONTRAT, contrat.VERSION_CONTRAT_V2):
+        raise SystemExit(f"version de contrat sans schema : {version}")
+    v2 = version == contrat.VERSION_CONTRAT_V2
+    regles = regles_champs(v2)
     defs = {}
     for nom in sorted(contrat.CORPS):
         corps = contrat.CORPS[nom]
         props = {}
-        for champ, attendu in {**corps, **contrat.FACULTATIFS.get(nom, {})}.items():
+        facultatifs = {c: t for c, t in contrat.FACULTATIFS.get(nom, {}).items()
+                       if v2 or c not in contrat.AJOUTS_1_12.get(nom, ())}
+        for champ, attendu in {**corps, **facultatifs}.items():
             props[champ] = {**type_json(attendu), **regles.get((nom, champ), {})}
         # parametres et archive : dictionnaires fermes, quel que soit le schema (verifier()).
         props.setdefault("parametres", {})
@@ -147,13 +165,14 @@ def generer():
     enveloppe["seq"] = {"type": "integer", "minimum": 0}
     return {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "$id": f"https://ephemere.local/schemas/evenements-{contrat.VERSION_CONTRAT}.schema.json",
-        "title": f"Evenements d'Ephemere, contrat {contrat.VERSION_CONTRAT} (regime 1.x)",
+        "$id": f"https://ephemere.local/schemas/evenements-{version}.schema.json",
+        "title": f"Evenements d'Ephemere, contrat {version} (regime 1.x)",
         "description": ("Genere depuis ephemere/contrat.py par schema_json.py ; ne pas modifier a la "
                         "main. Identifiant d'un evenement : run#seq. La reference reste "
                         "contrat.verifier (voir x-ephemere.non_exprime)."),
-        "x-ephemere": {"version_contrat": contrat.VERSION_CONTRAT, "regime": "1.x",
-                       "identifiant": "run#seq", "non_exprime": NON_EXPRIME,
+        "x-ephemere": {"version_contrat": version, "regime": "1.x",
+                       "identifiant": "run#seq",
+                       "non_exprime": NON_EXPRIME + (NON_EXPRIME_1_12 if v2 else []),
                        "schemas_observateur": list(contrat.SCHEMAS_OBSERVATEUR)},
         "type": "object",
         "required": sorted(contrat.ENVELOPPE),
@@ -252,8 +271,10 @@ def main():
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument("--ecrire", action="store_true")
     g.add_argument("--verifier", action="store_true")
+    p.add_argument("--version", default=None,
+                   help="version du contrat (defaut VERSION_CONTRAT ; 1.12.0 pour la V2)")
     args = p.parse_args()
-    chemin, attendu = chemin_schema(), texte(generer())
+    chemin, attendu = chemin_schema(args.version), texte(generer(args.version))
     if args.ecrire:
         if os.path.exists(chemin):
             with open(chemin, encoding="utf-8") as f:

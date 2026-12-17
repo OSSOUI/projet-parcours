@@ -175,6 +175,11 @@
         "llm_petit": 30,
         "regles": 0
       }
+    },
+    "memoire_sens": {
+      "commentaire": "Lot 4.2, actif par defaut en V2 : chaque agent LLM voit, dans ses souvenirs, ce que le ruban a voulu dire pour lui jour apres jour (sa derniere description libre de chaque jour), sur les `jours` derniers jours.",
+      "actif": true,
+      "jours": 5
     }
   }
 }

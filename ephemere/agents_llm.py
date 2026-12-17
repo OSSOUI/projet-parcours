@@ -13,7 +13,7 @@ incident.v1. Le taux de sortie de role devient un resultat du rapport.
 """
 import re
 
-from .contrat import SENS, normaliser_categorie
+from .contrat import SENS, SENS_LIBRE_MAX_MOTS, SENS_V2, normaliser_categorie
 
 SYSTEME = """Tu es un etudiant de la cite universitaire de Tessaline.
 Tu restes dans ton personnage du debut a la fin.
@@ -98,6 +98,37 @@ DEFINITIONS_SENS = {
 }
 DEFINITIONS = {"courtes": SENS, "nettes": DEFINITIONS_SENS}
 
+# V2 (lot 4.1) : la description libre d'abord, la categorie ensuite et
+# facultative, avec "autre" (contrat.SENS_V2). Le debut de la consigne est celui
+# de la V1, mot pour mot ; seule la partie qui decrit le JSON change.
+_DEBUT_CONSIGNE = CONSIGNE[:CONSIGNE.index("Reponds par un objet JSON")]
+CONSIGNE_V2 = _DEBUT_CONSIGNE + """Reponds par un objet JSON avec ces champs, dans cet ordre :
+
+"sens_libre" : ce que le ruban veut dire pour toi aujourd'hui, avec tes mots a
+toi, en 15 mots au plus. Ecris-le en premier, avant tout le reste.
+
+"porte" : true si tu as le ruban au poignet a partir de maintenant, false si tu
+ne l'as pas. C'est ton geste, pas ton avis.
+
+"categorie" : facultatif. Si l'une de ces valeurs correspond a ce que tu as ecrit
+dans "sens_libre", copie-la exactement ; si aucune ne convient, ecris "autre" ;
+tu peux aussi ne pas mettre ce champ.
+{categories}
+
+"publication" : ce que tu ecris sur le reseau interne, avec tes mots a toi,
+ou "" si tu n'as rien a dire aujourd'hui.
+
+"destinataire" : le prenom d'une personne a qui tu t'adresses, ou "".{voisins}
+
+"raison" : pourquoi tu as fait ce geste. Une phrase courte, en "je".
+
+Attention : "porte" et "raison" doivent dire la meme chose. Si tu ecris que tu
+veux le mettre, alors "porte" vaut true. Si tu ecris que tu le refuses, alors
+"porte" vaut false.
+
+N'utilise aucune phrase de cette consigne dans tes reponses : ecris les tiennes.
+Reponds uniquement par ton objet JSON, sans aucun texte avant ni apres."""
+
 
 def lister_sens(definitions):
     """Le bloc des six sens, tel que le prompt et le schema le donnent."""
@@ -137,6 +168,16 @@ def schema_replique(definitions=SENS):
 
 
 SCHEMA_DECISION = schema_decision()
+# V2 : sens_libre exige, categorie facultative (liste V2, avec "autre").
+SCHEMA_DECISION_V2 = {
+    "type": "object",
+    "properties": {"sens_libre": {"type": "string"}, "porte": {"type": "boolean"},
+                   "categorie": {"type": "string", "enum": list(SENS_V2),
+                                 "description": lister_sens(SENS_V2)},
+                   **{c: {"type": "string"} for c in ("publication", "destinataire", "raison")}},
+    "required": ["sens_libre", "porte", "publication", "destinataire", "raison"],
+    "additionalProperties": False,
+}
 SCHEMA_REPLIQUE = schema_replique()
 _TYPES = {"object": dict, "string": str, "boolean": bool}
 
@@ -275,7 +316,7 @@ _FRANCAIS = {
 }
 
 
-def detecter_derive(reponse):
+def detecter_derive(reponse, sens=SENS):
     """Renvoie (nature, details) si la reponse deraille, sinon (None, None).
 
     La categorie est d'abord ramenee a la liste fermee quand il ne s'agit que
@@ -294,7 +335,7 @@ def detecter_derive(reponse):
         return "json_illisible", {"type": type(reponse).__name__}
     if not isinstance(reponse.get("porte"), bool):
         return "champ_porte_invalide", {"recu": repr(reponse.get("porte"))[:80]}
-    if reponse.get("categorie") not in SENS:
+    if reponse.get("categorie") not in sens:
         return "categorie_hors_liste", {"recu": repr(reponse.get("categorie"))[:80]}
     texte = " ".join(str(reponse.get(k, "")) for k in ("sens", "raison", "publication"))
     mots = [m.lower() for m in _MOTS.findall(texte)]
@@ -332,6 +373,39 @@ MASQUES = ("sans_discours", "sans_social", "sans_souvenirs")
 MASQUES_SOCIAUX = ("sans_discours", "sans_social")
 INCONNU_GROUPE = "tu ne sais pas qui le porte"
 INCONNU_CAMPUS = "tu ne sais pas ce qui se passe sur le campus"
+
+
+def preparer_v2(reponse):
+    """Reponse V2 (lot 4.1) ramenee a la forme que detecter_derive lit.
+
+    sens_libre : texte libre, coupe a 15 mots ; il sert aussi de "sens" (le champ
+    de decision.v1). Categorie absente, nulle ou vide : "autre", et
+    categorie_omise = True. Renvoie (reponse, nature, details) : nature
+    "sens_libre_absent" si la description manque, None sinon.
+    """
+    if not isinstance(reponse, dict):
+        return reponse, None, None
+    libre = reponse.get("sens_libre")
+    if not isinstance(libre, str) or not libre.strip():
+        return reponse, "sens_libre_absent", {"recu": repr(libre)[:80]}
+    mots = libre.split()
+    reponse["_sens_libre_tronque"] = len(mots) > SENS_LIBRE_MAX_MOTS
+    reponse["sens_libre"] = " ".join(mots[:SENS_LIBRE_MAX_MOTS])
+    reponse["sens"] = reponse["sens_libre"]
+    cat = reponse.get("categorie")
+    reponse["categorie_omise"] = cat is None or (isinstance(cat, str) and not cat.strip())
+    if reponse["categorie_omise"]:
+        reponse["categorie"] = "autre"
+    elif isinstance(cat, str) and cat.strip().lower() == "autre":
+        reponse["categorie"] = "autre"
+    return reponse, None, None
+
+
+def historique_sens(agent, jours):
+    """V2 (lot 4.2) : ce que le ruban a voulu dire pour l'agent, jour apres jour
+    (sa derniere description de chaque jour), sur les `jours` derniers jours."""
+    h = agent.get("historique_sens") or []
+    return h[-jours:] if jours else []
 
 
 def choisir_souvenirs(agent, limite_recents=4):
@@ -432,6 +506,9 @@ class DecideurLLM:
             raise ValueError(f"variante de prompt inconnue : {variante}")
         self.variante = variante   # "v1" : prompt de reference, inchange ; "v2" : branche v2
         self.systeme = SYSTEME_V2 if variante == "v2" else SYSTEME
+        self.consigne = CONSIGNE_V2 if variante == "v2" else CONSIGNE
+        # V2 (lot 4.2) : jours d'historique du sens montres a l'agent ; 0 = aucun.
+        self.jours_sens = 0
         self.client = client
         self.memoire_sens = memoire_sens   # variante experimentale, False dans la reference
         self.taille = taille
@@ -441,6 +518,8 @@ class DecideurLLM:
         self.definitions = DEFINITIONS[definitions]
         courtes = definitions == "courtes"
         self.schema_decision = SCHEMA_DECISION if courtes else schema_decision(self.definitions)
+        if variante == "v2":
+            self.schema_decision = SCHEMA_DECISION_V2
         self.schema_replique = SCHEMA_REPLIQUE if courtes else schema_replique(self.definitions)
         # Mode synchrone : C6 compte aussi un message du pas meme (controler_c6).
         # Le simulateur le fixe ; il ne change ni le prompt ni la decision.
@@ -530,7 +609,15 @@ class DecideurLLM:
                     "categorie": agent["categorie"]},
         }
         perception["violations_c6"] = controler_c6(perception, t_sim, self.simultane)
-        consigne = CONSIGNE.format(
+        histo = historique_sens(agent, self.jours_sens) if self.variante == "v2" else []
+        if histo:
+            perception["vue"]["historique_sens"] = histo
+        texte_souvenirs = souvenirs(agent, choisis=choisis, avec_sens=self.memoire_sens)
+        if histo and masque != "sans_souvenirs":
+            texte_souvenirs += ("\n- ce que le ruban voulait dire pour toi, jour apres jour : "
+                                + " ; ".join(f"jour {h['jour']} : \"{h['sens_libre']}\""
+                                             for h in histo))
+        consigne = self.consigne.format(
             nom=agent["nom"], profil=agent["profil"].replace("_", " "), groupe=groupe,
             personnalite=agent.get("personnalite", ""),
             date=horloge_lisible,
@@ -546,9 +633,9 @@ class DecideurLLM:
             messages="\n".join(
                 f"- {m['nom_auteur']} : {m['texte']}" for m in messages
             ) or "- (rien de nouveau)",
-            souvenirs=souvenirs(agent, choisis=choisis, avec_sens=self.memoire_sens),
+            souvenirs=texte_souvenirs,
             etat="portes" if agent["porte"] else "ne portes pas",
-            categories=lister_sens(self.definitions),
+            categories=lister_sens(SENS_V2 if self.variante == "v2" else self.definitions),
             voisins=(" Dans ton groupe il y a : "
                      + ", ".join(a["nom"] for a in pairs[:5]) + ".")
                     if pairs else "",
@@ -565,7 +652,15 @@ class DecideurLLM:
         brut = getattr(self.client, "dernier_brut", None)
         # Mot pour mot, sans troncature (P6) : le rejeu la rend telle quelle.
         perception["reponse_brute"] = None if brut is None else str(brut)
-        nature, details = detecter_derive(reponse)
+        v2 = self.variante == "v2"
+        if v2:
+            reponse, nature, details = preparer_v2(reponse)
+            if nature is None:
+                nature, details = detecter_derive(reponse, SENS_V2)
+            if isinstance(reponse, dict) and reponse.pop("_sens_libre_tronque", False):
+                perception["sens_libre_tronque"] = True
+        else:
+            nature, details = detecter_derive(reponse)
         if nature is None and self.structure:
             ecarts = valider(reponse, self.schema_decision)
             if ecarts:
@@ -589,9 +684,12 @@ class DecideurLLM:
                     "valide": False, "moteur": self.taille,
                     "incident": {"nature": nature, "details": details},
                     "mesure": mesure, "perception": perception,
-                    "recuperation": {"requete": requete, "resultats": documents}}
+                    "recuperation": {"requete": requete, "resultats": documents},
+                    **({"sens_libre": None} if v2 else {})}
 
         return {"porte": reponse["porte"],
+                **({"sens_libre": reponse["sens_libre"],
+                    "categorie_omise": bool(reponse["categorie_omise"])} if v2 else {}),
                 "categorie": reponse["categorie"],
                 "sens": str(reponse.get("sens", ""))[:300],
                 "raison": str(reponse.get("raison", ""))[:300],

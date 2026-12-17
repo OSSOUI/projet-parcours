@@ -51,7 +51,14 @@ class ClientSimule:
                    "raison": "je verrai bien demain",
                    "publication": "", "destinataire": ""}
         if "sens_libre" in consigne:
+            # V2 : description libre ; categorie parfois "autre", parfois omise.
             reponse["sens_libre"] = SENS_LIBRES[self._h(cle, "libre") % len(SENS_LIBRES)]
+            choix = CATEGORIES + ["autre", None]
+            cat = choix[self._h(cle, "cat") % len(choix)]
+            if cat is None:
+                del reponse["categorie"]
+            else:
+                reponse["categorie"] = cat
         self.dernier_brut = json.dumps(reponse, ensure_ascii=False)
         return dict(reponse)
 

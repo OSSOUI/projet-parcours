@@ -22,7 +22,7 @@ from ephemere import population
 from ephemere.agents_llm import CONSIGNE, MASQUES, SYSTEME, DecideurLLM
 from ephemere import commandes as cmd
 from ephemere.rag import Base
-from ephemere.contrat import VERSION_CONTRAT
+from ephemere.contrat import VERSION_CONTRAT, VERSION_CONTRAT_V2
 from ephemere.horloge import MINUTES_PAR_JOUR, Echeancier, Horloge
 from ephemere.journal import Journal, JournalExistant, nom_libre
 from ephemere.monde import Monde, memoriser
@@ -33,6 +33,7 @@ RACINE = os.path.dirname(os.path.abspath(__file__))
 # Empreinte du prompt de decision : deux runs qui la partagent ont pose la meme
 # question au modele. Une consigne retouchee change l'empreinte (reproductibilite).
 EMPREINTE_PROMPT = hashlib.sha256((SYSTEME + CONSIGNE).encode("utf-8")).hexdigest()[:12]
+
 
 
 def reserver_nom(nom, dossier=None):
@@ -47,6 +48,17 @@ def reserver_nom(nom, dossier=None):
                   autres=(".direct.jsonl", ".archive.json"))
     except JournalExistant as e:
         raise SystemExit(str(e))
+
+
+def version_ephemere(config):
+    """« v2 » pour une configuration de la V2 d'Ephemere (bloc ephemere_v2), None sinon."""
+    return "v2" if config.get("ephemere_v2") else None
+
+
+def jours_memoire_sens(config):
+    """V2 (lot 4.2) : jours d'historique du sens montres aux agents LLM ; 0 = aucun."""
+    bloc = (config.get("ephemere_v2") or {}).get("memoire_sens") or {}
+    return int(bloc.get("jours", 0)) if bloc.get("actif") else 0
 
 
 def variante_prompt(config):
@@ -97,6 +109,12 @@ def fabriquer_decideurs(agents, args, config, base=None, client=None):
         return {a["id"]: regles for a in agents}, None
 
     tailles = sorted({a["moteur"] for a in agents if a["moteur"] != "regles"})
+    if tailles and variante_prompt(config) == "v2" and (getattr(args, "ombres", None)
+                                                        or getattr(args, "conversation", 0)):
+        # Les ombres et les repliques lisent la liste fermee V1 (six sens) : pas
+        # adaptees a la decision V2 (sens_libre, "autre"). Refus explicite.
+        raise SystemExit("--ombres et --conversation ne sont pas adaptes au prompt V2 "
+                         "(sens libre, categorie autre) : non disponibles en V2.")
     moteurs = {"regles": regles}
     if not tailles:
         client = None
@@ -117,6 +135,7 @@ def fabriquer_decideurs(agents, args, config, base=None, client=None):
                                           memoire_sens=getattr(args, "memoire_sens", False),
                                           variante=variante_prompt(config))
             moteurs[taille].simultane = getattr(args, "mode", None) == "synchrone"
+            moteurs[taille].jours_sens = jours_memoire_sens(config)
             print(f"  {taille:10s} -> {modeles[taille]}")
     return {a["id"]: moteurs[a["moteur"]] for a in agents}, client
 
@@ -210,11 +229,19 @@ def enregistrer(journal, monde, agent, d, horloge, dialogue=None):
     latence = (d.get("mesure") or {}).get("latence_s") if llm else None
     perception = d.get("perception")
     brut = (perception or {}).get("reponse_brute") if llm else None
+    # V2 (lot 4.1, contrat 1.12) : sens_libre sur toute decision du run, null pour
+    # un agent a regles ou une decision inexploitable ; categorie_omise si le
+    # modele n'a pas donne de categorie.
+    v2 = {}
+    if getattr(monde, "version_ephemere", None) == "v2":
+        v2 = {"sens_libre": d.get("sens_libre")}
+        if "categorie_omise" in d:
+            v2["categorie_omise"] = d["categorie_omise"]
     ecrit = journal.ecrire("decision.v1", agent=agent["id"], porte=d["porte"],
                            categorie=d["categorie"], sens=d["sens"], raison=d["raison"],
                            moteur=agent["moteur"], valide=d["valide"],
                            t_decision=t_dec, t_effet=horloge.minutes, latence_s=latence,
-                           reflexion_min=horloge.minutes - t_dec, reponse_brute=brut)
+                           reflexion_min=horloge.minutes - t_dec, reponse_brute=brut, **v2)
     if ecrit is None:
         # Ce qui a ete vu et recu reste trace (perception, reponse brute), sans effet.
         _non_conforme(journal, agent["id"], "decision.v1", t_dec, latence_s=latence)
@@ -260,6 +287,13 @@ def appliquer(agent, d, monde, horloge):
     agent["porte"] = d["porte"]
     agent["categorie"] = d["categorie"]
     agent["sens"] = d["sens"]
+    if d.get("sens_libre"):
+        # V2 (lot 4.2) : historique quotidien du sens, la derniere description du jour.
+        agent["sens_libre"] = d["sens_libre"]
+        jour = horloge.minutes // MINUTES_PAR_JOUR + 1
+        h = [x for x in agent.get("historique_sens", []) if x["jour"] != jour]
+        agent["historique_sens"] = h + [{"jour": jour, "sens_libre": d["sens_libre"],
+                                         "categorie": d["categorie"]}]
     agent["derniere_decision"] = horloge.minutes
     agent["memoire"] = memoriser(agent["memoire"], {
         "genre": "decision",
@@ -682,6 +716,7 @@ def executer_v1(args, dossier=None, client=None, ecoute=None, entete_archive=Non
     # V2 (lot 2) : perception imparfaite, seulement si la configuration la demande.
     from ephemere.perception_v2 import PerceptionV2
     monde.perception_v2 = PerceptionV2.depuis_config(config, args.graine)
+    monde.version_ephemere = version_ephemere(config)
     # V2 (lot 3) : duree simulee des decisions fixee par la configuration.
     args.temps_decision_v2 = lire_temps_decision(config, agents)
     horloge = Horloge(0)
@@ -715,7 +750,8 @@ def executer_v1(args, dossier=None, client=None, ecoute=None, entete_archive=Non
         journal.ecrire("run.v2", mode=args.mode, nb_agents=len(agents),
                        graine=args.graine, jours=args.jours,
                        config=os.path.basename(args.config),
-                       version_contrat=VERSION_CONTRAT,
+                       version_contrat=(VERSION_CONTRAT_V2 if version_ephemere(config)
+                                        else VERSION_CONTRAT),
                        modele_social="v1.1" if args.lassitude_suiveurs else "v1",
                        corpus=os.path.basename(os.path.normpath(args.corpus)),
                        graine_llm=bool(client),
@@ -724,7 +760,10 @@ def executer_v1(args, dossier=None, client=None, ecoute=None, entete_archive=Non
                        conversation={"par_jour": args.conversation if client else 0,
                                      "repliques": args.repliques},
                        ombres=list(args.ombres) if client else [],
-                       memoire_sens=bool(args.memoire_sens and client),
+                       memoire_sens=bool((args.memoire_sens or jours_memoire_sens(config))
+                                         and client),
+                       **({"version_ephemere": version_ephemere(config)}
+                          if version_ephemere(config) else {}),
                        temperature=client.temperature if client else None,
                        empreinte_prompt=EMPREINTE_PROMPT,
                        modeles=client.empreintes() if client else None,
@@ -764,7 +803,6 @@ def executer_v1(args, dossier=None, client=None, ecoute=None, entete_archive=Non
                        appels_ombres=getattr(args, "appels_ombres", 0))
         ecrits, rejets, chemin = journal.nb_ecrits, journal.nb_rejets, journal.chemin
     args.telemetrie.fermer()
-
     print(f"\n{ecrits} evenements conformes, {rejets} rejetes, {incidents} incidents d'agent")
     if bilan["appels"]:
         print(f"Appels LLM : {bilan['appels']}, "
