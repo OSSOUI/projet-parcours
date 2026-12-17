@@ -42,7 +42,8 @@ git checkout v2
 # un run isolé (configuration A : V2 complète)
 python3 simuler.py --config config/tessaline_ephemere_v2.json --agents 20 --jours 25 \
     --mode synchrone --graine 1 --fournisseur ollama --lassitude-proba --nom mon_run_v2
-# la campagne exploratoire du 17/12 (A sync, B sync, A async ; 1 graine ; sans prédictions)
+# la campagne exploratoire du 17/12 (A, B sans lassitude, A + tendance rivale programmée au jour 12 ;
+# synchrone, 1 graine, sans prédictions) ; une injection se programme avec --injection NATURE@JOUR
 python3 lancer_campagne_v2.py --campagne config/campagne_v2_exploratoire.json --exploratoire
 python3 analyser_campagne_v2.py --campagne config/campagne_v2_exploratoire.json --exploratoire
 ```
