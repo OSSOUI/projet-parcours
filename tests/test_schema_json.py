@@ -51,8 +51,8 @@ def v_contrat(evt, regime=None):
         return False
 
 
-def v_schema(evt):
-    s = S.valider(evt, SCHEMA) is None
+def v_schema(evt, schema=None):
+    s = S.valider(evt, schema or SCHEMA) is None
     if JS is not None:
         JS_BILAN["n"] += 1
         if JS.is_valid(evt) != s and len(JS_BILAN["desaccords"]) < 5:
@@ -85,8 +85,10 @@ desaccords = []
 echantillons = {}       # schema -> quelques evenements reels, pour les mutations
 fichiers = sorted(n for n in os.listdir(RUNS)
                   if n.endswith(".jsonl") and (n.count(".") == 1 or n.endswith(".narration.jsonl")))
+with open(S.chemin_schema(contrat.VERSION_CONTRAT_V2), encoding="utf-8") as f:
+    SCHEMA_V2 = json.load(f)
 for nom in fichiers:
-    regime = None
+    regime, schema_run = None, None
     with open(os.path.join(RUNS, nom), encoding="utf-8") as f:
         for i, ligne in enumerate(f):
             if not ligne.strip():
@@ -94,7 +96,10 @@ for nom in fichiers:
             evt = json.loads(ligne)
             if i == 0 and evt.get("schema") in contrat.SCHEMAS_RUN:
                 regime = contrat.regime(evt)
-            c, s = v_contrat(evt, regime), v_schema(evt)
+                # V2 d'Ephemere : un run 1.12.0 se lit avec le schema de sa version.
+                schema_run = SCHEMA_V2 if evt.get("version_contrat") == contrat.VERSION_CONTRAT_V2 \
+                    else None
+            c, s = v_contrat(evt, regime), v_schema(evt, schema_run)
             matrice[(c, s)] = matrice.get((c, s), 0) + 1
             if c != s and len(desaccords) < 5:
                 desaccords.append((nom, i, evt.get("schema"), S.valider(evt, SCHEMA)))
