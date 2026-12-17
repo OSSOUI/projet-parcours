@@ -32,6 +32,7 @@ forme, d'un schema inconnu ou d'une version inconnue est rejete : l'etat reste
 celui d'avant, le rejet est compte par raison et garde (les derniers), et les
 evenements suivants sont traites normalement. Rien n'est ecarte en silence.
 """
+import copy
 from collections import Counter, OrderedDict
 from datetime import datetime
 
@@ -116,6 +117,12 @@ class Campus:
         # B2 : l'indicateur d'emergence valide (emergence.py), au fil du flux.
         self.emergence = EmergenceFlux()
         self._raisons = {}        # (agent, t_sim) -> raison de sa decision.v1 (non diffuse)
+        # Bande d'etat de la scene (demo du 17/12) : seulement ce que portent deja
+        # l'en-tete du run, les horodatages des evenements, les decisions recues et
+        # le bilan. Rien n'est estime : une valeur absente reste None (N/D a l'ecran).
+        self.execution = {"mode": None, "modeles": {}, "t_emission_debut": None,
+                          "t_emission_dernier": None, "duree_reelle_s": None,
+                          "decisions": {"llm": 0, "regles": 0}, "bilan": None}
 
     def _agent(self, aid):
         if aid not in self.agents:
@@ -226,7 +233,9 @@ class Campus:
             self.cloisonne = bool(evt.get("cloisonne", False))
             self.jours = evt.get("jours")
             self.memoire_sens = bool(evt.get("memoire_sens", False))
+            self._lire_entete(evt)
         self.vus += 1
+        self._horodater_run(evt)
 
         # Horodatage du traitement : la deuxieme horloge exigee par C3, meme
         # format et meme precision que t_emission pour pouvoir les soustraire.
@@ -277,6 +286,7 @@ class Campus:
         elif schema == "decision.v2":
             self._decider_v2(evt)
         elif schema == "decision.v1":
+            self._compter_decision(evt)
             a = self._agent(evt["agent"])
             self._noter_abandon(a, evt)
             a.update({k: evt[k] for k in ("porte", "categorie", "sens", "raison",
@@ -320,6 +330,8 @@ class Campus:
             self.incidents[evt.get("nature", "?")] += 1
             if evt.get("agent"):
                 self._agent(evt["agent"])["valide"] = False
+        elif schema == "bilan.v1":
+            self._lire_bilan(evt)
         elif schema == "indicateurs.v1":
             self.historique = [h for h in self.historique if h["t_sim"] < evt["t_sim"]]
             self.historique.append({
@@ -482,7 +494,54 @@ class Campus:
             "raisons_introuvables": manquantes,
         }
 
+    def _lire_entete(self, evt):
+        """Mode d'execution et modeles LLM, tels que l'en-tete du run les declare."""
+        modeles = evt.get("modeles") if isinstance(evt.get("modeles"), dict) else {}
+        self.execution["mode"] = evt.get("mode") if isinstance(evt.get("mode"), str) else None
+        self.execution["modeles"] = {
+            k: v.get("modele") for k, v in modeles.items()
+            if isinstance(v, dict) and isinstance(v.get("modele"), str)}
+
+    def _horodater_run(self, evt):
+        """Temps reel du run : ecart entre l'emission de l'en-tete et celle du
+        dernier evenement recu (horloge du simulateur, la meme en direct et en
+        rejeu). Aucun horodatage lisible : la duree reste inconnue."""
+        t = evt.get("t_emission")
+        if not isinstance(t, str):
+            return
+        try:
+            emis = datetime.fromisoformat(t)
+        except ValueError:
+            return
+        ex = self.execution
+        if ex["t_emission_debut"] is None:
+            ex["t_emission_debut"] = t
+        ex["t_emission_dernier"] = t
+        try:
+            ex["duree_reelle_s"] = round(
+                (emis - datetime.fromisoformat(ex["t_emission_debut"])).total_seconds(), 1)
+        except ValueError:
+            ex["duree_reelle_s"] = None
+
+    def _compter_decision(self, evt):
+        """Decisions RECUES par moteur. Ce n'est pas le nombre d'appels LLM (une
+        decision peut couter plusieurs appels, ou aucun si elle est invalide) :
+        ce nombre-la n'est connu qu'au bilan."""
+        cle = "regles" if evt.get("moteur") == "regles" else "llm"
+        self.execution["decisions"][cle] += 1
+
+    def _lire_bilan(self, evt):
+        par_taille = evt.get("par_taille") if isinstance(evt.get("par_taille"), dict) else {}
+        self.execution["bilan"] = {
+            "appels": evt.get("appels"), "appels_ombres": evt.get("appels_ombres"),
+            "duree_run_s": evt.get("duree_run_s"), "interrompu": evt.get("interrompu"),
+            "incidents": evt.get("incidents"),
+            "par_taille": {k: {c: v.get(c) for c in ("modele", "appels", "erreurs",
+                                                     "latence_moy_s", "latence_max_s")}
+                           for k, v in par_taille.items() if isinstance(v, dict)}}
+
     def _decider_v2(self, evt):
+        self._compter_decision(evt)
         a = self._agent(evt["agent"])
         self._noter_abandon(a, evt)
         avant_porte, avant_sens = a["porte"], a["categorie"]
@@ -538,7 +597,15 @@ class Campus:
                 "injections": self.injections, "regards": self.regards,
                 "regards_t": self.regards_t, "jours": self.jours,
                 "sens_groupes": self.sens_groupes,
-                "contre_tendances": self.contre_tendances}
+                "contre_tendances": self.contre_tendances,
+                "execution": self.execution_lisible()}
+
+    def execution_lisible(self):
+        """Bloc « execution » de l'instantane : copie, plus la duree de traitement
+        dans le pont (en direct seulement : en rejeu elle ne mesure que la relecture)."""
+        ex = copy.deepcopy(self.execution)
+        ex["traitement_pont_ms"] = resumer_delais(self.latences_ms) if self.en_direct else None
+        return ex
 
 
 def resumer_delais(delais):
