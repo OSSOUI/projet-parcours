@@ -111,7 +111,9 @@ def manifeste(args, entete, chemin_config):
                                     "bruit:<graine>:<agent>:<t_sim>",
                                     "lassitude:<graine>:<agent>:<t_sim>"]},
         "options": options,
-        "condition": {k: v for k, v in options.items() if k not in OPTIONS_HORS_CONDITION
+        # Le corpus par son nom de dossier : un chemin absolu separerait deux machines.
+        "condition": {k: (os.path.basename(os.path.normpath(v)) if k == "corpus" and v else v)
+                      for k, v in options.items() if k not in OPTIONS_HORS_CONDITION
                       and k != "config"},
         "modeles": entete.get("modeles"),
         "temperature": entete.get("temperature"),

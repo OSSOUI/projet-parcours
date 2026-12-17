@@ -1,0 +1,42 @@
+{
+  "run": "v2_court_asyn_g1",
+  "graine": 1,
+  "mode": "asynchrone",
+  "pic": 0.4,
+  "jour_pic": 2,
+  "jour_declin": null,
+  "niveau_final": 0.4,
+  "regle_declin": {
+    "points": 0.2,
+    "jours": 3
+  },
+  "releves": 4,
+  "condition": {
+    "agents": 5,
+    "canal_public_coupe": false,
+    "cloisonne": false,
+    "conversation": 0,
+    "corpus": "/Users/chiaramegane/projet-parcours/corpus",
+    "definitions": "courtes",
+    "fournisseur": "ollama",
+    "jours": 3,
+    "lassitude_proba": true,
+    "lassitude_suiveurs": false,
+    "memoire_sens": false,
+    "meneurs_llm": false,
+    "minutes_par_seconde": 5.0,
+    "mode": "asynchrone",
+    "modele_social": "v1",
+    "ombres": [],
+    "pas_min": 1440,
+    "passages": 3,
+    "pionnieres_simultanees": false,
+    "reglage": [],
+    "releve_min": 1440,
+    "repliques": 3,
+    "sortie_structuree": false,
+    "tout_grand": false,
+    "tout_regles": false
+  },
+  "config_sha256": "sha256:eab2211ea2eb0067be387783a89d3903fa6df54fe7e0f33d153c08cb74e118e8"
+}
